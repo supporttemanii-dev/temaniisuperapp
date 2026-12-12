@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Milestone Perkembangan 6–12 Bulan — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+  --warm:#F97316;--warm-light:#FFF0E6;
+  --green:#16A34A;--green-light:#DCFCE7;
+  --navy:#1E40AF;--navy-light:#DBEAFE;
+  --sky:#0EA5E9;--sky-light:#E0F2FE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--navy),var(--sky));transition:width .5s ease}
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+.chip-navy{background:var(--navy-light);color:var(--navy)}
+.chip-sky{background:var(--sky-light);color:#0369A1}
+.chip-green{background:var(--green-light);color:var(--green)}
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-navy{background:linear-gradient(135deg,var(--navy),var(--sky));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+/* HOOK — navy-to-sky unique gradient */
+.hook-hero{background:linear-gradient(145deg,#1E3A8A 0%,var(--navy) 40%,var(--sky) 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-hero::after{content:'';position:absolute;left:-16px;bottom:-32px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:21px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:var(--navy);border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--navy-light);color:var(--navy);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--navy);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--navy-light);font-size:13px;font-weight:500;color:var(--navy);line-height:1.5;border-top:.5px solid rgba(30,64,175,.1);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--navy)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(30,64,175,.2);transition:all .2s}
+.card-dot.active{background:var(--navy);width:16px;border-radius:3px}
+/* MILESTONE TIMELINE (S4) */
+.ms-timeline{display:flex;flex-direction:column;gap:0}
+.ms-step{display:flex;gap:14px;cursor:pointer}
+.ms-left{display:flex;flex-direction:column;align-items:center;min-width:48px}
+.ms-circle{width:48px;height:28px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;transition:all .3s;border:1.5px solid rgba(14,165,233,.25);background:var(--sky-light);color:#0369A1}
+.ms-circle.act{background:linear-gradient(135deg,var(--navy),var(--sky));color:white;border-color:var(--sky);box-shadow:0 0 0 4px rgba(14,165,233,.15)}
+.ms-vline{flex:1;width:1.5px;background:rgba(14,165,233,.2);margin:4px 0;min-height:14px}
+.ms-content{padding-bottom:16px;flex:1}
+.ms-age{font-size:11px;color:#0369A1;font-weight:600;margin-bottom:2px;text-transform:uppercase;letter-spacing:.5px}
+.ms-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.ms-desc{font-size:13px;color:var(--muted);line-height:1.65;max-height:0;overflow:hidden;transition:max-height .4s ease}
+.ms-desc.open{max-height:300px}
+.ms-milestones{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.ms-item{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:var(--text)}
+.ms-item i{font-size:14px;flex-shrink:0;margin-top:1px}
+.ms-flag{font-size:12px;padding:7px 10px;border-radius:8px;margin-top:8px;background:var(--navy-light);color:var(--navy);line-height:1.5;font-weight:500}
+/* DOMAIN GRID (S5) */
+.factor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.factor-card{border-radius:14px;padding:14px;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.factor-card.open{border-color:rgba(30,64,175,.25)}
+.factor-icon-wrap{margin-bottom:8px}
+.factor-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px}
+.factor-impact{font-size:10px;font-weight:500;padding:3px 8px;border-radius:20px;display:inline-block}
+.factor-detail{font-size:12px;color:var(--muted);line-height:1.6;margin-top:8px;max-height:0;overflow:hidden;transition:max-height .3s ease}
+.factor-card.open .factor-detail{max-height:200px}
+/* DOMAIN ACCORDION (S6) */
+.domain-list{display:flex;flex-direction:column;gap:10px}
+.domain-card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:14px;overflow:hidden}
+.domain-card.open .domain-chevron{transform:rotate(180deg)}
+.domain-header{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+.domain-badge{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.domain-name{font-size:14px;font-weight:600;flex:1}
+.domain-tag{font-size:11px;color:var(--muted);margin-top:2px}
+.domain-chevron{font-size:17px;color:var(--muted);transition:transform .3s;flex-shrink:0}
+.domain-detail{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.domain-card.open .domain-detail{max-height:400px}
+.domain-detail-inner{padding:0 16px 16px;border-top:.5px solid rgba(91,43,224,.08)}
+.domain-tip{font-size:12px;padding:8px 10px;border-radius:8px;margin-top:8px;line-height:1.5;font-weight:500;display:flex;gap:6px;align-items:flex-start}
+.domain-tip i{font-size:13px;flex-shrink:0;margin-top:1px}
+.domain-skills{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.domain-skill{font-size:12.5px;color:var(--text);line-height:1.5;display:flex;gap:8px;align-items:flex-start}
+.domain-skill i{font-size:13px;flex-shrink:0;margin-top:1px}
+/* FLIP CARDS */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.flip-wrap{height:130px;cursor:pointer;perspective:800px}
+.flip-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .5s}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front-title{font-size:13px;font-weight:600;margin-top:8px;line-height:1.3}
+.flip-hint{font-size:10px;opacity:.6;margin-top:4px}
+.flip-back-title{font-size:12px;font-weight:600;margin-bottom:6px}
+.flip-back-text{font-size:11.5px;line-height:1.5;opacity:.85}
+/* DD */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 14px}
+.dd-item{padding:8px 13px;border-radius:10px;background:var(--card);border:1.5px dashed rgba(30,64,175,.3);font-size:13px;cursor:grab;user-select:none;transition:opacity .2s}
+.dd-item.placed{opacity:.35;cursor:not-allowed}
+.dd-zones{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dd-zone{border-radius:14px;min-height:90px;padding:10px;transition:background .2s}
+.dd-zone-label{font-size:12px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.dd-zone.drag-over{outline:2px dashed var(--navy);outline-offset:2px}
+.dd-placed{padding:7px 11px;border-radius:8px;font-size:12px;margin-top:6px;cursor:pointer}
+.dd-placed.correct{background:var(--teal-light);color:#085041}
+.dd-placed.wrong{background:#FCEBEB;color:#791F1F}
+/* MYTH */
+.myth-card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:14px;padding:16px;margin-bottom:12px}
+.myth-statement{font-size:14px;color:var(--text);line-height:1.65;margin-bottom:14px;font-weight:500}
+.myth-btns{display:flex;gap:10px}
+.myth-btn{flex:1;padding:9px;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid rgba(91,43,224,.2);background:transparent;color:var(--text);font-family:'Inter',sans-serif;transition:all .15s}
+.myth-btn:disabled{cursor:default}
+.myth-btn.correct{background:var(--teal-light);border-color:var(--teal);color:#085041}
+.myth-btn.wrong{background:#FCEBEB;border-color:#D4536E;color:#791F1F}
+.myth-exp{font-size:13px;color:var(--muted);line-height:1.65;margin-top:12px;padding-top:12px;border-top:.5px solid rgba(91,43,224,.1);display:none}
+.myth-exp.show{display:block}
+/* TABS (S10) */
+.phase-tabs{display:flex;background:rgba(30,64,175,.07);border-radius:12px;padding:3px;margin-bottom:16px}
+.phase-tab{flex:1;padding:8px 4px;text-align:center;font-size:12px;font-weight:500;border-radius:10px;cursor:pointer;color:var(--muted);transition:all .2s}
+.phase-tab.active{background:var(--card);color:var(--navy);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.phase-content{display:none}
+.phase-content.active{display:block;animation:fadeIn .3s ease}
+.mile-list{display:flex;flex-direction:column;gap:8px}
+.mile-item{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:12px;padding:13px 14px;display:flex;gap:12px;align-items:flex-start}
+.mile-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mile-text{flex:1}
+.mile-domain{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.mile-desc{font-size:13px;color:var(--text);line-height:1.5}
+.mile-note{font-size:11.5px;color:var(--muted);margin-top:3px}
+/* STORY CARDS */
+.story-card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;overflow:hidden;margin-bottom:16px}
+.story-header{padding:16px 18px 12px;display:flex;gap:12px;align-items:flex-start}
+.story-avatar{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.story-meta{flex:1}
+.story-name{font-size:15px;font-weight:600}
+.story-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.story-section{padding:12px 18px;border-top:.5px solid rgba(91,43,224,.07)}
+.story-section-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:6px}
+.story-section-body{font-size:13.5px;color:var(--text);line-height:1.7}
+.story-lesson{padding:14px 18px;background:var(--navy-light);font-size:13px;color:var(--navy);line-height:1.6;font-weight:500;display:flex;gap:10px;align-items:flex-start}
+.story-lesson i{flex-shrink:0;font-size:16px;margin-top:1px}
+/* DECISION TREE */
+.dt-card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:14px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:9px}
+.dt-opt{padding:12px 14px;border-radius:12px;background:var(--bg);border:1.5px solid rgba(30,64,175,.2);font-size:14px;cursor:pointer;text-align:left;font-family:'Inter',sans-serif;color:var(--text);transition:all .15s}
+.dt-opt:hover{background:var(--navy-light);border-color:var(--navy)}
+.dt-result{padding:16px;border-radius:12px;margin-top:4px}
+.dt-result-title{font-size:15px;font-weight:600;margin-bottom:8px}
+.dt-result-text{font-size:13.5px;line-height:1.7;color:var(--text)}
+.dt-breadcrumb{font-size:12px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dt-crumb{background:var(--bg);border-radius:6px;padding:2px 7px;font-size:11px}
+/* QUIZ */
+.quiz-q-num{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+.quiz-q-text{font-size:15px;font-weight:500;color:var(--text);line-height:1.55;margin-bottom:14px}
+.quiz-options{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
+.quiz-opt{padding:12px 14px;border-radius:12px;background:var(--bg);border:1.5px solid rgba(91,43,224,.15);font-size:14px;cursor:pointer;text-align:left;font-family:'Inter',sans-serif;color:var(--text);transition:all .15s}
+.quiz-opt.correct{background:var(--teal-light);border-color:var(--teal);color:#085041;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB;border-color:#D4536E;color:#791F1F}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{font-size:13px;color:var(--muted);background:var(--navy-light);border-left:3px solid var(--navy);padding:10px 13px;border-radius:0 10px 10px 0;line-height:1.65;display:none;margin-bottom:12px}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);margin-top:10px}
+.insight-score-display{text-align:center;padding:16px 0 10px}
+.insight-score-num{font-size:44px;font-weight:600;color:var(--navy)}
+.insight-score-max{font-size:18px;color:var(--muted)}
+.insight-meter{display:flex;gap:5px;margin:8px 0 14px}
+.insight-bar{flex:1;height:10px;border-radius:4px;background:rgba(91,43,224,.1)}
+.insight-bar.fill-low{background:#D4537E}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-block{border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.insight-block-label{font-size:13px;font-weight:600;margin-bottom:4px}
+.insight-block-text{font-size:13px;line-height:1.6}
+/* REFLECTION */
+.refl-item{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:14px;padding:14px;margin-bottom:10px}
+.refl-q{font-size:14px;font-weight:500;color:var(--text);margin-bottom:10px;line-height:1.5}
+.refl-btns{display:flex;gap:8px}
+.refl-btn{flex:1;padding:9px;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid rgba(91,43,224,.2);background:transparent;color:var(--text);font-family:'Inter',sans-serif;transition:all .15s}
+.refl-btn.ya.sel{background:var(--teal-light);border-color:var(--teal);color:#085041}
+.refl-btn.belum.sel{background:var(--amber-light);border-color:var(--amber);color:#633806}
+/* ACTION PLAN */
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px;background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:12px;cursor:pointer;transition:all .2s;margin-bottom:8px}
+.action-item.checked{background:var(--teal-light);border-color:var(--teal)}
+.action-check{width:22px;height:22px;border-radius:50%;border:2px solid rgba(91,43,224,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal)}
+.action-item.checked .action-check::after{content:'✓';font-size:12px;color:white;font-weight:600}
+.action-text{font-size:13.5px;color:var(--text);line-height:1.5}
+.action-item.checked .action-text{color:#085041}
+.action-cat{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:14px 0 8px 0}
+/* COMPLETION */
+.completion-hero{text-align:center;padding:30px 20px 24px}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.next-card{background:linear-gradient(135deg,var(--navy),var(--sky));border-radius:16px;padding:20px;margin:0 0 16px;color:white;display:flex;gap:14px;align-items:center;cursor:pointer}
+.info-note{font-size:13px;line-height:1.65;padding:11px 13px;border-radius:10px;margin:10px 0;display:flex;gap:8px;align-items:flex-start}
+.info-note i{flex-shrink:0;font-size:15px;margin-top:1px}
+.info-navy{background:var(--navy-light);color:var(--navy)}
+.info-teal{background:var(--teal-light);color:#085041}
+.info-amber{background:var(--amber-light);color:#633806}
+.info-red{background:#FCEBEB;color:#791F1F}
+.info-green{background:var(--green-light);color:var(--green)}
+</style>
+
+  
+
+
+
+  
+</head>
+<body>
+<div class="module-wrap">
+<div class="nav-bar">
+  <span class="nav-logo">temanii</span>
+  <span class="nav-title" id="navTitle">Milestone 6–12 Bulan</span>
+  <span class="nav-step" id="navStep">1 / 14</span>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7.1%"></div></div>
+
+<!-- S1: HOOK -->
+<div class="screen active" id="s1">
+  <div class="hook-hero">
+    <div class="hook-icon"><i class="ti ti-star" style="font-size:30px;color:white" aria-hidden="true"></i></div>
+    <div class="hook-title">6 Bulan yang Menentukan Fondasi Hidup</div>
+    <div class="hook-fact"><strong>Tahukah kamu?</strong> Lebih dari 80% perkembangan otak manusia terjadi dalam 3 tahun pertama — dan usia 6–12 bulan adalah masa "ledakan" paling dramatis. Setiap interaksi kecil yang kamu lakukan membentuk miliaran koneksi saraf.</div>
+    <div class="hook-q">"Apakah bayi saya berkembang sesuai usianya? Apa yang perlu saya pantau setiap bulan?"</div>
+    <div class="hook-stats">
+      <div class="hook-stat"><div class="hook-stat-num">4</div><div class="hook-stat-label">Domain perkembangan</div></div>
+      <div class="hook-stat"><div class="hook-stat-num">20+</div><div class="hook-stat-label">Milestone kunci</div></div>
+      <div class="hook-stat"><div class="hook-stat-num">7</div><div class="hook-stat-label">Tanda perlu konsultasi</div></div>
+    </div>
+    <button class="hook-btn" onclick="goTo(2)">Mulai Modul →</button>
+  </div>
+</div>
+
+<!-- S2: TUJUAN BELAJAR -->
+<div class="screen" id="s2">
+  <div class="ph">
+    <span class="chip chip-navy">Tujuan Belajar</span>
+    <div class="ph-title">Yang Akan Kamu Pelajari</div>
+    <div class="ph-sub">Setelah modul ini, kamu akan lebih percaya diri memantau dan mendukung perkembangan bayi.</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Memahami domain perkembangan bayi dan mengapa semuanya sama pentingnya</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Mengetahui milestone kunci dari usia 6, 9, dan 12 bulan secara spesifik</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Membedakan variasi normal vs tanda keterlambatan yang perlu konsultasi dokter</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Mengenal stimulasi tepat usia yang bisa dilakukan sehari-hari di rumah</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Membangun action plan konkret untuk mendukung perkembangan optimal bayi</div></div>
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-navy" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- S3: KARTU BELAJAR -->
+<div class="screen" id="s3">
+  <div class="ph">
+    <span class="chip chip-navy">Kartu Belajar</span>
+    <div class="ph-title">Konsep Dasar</div>
+    <div class="ph-sub">Geser untuk membaca setiap kartu. <span id="cardCounter3">1 / 8</span></div>
+  </div>
+  <div class="cards-carousel"><div class="cards-track" id="track3">
+
+    <div class="learn-card"><div class="learn-card-inner">
+      <div class="learn-card-header">
+        <div class="learn-card-icon" style="background:var(--navy-light)"><i class="ti ti-chart-line" style="color:var(--navy);font-size:22px" aria-hidden="true"></i></div>
+        <div class="learn-card-title">Apa itu "Milestone"?</div>
+        <div class="learn-card-body">Milestone adalah kemampuan yang umumnya dicapai bayi pada rentang usia tertentu. Ini bukan standar kaku — ada variasi normal. Fungsinya sebagai panduan pemantauan, bukan tolok ukur perlombaan antar bayi.</div>
+      </div>
+      <div class="learn-card-illus"><i class="ti ti-bulb" aria-hidden="true"></i><span>Analogikan seperti tumbuh gigi — ada yang lebih cepat, ada yang lebih lambat, dan keduanya bisa normal selama dalam rentang waktu tertentu.</span></div>
+      <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Milestone adalah panduan untuk memastikan perkembangan berjalan di jalurnya, bukan kompetisi.</span></div>
+    </div></div>
+
+    <div class="learn-card"><div class="learn-card-inner">
+      <div class="learn-card-header">
+        <div class="learn-card-icon" style="background:#DBEAFE"><i class="ti ti-brain" style="color:var(--navy);font-size:22px" aria-hidden="true"></i></div>
+        <div class="learn-card-title">Domain Perkembangan</div>
+        <div class="learn-card-body">Perkembangan bayi mencakup 4 area utama: (1) Motorik kasar — gerakan tubuh besar seperti duduk dan merangkak. (2) Motorik halus — koordinasi tangan-mata dan jari. (3) Bahasa & komunikasi — mengeluarkan suara hingga kata pertama. (4) Sosial-emosional — ikatan, ekspresi, dan respons terhadap orang.</div>
+      </div>
+      <div class="learn-card-illus"><i class="ti ti-bulb" aria-hidden="true"></i><span>Keempat domain saling terhubung. Bayi yang sering digendong dan diajak bicara mengembangkan semua 4 domain sekaligus.</span></div>
+      <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Tidak ada domain yang lebih penting. Pemantauan lengkap berarti memperhatikan keempatnya.</span></div>
+    </div></div>
+
+    <div class="learn-card"><div class="learn-card-inner">
+      <div class="learn-card-header">
+        <div class="learn-card-icon" style="background:var(--sky-light)"><i class="ti ti-activity" style="color:#0369A1;font-size:22px" aria-hidden="true"></i></div>
+        <div class="learn-card-title">Windows of Opportunity</div>
+        <div class="learn-card-body">Otak bayi memiliki "jendela peluang" — periode sensitif di mana stimulasi tertentu paling efektif. Usia 6–12 bulan adalah jendela penting untuk bahasa (exposure ribuan kata/hari), motorik (waktu lantai/tummy time), dan ikatan sosial (respons wajah dan suara pengasuh).</div>
+      </div>
+      <div class="learn-card-illus"><i class="ti ti-bulb" aria-hidden="true"></i><span>Jendela ini tidak "tertutup" selamanya — tapi stimulasi di fase optimal jauh lebih efisien dalam membentuk koneksi saraf permanen.</span></div>
+      <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Usia 6–12 bulan adalah masa emas stimulasi bahasa dan motorik. Jangan lewatkan.</span></div>
+    </div></div>
+
+    <div class="learn-card"><div class="learn-card-inner">
+      <div class="learn-card-header">
+        <div class="learn-card-icon" style="background:var(--green-light)"><i class="ti ti-users" style="color:var(--green);font-size:22px" aria-hidden="true"></i></div>
+        <div class="learn-card-title">Peran Pengasuh dalam Perkembangan</div>
+        <div class="learn-card-body">Penelitian menunjukkan bahwa kualitas interaksi pengasuh-bayi lebih berpengaruh terhadap perkembangan otak daripada mainan atau stimulasi formal. Tiga hal kunci: Responsivitas (merespons sinyal bayi), Kehangatan (kontak fisik dan emosi), dan Verbalisasi (banyak bicara dan bernyanyi).</div>
+      </div>
+      <div class="learn-card-illus"><i class="ti ti-bulb" aria-hidden="true"></i><span>Serve and Return — ketika bayi "memberikan bola" (senyum, celoteh), pengasuh yang "mengembalikan bola" (merespons) membangun arsitektur otak yang kuat.</span></div>
+      <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Kamu adalah mainan terbaik untuk bayimu. Interaksi sehari-hari adalah stimulasi paling berharga.</span></div>
+    </div></div>
+
+    <div class="learn-card"><div class="learn-card-inner">
+      <div class="learn-card-header">
+        <div class="learn-card-icon" style="background:var(--rose-light)"><i class="ti ti-trending-up" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+        <div class="learn-card-title">Variasi Normal vs Keterlambatan</div>
+        <div class="learn-card-body">Tidak semua "keterlambatan" adalah masalah. Variasi normal terjadi karena genetika, temperamen, dan pengalaman berbeda. Tanda yang perlu diwaspadai adalah ketika bayi melewati deadline tertentu, kehilangan kemampuan yang sudah dimiliki (regresi), atau tidak merespons nama/suara.</div>
+      </div>
+      <div class="learn-card-illus"><i class="ti ti-bulb" aria-hidden="true"></i><span>Deadline ≠ target. Deadline adalah batas maksimal yang melampaui rentang normal. Terlambat dari target belum tentu masalah; terlambat dari deadline perlu evaluasi.</span></div>
+      <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Deteksi dini dan intervensi tepat jauh lebih efektif daripada menunggu dan berharap.</span></div>
+    </div></div>
+
+    <div class="learn-card"><div class="learn-card-inner">
+      <div class="learn-card-header">
+        <div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-walk" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+        <div class="learn-card-title">Motorik: Dari Duduk ke Berdiri</div>
+        <div class="learn-card-body">Perkembangan motorik mengikuti urutan cephalocaudal (kepala → kaki) dan proximodistal (tengah → ujung). Bayi 6 bulan mulai duduk dengan bantuan, 8–9 bulan merangkak, 9–10 bulan berdiri berpegangan, 11–12 bulan merambat, dan sekitar 12 bulan pertama kali berjalan — dengan rentang normal hingga 18 bulan.</div>
+      </div>
+      <div class="learn-card-illus"><i class="ti ti-bulb" aria-hidden="true"></i><span>Tummy time sejak lahir adalah investasi motorik. Bayi yang cukup tummy time umumnya merangkak dan duduk lebih cepat.</span></div>
+      <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Berjalan di 12 bulan adalah rata-rata, bukan patokan. Normal adalah antara 9 hingga 18 bulan.</span></div>
+    </div></div>
+
+    <div class="learn-card"><div class="learn-card-inner">
+      <div class="learn-card-header">
+        <div class="learn-card-icon" style="background:var(--purple-light)"><i class="ti ti-message-circle" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+        <div class="learn-card-title">Bahasa: Dari Babbling ke Kata Pertama</div>
+        <div class="learn-card-body">Perkembangan bahasa dimulai jauh sebelum kata pertama. 6 bulan: babbling ("ba-ba", "ma-ma") dengan intonasi. 9 bulan: babbling variatif, mulai paham "tidak". 12 bulan: 1–3 kata bermakna, paham 50+ kata. Bayi menyerap jauh lebih banyak daripada yang bisa mereka ucapkan.</div>
+      </div>
+      <div class="learn-card-illus"><i class="ti ti-bulb" aria-hidden="true"></i><span>Bicara dengan bayi — bahkan sebelum mereka bisa merespons — membangun vocabulary passive yang akan meledak saat mereka siap bicara.</span></div>
+      <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Setiap kata yang kamu ucapkan kepada bayi adalah investasi bahasa jangka panjang.</span></div>
+    </div></div>
+
+    <div class="learn-card"><div class="learn-card-inner">
+      <div class="learn-card-header">
+        <div class="learn-card-icon" style="background:var(--teal-light)"><i class="ti ti-heart" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+        <div class="learn-card-title">Sosial-Emosional: Fondasi Kesehatan Mental</div>
+        <div class="learn-card-body">Attachment yang aman (secure attachment) terbentuk ketika pengasuh konsisten merespons kebutuhan bayi. Bayi 6–12 bulan mulai menunjukkan stranger anxiety (takut orang asing) dan separation anxiety — ini tanda attachment yang sehat, bukan masalah.</div>
+      </div>
+      <div class="learn-card-illus"><i class="ti ti-bulb" aria-hidden="true"></i><span>Stranger anxiety yang muncul sekitar 7–8 bulan adalah bukti bahwa bayi sudah bisa membedakan orang yang aman vs tidak dikenal. Ini pencapaian kognitif yang hebat!</span></div>
+      <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Secure attachment di tahun pertama adalah prediktor terkuat kesehatan mental dan kemampuan sosial di masa depan.</span></div>
+    </div></div>
+
+  </div></div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="prev3" onclick="moveCard('prev','track3','prev3','next3','cardCounter3',8)" disabled>← Prev</button>
+    <div class="card-dots" id="dots3"></div>
+    <button class="card-nav-btn" id="next3" onclick="moveCard('next','track3','prev3','next3','cardCounter3',8)">Next →</button>
+  </div>
+  <div class="btn-row"><button class="btn btn-navy" onclick="goTo(4)">Lanjutkan →</button></div>
+</div>
+
+<!-- S4: MILESTONE TIMELINE -->
+<div class="screen" id="s4">
+  <div class="ph">
+    <span class="chip chip-navy">Interaktif</span>
+    <div class="ph-title">Perjalanan Perkembangan per Bulan</div>
+    <div class="ph-sub">Ketuk tiap tahap untuk melihat milestone detail dan tanda yang perlu diperhatikan.</div>
+  </div>
+  <div class="px">
+    <div class="ms-timeline" id="msTimeline"></div>
+  </div>
+  <div class="btn-row" style="margin-top:8px"><button class="btn btn-navy" onclick="goTo(5)">Lanjutkan →</button></div>
+</div>
+
+<!-- S5: DOMAIN GRID -->
+<div class="screen" id="s5">
+  <div class="ph">
+    <span class="chip chip-sky">Ketuk untuk Detail</span>
+    <div class="ph-title">Domain Perkembangan</div>
+    <div class="ph-sub">Ketuk kartu untuk memahami tiap domain dan cara menstimulasi.</div>
+  </div>
+  <div class="px">
+    <div class="factor-grid" id="domainGrid"></div>
+  </div>
+  <div class="btn-row" style="margin-top:14px"><button class="btn btn-navy" onclick="goTo(6)">Lanjutkan →</button></div>
+</div>
+
+<!-- S6: STIMULASI ACCORDION -->
+<div class="screen" id="s6">
+  <div class="ph">
+    <span class="chip chip-navy">Stimulasi Tepat Usia</span>
+    <div class="ph-title">Aktivitas yang Bisa Dilakukan Sehari-hari</div>
+    <div class="ph-sub">Ketuk untuk melihat stimulasi spesifik per domain perkembangan.</div>
+  </div>
+  <div class="px">
+    <div class="domain-list" id="stimList"></div>
+  </div>
+  <div class="btn-row" style="margin-top:4px"><button class="btn btn-navy" onclick="goTo(7)">Lanjutkan →</button></div>
+</div>
+
+<!-- S7: FLIP CARDS -->
+<div class="screen" id="s7">
+  <div class="ph">
+    <span class="chip chip-sky">Flip Cards</span>
+    <div class="ph-title">Tanda Perkembangan yang Perlu Diketahui</div>
+    <div class="ph-sub">Ketuk kartu untuk melihat penjelasan lebih lanjut.</div>
+  </div>
+  <div class="px">
+    <div class="flip-grid" id="flipGrid"></div>
+  </div>
+  <div class="btn-row" style="margin-top:14px"><button class="btn btn-navy" onclick="goTo(8)">Lanjutkan →</button></div>
+</div>
+
+<!-- S8: DRAG & DROP -->
+<div class="screen" id="s8">
+  <div class="ph">
+    <span class="chip chip-navy">Latihan</span>
+    <div class="ph-title">Milestone atau Tanda Perhatian?</div>
+    <div class="ph-sub">Seret tiap pernyataan ke kategori yang tepat.</div>
+  </div>
+  <div class="px">
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-milestone" style="background:var(--navy-light)" ondragover="ddAllowDrop(event,'milestone')" ondragleave="ddLeaveDrop('milestone')" ondrop="ddDrop(event,'milestone')">
+        <div class="dd-zone-label" style="color:var(--navy)"><i class="ti ti-check" aria-hidden="true"></i> Milestone Normal</div>
+      </div>
+      <div class="dd-zone" id="zone-perhatian" style="background:#FCEBEB" ondragover="ddAllowDrop(event,'perhatian')" ondragleave="ddLeaveDrop('perhatian')" ondrop="ddDrop(event,'perhatian')">
+        <div class="dd-zone-label" style="color:#791F1F"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Perlu Perhatian</div>
+      </div>
+    </div>
+    <div id="ddResult"></div>
+    <button class="btn btn-outline" onclick="resetDD()" style="margin-top:12px">↺ Reset</button>
+  </div>
+  <div class="btn-row" style="margin-top:8px"><button class="btn btn-navy" onclick="goTo(9)">Lanjutkan →</button></div>
+</div>
+
+<!-- S9: MITOS VS FAKTA -->
+<div class="screen" id="s9">
+  <div class="ph">
+    <span class="chip chip-rose">Mitos vs Fakta</span>
+    <div class="ph-title">Luruskan Kesalahpahaman Umum</div>
+    <div class="ph-sub">Pilih Mitos atau Fakta untuk setiap pernyataan.</div>
+  </div>
+  <div class="px" id="mythList"></div>
+  <div class="btn-row"><button class="btn btn-navy" onclick="goTo(10)">Lanjutkan →</button></div>
+</div>
+
+<!-- S10: FASE TABS -->
+<div class="screen" id="s10">
+  <div class="ph">
+    <span class="chip chip-navy">Per Fase Usia</span>
+    <div class="ph-title">Milestone Rinci per Usia</div>
+    <div class="ph-sub">Pilih usia bayimu untuk melihat milestone yang relevan.</div>
+  </div>
+  <div class="px">
+    <div class="phase-tabs">
+      <div class="phase-tab active" onclick="showPhase(0,this)">6 Bulan</div>
+      <div class="phase-tab" onclick="showPhase(1,this)">9 Bulan</div>
+      <div class="phase-tab" onclick="showPhase(2,this)">12 Bulan</div>
+    </div>
+
+    <div class="phase-content active" id="phase0">
+      <div class="mile-list">
+        <div class="mile-item">
+          <div class="mile-icon" style="background:var(--navy-light)"><i class="ti ti-walk" style="color:var(--navy);font-size:18px" aria-hidden="true"></i></div>
+          <div class="mile-text"><div class="mile-domain" style="color:var(--navy)">Motorik Kasar</div><div class="mile-desc">Duduk dengan sedikit bantuan atau mandiri</div><div class="mile-note">Punggung mulai tegak, kepala stabil sempurna</div></div>
+        </div>
+        <div class="mile-item">
+          <div class="mile-icon" style="background:var(--navy-light)"><i class="ti ti-walk" style="color:var(--navy);font-size:18px" aria-hidden="true"></i></div>
+          <div class="mile-text"><div class="mile-domain" style="color:var(--navy)">Motorik Kasar</div><div class="mile-desc">Berguling kedua arah (perut-punggung dan sebaliknya)</div><div class="mile-note">Jangan tinggalkan bayi di tempat tinggi tanpa pengawasan</div></div>
+        </div>
+        <div class="mile-item">
+          <div class="mile-icon" style="background:var(--sky-light)"><i class="ti ti-hand-finger" style="color:#0369A1;font-size:18px" aria-hidden="true"></i></div>
+          <div class="mile-text"><div class="mile-domain" style="color:#0369A1">Motorik Halus</div><div class="mile-desc">Meraih dan memindahkan benda dari satu tangan ke tangan lain</div><div class="mile-note">Koordinasi tangan-mata semakin presisi</div></div>
+        </div>
+        <div class="mile-item">
+          <div class="mile-icon" style="background:var(--purple-light)"><i class="ti ti-message-circle" style="color:var(--p);font-size:18px" aria-hidden="true"></i></div>
+          <div class="mile-text"><div class="mile-domain" style="color:var(--p)">Bahasa</div><div class="mile-desc">Babbling dengan konsonan ("ba", "da", "ga")</div><div class="mile-note">Merespons nama dengan menoleh</div></div>
+        </div>
+        <div class="mile-item">
+          <div class="mile-icon" style="background:var(--rose-light)"><i class="ti ti-heart" style="color:var(--rose);font-size:18px" aria-hidden="true"></i></div>
+          <div class="mile-text"><div class="mile-domain" style="color:var(--rose)">Sosial-Emosional</div><div class="mile-desc">Tertawa keras, tersenyum spontan, mengenali wajah familiar</div><div class="mile-note">Mulai menunjukkan preferensi pada pengasuh utama</div></div>
+        </div>
+        <div class="info-note info-amber"><i class="ti ti-alert-triangle" aria-hidden="true"></i><span>Tanda perhatian di 6 bulan: tidak merespons suara, tidak membuat suara konsonan, tidak meraih benda, kepala masih sangat layu saat didudukkan.</span></div>
+      </div>
+    </div>
+
+    <div class="phase-content" id="phase1">
+      <div class="mile-list">
+        <div class="mile-item">
+          <div class="mile-icon" style="background:var(--navy-light)"><i class="ti ti-walk" style="color:var(--navy);font-size:18px" aria-hidden="true"></i></div>
+          <div class="mile-text"><div class="mile-domain" style="color:var(--navy)">Motorik Kasar</div><div class="mile-desc">Merangkak (atau commando crawl / bum shuffling)</div><div class="mile-note">Variasi cara merangkak adalah normal; yang penting ada mobilitas mandiri</div></div>
+        </div>
+        <div class="mile-item">
+          <div class="mile-icon" style="background:var(--navy-light)"><i class="ti ti-walk" style="color:var(--navy);font-size:18px" aria-hidden="true"></i></div>
+          <div class="mile-text"><div class="mile-domain" style="color:var(--navy)">Motorik Kasar</div><div class="mile-desc">Berdiri berpegangan furniture, mulai merambat</div><div class="mile-note">Lutut yang menekuk saat didirikan adalah tanda otot belum siap — normal</div></div>
+        </div>
+        <div class="mile-item">
+          <div class="mile-icon" style="background:var(--sky-light)"><i class="ti ti-hand-finger" style="color:#0369A1;font-size:18px" aria-hidden="true"></i></div>
+          <div class="mile-text"><div class="mile-domain" style="color:#0369A1">Motorik Halus</div><div class="mile-desc">Pincer grasp — mengambil benda kecil dengan ibu jari dan telunjuk</div><div class="mile-note">Pencapaian besar! Ini tanda kematangan otak yang signifikan</div></div>
+        </div>
+        <div class="mile-item">
+          <div class="mile-icon" style="background:var(--purple-light)"><i class="ti ti-message-circle" style="color:var(--p);font-size:18px" aria-hidden="true"></i></div>
+          <div class="mile-text"><div class="mile-domain" style="color:var(--p)">Bahasa</div><div class="mile-desc">Babbling variatif ("mama", "dada") — belum bermakna</div><div class="mile-note">Melambaikan tangan "dadah", menunjuk benda yang diinginkan</div></div>
+        </div>
+        <div class="mile-item">
+          <div class="mile-icon" style="background:var(--rose-light)"><i class="ti ti-heart" style="color:var(--rose);font-size:18px" aria-hidden="true"></i></div>
+          <div class="mile-text"><div class="mile-domain" style="color:var(--rose)">Sosial-Emosional</div><div class="mile-desc">Stranger anxiety dan separation anxiety mulai muncul</div><div class="mile-note">Ini tanda healthy attachment, bukan masalah perilaku</div></div>
+        </div>
+        <div class="info-note info-amber"><i class="ti ti-alert-triangle" aria-hidden="true"></i><span>Tanda perhatian di 9 bulan: tidak duduk mandiri, tidak babbling, tidak merespons nama, tidak menunjuk atau melambaikan tangan, kehilangan kemampuan yang sudah dimiliki.</span></div>
+      </div>
+    </div>
+
+    <div class="phase-content" id="phase2">
+      <div class="mile-list">
+        <div class="mile-item">
+          <div class="mile-icon" style="background:var(--navy-light)"><i class="ti ti-walk" style="color:var(--navy);font-size:18px" aria-hidden="true"></i></div>
+          <div class="mile-text"><div class="mile-domain" style="color:var(--navy)">Motorik Kasar</div><div class="mile-desc">Berdiri sebentar tanpa pegangan, beberapa langkah pertama</div><div class="mile-note">Rentang normal berjalan: 9–18 bulan. 12 bulan = rata-rata, bukan patokan mutlak</div></div>
+        </div>
+        <div class="mile-item">
+          <div class="mile-icon" style="background:var(--sky-light)"><i class="ti ti-hand-finger" style="color:#0369A1;font-size:18px" aria-hidden="true"></i></div>
+          <div class="mile-text"><div class="mile-domain" style="color:#0369A1">Motorik Halus</div><div class="mile-desc">Memasukkan benda ke dalam wadah, minum dari gelas sippy</div><div class="mile-note">Bisa memegang krayon dan membuat coretan — boleh mulai diberikan</div></div>
+        </div>
+        <div class="mile-item">
+          <div class="mile-icon" style="background:var(--purple-light)"><i class="ti ti-message-circle" style="color:var(--p);font-size:18px" aria-hidden="true"></i></div>
+          <div class="mile-text"><div class="mile-domain" style="color:var(--p)">Bahasa</div><div class="mile-desc">1–3 kata bermakna selain "mama/dada"</div><div class="mile-note">Memahami ~50 kata, mengikuti instruksi sederhana satu langkah</div></div>
+        </div>
+        <div class="mile-item">
+          <div class="mile-icon" style="background:var(--rose-light)"><i class="ti ti-heart" style="color:var(--rose);font-size:18px" aria-hidden="true"></i></div>
+          <div class="mile-text"><div class="mile-domain" style="color:var(--rose)">Sosial-Emosional</div><div class="mile-desc">Bermain ciluk-ba, meniru gestur, menunjukkan afeksi (peluk, cium)</div><div class="mile-note">Mulai bermain paralel (di dekat anak lain tapi belum bersama)</div></div>
+        </div>
+        <div class="mile-item">
+          <div class="mile-icon" style="background:var(--green-light)"><i class="ti ti-brain" style="color:var(--green);font-size:18px" aria-hidden="true"></i></div>
+          <div class="mile-text"><div class="mile-domain" style="color:var(--green)">Kognitif</div><div class="mile-desc">Object permanence matang — mencari benda yang disembunyikan</div><div class="mile-note">Meniru tindakan sederhana orang dewasa (pura-pura minum dari cangkir)</div></div>
+        </div>
+        <div class="info-note info-red"><i class="ti ti-alert-circle" aria-hidden="true"></i><span>Tanda perhatian di 12 bulan: tidak berjalan sama sekali di 18 bulan, tidak ada kata bermakna, tidak menunjuk, tidak merespons nama, kehilangan kemampuan — semua perlu evaluasi dokter.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-navy" onclick="goTo(11)">Lanjutkan →</button></div>
+</div>
+
+<!-- S11: STUDI KASUS -->
+<div class="screen" id="s11">
+  <div class="ph">
+    <span class="chip chip-navy">Studi Kasus</span>
+    <div class="ph-title">Dari Pengalaman Nyata</div>
+    <div class="ph-sub">Dua skenario yang sering dihadapi orang tua.</div>
+  </div>
+  <div class="px">
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:var(--navy-light)">👶</div>
+        <div class="story-meta"><div class="story-name">Rara — 9 bulan, belum merangkak</div><div class="story-sub">Dibandingkan dengan bayi tetangga yang sudah merangkak di 7 bulan</div></div>
+      </div>
+      <div class="story-section">
+        <div class="story-section-title">Situasi</div>
+        <div class="story-section-body">Mama Rara khawatir karena Rara (9 bulan) belum merangkak. Ia sudah bisa duduk mandiri, berdiri berpegangan, dan aktif bergerak — tapi selalu dengan bum shuffling (bergeser dengan bokong). Mama takut ada masalah motorik.</div>
+      </div>
+      <div class="story-section">
+        <div class="story-section-title">Yang Perlu Diketahui</div>
+        <div class="story-section-body">Sekitar 10–15% bayi normal tidak pernah merangkak dengan cara konvensional — mereka langsung berdiri dan berjalan dari bum shuffling. Selama Rara bisa duduk mandiri, berdiri berpegangan, dan menunjukkan mobilitas, perkembangannya sangat normal. Bum shuffling bahkan dikaitkan dengan kecerdasan motorik yang lebih tinggi di beberapa studi.</div>
+      </div>
+      <div class="story-lesson"><i class="ti ti-bulb" aria-hidden="true"></i>Milestone adalah rentang, bukan patokan tunggal. Variasi cara mencapai milestone seringkali lebih normal dari yang kita kira.</div>
+    </div>
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:var(--rose-light)">🧒</div>
+        <div class="story-meta"><div class="story-name">Dion — 12 bulan, belum bicara satu kata pun</div><div class="story-sub">Aktif secara motorik, tapi bahasa jauh di bawah usia</div></div>
+      </div>
+      <div class="story-section">
+        <div class="story-section-title">Situasi</div>
+        <div class="story-section-body">Dion (12 bulan) sangat aktif, bisa berjalan, merangkak naik tangga, dan motorik halusnya bagus. Tapi ia hampir tidak pernah babbling bermakna, tidak merespons namanya secara konsisten, tidak menunjuk, dan tidak melambaikan tangan "dadah". Orang tuanya mengira ia "terlambat bicara tapi akan menyusul".</div>
+      </div>
+      <div class="story-section">
+        <div class="story-section-title">Yang Perlu Dilakukan</div>
+        <div class="story-section-body">Tidak merespons nama, tidak menunjuk, dan tidak ada babbling bermakna di 12 bulan adalah red flags yang perlu evaluasi — bukan untuk ditunggu. Deteksi dini gangguan bahasa atau spektrum autisme memberi jendela intervensi yang jauh lebih efektif. Dokter anak dapat melakukan M-CHAT screening untuk evaluasi awal.</div>
+      </div>
+      <div class="story-lesson"><i class="ti ti-alert-circle" aria-hidden="true"></i>"Terlambat tapi akan menyusul" adalah mitos berbahaya jika ada multiple red flags. Lebih baik evaluasi dan terbukti normal, daripada menunggu dan kehilangan jendela intervensi emas.</div>
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-navy" onclick="goTo(12)">Lanjutkan →</button></div>
+</div>
+
+<!-- S12: DECISION TREE -->
+<div class="screen" id="s12">
+  <div class="ph">
+    <span class="chip chip-navy">Panduan Keputusan</span>
+    <div class="ph-title">Apa yang Harus Dilakukan?</div>
+    <div class="ph-sub">Navigasi berdasarkan kekhawatiran spesifikmu.</div>
+  </div>
+  <div class="px">
+    <div class="dt-breadcrumb" id="dtBreadcrumb"></div>
+    <div id="dtContainer"></div>
+    <button class="btn btn-outline" onclick="resetDT()" style="margin-top:8px">↺ Mulai Ulang</button>
+  </div>
+  <div class="btn-row" style="margin-top:8px"><button class="btn btn-navy" onclick="goTo(13)">Lanjutkan ke Kuis →</button></div>
+</div>
+
+<!-- S13: KUIS -->
+<div class="screen" id="s13">
+  <div class="ph">
+    <span class="chip chip-navy">Kuis</span>
+    <div class="ph-title">Uji Pemahamanmu</div>
+    <div class="ph-sub">10 soal tentang milestone perkembangan 6–12 bulan.</div>
+  </div>
+  <div class="px" id="quizContainer"></div>
+</div>
+
+<!-- S14: REFLEKSI + ACTION PLAN -->
+<div class="screen" id="s14">
+  <div class="ph">
+    <span class="chip chip-navy">Refleksi</span>
+    <div class="ph-title">Rencanakan Langkahmu</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div style="font-size:15px;font-weight:600;margin-bottom:12px">Refleksi</div>
+      <div class="refl-item">
+        <div class="refl-q">Apakah kamu tahu di domain mana bayimu berada saat ini?</div>
+        <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Ya, tahu</button><button class="refl-btn belum" onclick="setRefl(this)">Belum yakin</button></div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Apakah kamu sudah rutin melakukan stimulasi harian sesuai usia?</div>
+        <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Sudah rutin</button><button class="refl-btn belum" onclick="setRefl(this)">Belum konsisten</button></div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Apakah ada milestone yang sudah melewati batas usia dan belum kamu konsultasikan?</div>
+        <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Ada, akan konsultasi</button><button class="refl-btn belum" onclick="setRefl(this)">Tidak ada</button></div>
+      </div>
+    </div>
+    <div style="font-size:15px;font-weight:600;margin:16px 0 4px">Action Plan</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:12px" id="actionCounter">0 dari 9 selesai</div>
+
+    <div class="action-cat">Pemantauan Rutin</div>
+    <div class="action-item" onclick="toggleAction(this)"><div class="action-check"></div><div class="action-text">Buat catatan milestone per bulan — tandai apa yang sudah dan belum dicapai</div></div>
+    <div class="action-item" onclick="toggleAction(this)"><div class="action-check"></div><div class="action-text">Jadwalkan kunjungan dokter anak di usia 6, 9, dan 12 bulan untuk skrining perkembangan</div></div>
+    <div class="action-item" onclick="toggleAction(this)"><div class="action-check"></div><div class="action-text">Pelajari dan hafalkan red flags usia bayimu saat ini</div></div>
+
+    <div class="action-cat">Stimulasi Harian</div>
+    <div class="action-item" onclick="toggleAction(this)"><div class="action-check"></div><div class="action-text">Tummy time minimal 30 menit sehari (bisa dibagi beberapa sesi) untuk motorik kasar</div></div>
+    <div class="action-item" onclick="toggleAction(this)"><div class="action-check"></div><div class="action-text">Ajak bicara dan nyanyikan lagu setiap hari — target 1000 kata sehari untuk stimulasi bahasa</div></div>
+    <div class="action-item" onclick="toggleAction(this)"><div class="action-check"></div><div class="action-text">Sediakan benda-benda aman berbeda tekstur untuk eksplorasi motorik halus</div></div>
+
+    <div class="action-cat">Sosial & Lingkungan</div>
+    <div class="action-item" onclick="toggleAction(this)"><div class="action-check"></div><div class="action-text">Batasi screen time — WHO merekomendasikan nol screen time untuk bayi di bawah 18 bulan</div></div>
+    <div class="action-item" onclick="toggleAction(this)"><div class="action-check"></div><div class="action-text">Bacakan buku bergambar setiap hari meski bayi belum mengerti — ini stimulasi bahasa dan bonding</div></div>
+    <div class="action-item" onclick="toggleAction(this)"><div class="action-check"></div><div class="action-text">Respons setiap celoteh dan senyum bayi — ini membangun serve-and-return yang membentuk otak</div></div>
+
+    <div style="margin-top:20px">
+      <div class="card" style="background:var(--navy-light)">
+        <div style="font-size:14px;font-weight:600;color:var(--navy);margin-bottom:8px">Ringkasan Modul</div>
+        <div class="summary-item"><i class="ti ti-check" style="color:var(--teal);font-size:16px;flex-shrink:0;margin-top:1px" aria-hidden="true"></i><div style="font-size:13px;line-height:1.5">domain perkembangan: motorik kasar, motorik halus, bahasa, sosial-emosional</div></div>
+        <div class="summary-item"><i class="ti ti-check" style="color:var(--teal);font-size:16px;flex-shrink:0;margin-top:1px" aria-hidden="true"></i><div style="font-size:13px;line-height:1.5">Milestone adalah rentang normal, bukan patokan tunggal — variasi itu wajar</div></div>
+        <div class="summary-item"><i class="ti ti-check" style="color:var(--teal);font-size:16px;flex-shrink:0;margin-top:1px" aria-hidden="true"></i><div style="font-size:13px;line-height:1.5">Red flags = keterlambatan melewati deadline + regresi + tidak merespons nama</div></div>
+        <div class="summary-item"><i class="ti ti-check" style="color:var(--teal);font-size:16px;flex-shrink:0;margin-top:1px" aria-hidden="true"></i><div style="font-size:13px;line-height:1.5">Stimulasi terbaik: interaksi harian, buku, bicara, tummy time, eksplorasi bebas</div></div>
+      </div>
+    </div>
+
+    <div class="next-card" onclick="goTo(1)">
+      <div style="width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-arrow-right" style="font-size:22px;color:white" aria-hidden="true"></i></div>
+      <div><div style="font-size:15px;font-weight:600">Modul Selanjutnya</div><div style="font-size:13px;opacity:.85;margin-top:2px">Nutrisi & Gaya Hidup Ibu Menyusui</div></div>
+    </div>
+
+    <button class="btn btn-outline" onclick="restartModule()">↺ Ulangi Modul Ini</button>
+  </div>
+</div>
+
+</div><!-- /module-wrap -->
+<script>
+const TOTAL = 14;
+const screenTitles = ['','Hook','Tujuan Belajar','Kartu Belajar','Milestone Timeline','4 Domain','Stimulasi Harian','Flip Cards','Latihan DD','Mitos vs Fakta','Per Fase Usia','Studi Kasus','Decision Tree','Kuis','Refleksi & Action Plan'];
+let currScreen = 1;
+function goTo(n){
+  document.getElementById('s'+currScreen).classList.remove('active');
+  document.getElementById('s'+n).classList.add('active');
+  currScreen = n;
+  document.getElementById('navTitle').textContent = screenTitles[n] || 'Milestone 6–12 Bulan';
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progressFill').style.width = (n/TOTAL*100).toFixed(1)+'%';
+  window.scrollTo(0,0);
+  if(n === 13) renderQuiz();
+}
+function restartModule(){
+  qCurr=0; qScore=0; qAnswered=false;
+  dtCurrent=dtRoot; dtPath=[];
+  buildDD();
+  document.querySelectorAll('.myth-btn').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong');});
+  document.querySelectorAll('.myth-exp').forEach(e=>e.classList.remove('show'));
+  goTo(1);
+}
+
+/* ─── CAROUSEL ─────────────────────────────────────────────────── */
+const carouselState = {};
+function initCarousel(id, total){
+  carouselState[id] = 0;
+  renderDots(id, total);
+}
+function renderDots(id, total){
+  const dotsEl = document.getElementById('dots'+id.replace('track',''));
+  if(!dotsEl) return;
+  const curr = carouselState[id]||0;
+  dotsEl.innerHTML = Array.from({length:total},(_,i)=>'<div class="card-dot'+(i===curr?' active':'')+'"></div>').join('');
+}
+function moveCard(dir, trackId, prevId, nextId, counterId, total){
+  let curr = carouselState[trackId]||0;
+  if(dir==='next' && curr < total-1) curr++;
+  else if(dir==='prev' && curr > 0) curr--;
+  carouselState[trackId] = curr;
+  document.getElementById(trackId).style.transform = 'translateX(-'+curr*100+'%)';
+  document.getElementById(prevId).disabled = curr===0;
+  document.getElementById(nextId).disabled = curr===total-1;
+  const num = trackId.replace('track','');
+  document.getElementById(counterId).textContent = (curr+1)+' / '+total;
+  renderDots(trackId, total);
+}
+initCarousel('track3',8);
+
+/* ─── MILESTONE TIMELINE (S4) ──────────────────────────────────── */
+const msSteps = [
+  {age:'6 Bulan',label:'Explorasi & Duduk',
+   items:[
+     {ic:'ti-walk',c:'#1E40AF',t:'Duduk dengan atau tanpa bantuan; berguling kedua arah'},
+     {ic:'ti-hand-finger',c:'#0369A1',t:'Meraih, menggenggam, dan memindahkan benda antar tangan'},
+     {ic:'ti-message-circle',c:'#5B2BE0',t:'Babbling konsonan; merespons nama dengan menoleh'},
+     {ic:'ti-mood-smile',c:'#D4537E',t:'Tertawa keras; mengenali wajah familiar; tracking objek'}
+   ],
+   flag:'Konsultasi jika: tidak berguling, tidak meraih benda, tidak babbling, tidak merespons nama'},
+  {age:'7 Bulan',label:'Belajar Duduk Mandiri',
+   items:[
+     {ic:'ti-walk',c:'#1E40AF',t:'Duduk mandiri stabil tanpa dukungan'},
+     {ic:'ti-hand-finger',c:'#0369A1',t:'Memegang makanan dan membawa ke mulut (finger food)'},
+     {ic:'ti-message-circle',c:'#5B2BE0',t:'Babbling lebih panjang dan variatif'},
+     {ic:'ti-user-heart',c:'#D4537E',t:'Stranger anxiety mulai muncul — tanda healthy attachment'}
+   ],
+   flag:'Konsultasi jika: tidak duduk mandiri, tidak babbling, tidak menunjukkan minat pada orang baru'},
+  {age:'8 Bulan',label:'Merangkak & Eksplorasi',
+   items:[
+     {ic:'ti-walk',c:'#1E40AF',t:'Merangkak atau bum shuffling; mencoba berdiri berpegangan'},
+     {ic:'ti-hand-finger',c:'#0369A1',t:'Pincer grasp mulai berkembang; membenturkan benda'},
+     {ic:'ti-message-circle',c:'#5B2BE0',t:'Meniru suara; paham kata "tidak" dengan intonasi'},
+     {ic:'ti-heart',c:'#D4537E',t:'Object permanence: mencari benda yang disembunyikan sebagian'}
+   ],
+   flag:'Konsultasi jika: tidak ada mobilitas mandiri, tidak meniru suara, tidak merespons intonasi'},
+  {age:'9 Bulan',label:'Pincer & Komunikasi Gestur',
+   items:[
+     {ic:'ti-walk',c:'#1E40AF',t:'Berdiri berpegangan; mulai merambat di sepanjang furniture'},
+     {ic:'ti-hand-finger',c:'#0369A1',t:'Pincer grasp matang; bisa memasukkan benda ke wadah'},
+     {ic:'ti-message-circle',c:'#5B2BE0',t:'Melambaikan tangan; menunjuk benda yang diinginkan'},
+     {ic:'ti-mood-smile',c:'#D4537E',t:'Bermain ciluk-ba; separation anxiety lebih kuat'}
+   ],
+   flag:'Red flags: tidak duduk mandiri, tidak babbling, tidak merespons nama, tidak menunjuk, tidak ada gestur'},
+  {age:'10 Bulan',label:'Merambat & Kata Pertama Dekat',
+   items:[
+     {ic:'ti-walk',c:'#1E40AF',t:'Merambat aktif; mungkin sudah berani lepas satu tangan'},
+     {ic:'ti-hand-finger',c:'#0369A1',t:'Minum dari gelas sippy; membalikkan halaman buku'},
+     {ic:'ti-message-circle',c:'#5B2BE0',t:'Babbling sangat variatif; "mama/dada" mulai bermakna'},
+     {ic:'ti-brain',c:'#16A34A',t:'Meniru tindakan sederhana (tepuk tangan, lambaian)'}
+   ],
+   flag:'Konsultasi jika: tidak berdiri berpegangan, tidak meniru, babbling sangat minimal'},
+  {age:'11 Bulan',label:'Satu Langkah dari Berjalan',
+   items:[
+     {ic:'ti-walk',c:'#1E40AF',t:'Berdiri singkat tanpa pegangan; mungkin langkah pertama'},
+     {ic:'ti-hand-finger',c:'#0369A1',t:'Menumpuk 2 balok; melempar benda dengan sengaja'},
+     {ic:'ti-message-circle',c:'#5B2BE0',t:'1–2 kata bermakna; mengikuti instruksi 1 langkah sederhana'},
+     {ic:'ti-mood-smile',c:'#D4537E',t:'Bermain paralel; menunjukkan kasih sayang aktif'}
+   ],
+   flag:'Konsultasi jika: tidak berdiri berpegangan sama sekali, tidak ada kata bermakna, tidak menunjuk'},
+  {age:'12 Bulan',label:'Satu Tahun — Tonggak Besar',
+   items:[
+     {ic:'ti-walk',c:'#1E40AF',t:'Berjalan mandiri (atau segera akan; normal hingga 18 bulan)'},
+     {ic:'ti-hand-finger',c:'#0369A1',t:'Menumpuk 2–3 balok; mencoret dengan krayon'},
+     {ic:'ti-message-circle',c:'#5B2BE0',t:'1–3 kata bermakna; memahami ~50 kata; ikuti instruksi 1 langkah'},
+     {ic:'ti-brain',c:'#16A34A',t:'Object permanence sempurna; pura-pura makan/minum'}
+   ],
+   flag:'Red flags di 12 bulan: tidak menunjuk, tidak merespons nama, tidak ada kata, kehilangan kemampuan — segera evaluasi'}
+];
+(function buildMS(){
+  document.getElementById('msTimeline').innerHTML = msSteps.map((s,i)=>
+    '<div class="ms-step" onclick="toggleMS('+i+')" style="'+(i<msSteps.length-1?'':'')+'">'
+    +'<div class="ms-left">'
+    +'<div class="ms-circle" id="msc'+i+'">'+s.age+'</div>'
+    +(i<msSteps.length-1?'<div class="ms-vline"></div>':'')
+    +'</div>'
+    +'<div class="ms-content">'
+    +'<div class="ms-title">'+s.label+'</div>'
+    +'<div class="ms-desc" id="msd'+i+'">'
+    +'<div class="ms-milestones">'+s.items.map(it=>'<div class="ms-item"><i class="ti '+it.ic+'" style="color:'+it.c+'" aria-hidden="true"></i><span>'+it.t+'</span></div>').join('')+'</div>'
+    +'<div class="ms-flag"><i class="ti ti-alert-triangle" style="font-size:12px;margin-right:4px" aria-hidden="true"></i>'+s.flag+'</div>'
+    +'</div>'
+    +'</div></div>'
+  ).join('');
+})();
+function toggleMS(idx){
+  for(let i=0;i<msSteps.length;i++){
+    const isOpen = i===idx && !document.getElementById('msd'+i).classList.contains('open');
+    document.getElementById('msc'+i).classList.toggle('act',isOpen);
+    document.getElementById('msd'+i).classList.toggle('open',isOpen);
+  }
+}
+
+/* ─── DOMAIN GRID (S5) ─────────────────────────────────────────── */
+const domains = [
+  {icon:'ti-walk',bg:'#DBEAFE',ic:'var(--navy)',name:'Motorik Kasar',tag:'Gerakan tubuh besar',detail:'Duduk, merangkak, berdiri, berjalan. Stimulasi: tummy time, waktu lantai bebas, hindari baby walker yang memperlambat perkembangan otot inti.'},
+  {icon:'ti-hand-finger',bg:'var(--sky-light)',ic:'#0369A1',name:'Motorik Halus',tag:'Koordinasi tangan-mata',detail:'Menggenggam, pincer grasp, memasukkan benda, mencoret. Stimulasi: mainan dengan berbagai tekstur, finger food, balok susun, krayon tebal.'},
+  {icon:'ti-message-circle',bg:'var(--purple-light)',ic:'var(--p)',name:'Bahasa & Komunikasi',tag:'Verbal & non-verbal',detail:'Babbling → kata pertama → 2-3 kata bermakna. Stimulasi: banyak bicara, baca buku, nyanyikan lagu, respons setiap celoteh bayi.'},
+  {icon:'ti-heart',bg:'var(--rose-light)',ic:'var(--rose)',name:'Sosial-Emosional',tag:'Ikatan & Ekspresi',detail:'Attachment, stranger anxiety, empati dasar, bermain bersama. Stimulasi: respons konsisten, kontak mata, bermain ciluk-ba, interaksi dengan anak lain.'},
+  {icon:'ti-brain',bg:'var(--green-light)',ic:'var(--green)',name:'Kognitif',tag:'Berpikir & Memori',detail:'Object permanence, sebab-akibat, meniru, problem-solving dasar. Stimulasi: sembunyikan benda, mainan dengan efek suara, buku dengan gambar kontras.'},
+  {icon:'ti-run',bg:'var(--amber-light)',ic:'var(--amber)',name:'Sensoris',tag:'Pengolahan indera',detail:'Pemrosesan visual, auditori, taktil, proprioseptif. Stimulasi: berbagai tekstur, cahaya dan warna berbeda, musik, gerakan (ayunan, gendong).'}
+];
+(function buildDomains(){
+  document.getElementById('domainGrid').innerHTML = domains.map(d=>
+    '<div class="factor-card" style="background:'+d.bg+'" onclick="toggleFactor(this)">'
+    +'<div class="factor-icon-wrap"><i class="ti '+d.icon+'" style="color:'+d.ic+';font-size:19px" aria-hidden="true"></i></div>'
+    +'<div class="factor-name">'+d.name+'</div>'
+    +'<span class="factor-impact" style="background:rgba(255,255,255,.6);color:var(--muted)">'+d.tag+'</span>'
+    +'<div class="factor-detail">'+d.detail+'</div>'
+    +'</div>'
+  ).join('');
+})();
+function toggleFactor(el){ el.classList.toggle('open'); }
+
+/* ─── STIMULASI ACCORDION (S6) ─────────────────────────────────── */
+const stimData = [
+  {emoji:'🏃',name:'Stimulasi Motorik Kasar',tag:'0–30 menit/hari',
+   bg:'#DBEAFE',tip:'Tummy time adalah fondasi perkembangan motorik. Targetkan 30 menit sehari yang dibagi dalam beberapa sesi singkat.',tc:'var(--navy)',
+   skills:[
+     {ic:'ti-check',c:'var(--navy)',t:'Tummy time di atas karpet atau dada orang tua — mulai dari 2–3 menit, tingkatkan bertahap'},
+     {ic:'ti-check',c:'var(--navy)',t:'Biarkan bayi bergerak bebas di lantai tanpa distrainasi — eksplorasi mandiri kunci motorik'},
+     {ic:'ti-check',c:'var(--navy)',t:'Hindari baby walker — bukti ilmiah menunjukkan menghambat perkembangan otot inti dan berjalan alami'},
+     {ic:'ti-check',c:'var(--navy)',t:'Bermain bola — gulirkan, kejar, lempar — untuk koordinasi tubuh'}
+   ]},
+  {emoji:'✋',name:'Stimulasi Motorik Halus',tag:'Saat bermain',
+   bg:'var(--sky-light)',tip:'Finger food bukan hanya soal makan — ini stimulasi motorik halus yang sangat efektif. Beri tekstur dan ukuran beragam.',tc:'#0369A1',
+   skills:[
+     {ic:'ti-check',c:'#0369A1',t:'Balok susun berbagai ukuran — menumpuk melatih koordinasi dan kesabaran'},
+     {ic:'ti-check',c:'#0369A1',t:'Finger food dengan tekstur bervariasi — lembut, renyah, berminyak — melatih pincer grasp'},
+     {ic:'ti-check',c:'#0369A1',t:'Mainan yang bisa dibuka-tutup, dimasukkan-dikeluarkan benda'},
+     {ic:'ti-check',c:'#0369A1',t:'Krayon tebal dan kertas besar untuk coret-coret bebas — tidak perlu rapi'}
+   ]},
+  {emoji:'💬',name:'Stimulasi Bahasa',tag:'Sepanjang hari',
+   bg:'var(--purple-light)',tip:'Target 1000 kata sehari — terdengar banyak tapi mudah dicapai jika kamu mengomentari setiap aktivitas sehari-hari.',tc:'var(--p)',
+   skills:[
+     {ic:'ti-check',c:'var(--p)',t:'Komentari semua aktivitas: "Sekarang kita mandi ya... airnya hangat..." — narasi kehidupan nyata'},
+     {ic:'ti-check',c:'var(--p)',t:'Baca buku bergambar setiap hari — tunjuk gambar dan sebutkan nama benda'},
+     {ic:'ti-check',c:'var(--p)',t:'Respons setiap babbling bayi sebagai percakapan nyata — "serve and return"'},
+     {ic:'ti-check',c:'var(--p)',t:'Nyanyikan lagu sederhana berulang — repetisi membangun memori bahasa'}
+   ]},
+  {emoji:'❤️',name:'Stimulasi Sosial-Emosional',tag:'Setiap interaksi',
+   bg:'var(--rose-light)',tip:'Responsivitas pengasuh adalah stimulasi sosial-emosional terpenting. Merespons tangis bayi tidak "memanjakan" — ini membangun secure attachment.',tc:'var(--rose)',
+   skills:[
+     {ic:'ti-check',c:'var(--rose)',t:'Pertahankan kontak mata saat bicara dan bermain — ini membangun kepercayaan dan koneksi'},
+     {ic:'ti-check',c:'var(--rose)',t:'Bermain ciluk-ba dan permainan imitasi wajah (cermin)'},
+     {ic:'ti-check',c:'var(--rose)',t:'Beri nama emosi yang terlihat: "Kamu senang ya?" — dasar kecerdasan emosional'},
+     {ic:'ti-check',c:'var(--rose)',t:'Ekspos bayi pada ekspresi emosi yang beragam secara aman melalui interaksi sosial'}
+   ]},
+  {emoji:'🧠',name:'Stimulasi Kognitif',tag:'Eksplorasi bebas',
+   bg:'var(--green-light)',tip:'Bermain bebas yang dipandu pengasuh adalah stimulasi kognitif terbaik. Ikuti minat bayi, jangan paksakan aktivitas.',tc:'var(--green)',
+   skills:[
+     {ic:'ti-check',c:'var(--green)',t:'Sembunyikan benda di bawah kain dan ajak mencari — melatih object permanence'},
+     {ic:'ti-check',c:'var(--green)',t:'Mainan sebab-akibat sederhana: tekan tombol → keluar suara/gambar'},
+     {ic:'ti-check',c:'var(--green)',t:'Permainan sorting dan matching bentuk sederhana (12 bulan+)'},
+     {ic:'ti-check',c:'var(--green)',t:'Buku dengan jendela kecil yang bisa dibuka (peek-a-boo book)'}
+   ]}
+];
+(function buildStim(){
+  document.getElementById('stimList').innerHTML = stimData.map((s,i)=>
+    '<div class="domain-card" id="stim'+i+'">'
+    +'<div class="domain-header" onclick="toggleStim('+i+')">'
+    +'<div class="domain-badge" style="background:'+s.bg+'">'+s.emoji+'</div>'
+    +'<div><div class="domain-name">'+s.name+'</div><div class="domain-tag">'+s.tag+'</div></div>'
+    +'<i class="ti ti-chevron-down domain-chevron" aria-hidden="true"></i>'
+    +'</div>'
+    +'<div class="domain-detail">'
+    +'<div class="domain-detail-inner">'
+    +'<div class="domain-skills">'+s.skills.map(k=>'<div class="domain-skill"><i class="ti '+k.ic+'" style="color:'+k.c+'" aria-hidden="true"></i><span>'+k.t+'</span></div>').join('')+'</div>'
+    +'<div class="domain-tip" style="background:'+s.bg+';color:'+s.tc+'"><i class="ti ti-bulb" aria-hidden="true"></i><span>'+s.tip+'</span></div>'
+    +'</div></div></div>'
+  ).join('');
+})();
+function toggleStim(idx){
+  const card = document.getElementById('stim'+idx);
+  card.classList.toggle('open');
+}
+
+/* ─── FLIP CARDS (S7) ─────────────────────────────────────────── */
+const flips = [
+  {icon:'ti-walk',fg:'#DBEAFE',bg:'#BFDBFE',ic:'var(--navy)',title:'Tummy Time',bTitle:'Kunci perkembangan motorik',bText:'Minimal 30 menit/hari. Bayi yang kurang tummy time cenderung terlambat duduk, merangkak, dan berjalan.'},
+  {icon:'ti-hand-finger',fg:'var(--sky-light)',bg:'#BAE6FD',ic:'#0369A1',title:'Pincer Grasp',bTitle:'Muncul ~9 bulan',bText:'Mengambil benda kecil dengan ibu jari-telunjuk. Ini tanda maturasi otak yang signifikan. Beri finger food untuk melatihnya.'},
+  {icon:'ti-user-off',fg:'var(--purple-light)',bg:'#DDD8FF',ic:'var(--p)',title:'Stranger Anxiety',bTitle:'Normal di 7–12 bulan',bText:'Takut orang asing adalah tanda attachment yang sehat dan perkembangan kognitif yang baik. Bukan masalah perilaku.'},
+  {icon:'ti-eye',fg:'var(--green-light)',bg:'#BBF7D0',ic:'var(--green)',title:'Object Permanence',bTitle:'Matang ~8–10 bulan',bText:'Bayi tahu benda ada meskipun tidak terlihat. Ini mengapa bayi mulai menangis saat pengasuh pergi — mereka tahu pengasuh masih "ada".'},
+  {icon:'ti-message',fg:'var(--rose-light)',bg:'#F9C0D0',ic:'var(--rose)',title:'Joint Attention',bTitle:'Kunci perkembangan sosial',bText:'Bayi menunjuk sesuatu dan melihat ke pengasuh untuk berbagi perhatian. Tanda penting perkembangan bahasa dan sosial.'},
+  {icon:'ti-brain',fg:'var(--amber-light)',bg:'#FDE68A',ic:'var(--amber)',title:'Regression Normal',bTitle:'Bisa terjadi saat milestone baru',bText:'Saat bayi belajar berjalan, mereka mungkin "lupa" bicara sementara — otak fokus pada satu hal. Ini sementara dan normal.'}
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML = flips.map(f=>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'
+    +'<div class="flip-inner">'
+    +'<div class="flip-front" style="background:'+f.fg+'">'
+    +'<i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:26px" aria-hidden="true"></i>'
+    +'<div class="flip-front-title" style="color:'+f.ic+'">'+f.title+'</div>'
+    +'<div class="flip-hint">Ketuk untuk detail</div>'
+    +'</div>'
+    +'<div class="flip-back" style="background:'+f.bg+'">'
+    +'<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'
+    +'<div class="flip-back-text" style="color:var(--text)">'+f.bText+'</div>'
+    +'</div></div></div>'
+  ).join('');
+})();
+
+/* ─── DRAG & DROP (S8) ──────────────────────────────────────────── */
+const ddData = [
+  {label:'Berjalan di 14 bulan',answer:'milestone'},
+  {label:'Tidak merespons nama di 12 bln',answer:'perhatian'},
+  {label:'Stranger anxiety di 9 bulan',answer:'milestone'},
+  {label:'Belum babbling di 12 bulan',answer:'perhatian'},
+  {label:'Bum shuffling tanpa merangkak',answer:'milestone'},
+  {label:'Kehilangan kata yang sudah bisa',answer:'perhatian'},
+  {label:'Belum jalan di 14 bulan',answer:'milestone'},
+  {label:'Tidak menunjuk di 12 bulan',answer:'perhatian'}
+];
+let ddDragSrc = null;
+function buildDD(){
+  ['milestone','perhatian'].forEach(z=>{
+    const zone = document.getElementById('zone-'+z);
+    const label = zone.querySelector('.dd-zone-label');
+    zone.innerHTML = '';
+    zone.appendChild(label);
+    zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult').innerHTML = '';
+  document.getElementById('ddItems').innerHTML = ddData.map((d,i)=>
+    '<div class="dd-item" draggable="true" id="ddi'+i+'" data-answer="'+d.answer+'"'
+    +' ondragstart="ddDragSrc=this" ondragend="ddDragSrc=null">'+d.label+'</div>'
+  ).join('');
+}
+function ddAllowDrop(e,zone){ e.preventDefault(); document.getElementById('zone-'+zone).classList.add('drag-over'); }
+function ddLeaveDrop(zone){ document.getElementById('zone-'+zone).classList.remove('drag-over'); }
+function ddDrop(e,zone){
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+  if(!ddDragSrc) return;
+  const correct = ddDragSrc.dataset.answer === zone;
+  const placed = document.createElement('div');
+  placed.className = 'dd-placed '+(correct?'correct':'wrong');
+  placed.textContent = ddDragSrc.textContent;
+  placed.title = 'Klik untuk hapus dan coba lagi';
+  const srcEl = ddDragSrc;
+  placed.onclick = function(){ placed.remove(); srcEl.classList.remove('placed'); ddDragSrc=null; document.getElementById('ddResult').innerHTML=''; };
+  document.getElementById('zone-'+zone).appendChild(placed);
+  ddDragSrc.classList.add('placed');
+  ddDragSrc = null;
+  ddCheckAll();
+}
+function ddCheckAll(){
+  const all = document.querySelectorAll('#ddItems .dd-item');
+  if(!Array.from(all).every(el=>el.classList.contains('placed'))) return;
+  const correct = document.querySelectorAll('.dd-placed.correct').length;
+  document.getElementById('ddResult').innerHTML =
+    '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+(correct===8?'var(--teal-light)':'var(--amber-light)')+';color:'+(correct===8?'#085041':'#633806')+'">'
+    +(correct===8?'✓ Sempurna! Semua benar!':correct+' dari 8 benar. Klik item untuk coba lagi.')+'</div>';
+}
+function resetDD(){ buildDD(); }
+buildDD();
+
+/* ─── MYTHS (S9) ──────────────────────────────────────────────── */
+const myths = [
+  {stmt:'Bayi yang belum bisa berjalan di usia 12 bulan mengalami keterlambatan yang perlu segera ditangani.',correct:'mitos',exp:'Rentang normal berjalan adalah 9–18 bulan. Dua belas bulan adalah rata-rata statistik, bukan deadline. Selama perkembangan domain lain normal, belum berjalan di 12 bulan sangat wajar.'},
+  {stmt:'Screen time yang edukatif (video belajar bayi) baik untuk perkembangan bahasa anak di bawah 18 bulan.',correct:'mitos',exp:'WHO dan AAP merekomendasikan nol screen time untuk anak di bawah 18 bulan (kecuali video call). Bayi belajar bahasa dari interaksi dua arah, bukan layar pasif. Video "edukatif" tidak terbukti mempercepat perkembangan.'},
+  {stmt:'Baby walker membantu bayi belajar berjalan lebih cepat.',correct:'mitos',exp:'Bukti ilmiah menunjukkan sebaliknya — baby walker justru memperlambat berjalan mandiri karena bayi tidak perlu membangun otot inti dan keseimbangan. Juga menjadi penyebab banyak kecelakaan anak.'},
+  {stmt:'Stranger anxiety yang muncul di usia 7–9 bulan adalah tanda perkembangan sosial yang sehat.',correct:'fakta',exp:'Benar! Takut orang asing berarti bayi sudah bisa membedakan orang yang aman vs tidak dikenal — ini pencapaian kognitif dan sosial-emosional yang penting. Bukan tanda manja atau masalah perilaku.'},
+  {stmt:'Jika bayi terlambat bicara tapi aktif secara motorik, cukup ditunggu karena pasti akan menyusul sendiri.',correct:'mitos',exp:'Multiple red flags bahasa (tidak babbling, tidak merespons nama, tidak menunjuk di 12 bulan) perlu evaluasi dokter, bukan ditunggu. Deteksi dini dan intervensi jauh lebih efektif — jendela perkembangan bahasa tidak bisa diputar kembali.'}
+];
+(function buildMyths(){
+  document.getElementById('mythList').innerHTML = myths.map((m,i)=>
+    '<div class="myth-card" id="mc'+i+'">'
+    +'<div class="myth-statement">'+m.stmt+'</div>'
+    +'<div class="myth-btns">'
+    +'<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'
+    +'<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'
+    +'</div>'
+    +'<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>'
+    +'</div>'
+  ).join('');
+})();
+function checkMyth(i,chosen){
+  const correct = myths[i].correct;
+  const btnM = document.getElementById('mb'+i+'_mitos');
+  const btnF = document.getElementById('mb'+i+'_fakta');
+  btnM.disabled=true; btnF.disabled=true;
+  if(chosen==='mitos') btnM.classList.add(chosen===correct?'correct':'wrong');
+  else btnF.classList.add(chosen===correct?'correct':'wrong');
+  if(correct==='mitos') btnM.classList.add('correct');
+  else btnF.classList.add('correct');
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ─── PHASE TABS (S10) ────────────────────────────────────────── */
+function showPhase(idx,btn){
+  document.querySelectorAll('.phase-tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  document.querySelectorAll('.phase-content').forEach((c,i)=>c.classList.toggle('active',i===idx));
+}
+
+/* ─── DECISION TREE (S12) ─────────────────────────────────────── */
+const dtRoot = {
+  q:'Apa yang sedang kamu khawatirkan tentang perkembangan bayi?',
+  opts:[
+    {label:'Keterlambatan motorik (duduk, merangkak, berjalan)', next:{
+      q:'Di usia berapa bayimu sekarang?',
+      opts:[
+        {label:'6–9 bulan, belum bisa duduk mandiri', next:{
+          q:'Apakah ada dokter yang sudah pernah mengevaluasi?',
+          opts:[
+            {label:'Sudah, kata dokter normal', next:{result:true,icon:'ti-heart',bg:'var(--teal-light)',tc:'#085041',title:'Pantau dan stimulasi aktif',text:'Jika dokter sudah evaluasi dan menyatakan normal, lanjutkan stimulasi tummy time intensif. Jadwalkan kunjungan lagi dalam 4–6 minggu untuk pantau progress.'}},
+            {label:'Belum pernah diperiksa', next:{result:true,icon:'ti-stethoscope',bg:'var(--amber-light)',tc:'#633806',title:'Jadwalkan evaluasi dokter anak',text:'Belum duduk mandiri di atas 9 bulan perlu evaluasi. Bukan berarti pasti ada masalah, tapi dokter perlu menyingkirkan kemungkinan masalah tonus otot atau perkembangan lainnya.'}}
+          ]
+        }},
+        {label:'9–14 bulan, belum merangkak atau berdiri', next:{result:true,icon:'ti-heart',bg:'var(--navy-light)',tc:'var(--navy)',title:'Variasi normal yang luas',text:'Banyak bayi tidak merangkak konvensional — bum shuffling atau langsung berdiri adalah variasi normal. Selama ada mobilitas mandiri dan domain lain berkembang baik, ini seringkali normal. Konsultasikan jika tidak ada mobilitas sama sekali.'}},
+        {label:'Lebih dari 18 bulan, belum berjalan', next:{result:true,icon:'ti-alert-circle',bg:'#FCEBEB',tc:'#791F1F',title:'Evaluasi segera diperlukan',text:'Belum berjalan di atas 18 bulan perlu evaluasi oleh dokter anak atau ahli tumbuh kembang. Ini melewati batas rentang normal dan perlu dicari penyebabnya untuk intervensi yang tepat.'}}
+      ]
+    }},
+    {label:'Keterlambatan bicara / bahasa', next:{
+      q:'Apa yang kamu amati?',
+      opts:[
+        {label:'Tidak babbling sama sekali di 12 bulan', next:{result:true,icon:'ti-alert-circle',bg:'#FCEBEB',tc:'#791F1F',title:'Red flag — evaluasi segera',text:'Tidak babbling di 12 bulan adalah red flag perkembangan yang perlu evaluasi segera oleh dokter anak. Ini bisa mengindikasikan masalah pendengaran, keterlambatan bahasa, atau kondisi lain yang perlu ditangani dini.'}},
+        {label:'Ada babbling, tapi belum ada kata bermakna di 12 bulan', next:{result:true,icon:'ti-stethoscope',bg:'var(--amber-light)',tc:'#633806',title:'Pantau dan konsultasi',text:'Belum ada kata bermakna di tepat 12 bulan masih dalam zona ambigu. Pantau 1–2 bulan ke depan sambil intensifkan stimulasi bahasa. Jika di 14–15 bulan masih belum ada kata, konsultasi dokter anak.'}},
+        {label:'Ada kata, tapi tidak menunjuk atau merespons nama', next:{result:true,icon:'ti-alert-circle',bg:'#FCEBEB',tc:'#791F1F',title:'Evaluasi M-CHAT',text:'Tidak menunjuk dan tidak merespons nama di 12 bulan adalah red flags yang lebih signifikan dari keterlambatan kata saja. Minta dokter anak untuk melakukan skrining M-CHAT atau rujukan ke ahli tumbuh kembang.'}}
+      ]
+    }},
+    {label:'Perilaku sosial mengkhawatirkan', next:{
+      q:'Yang kamu amati:',
+      opts:[
+        {label:'Sangat takut orang asing, selalu menempel', next:{result:true,icon:'ti-heart',bg:'var(--teal-light)',tc:'#085041',title:'Ini normal dan sehat',text:'Stranger anxiety dan separation anxiety yang kuat di usia 6–18 bulan adalah tanda secure attachment yang sehat. Ini adalah pencapaian perkembangan, bukan masalah perilaku. Akan berkurang seiring usia.'}},
+        {label:'Tidak bereaksi sama sekali terhadap orang asing atau kepergian orang tua', next:{result:true,icon:'ti-stethoscope',bg:'var(--amber-light)',tc:'#633806',title:'Konsultasikan ke dokter anak',text:'Tidak ada stranger/separation anxiety sama sekali di atas 9 bulan bisa jadi tanda attachment yang perlu dievaluasi. Dokter anak dapat menilai apakah ini variasi temperamen atau perlu evaluasi lebih lanjut.'}},
+        {label:'Tidak ada kontak mata, tidak tersenyum balik', next:{result:true,icon:'ti-alert-circle',bg:'#FCEBEB',tc:'#791F1F',title:'Red flag sosial — evaluasi segera',text:'Tidak ada kontak mata dan tidak tersenyum balik di atas 6 bulan adalah red flags perkembangan sosial yang perlu evaluasi segera. Konsultasi ke dokter anak dan minta skrining perkembangan lengkap.'}}
+      ]
+    }},
+    {label:'Saya tidak tahu cara stimulasi yang tepat', next:{result:true,icon:'ti-bulb',bg:'var(--navy-light)',tc:'var(--navy)',title:'Stimulasi terbaik itu sederhana',text:'Kamu tidak perlu mainan mahal atau kelas formal. Hal terpenting: banyak bicara dan nyanyikan lagu setiap hari, tummy time rutin, baca buku bergambar, respons setiap celoteh bayi, dan batasi screen time. Interaksi hangat harianmu adalah stimulasi terbaik.'}}
+  ]
+};
+let dtCurrent = dtRoot, dtPath = [];
+function renderDT(){
+  const bc = document.getElementById('dtBreadcrumb');
+  bc.innerHTML = dtPath.length ? dtPath.map(p=>'<span class="dt-crumb">'+p+'</span><span>›</span>').join('') : '';
+  const c = document.getElementById('dtContainer');
+  if(dtCurrent.result){
+    c.innerHTML = '<div class="dt-result" style="background:'+dtCurrent.bg+'"><i class="ti '+dtCurrent.icon+'" style="font-size:22px;color:'+dtCurrent.tc+';margin-bottom:8px" aria-hidden="true"></i><div class="dt-result-title" style="color:'+dtCurrent.tc+'">'+dtCurrent.title+'</div><div class="dt-result-text">'+dtCurrent.text+'</div></div>';
+  } else {
+    c.innerHTML = '<div class="dt-card"><div class="dt-q">'+dtCurrent.q+'</div><div class="dt-opts">'+dtCurrent.opts.map((o,i)=>'<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>').join('')+'</div></div>';
+  }
+}
+function chooseDT(i){
+  dtPath.push(dtCurrent.opts[i].label.substring(0,30)+(dtCurrent.opts[i].label.length>30?'…':''));
+  dtCurrent = dtCurrent.opts[i].next;
+  renderDT();
+}
+function resetDT(){ dtCurrent=dtRoot; dtPath=[]; renderDT(); }
+renderDT();
+
+/* ─── QUIZ (S13) ──────────────────────────────────────────────── */
+const quizData = [
+  {q:'Rentang usia normal untuk bayi mulai berjalan mandiri adalah:',
+   opts:['6–12 bulan','9–18 bulan','12–15 bulan','12–24 bulan'],ans:1,
+   exp:'Rata-rata bayi berjalan di 12 bulan, tapi rentang normal adalah 9–18 bulan. Dua belas bulan bukan deadline — selama perkembangan domain lain normal, tidak perlu khawatir jika belum berjalan di tepat 12 bulan.'},
+  {q:'Pincer grasp (mengambil benda kecil dengan ibu jari dan telunjuk) umumnya muncul pada usia:',
+   opts:['5–6 bulan','7–8 bulan','9–10 bulan','11–12 bulan'],ans:2,
+   exp:'Pincer grasp umumnya berkembang sekitar usia 9–10 bulan. Ini adalah tanda maturasi sistem saraf yang signifikan dan membuka kemampuan baru untuk eksplorasi dan makan sendiri.'},
+  {q:'Manakah yang merupakan red flag perkembangan di usia 12 bulan?',
+   opts:['Belum berjalan mandiri','Menangis saat ditinggal orang tua','Tidak merespons nama ketika dipanggil','Takut pada orang yang tidak dikenal'],ans:2,
+   exp:'Tidak merespons nama di 12 bulan adalah red flag yang perlu evaluasi segera. Belum berjalan, stranger anxiety, dan separation anxiety adalah hal yang normal di usia ini.'},
+  {q:'Mengapa stranger anxiety di usia 7–9 bulan dianggap sebagai tanda perkembangan yang positif?',
+   opts:['Karena bayi sedang belajar berbicara','Karena menandakan memori dan attachment yang berkembang','Karena bayi mulai bisa berjalan','Karena nafsu makan bayi sedang meningkat'],ans:1,
+   exp:'Stranger anxiety menandakan bayi sudah bisa membedakan wajah familiar vs tidak dikenal — pencapaian kognitif dan memori yang signifikan. Ini juga tanda secure attachment dengan pengasuh utama.'},
+  {q:'Rekomendasi WHO untuk screen time pada bayi di bawah 18 bulan adalah:',
+   opts:['Maksimal 30 menit/hari','Maksimal 1 jam/hari dengan konten edukatif','Nol screen time (kecuali video call)','Terserah selama kontennya edukatif'],ans:2,
+   exp:'WHO dan AAP merekomendasikan nol screen time untuk anak di bawah 18 bulan, kecuali untuk video call dengan orang tersayang. Bayi belajar dari interaksi dua arah, bukan dari layar pasif.'},
+  {q:'Manakah pernyataan yang BENAR tentang baby walker?',
+   opts:['Membantu bayi belajar berjalan lebih cepat','Aman digunakan selama diawasi orang tua','Terbukti memperlambat perkembangan berjalan alami','Baik untuk penguatan otot kaki'],ans:2,
+   exp:'Penelitian ilmiah menunjukkan baby walker menunda berjalan mandiri karena bayi tidak perlu membangun otot inti dan melatih keseimbangan. Baby walker juga menjadi penyebab utama kecelakaan serius pada bayi.'},
+  {q:'Target kosakata pasif (kata yang dipahami) bayi usia 12 bulan adalah sekitar:',
+   opts:['10–15 kata','25–30 kata','50 kata atau lebih','100 kata atau lebih'],ans:2,
+   exp:'Bayi 12 bulan umumnya memahami sekitar 50 kata atau lebih meskipun hanya bisa mengucapkan 1–3 kata bermakna. Bahasa reseptif (pemahaman) berkembang jauh lebih cepat dari bahasa ekspresif (ucapan).'},
+  {q:'Prinsip "Serve and Return" dalam perkembangan otak bayi mengacu pada:',
+   opts:['Melempar dan menangkap bola untuk motorik','Respons pengasuh terhadap sinyal bayi yang membangun koneksi otak','Pemberian makanan bergantian saat MPASI','Pola tidur bayi yang bergantian'],ans:1,
+   exp:'Serve and Return adalah pola interaksi di mana bayi "memberikan bola" (celoteh, senyum, tatapan) dan pengasuh "mengembalikan bola" (merespons dengan hangat). Pola ini membangun miliaran koneksi saraf yang menjadi fondasi perkembangan otak.'},
+  {q:'Jika bayi 10 bulan kehilangan kemampuan yang sudah dimiliki (misalnya berhenti babbling), ini adalah:',
+   opts:['Normal karena otak fokus belajar hal baru','Red flag yang perlu evaluasi segera','Tanda lelah atau lapar yang normal','Fase sementara yang akan kembali sendiri'],ans:1,
+   exp:'Kehilangan kemampuan yang sudah dimiliki (regresi tanpa sebab jelas) adalah red flag perkembangan yang memerlukan evaluasi segera, terlepas dari usia. Ini bisa mengindikasikan kondisi yang perlu penanganan medis.'},
+  {q:'Manakah stimulasi yang PALING efektif untuk perkembangan bahasa bayi 6–12 bulan?',
+   opts:['Memutar video musik anak-anak sepanjang hari','Mendaftarkan ke kelas bahasa formal','Berbicara, bernyanyi, dan merespons celoteh bayi setiap hari','Membelikan mainan dengan banyak tombol dan suara'],ans:2,
+   exp:'Stimulasi bahasa terbaik adalah interaksi dua arah yang kaya: berbicara tentang semua yang terjadi, bernyanyi, membaca buku, dan merespons setiap celoteh bayi. Ini menciptakan ribuan "server" untuk bayi "return" — jauh lebih efektif dari media pasif.'}
+];
+let qCurr=0, qScore=0, qAnswered=false;
+function renderQuiz(){
+  const container = document.getElementById('quizContainer');
+  if(!container) return;
+  if(qCurr >= quizData.length){ showQuizResult(); return; }
+  const q = quizData[qCurr];
+  container.innerHTML =
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'
+    +'<div class="quiz-q-text">'+q.q+'</div>'
+    +'<div class="quiz-options">'+q.opts.map((o,i)=>'<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+'</div>'
+    +'<div class="quiz-exp" id="qexp">'+q.exp+'</div>'
+    +'<div id="qnext" style="display:none;margin-top:16px">'
+    +(qCurr<quizData.length-1?'<button class="btn btn-navy" onclick="nextQuiz()">Soal Berikutnya →</button>':'<button class="btn btn-navy" onclick="showQuizResult()">Lihat Hasil →</button>')
+    +'</div>'
+    +'<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+function answerQuiz(chosen){
+  if(qAnswered) return;
+  qAnswered=true;
+  const q = quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((btn,idx)=>{
+    btn.disabled=true;
+    if(idx===q.ans) btn.classList.add('correct');
+    else if(idx===chosen) btn.classList.add('wrong');
+  });
+  if(chosen===q.ans) qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display='block';
+}
+function nextQuiz(){ qCurr++; qAnswered=false; renderQuiz(); }
+function showQuizResult(){
+  const pct = Math.round((qScore/quizData.length)*100);
+  let level,title,interp,strength,area;
+  if(pct<50){
+    level='low'; title='Yuk Pelajari Lagi!';
+    interp='Masih banyak yang bisa kamu eksplorasi. Baca ulang kartu belajar dan coba kuis lagi.';
+    strength='Kamu sudah peduli dan mau belajar — itu sudah membuat perbedaan besar untuk bayimu.';
+    area='Fokus pada: red flags per usia, rentang normal milestone, dan pentingnya stimulasi harian.';
+  } else if(pct<80){
+    level='mid'; title='Sudah Paham, Terus Diperkuat!';
+    interp='Dasar pemahamanmu bagus. Beberapa detail masih bisa diperdalam.';
+    strength='Kamu memahami konsep penting seperti variasi normal dan pentingnya stimulasi interaktif.';
+    area='Perkuat pemahaman tentang red flags spesifik per usia dan kapan harus konsultasi dokter.';
+  } else {
+    level='high'; title='Luar Biasa! Kamu Siap Mendampingi!';
+    interp='Pengetahuanmu tentang milestone perkembangan sangat komprehensif. Bayimu beruntung!';
+    strength='Kamu memahami variasi normal, red flags, stimulasi tepat usia, dan kapan perlu evaluasi.';
+    area='Lanjutkan ke modul berikutnya untuk melengkapi perjalanan belajarmu bersama Temanii.';
+  }
+  const bars = quizData.map((_,i)=>'<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>').join('');
+  document.getElementById('quizContainer').innerHTML =
+    '<div class="insight-score-display"><span class="insight-score-num">'+qScore+'</span><span class="insight-score-max"> / '+quizData.length+'</span><div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div></div>'
+    +'<div class="insight-meter">'+bars+'</div>'
+    +'<div class="insight-block" style="background:#F8F7FF;border:.5px solid rgba(91,43,224,.1)"><div class="insight-block-label" style="color:var(--navy)">'+title+'</div><div class="insight-block-text" style="color:var(--muted)">'+interp+'</div></div>'
+    +'<div class="insight-block" style="background:var(--teal-light)"><div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div><div class="insight-block-text" style="color:#085041">'+strength+'</div></div>'
+    +'<div class="insight-block" style="background:var(--amber-light)"><div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div><div class="insight-block-text" style="color:#633806">'+area+'</div></div>'
+    +'<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'
+    +'<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'
+    +'<button class="btn btn-navy" onclick="goTo(14)">Lanjutkan ke Refleksi →</button>'
+    +'</div>';
+}
+
+/* ─── REFLEKSI & ACTION ─────────────────────────────────────────── */
+function setRefl(btn){
+  const pair = btn.closest('.refl-btns');
+  pair.querySelectorAll('.refl-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+function toggleAction(el){
+  el.classList.toggle('checked');
+  const all = document.querySelectorAll('#s14 .action-item');
+  const done = document.querySelectorAll('#s14 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent = done+' dari '+all.length+' selesai';
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

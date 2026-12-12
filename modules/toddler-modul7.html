@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tidur, Aktivitas & Rutinitas Harian 1–3 Tahun — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+  --warm:#F97316;--warm-light:#FFF0E6;
+  --blue:#1D62E0;--blue-light:#E6EFFE;
+  --indigo:#3730A3;--indigo-light:#E0E7FF;
+  --sky:#0EA5E9;--sky-light:#E0F5FF;
+  --green:#16A34A;--green-light:#DCFCE7;
+  --lime:#65A30D;--lime-light:#F7FEE7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--blue),var(--sky));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+.chip-warm{background:var(--warm-light);color:#C2410C}
+.chip-blue{background:var(--blue-light);color:#1D4ED8}
+.chip-sky{background:var(--sky-light);color:#0369A1}
+.chip-green{background:var(--green-light);color:#15803D}
+.chip-indigo{background:var(--indigo-light);color:var(--indigo)}
+
+/* LAYOUT */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTON */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-blue{background:linear-gradient(135deg,var(--blue),var(--sky));color:white}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK — biru-indigo-langit unik modul ini */
+.hook-hero{background:linear-gradient(145deg,#1e3a8a 0%,var(--blue) 45%,var(--sky) 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-hero::after{content:'';position:absolute;left:-16px;bottom:-32px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:21px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:#1e3a8a;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--blue-light);color:var(--blue);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--blue);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--blue-light);font-size:13px;font-weight:500;color:#1D4ED8;line-height:1.5;border-top:.5px solid rgba(29,98,224,.1);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--blue)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(29,98,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(29,98,224,.2);transition:all .2s}
+.card-dot.active{background:var(--blue);width:16px;border-radius:3px}
+
+/* SLEEP SCHEDULE TIMELINE (S4) */
+.sleep-timeline{display:flex;flex-direction:column;gap:0}
+.sleep-step{display:flex;gap:14px;cursor:pointer}
+.sleep-left{display:flex;flex-direction:column;align-items:center;min-width:44px}
+.sleep-circle{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;transition:all .3s;border:1.5px solid rgba(29,98,224,.25);background:var(--blue-light);color:var(--blue)}
+.sleep-circle.act{background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,98,224,.15)}
+.sleep-vline{flex:1;width:1.5px;background:rgba(29,98,224,.15);margin:4px 0;min-height:16px}
+.sleep-content{padding-bottom:18px;flex:1}
+.sleep-time{font-size:11px;color:var(--blue);font-weight:600;margin-bottom:2px;text-transform:uppercase;letter-spacing:.5px}
+.sleep-event{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.sleep-desc{font-size:13px;color:var(--muted);line-height:1.65;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.sleep-desc.open{max-height:220px}
+.sleep-why{font-size:12px;padding:8px 10px;border-radius:8px;margin-top:6px;background:var(--blue-light);color:#1D4ED8;line-height:1.5;font-weight:500}
+
+/* FACTOR GRID */
+.factor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.factor-card{border-radius:14px;padding:14px;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.factor-card.open{border-color:rgba(29,98,224,.2)}
+.factor-icon-wrap{margin-bottom:8px}
+.factor-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
+.factor-impact{font-size:10px;font-weight:500;padding:2px 8px;border-radius:20px;letter-spacing:.3px}
+.factor-detail{font-size:12px;color:var(--muted);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .3s ease;margin-top:0}
+.factor-card.open .factor-detail{max-height:120px;margin-top:8px}
+
+/* RUTINITAS ACCORDION (S6) */
+.rutin-list{display:flex;flex-direction:column;gap:10px}
+.rutin-card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:14px;overflow:hidden;transition:all .2s}
+.rutin-card.open{border-color:rgba(29,98,224,.3)}
+.rutin-header{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer}
+.rutin-badge{font-size:20px;flex-shrink:0}
+.rutin-info{flex:1}
+.rutin-name{font-size:14px;font-weight:600;color:var(--text)}
+.rutin-tag{font-size:11px;color:var(--muted);margin-top:2px}
+.rutin-chevron{font-size:16px;color:var(--muted);transition:transform .25s;flex-shrink:0}
+.rutin-card.open .rutin-chevron{transform:rotate(180deg)}
+.rutin-detail{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.rutin-card.open .rutin-detail{max-height:280px}
+.rutin-detail-inner{padding:0 14px 14px;font-size:13px;color:var(--muted);line-height:1.7;border-top:.5px solid rgba(91,43,224,.08);padding-top:12px}
+.rutin-tip{font-size:12px;padding:8px 10px;border-radius:8px;margin-top:8px;background:var(--blue-light);color:#1D4ED8;line-height:1.5;font-weight:500}
+
+/* FLIP CARDS */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.flip-wrap{height:140px;perspective:600px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front-title{font-size:13px;font-weight:600;margin-top:8px;line-height:1.3}
+.flip-hint{font-size:10px;opacity:.6;margin-top:4px}
+.flip-back-title{font-size:12px;font-weight:600;margin-bottom:6px;line-height:1.3}
+.flip-back-text{font-size:11px;line-height:1.6;opacity:.85}
+
+/* DRAG & DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px;min-height:50px}
+.dd-item{padding:8px 12px;background:var(--card);border:.5px solid rgba(29,98,224,.25);border-radius:10px;font-size:13px;cursor:grab;user-select:none;touch-action:none;transition:opacity .2s}
+.dd-item.placed{opacity:.3;cursor:default}
+.dd-zones{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px;margin-top:12px}
+.dd-zone{min-height:110px;border-radius:14px;padding:10px;border:1.5px dashed rgba(91,43,224,.2);transition:background .2s}
+.dd-zone.drag-over{background:var(--blue-light);border-color:var(--blue)}
+.dd-zone-label{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.dd-placed{font-size:12px;padding:6px 10px;border-radius:8px;margin-bottom:6px;cursor:pointer;font-weight:500}
+.dd-placed.correct{background:var(--green-light);color:#15803D}
+.dd-placed.wrong{background:#FCEBEB;color:#791F1F}
+
+/* MYTH */
+.myth-card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:14px;padding:16px;margin-bottom:12px}
+.myth-statement{font-size:14px;line-height:1.65;color:var(--text);margin-bottom:12px}
+.myth-btns{display:flex;gap:8px}
+.myth-btn{flex:1;padding:9px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s}
+.myth-btn.correct{background:var(--green-light);color:#15803D;border-color:#15803D}
+.myth-btn.wrong{background:#FCEBEB;color:#791F1F;border-color:#791F1F}
+.myth-btn:disabled{cursor:default}
+.myth-exp{display:none;margin-top:12px;font-size:13px;color:var(--muted);line-height:1.65;padding:10px 12px;background:#F8F7FF;border-radius:10px;border-left:3px solid var(--blue)}
+.myth-exp.show{display:block}
+
+/* AGE TABS (S10) */
+.age-tabs{display:flex;gap:0;border-bottom:.5px solid rgba(91,43,224,.12);margin-bottom:0}
+.age-tab{flex:1;padding:10px 6px;text-align:center;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2.5px solid transparent;transition:all .2s}
+.age-tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.age-content{display:none;padding:14px 0}
+.age-content.active{display:block}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border:.5px solid rgba(29,98,224,.15);border-radius:16px;padding:18px;margin-bottom:10px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:14px;line-height:1.5}
+.dt-opts{display:flex;flex-direction:column;gap:8px}
+.dt-opt{padding:11px 14px;border-radius:12px;border:.5px solid rgba(29,98,224,.2);background:var(--blue-light);font-size:13px;font-weight:500;cursor:pointer;color:var(--text);transition:all .15s;font-family:'Inter',sans-serif;text-align:left}
+.dt-opt:active{opacity:.75}
+.dt-result{background:var(--card);border-radius:16px;padding:18px;margin-bottom:10px}
+.dt-result-icon{width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.dt-result-title{font-size:16px;font-weight:600;margin-bottom:8px}
+.dt-result-text{font-size:14px;color:var(--muted);line-height:1.65}
+.dt-breadcrumb{font-size:11px;color:var(--muted);margin-bottom:12px;line-height:1.5}
+
+/* QUIZ */
+.quiz-q-num{font-size:11px;color:var(--blue);font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.quiz-q-text{font-size:15px;font-weight:600;color:var(--text);line-height:1.55;margin-bottom:14px}
+.quiz-options{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.quiz-opt{padding:12px 14px;border-radius:12px;border:.5px solid rgba(91,43,224,.15);background:var(--card);font-size:13px;font-weight:500;cursor:pointer;text-align:left;font-family:'Inter',sans-serif;color:var(--text);transition:all .15s}
+.quiz-opt.correct{background:var(--green-light);color:#15803D;border-color:#15803D}
+.quiz-opt.wrong{background:#FCEBEB;color:#791F1F;border-color:#791F1F}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{display:none;font-size:13px;color:var(--muted);line-height:1.65;padding:10px 12px;background:#F8F7FF;border-radius:10px;border-left:3px solid var(--blue);margin-bottom:10px}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);text-align:right;margin-top:6px}
+.insight-score-display{text-align:center;padding:16px;background:var(--blue-light);border-radius:14px;margin-bottom:12px}
+.insight-score-num{font-size:40px;font-weight:600;color:var(--blue)}
+.insight-score-max{font-size:20px;color:var(--muted)}
+.insight-meter{display:flex;gap:4px;margin-bottom:12px}
+.insight-bar{flex:1;height:8px;border-radius:4px;background:#EDE6FF}
+.insight-bar.fill-low{background:var(--rose)}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-block{border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.insight-block-label{font-size:13px;font-weight:600;margin-bottom:4px}
+.insight-block-text{font-size:13px;line-height:1.6}
+
+/* STORY */
+.story-card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.story-header{padding:16px 18px 12px;border-bottom:.5px solid rgba(91,43,224,.08)}
+.story-persona{font-size:16px;font-weight:600;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted);margin-top:2px}
+.story-section{padding:14px 18px;border-bottom:.5px solid rgba(91,43,224,.06)}
+.story-section-label{font-size:11px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.story-section-text{font-size:13px;color:var(--muted);line-height:1.65}
+.story-lesson{padding:14px 18px;background:var(--blue-light)}
+.story-lesson-label{font-size:11px;font-weight:600;color:#1D4ED8;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.story-lesson-text{font-size:13px;color:#1e3a8a;line-height:1.6;font-weight:500}
+
+/* REFLEKSI */
+.refl-item{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.refl-q{font-size:14px;font-weight:500;color:var(--text);margin-bottom:10px;line-height:1.55}
+.refl-btns{display:flex;gap:8px;flex-wrap:wrap}
+.refl-btn{padding:8px 14px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;cursor:pointer;font-family:'Inter',sans-serif;color:var(--text);transition:all .15s}
+.refl-btn.ya.sel{background:var(--green-light);color:#15803D;border-color:#15803D}
+.refl-btn.belum.sel{background:var(--amber-light);color:var(--amber);border-color:var(--amber)}
+
+/* ACTION PLAN */
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:.5px solid rgba(91,43,224,.08);cursor:pointer;transition:opacity .15s}
+.action-item:last-child{border-bottom:none}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-check{min-width:22px;height:22px;border-radius:6px;border:1.5px solid rgba(29,98,224,.35);background:transparent;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;margin-top:1px}
+.action-item.checked .action-check{background:var(--blue);border-color:var(--blue)}
+.action-item.checked .action-check::after{content:'✓';font-size:12px;color:white;font-weight:600}
+.action-text{font-size:13px;line-height:1.6;color:var(--text)}
+.action-counter{font-size:13px;color:var(--blue);font-weight:500;margin-top:10px;text-align:center}
+.info-note{border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.65;display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.info-note i{flex-shrink:0;font-size:17px;margin-top:1px}
+.info-blue{background:var(--blue-light);color:#1D4ED8}
+.info-green{background:var(--green-light);color:#15803D}
+.info-warm{background:var(--warm-light);color:#C2410C}
+.info-red{background:#FCEBEB;color:#791F1F}
+.info-purple{background:var(--purple-light);color:#534AB7}
+.info-teal{background:var(--teal-light);color:#0F6E56}
+.completion-hero{background:linear-gradient(145deg,#1e3a8a,var(--blue),var(--sky));border-radius:20px;padding:28px 20px;margin:16px;text-align:center;color:white}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.next-card{background:linear-gradient(135deg,var(--blue-light),var(--sky-light));border-radius:16px;padding:18px;border:.5px solid rgba(29,98,224,.2);margin:0 16px 12px}
+</style>
+</head>
+<body>
+<div class="module-wrap">
+<!-- PROGRESS -->
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- NAV -->
+<div class="nav-bar">
+  <span class="nav-logo">temanii</span>
+  <span class="nav-title" id="navTitle">Tidur & Rutinitas</span>
+  <span class="nav-step" id="navStep">1 / 14</span>
+</div>
+
+<!-- S1: HOOK -->
+<div class="screen active" id="s1">
+  <div class="hook-hero">
+    <div class="hook-icon"><i class="ti ti-moon-stars" style="font-size:30px;color:white" aria-hidden="true"></i></div>
+    <div class="hook-title">Tidur, Aktivitas & Rutinitas Harian Usia 1–3 Tahun</div>
+    <div class="hook-fact">
+      <strong>Fakta penting:</strong> Anak usia 1–3 tahun membutuhkan <strong>11–14 jam tidur per hari</strong> — termasuk tidur siang. Kualitas tidur langsung mempengaruhi pertumbuhan otak, emosi, dan perkembangan bahasa.
+    </div>
+    <div class="hook-q">"Rutinitas yang konsisten bukan tentang kontrol — ini tentang memberikan keamanan yang anak butuhkan untuk tumbuh."</div>
+    <div class="hook-stats">
+      <div class="hook-stat"><div class="hook-stat-num">11–14</div><div class="hook-stat-label">jam tidur/hari</div></div>
+      <div class="hook-stat"><div class="hook-stat-num">3 jam</div><div class="hook-stat-label">aktivitas fisik aktif</div></div>
+      <div class="hook-stat"><div class="hook-stat-num">80%</div><div class="hook-stat-label">otak berkembang usia 3 thn</div></div>
+    </div>
+    <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+  </div>
+</div>
+
+<!-- S2: TUJUAN BELAJAR -->
+<div class="screen" id="s2">
+  <div class="ph"><span class="chip chip-blue">Tujuan Belajar</span><div class="ph-title">Yang Akan Kamu Kuasai</div><div class="ph-sub">6 kompetensi penting setelah menyelesaikan modul ini.</div></div>
+  <div class="px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Memahami kebutuhan tidur anak 1–3 tahun berdasarkan usia dan mengapa tidur siang tetap penting</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Menerapkan sleep hygiene dan strategi wind-down yang efektif untuk malam hari</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Memahami rekomendasi aktivitas fisik harian dan jenis gerakan yang tepat per usia</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Merancang rutinitas harian yang konsisten namun fleksibel untuk keluarga</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Mengenali tanda sleep regression dan cara menghadapinya dengan tenang</div></div>
+      <div class="obj-item"><div class="obj-num">6</div><div class="obj-text">Mengetahui kapan perlu konsultasi dokter terkait masalah tidur dan aktivitas anak</div></div>
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(1)">← Kembali</button><button class="btn btn-blue" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- S3: KARTU BELAJAR (8 kartu) -->
+<div class="screen" id="s3">
+  <div class="ph"><span class="chip chip-blue">Kartu Belajar</span><div class="ph-title">8 Konsep Kunci</div><div class="ph-sub">Geser untuk membaca semua kartu.</div></div>
+  <div class="cards-carousel"><div class="cards-track" id="cardsTrack">
+
+    <div class="learn-card"><div class="learn-card-inner">
+      <div class="learn-card-header">
+        <div class="learn-card-icon" style="background:#E0E7FF"><i class="ti ti-moon-stars" style="color:#3730A3;font-size:22px" aria-hidden="true"></i></div>
+        <div class="learn-card-title">Kebutuhan Tidur Sesuai Usia</div>
+        <div class="learn-card-body">WHO dan AAP merekomendasikan 11–14 jam/hari untuk usia 1–2 tahun, dan 10–13 jam/hari untuk usia 3–5 tahun. Ini termasuk tidur siang. Tidur siang biasanya hilang sendiri di usia 3–4 tahun.</div>
+      </div>
+      <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Usia 12–18 bln: tidur siang 1–2x/hari. Usia 18 bln–3 thn: umumnya 1x tidur siang 1–2 jam.</span></div>
+      <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Kualitas = konsistensi waktu tidur + lingkungan tidur yang kondusif.</span></div>
+    </div></div>
+
+    <div class="learn-card"><div class="learn-card-inner">
+      <div class="learn-card-header">
+        <div class="learn-card-icon" style="background:#E0F5FF"><i class="ti ti-clock" style="color:#0369A1;font-size:22px" aria-hidden="true"></i></div>
+        <div class="learn-card-title">Sleep Window & Overtiredness</div>
+        <div class="learn-card-body">Sleep window adalah jendela waktu optimal untuk menidurkan anak. Jika terlewat, anak akan justru tampak lebih energik karena lonjakan kortisol (hormon stres). Bayi yang "overtired" justru lebih sulit tidur.</div>
+      </div>
+      <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Tanda sleep window: menggosok mata, tatapan kosong, kurang responsif — ini sinyal "tidurkan sekarang".</span></div>
+      <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Jangan tunggu anak "kelelahan banget" — itu sudah terlambat. Amati cues mengantuk lebih awal.</span></div>
+    </div></div>
+
+    <div class="learn-card"><div class="learn-card-inner">
+      <div class="learn-card-header">
+        <div class="learn-card-icon" style="background:#DCFCE7"><i class="ti ti-moon" style="color:#15803D;font-size:22px" aria-hidden="true"></i></div>
+        <div class="learn-card-title">Sleep Hygiene untuk Toddler</div>
+        <div class="learn-card-body">Sleep hygiene adalah kebiasaan yang mendukung tidur berkualitas: kamar gelap dan sejuk (18–22°C), rutinitas wind-down 20–30 menit, tidak ada layar 1 jam sebelum tidur, dan waktu tidur konsisten setiap hari.</div>
+      </div>
+      <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Cahaya biru dari layar menekan melatonin — hormon tidur. Bahkan 30 menit screen time sebelum tidur bisa menunda onset tidur 1 jam.</span></div>
+      <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Rutinitas malam yang sama setiap hari adalah "sinyal tidur" paling kuat untuk otak anak.</span></div>
+    </div></div>
+
+    <div class="learn-card"><div class="learn-card-inner">
+      <div class="learn-card-header">
+        <div class="learn-card-icon" style="background:#FFF0E6"><i class="ti ti-refresh" style="color:#C2410C;font-size:22px" aria-hidden="true"></i></div>
+        <div class="learn-card-title">Sleep Regression: Normal!</div>
+        <div class="learn-card-body">Sleep regression terjadi saat perkembangan otak membuat tidur anak terganggu. Umum terjadi di usia 12 bulan, 18 bulan, dan 2 tahun. Biasanya berlangsung 2–6 minggu sebelum kembali normal.</div>
+      </div>
+      <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Pemicu: pertumbuhan gigi, lompatan perkembangan, perubahan rutinitas, sakit, atau stres (toilet training, adik baru).</span></div>
+      <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Pertahankan rutinitas, tambah waktu kontak dan kenyamanan siang hari — sleep regression pasti berlalu.</span></div>
+    </div></div>
+
+    <div class="learn-card"><div class="learn-card-inner">
+      <div class="learn-card-header">
+        <div class="learn-card-icon" style="background:#E0E7FF"><i class="ti ti-run" style="color:#3730A3;font-size:22px" aria-hidden="true"></i></div>
+        <div class="learn-card-title">Aktivitas Fisik 1–3 Tahun</div>
+        <div class="learn-card-body">WHO merekomendasikan minimal 180 menit aktivitas fisik per hari untuk usia 1–3 tahun — dari berbagai intensitas. Tidak harus olahraga formal; bermain aktif, berjalan, menari, memanjat sudah dihitung.</div>
+      </div>
+      <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Sedentary time (duduk/berbaring terjaga) tidak boleh melebihi 1 jam berturut-turut — kecuali tidur.</span></div>
+      <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Floor play dan outdoor play bebas adalah aktivitas fisik terbaik — gratis dan paling efektif untuk perkembangan motorik.</span></div>
+    </div></div>
+
+    <div class="learn-card"><div class="learn-card-inner">
+      <div class="learn-card-header">
+        <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-brain" style="color:#085041;font-size:22px" aria-hidden="true"></i></div>
+        <div class="learn-card-title">Tidur & Perkembangan Otak</div>
+        <div class="learn-card-body">Selama tidur NREM dalam, otak "mengarsipkan" memori dan memproses pengalaman hari itu. Growth hormone (hormon tumbuh) 70% dilepaskan saat tidur malam. Kurang tidur kronis berdampak pada bahasa, memori, dan regulasi emosi.</div>
+      </div>
+      <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Anak yang kurang tidur lebih mudah tantrum, sulit fokus, dan memiliki nafsu makan lebih tinggi (kortisol meningkat).</span></div>
+      <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Tidur bukan waktu "tidak aktif" — ini adalah waktu otak paling sibuk memproses pertumbuhan.</span></div>
+    </div></div>
+
+    <div class="learn-card"><div class="learn-card-inner">
+      <div class="learn-card-header">
+        <div class="learn-card-icon" style="background:#F7FEE7"><i class="ti ti-list-check" style="color:#65A30D;font-size:22px" aria-hidden="true"></i></div>
+        <div class="learn-card-title">Rutinitas vs Jadwal Kaku</div>
+        <div class="learn-card-body">Rutinitas berbeda dari jadwal kaku. Rutinitas adalah urutan aktivitas yang dapat diprediksi (mandi → makan → baca buku → tidur), sementara jadwal kaku adalah jam yang spesifik. Anak butuh urutan, bukan jam tepat.</div>
+      </div>
+      <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Predictability memberikan rasa aman dan mengurangi kecemasan anak — otak toddler butuh "tahu apa yang akan terjadi selanjutnya".</span></div>
+      <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Fleksibel di jam, konsisten di urutan — inilah keseimbangan rutinitas yang sehat.</span></div>
+    </div></div>
+
+    <div class="learn-card"><div class="learn-card-inner">
+      <div class="learn-card-header">
+        <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-device-tv" style="color:#72243E;font-size:22px" aria-hidden="true"></i></div>
+        <div class="learn-card-title">Screen Time & Tidur</div>
+        <div class="learn-card-body">WHO merekomendasikan tidak ada screen time untuk usia di bawah 2 tahun (kecuali video call), dan maksimal 1 jam berkualitas untuk usia 2–5 tahun. Screen time sore dan malam terbukti mengurangi durasi tidur dan kualitas tidur.</div>
+      </div>
+      <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Konten pasif (YouTube anak-anak) lebih buruk dari konten interaktif. Dampingi dan diskusikan konten saat menonton bersama.</span></div>
+      <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Bukan hanya durasi — tipe konten dan kapan menonton sama pentingnya dengan berapa lama.</span></div>
+    </div></div>
+
+  </div></div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Prev</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Next →</button>
+  </div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(2)">← Kembali</button><button class="btn btn-blue" onclick="goTo(4)">Lanjutkan →</button></div>
+</div>
+
+<!-- S4: SLEEP SCHEDULE TIMELINE -->
+<div class="screen" id="s4">
+  <div class="ph"><span class="chip chip-blue">Interaktif</span><div class="ph-title">Jadwal Tidur Sesuai Usia</div><div class="ph-sub">Ketuk tiap tahap untuk melihat detail kebutuhan tidur dan tips praktis.</div></div>
+  <div class="px"><div class="card"><div class="sleep-timeline" id="sleepTimeline"></div></div></div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(3)">← Kembali</button><button class="btn btn-blue" onclick="goTo(5)">Lanjutkan →</button></div>
+</div>
+
+<!-- S5: FAKTOR GRID — MANFAAT AKTIVITAS FISIK -->
+<div class="screen" id="s5">
+  <div class="ph"><span class="chip chip-green">Interaktif</span><div class="ph-title">Mengapa Gerak Itu Krusial?</div><div class="ph-sub">Ketuk kartu untuk melihat penjelasan lengkap manfaat aktivitas fisik.</div></div>
+  <div class="px"><div class="factor-grid" id="factorGrid"></div></div>
+  <div style="height:12px"></div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(4)">← Kembali</button><button class="btn btn-blue" onclick="goTo(6)">Lanjutkan →</button></div>
+</div>
+
+<!-- S6: RUTINITAS ACCORDION -->
+<div class="screen" id="s6">
+  <div class="ph"><span class="chip chip-indigo">Interaktif</span><div class="ph-title">Blok Rutinitas Harian</div><div class="ph-sub">Ketuk tiap blok untuk melihat isi rutinitas dan tips pelaksanaannya.</div></div>
+  <div class="px"><div class="rutin-list" id="rutinGrid"></div></div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(5)">← Kembali</button><button class="btn btn-blue" onclick="goTo(7)">Lanjutkan →</button></div>
+</div>
+
+<!-- S7: FLIP CARDS — TANDA TIDUR BERKUALITAS vs TIDAK -->
+<div class="screen" id="s7">
+  <div class="ph"><span class="chip chip-blue">Flip Cards</span><div class="ph-title">Sinyal Tidur Anak</div><div class="ph-sub">Ketuk kartu untuk melihat penjelasan. Kenali tanda lebih awal!</div></div>
+  <div class="flip-grid" id="flipGrid"></div>
+  <div style="height:16px"></div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(6)">← Kembali</button><button class="btn btn-blue" onclick="goTo(8)">Lanjutkan →</button></div>
+</div>
+
+<!-- S8: DRAG & DROP -->
+<div class="screen" id="s8">
+  <div class="ph"><span class="chip chip-blue">Drag & Drop</span><div class="ph-title">Bantu atau Hambat Tidur?</div><div class="ph-sub">Seret setiap kebiasaan ke kelompok yang tepat.</div></div>
+  <div class="dd-items" id="ddItems"></div>
+  <div class="dd-zones" id="ddZones">
+    <div class="dd-zone" id="zone-bantu" ondragover="ddAllowDrop(event,'bantu')" ondragleave="ddLeaveDrop('bantu')" ondrop="ddDrop(event,'bantu')">
+      <div class="dd-zone-label">✅ Bantu Tidur</div>
+    </div>
+    <div class="dd-zone" id="zone-hambat" ondragover="ddAllowDrop(event,'hambat')" ondragleave="ddLeaveDrop('hambat')" ondrop="ddDrop(event,'hambat')">
+      <div class="dd-zone-label">⛔ Hambat Tidur</div>
+    </div>
+  </div>
+  <div id="ddResult"></div>
+  <div class="btn-row" style="margin-top:10px"><button class="btn btn-outline btn-sm" onclick="resetDD()">↺ Reset</button></div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(7)">← Kembali</button><button class="btn btn-blue" onclick="goTo(9)">Lanjutkan →</button></div>
+</div>
+
+<!-- S9: MITOS VS FAKTA -->
+<div class="screen" id="s9">
+  <div class="ph"><span class="chip chip-rose">Mitos vs Fakta</span><div class="ph-title">Benar atau Salah?</div><div class="ph-sub">Pilih jawabanmu sebelum melihat penjelasan.</div></div>
+  <div class="px" id="mythList"></div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(8)">← Kembali</button><button class="btn btn-blue" onclick="goTo(10)">Lanjutkan →</button></div>
+</div>
+
+<!-- S10: AGE TABS — PANDUAN PER USIA -->
+<div class="screen" id="s10">
+  <div class="ph"><span class="chip chip-sky">Panduan Usia</span><div class="ph-title">Aktivitas & Tidur per Usia</div><div class="ph-sub">Pilih kelompok usia anakmu.</div></div>
+  <div class="px">
+    <div class="age-tabs">
+      <div class="age-tab active" onclick="showAge(0,this)">12–18 bln</div>
+      <div class="age-tab" onclick="showAge(1,this)">18–24 bln</div>
+      <div class="age-tab" onclick="showAge(2,this)">2–3 thn</div>
+    </div>
+
+    <div class="age-content active" id="age0">
+      <div class="card">
+        <div class="info-note info-blue"><i class="ti ti-moon-stars" aria-hidden="true"></i><div><strong>Tidur:</strong> 11–14 jam/hari · 1–2x tidur siang · Tidur malam ideal jam 7–8 malam · Waktu bangun 6–7 pagi</div></div>
+        <div class="info-note info-green"><i class="ti ti-run" aria-hidden="true"></i><div><strong>Aktivitas fisik:</strong> 180 menit/hari · Fokus: berjalan, memanjat, mendorong mainan, bermain di lantai · Outdoor minimal 30–60 menit</div></div>
+        <div class="info-note info-purple"><i class="ti ti-list-check" aria-hidden="true"></i><div><strong>Rutinitas kunci:</strong> Makan 3x + 2 snack · Tidur siang 1–2x (jam 9 pagi & 1 siang) · Wind-down 20 menit sebelum tidur malam</div></div>
+        <div class="info-note info-warm"><i class="ti ti-alert-triangle" aria-hidden="true"></i><div><strong>Perhatikan:</strong> Sleep regression umum di 12 bulan dan 18 bulan. Fase ini normal — pertahankan rutinitas dan tambah perhatian siang.</div></div>
+      </div>
+    </div>
+
+    <div class="age-content" id="age1">
+      <div class="card">
+        <div class="info-note info-blue"><i class="ti ti-moon-stars" aria-hidden="true"></i><div><strong>Tidur:</strong> 11–14 jam/hari · Transisi ke 1x tidur siang · Tidur malam ideal jam 7–8 malam · Mulai bisa tidur sendiri dengan bantuan</div></div>
+        <div class="info-note info-green"><i class="ti ti-run" aria-hidden="true"></i><div><strong>Aktivitas fisik:</strong> 180 menit/hari · Fokus: berlari, melompat, melempar bola, bermain di playground · Mulai aktivitas ritmis (menari, trampolin mini)</div></div>
+        <div class="info-note info-purple"><i class="ti ti-list-check" aria-hidden="true"></i><div><strong>Rutinitas kunci:</strong> Makan di meja makan bersama keluarga · 1 tidur siang konsisten · Mulai ritual buku cerita sebelum tidur</div></div>
+        <div class="info-note info-teal"><i class="ti ti-bulb" aria-hidden="true"></i><div><strong>Tips fase ini:</strong> Toddler mulai bisa "pilih" — beri pilihan terbatas dalam rutinitas ("mau baju biru atau merah?") untuk kurangi perlawanan.</div></div>
+      </div>
+    </div>
+
+    <div class="age-content" id="age2">
+      <div class="card">
+        <div class="info-note info-blue"><i class="ti ti-moon-stars" aria-hidden="true"></i><div><strong>Tidur:</strong> 10–13 jam/hari · Beberapa anak mulai melepas tidur siang (normal di usia 3) · Tidur malam lebih panjang · Mimpi buruk lebih umum</div></div>
+        <div class="info-note info-green"><i class="ti ti-run" aria-hidden="true"></i><div><strong>Aktivitas fisik:</strong> 180 menit/hari · Fokus: berlari, melompat, naik tangga, bersepeda roda tiga, bermain air dan pasir · Mulai aktivitas terstruktur sederhana</div></div>
+        <div class="info-note info-purple"><i class="ti ti-list-check" aria-hidden="true"></i><div><strong>Rutinitas kunci:</strong> Toilet training butuh konsistensi jadwal · Mulai "quiet time" pengganti tidur siang jika anak sudah tidak mau · Waktu bebas main outdoor setiap hari</div></div>
+        <div class="info-note info-teal"><i class="ti ti-bulb" aria-hidden="true"></i><div><strong>Tips fase ini:</strong> Anak 2–3 tahun dapat memahami "gambar jadwal" visual — tempel foto urutan rutinitas di dinding untuk membantu transisi antar aktivitas.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(9)">← Kembali</button><button class="btn btn-blue" onclick="goTo(11)">Lanjutkan →</button></div>
+</div>
+
+<!-- S11: STUDI KASUS -->
+<div class="screen" id="s11">
+  <div class="ph"><span class="chip chip-indigo">Studi Kasus</span><div class="ph-title">Dua Cerita Nyata</div><div class="ph-sub">Belajar dari pengalaman keluarga lain yang pernah menghadapi situasi serupa.</div></div>
+  <div class="px">
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-persona">🌙 Keluarga Dani & Rara</div>
+        <div class="story-age">Putri 22 bulan — masalah: tidur malam berantakan</div>
+      </div>
+      <div class="story-section">
+        <div class="story-section-label">Situasi</div>
+        <div class="story-section-text">Putri mereka tiba-tiba menolak tidur malam di usia 22 bulan. Setelah 1 tahun tidur dengan baik, anak mulai bangun 3–4 kali semalaman dan menangis minta dipeluk. Orang tua mulai putus asa.</div>
+      </div>
+      <div class="story-section">
+        <div class="story-section-label">Apa yang terjadi</div>
+        <div class="story-section-text">Ini adalah sleep regression 18 bulan yang terlambat, dipicu oleh lompatan perkembangan bahasa yang eksplosif. Otak anak terlalu aktif memproses kata-kata baru sehingga tidur menjadi lebih ringan.</div>
+      </div>
+      <div class="story-section">
+        <div class="story-section-label">Yang dilakukan</div>
+        <div class="story-section-text">Mereka mempertahankan rutinitas malam yang sama, menambah "cuddle time" siang hari, dan tidak mengubah tempat tidur anak. Dalam 3 minggu, pola tidur kembali normal.</div>
+      </div>
+      <div class="story-lesson">
+        <div class="story-lesson-label">Pelajaran</div>
+        <div class="story-lesson-text">Sleep regression bukan kemunduran — ini tanda otak anak sedang berkembang pesat. Konsistensi rutinitas adalah jawabannya, bukan mengubah sistem tidur.</div>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-persona">🏃 Keluarga Bayu & Sari</div>
+        <div class="story-age">Anak laki-laki 2,5 tahun — masalah: energi berlebih, tidak mau tidur</div>
+      </div>
+      <div class="story-section">
+        <div class="story-section-label">Situasi</div>
+        <div class="story-section-text">Anak mereka sangat aktif dan sulit sekali ditenangkan untuk tidur siang maupun malam. Orang tua mengira anak "memang tidak butuh banyak tidur" dan membiarkan jadwal tidur semakin mundur.</div>
+      </div>
+      <div class="story-section">
+        <div class="story-section-label">Apa yang terjadi</div>
+        <div class="story-section-text">Anak yang kurang tidur justru tampak lebih hiperaktif karena peningkatan kortisol. Ini bukan kurang butuh tidur — ini overtiredness yang terlihat seperti energi berlebih. Semakin kurang tidur, semakin sulit tidur.</div>
+      </div>
+      <div class="story-section">
+        <div class="story-section-label">Yang dilakukan</div>
+        <div class="story-section-text">Dokter anak menyarankan memajukan jam tidur malam 30 menit, memperkuat rutinitas wind-down dengan mandi hangat + buku cerita, dan meningkatkan aktivitas fisik outdoor di pagi hari. Dalam 2 minggu ada perbaikan nyata.</div>
+      </div>
+      <div class="story-lesson">
+        <div class="story-lesson-label">Pelajaran</div>
+        <div class="story-lesson-text">Anak aktif bukan berarti tidak butuh tidur — justru sebaliknya. Kunci: aktivitas fisik yang cukup DI PAGI HARI, bukan sore, supaya tubuh siap istirahat malam hari.</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(10)">← Kembali</button><button class="btn btn-blue" onclick="goTo(12)">Lanjutkan →</button></div>
+</div>
+
+<!-- S12: DECISION TREE -->
+<div class="screen" id="s12">
+  <div class="ph"><span class="chip chip-blue">Panduan Keputusan</span><div class="ph-title">Apa yang Sedang Terjadi?</div><div class="ph-sub">Jawab pertanyaan untuk mendapatkan panduan yang tepat.</div></div>
+  <div class="px" id="dtContainer"></div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(11)">← Kembali</button><button class="btn btn-blue" onclick="goTo(13)">Lanjutkan →</button></div>
+</div>
+
+<!-- S13: KUIS -->
+<div class="screen" id="s13">
+  <div class="ph"><span class="chip chip-blue">Kuis</span><div class="ph-title">Uji Pemahamanmu</div><div class="ph-sub">10 soal seputar tidur, aktivitas, dan rutinitas anak 1–3 tahun.</div></div>
+  <div class="px" id="quizContainer"></div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(12)">← Kembali</button></div>
+</div>
+
+<!-- S14: REFLEKSI + ACTION PLAN + RINGKASAN -->
+<div class="screen" id="s14">
+  <div class="ph"><span class="chip chip-blue">Refleksi & Aksi</span><div class="ph-title">Rencana Aksi Saya</div></div>
+  <div class="px">
+    <div class="card">
+      <div style="font-size:13px;font-weight:600;color:var(--blue);margin-bottom:12px">🤔 Refleksi Diri</div>
+      <div class="refl-item">
+        <div class="refl-q">Apakah anak saya saat ini memiliki waktu tidur malam yang konsisten setiap hari?</div>
+        <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Ya, konsisten</button><button class="refl-btn belum" onclick="setRefl(this)">Masih bervariasi</button><button class="refl-btn belum" onclick="setRefl(this)">Belum tahu</button></div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Seberapa sering anak saya melakukan aktivitas fisik aktif di luar ruangan?</div>
+        <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Setiap hari</button><button class="refl-btn belum" onclick="setRefl(this)">Beberapa kali/minggu</button><button class="refl-btn belum" onclick="setRefl(this)">Jarang</button></div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Apakah kami punya rutinitas wind-down yang konsisten sebelum tidur malam?</div>
+        <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Ya, sudah ada</button><button class="refl-btn belum" onclick="setRefl(this)">Sedang coba</button><button class="refl-btn belum" onclick="setRefl(this)">Belum sama sekali</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:13px;font-weight:600;color:var(--blue);margin-bottom:12px">✅ Action Plan — Centang saat selesai</div>
+      <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Mulai Minggu Ini</div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"></div><div class="action-text">Tentukan dan patuhi jam tidur malam yang sama selama 7 hari berturut-turut</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"></div><div class="action-text">Buat visual jadwal rutinitas (foto atau gambar) dan tempel di kamar anak</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"></div><div class="action-text">Matikan semua layar 1 jam sebelum waktu tidur malam mulai hari ini</div></div>
+      <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 8px">Bangun Kebiasaan</div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"></div><div class="action-text">Ajak anak bermain aktif di luar pagi hari minimal 30 menit setiap hari</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"></div><div class="action-text">Terapkan rutinitas wind-down 3 langkah: mandi hangat → buku cerita → lampu redup</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"></div><div class="action-text">Catat jam tidur dan bangun anak selama 2 minggu untuk melihat pola</div></div>
+      <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 8px">Persiapan & Pantau</div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"></div><div class="action-text">Kenali tanda sleep window anak (menggosok mata, tatapan kosong) dan respons lebih cepat</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"></div><div class="action-text">Diskusikan dengan pasangan bagaimana menerapkan rutinitas secara konsisten bersama</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"></div><div class="action-text">Jika masalah tidur berlanjut &gt;4 minggu, jadwalkan konsultasi dengan dokter anak</div></div>
+      <div class="action-counter" id="actionCounter">0 dari 9 selesai</div>
+    </div>
+
+    <div class="completion-hero">
+      <div style="font-size:36px;margin-bottom:10px">🎉</div>
+      <div style="font-size:18px;font-weight:600;margin-bottom:8px">Modul Selesai!</div>
+      <div style="font-size:13px;opacity:.85;line-height:1.6">Kamu telah menyelesaikan Modul Tidur, Aktivitas & Rutinitas. Ingat: konsistensi kecil setiap hari jauh lebih kuat dari perubahan besar yang tidak bertahan.</div>
+    </div>
+
+    <div style="padding:0 16px;margin-bottom:8px;font-size:13px;font-weight:600;color:var(--text)">📋 Ringkasan Cepat</div>
+    <div class="card">
+      <div class="summary-item"><div style="font-size:18px;margin-right:4px">🌙</div><div style="font-size:13px;line-height:1.6"><strong>Tidur:</strong> 11–14 jam/hari (1–2 thn) · 10–13 jam (3–5 thn) · Konsistensi waktu adalah kunci</div></div>
+      <div class="summary-item"><div style="font-size:18px;margin-right:4px">🏃</div><div style="font-size:13px;line-height:1.6"><strong>Aktivitas:</strong> Min. 180 mnt/hari · Bermain aktif outdoor terbaik · Hindari sedentary &gt;1 jam berturut</div></div>
+      <div class="summary-item"><div style="font-size:18px;margin-right:4px">📋</div><div style="font-size:13px;line-height:1.6"><strong>Rutinitas:</strong> Urutan konsisten &gt; jam kaku · Visual schedule efektif untuk toddler</div></div>
+      <div class="summary-item"><div style="font-size:18px;margin-right:4px">📱</div><div style="font-size:13px;line-height:1.6"><strong>Screen time:</strong> Tidak ada &lt;2 thn · Max 1 jam &gt;2 thn · Stop 1 jam sebelum tidur</div></div>
+      <div class="summary-item"><div style="font-size:18px;margin-right:4px">🔄</div><div style="font-size:13px;line-height:1.6"><strong>Sleep regression:</strong> Normal di 12/18 bln & 2 thn · Berlalu 2–6 minggu · Pertahankan rutinitas</div></div>
+    </div>
+
+    <div class="next-card">
+      <div style="font-size:12px;font-weight:600;color:#0369A1;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Modul Berikutnya</div>
+      <div style="font-size:15px;font-weight:600;color:#1e3a8a;margin-bottom:4px">Nutrisi & Pola Makan Anak 1–3 Tahun</div>
+      <div style="font-size:13px;color:#0369A1;line-height:1.55">Pelajari panduan makan seimbang, mengatasi GTM, dan membangun kebiasaan makan sehat sejak dini.</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end module-wrap -->
+<script>
+
+const TOTAL = 14;
+const screenTitles = ['Intro','Tujuan Belajar','Kartu Belajar','Jadwal Tidur','Manfaat Aktivitas','Rutinitas Harian','Sinyal Tidur','Bantu atau Hambat?','Mitos vs Fakta','Panduan per Usia','Studi Kasus','Panduan Keputusan','Kuis','Refleksi & Aksi'];
+let cardCurr = 0;
+const CARDS = 8;
+
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent = screenTitles[n-1];
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progressFill').style.width = Math.round((n/TOTAL)*100) + '%';
+  window.scrollTo(0,0);
+  if(n === 3) renderDots();
+  if(n === 13) renderQuiz();
+}
+
+function restartModule() {
+  qCurr=0; qScore=0; qAnswered=false;
+  dtCurrent=dtRoot; dtPath=[];
+  cardCurr=0;
+  goTo(1);
+}
+
+/* ─── CAROUSEL ─────────────────────────────────────────────────── */
+function moveCard(dir) {
+  cardCurr = Math.max(0, Math.min(CARDS-1, cardCurr + dir));
+  document.getElementById('cardsTrack').style.transform = 'translateX(-'+cardCurr*100+'%)';
+  document.getElementById('cardPrev').disabled = cardCurr === 0;
+  document.getElementById('cardNext').disabled = cardCurr === CARDS-1;
+  renderDots();
+}
+function renderDots() {
+  const container = document.getElementById('cardDots');
+  if(!container) return;
+  container.innerHTML = Array.from({length:CARDS},(_,i)=>'<div class="card-dot'+(i===cardCurr?' active':'')+'"></div>').join('');
+}
+renderDots();
+
+/* ─── SLEEP SCHEDULE TIMELINE (S4) ─────────────────────────────── */
+const sleepSteps = [
+  {age:'12–15 bulan',emoji:'🌙',event:'Transisi ke 1–2 kali tidur siang',
+   desc:'Di fase ini banyak bayi masih perlu 2x tidur siang (pagi & siang). Kebutuhan total 11–14 jam/hari. Tanda siap transisi ke 1x: konsisten menolak tidur siang pertama atau tidur malam mundur drastis.',
+   why:'Jangan tergesa memangkas tidur siang — transisi terlalu cepat sering menyebabkan overtiredness yang membuat tidur malam justru lebih buruk.'},
+  {age:'15–18 bulan',emoji:'☀️',event:'Umumnya transisi ke 1x tidur siang',
+   desc:'Sebagian besar toddler siap 1x tidur siang di rentang ini. Waktu ideal: sekitar jam 12–1 siang, durasi 1–2 jam. Tidur malam mulai jam 7–8 malam, bangun jam 6–7 pagi.',
+   why:'Tidur siang terlalu sore (lewat jam 3) akan mengganggu tidur malam. Jika anak tertidur sore dan sulit tidur malam, geser tidur siang lebih awal.'},
+  {age:'18–24 bulan',emoji:'📚',event:'Stabilisasi rutinitas + sleep regression 18 bln',
+   desc:'Banyak anak mengalami sleep regression di sekitar 18 bulan bersamaan dengan lompatan bahasa besar. Tidur bisa terganggu 2–6 minggu. Pertahankan rutinitas dan tambah waktu kontak siang hari.',
+   why:'Sleep regression 18 bulan adalah salah satu yang terkuat karena bersamaan dengan perkembangan kognitif, bahasa, dan keinginan otonomi yang eksplosif.'},
+  {age:'2–3 tahun',emoji:'🏃',event:'Variasi besar antar anak — pantau kebutuhan individual',
+   desc:'Sebagian anak masih perlu tidur siang, sebagian sudah melepasnya. Yang penting: total tidur 10–13 jam/hari. Jika tidak tidur siang, ganti dengan "quiet time" 30–60 menit untuk istirahat otak.',
+   why:'Quiet time (berbaring, buku, puzzle tenang) tetap bermanfaat bahkan jika anak tidak tidur — otak tetap mendapat jeda pemrosesan yang dibutuhkan.'},
+  {age:'3 tahun',emoji:'⭐',event:'Banyak anak mulai melepas tidur siang',
+   desc:'Ini normal dan bukan masalah selama total tidur malam mencukupi (10–13 jam). Tanda siap: anak tidak tidur siang >3–4 hari/minggu dan tidak menunjukkan tanda kelelahan sore hari.',
+   why:'Jangan paksa tidur siang jika anak sudah tidak butuh — itu bisa menyebabkan tidur malam lebih lambat dan lebih pendek, justru mengurangi total tidur.'}
+];
+(function buildSleep(){
+  document.getElementById('sleepTimeline').innerHTML = sleepSteps.map((s,i) =>
+    '<div class="sleep-step" onclick="toggleSleep('+i+')">'+
+    '<div class="sleep-left">'+
+    '<div class="sleep-circle" id="slc'+i+'">'+s.emoji+'</div>'+
+    (i < sleepSteps.length-1 ? '<div class="sleep-vline"></div>' : '')+
+    '</div>'+
+    '<div class="sleep-content">'+
+    '<div class="sleep-time">'+s.age+'</div>'+
+    '<div class="sleep-event">'+s.event+'</div>'+
+    '<div class="sleep-desc" id="sld'+i+'">'+
+    s.desc+
+    '<div class="sleep-why"><i class="ti ti-bulb" style="font-size:13px;margin-right:4px" aria-hidden="true"></i>'+s.why+'</div>'+
+    '</div>'+
+    '</div></div>'
+  ).join('');
+})();
+function toggleSleep(idx) {
+  for(let i=0;i<sleepSteps.length;i++){
+    const isOpen = i===idx && !document.getElementById('sld'+i).classList.contains('open');
+    document.getElementById('slc'+i).classList.toggle('act', isOpen);
+    document.getElementById('sld'+i).classList.toggle('open', isOpen);
+  }
+}
+
+/* ─── FACTOR GRID (S5) ─────────────────────────────────────────── */
+const factors = [
+  {icon:'ti-brain',bg:'#E0E7FF',ic:'#3730A3',name:'Perkembangan Otak',tag:'Sangat kritis',tc:'#791F1F',tb:'#FCEBEB',detail:'Aktivitas fisik meningkatkan BDNF (Brain-Derived Neurotrophic Factor) — protein yang mendorong pertumbuhan neuron baru dan koneksi otak. Anak aktif secara fisik memiliki volume hippocampus lebih besar.'},
+  {icon:'ti-run',bg:'#E0F5FF',ic:'#0369A1',name:'Motorik Kasar & Halus',tag:'Sangat kritis',tc:'#791F1F',tb:'#FCEBEB',detail:'Berlari, melompat, memanjat melatih keseimbangan, koordinasi, dan propriosepsi. Keterampilan motorik kasar yang kuat adalah fondasi untuk menulis, menggambar, dan kemampuan motorik halus.'},
+  {icon:'ti-heart',bg:'#FFE6F2',ic:'#72243E',name:'Kesehatan Jantung',tag:'Penting',tc:'#3C3489',tb:'#EDE6FF',detail:'Aktivitas aerobik rutin sejak dini membangun kebiasaan sehat jantung seumur hidup. Anak aktif fisik memiliki risiko lebih rendah terkena penyakit kardiovaskular di kemudian hari.'},
+  {icon:'ti-mood-smile',bg:'#DCFCE7',ic:'#15803D',name:'Regulasi Emosi',tag:'Penting',tc:'#3C3489',tb:'#EDE6FF',detail:'Aktivitas fisik melepaskan endorfin dan mengurangi kortisol. Anak yang cukup bergerak secara fisik lebih mudah mengatur emosi, lebih sedikit tantrum, dan lebih kooperatif.'},
+  {icon:'ti-zzz',bg:'#E1F5EE',ic:'#085041',name:'Kualitas Tidur',tag:'Penting',tc:'#3C3489',tb:'#EDE6FF',detail:'Aktivitas fisik di pagi dan siang hari meningkatkan "sleep pressure" (tekanan tidur) secara alami. Anak yang aktif fisik tertidur lebih cepat, tidur lebih nyenyak, dan bangun lebih segar.'},
+  {icon:'ti-shield',bg:'#FFF0E6',ic:'#C2410C',name:'Sistem Imun',tag:'Penting',tc:'#3C3489',tb:'#EDE6FF',detail:'Aktivitas fisik moderat (tidak berlebihan) memperkuat respons imun. Paparan outdoor juga meningkatkan vitamin D alami yang krusial untuk imunitas dan pertumbuhan tulang.'},
+  {icon:'ti-users',bg:'#F7FEE7',ic:'#65A30D',name:'Keterampilan Sosial',tag:'Jangka panjang',tc:'#085041',tb:'#E1F5EE',detail:'Bermain aktif bersama anak lain mengajarkan giliran, kerja sama, negosiasi, dan empati. Playground adalah "sekolah sosial" pertama yang sangat efektif untuk toddler.'},
+  {icon:'ti-bone',bg:'#F0EDFF',ic:'#3C3489',name:'Tulang & Otot',tag:'Jangka panjang',tc:'#085041',tb:'#E1F5EE',detail:'Aktivitas weight-bearing (berjalan, berlari, melompat) membangun kepadatan tulang yang menjadi fondasi kesehatan skeletal hingga dewasa. Ini tidak bisa digantikan suplemen.'}
+];
+(function buildFactors(){
+  document.getElementById('factorGrid').innerHTML = factors.map(f =>
+    '<div class="factor-card" style="background:'+f.bg+'" onclick="toggleFactor(this)">'+
+    '<div class="factor-icon-wrap"><i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:19px" aria-hidden="true"></i></div>'+
+    '<div class="factor-name">'+f.name+'</div>'+
+    '<span class="factor-impact" style="background:'+f.tb+';color:'+f.tc+'">'+f.tag+'</span>'+
+    '<div class="factor-detail">'+f.detail+'</div>'+
+    '</div>').join('');
+})();
+function toggleFactor(el) { el.classList.toggle('open'); }
+
+/* ─── RUTINITAS ACCORDION (S6) ─────────────────────────────────── */
+const rutinData = [
+  {emoji:'🌅',name:'Rutinitas Bangun Pagi',tag:'Ideal: jam 6–7 pagi · durasi 30–45 menit',
+   detail:'Mulai hari dengan cahaya alami — buka tirai/jendela segera setelah bangun. Ini membantu reset sirkadian anak. Urutan: ganti popok/ke toilet → cuci muka → sarapan. Hindari langsung nyalakan gadget.',
+   tip:'Sapa anak dengan hangat dan konsisten setiap pagi — ritual kecil ini membangun rasa aman dan mempercepat transisi dari tidur ke terjaga.'},
+  {emoji:'🍳',name:'Sarapan & Aktivitas Pagi',tag:'Ideal: jam 7–9 pagi',
+   detail:'Sarapan nutrisi seimbang (karbohidrat + protein) memberi energi optimal. Setelah sarapan, ini adalah waktu terbaik untuk aktivitas fisik aktif — energi anak sedang puncaknya. Outdoor 30–60 menit ideal.',
+   tip:'Bermain aktif di pagi hari membangun "sleep pressure" yang membuat anak lebih mudah tidur siang dan malam hari.'},
+  {emoji:'😴',name:'Tidur Siang',tag:'Ideal: jam 12–2 siang · durasi 1–2 jam',
+   detail:'Persiapan tidur siang butuh wind-down 10–15 menit: kurangi stimulasi, matikan layar, redupkan cahaya. Kamar tidur siang ideally sama dengan kamar tidur malam — konsistensi tempat membantu otak "tahu" ini waktunya tidur.',
+   tip:'Jika anak menolak tidur siang, terapkan "quiet time" — berbaring di kasur dengan buku atau mainan tenang. Otak tetap mendapat jeda tanpa memaksakan tidur.'},
+  {emoji:'🏃',name:'Aktivitas Sore',tag:'Ideal: jam 3–5 sore · hindari terlalu intens',
+   detail:'Aktivitas sore lebih ringan dari pagi — bermain bebas di dalam rumah, aktivitas kreatif, sensory play. Hindari aktivitas fisik sangat intens setelah jam 4 sore karena bisa mengganggu onset tidur malam.',
+   tip:'Ini waktu bagus untuk aktivitas motorik halus: playdough, menggambar, puzzle, building blocks. Menyeimbangkan motorik kasar pagi dengan motorik halus sore.'},
+  {emoji:'🛁',name:'Rutinitas Malam (Wind-Down)',tag:'Ideal: mulai 1 jam sebelum tidur',
+   detail:'Urutan konsisten adalah kuncinya: mandi hangat (10 menit) → pakaikan piyama → sikat gigi → baca buku 1–2 judul → lampu redup/mati → tidur. Setiap elemen adalah "sinyal tidur" yang dikenali otak anak.',
+   tip:'Mandi air hangat menurunkan suhu inti tubuh yang mempercepat onset tidur. Ini adalah sleep hack alami yang paling efektif untuk toddler.'},
+  {emoji:'🌙',name:'Waktu Tidur Malam',tag:'Ideal: jam 7–8 malam untuk 1–3 tahun',
+   detail:'Tidur malam lebih awal (bukan lebih lambat) adalah solusi untuk anak yang sulit tidur. Jam 7–8 malam adalah "sweet spot" sirkadian toddler. Jangan tunda berharap anak lebih lelah — justru overtiredness mempersulit tidur.',
+   tip:'Konsistensi jam tidur 7 hari berturut-turut (termasuk akhir pekan) adalah investasi terpenting untuk kualitas tidur anak jangka panjang.'}
+];
+(function buildRutin(){
+  document.getElementById('rutinGrid').innerHTML = rutinData.map((p,i) =>
+    '<div class="rutin-card" id="rutin'+i+'" onclick="toggleRutin('+i+')">'+
+    '<div class="rutin-header">'+
+    '<div class="rutin-badge">'+p.emoji+'</div>'+
+    '<div class="rutin-info"><div class="rutin-name">'+p.name+'</div><div class="rutin-tag">'+p.tag+'</div></div>'+
+    '<i class="ti ti-chevron-down rutin-chevron" aria-hidden="true"></i>'+
+    '</div>'+
+    '<div class="rutin-detail"><div class="rutin-detail-inner">'+p.detail+
+    '<div class="rutin-tip"><i class="ti ti-bulb" style="font-size:13px;margin-right:4px" aria-hidden="true"></i>'+p.tip+'</div>'+
+    '</div></div>'+
+    '</div>'
+  ).join('');
+})();
+function toggleRutin(idx) {
+  document.querySelectorAll('.rutin-card').forEach((c,i) => {
+    if(i===idx) c.classList.toggle('open');
+    else c.classList.remove('open');
+  });
+}
+
+/* ─── FLIP CARDS (S7) ─────────────────────────────────────────── */
+const flips = [
+  {icon:'ti-eye',fg:'#E0F5FF',bg:'#BAE6FD',ic:'#0369A1',title:'Tatapan Kosong',bTitle:'Tanda Mengantuk',bText:'Tatapan kosong / glazed eyes adalah sinyal sleep window pertama. Responsnya melambat saat dipanggil.'},
+  {icon:'ti-hand-stop',fg:'#E0E7FF',bg:'#C7D2FE',ic:'#3730A3',title:'Menggosok Mata',bTitle:'Tanda Mengantuk',bText:'Menggosok mata atau telinga adalah sinyal klasik — tapi ini sudah cukup terlambat. Respons segera.'},
+  {icon:'ti-mood-sad',fg:'#DCFCE7',bg:'#BBF7D0',ic:'#15803D',title:'Lebih Mudah Nangis',bTitle:'Tanda Overtired',bText:'Anak yang menangis lebih mudah dari biasanya, terutama sore hari, adalah tanda sudah terlalu lelah.'},
+  {icon:'ti-bolt',fg:'#FFF0E6',bg:'#FED7AA',ic:'#C2410C',title:'Tiba-tiba Hiperaktif',bTitle:'Tanda Overtired!',bText:'Lonjakan energi tiba-tiba di malam hari bukan berarti tidak ngantuk — ini kortisol. Tidurkan segera.'},
+  {icon:'ti-sun',fg:'#F7FEE7',bg:'#D9F99D',ic:'#65A30D',title:'Bangun Sendiri',bTitle:'Tidur Berkualitas',bText:'Anak yang bangun sendiri dengan mood baik dan energi stabil adalah tanda tidur nyenyak dan cukup.'},
+  {icon:'ti-moon',fg:'#E0E7FF',bg:'#C7D2FE',ic:'#3730A3',title:'Sulit Ditenangkan',bTitle:'Butuh Perhatian',bText:'Anak yang sering terbangun dan sulit kembali tidur sendiri mungkin memerlukan evaluasi sleep association.'}
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML = flips.map(f =>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.fg+'">'+
+    '<i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:26px" aria-hidden="true"></i>'+
+    '<div class="flip-front-title" style="color:'+f.ic+'">'+f.title+'</div>'+
+    '<div class="flip-hint">Ketuk untuk detail</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.bg+'">'+
+    '<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'+
+    '<div class="flip-back-text" style="color:var(--text)">'+f.bText+'</div>'+
+    '</div></div></div>').join('');
+})();
+
+/* ─── DRAG & DROP (S8) ────────────────────────────────────────── */
+const ddData = [
+  {label:'Mandi air hangat malam',answer:'bantu'},
+  {label:'Screen time 30 mnt sebelum tidur',answer:'hambat'},
+  {label:'Baca buku sebelum tidur',answer:'bantu'},
+  {label:'Tidur siang lewat jam 4 sore',answer:'hambat'},
+  {label:'Kamar gelap & sejuk',answer:'bantu'},
+  {label:'Bermain aktif sore malam',answer:'hambat'},
+  {label:'Jam tidur konsisten tiap hari',answer:'bantu'},
+  {label:'Kafein (cokelat, teh) sore hari',answer:'hambat'}
+];
+let ddDragSrc = null;
+function buildDD() {
+  ['bantu','hambat'].forEach(z => {
+    const zone = document.getElementById('zone-'+z);
+    const label = zone.querySelector('.dd-zone-label');
+    zone.innerHTML = '';
+    zone.appendChild(label);
+    zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult').innerHTML = '';
+  document.getElementById('ddItems').innerHTML = ddData.map((d,i) =>
+    '<div class="dd-item" draggable="true" id="ddi'+i+'" data-answer="'+d.answer+'"'+
+    ' ondragstart="ddDragSrc=this" ondragend="ddDragSrc=null">'+d.label+'</div>'
+  ).join('');
+}
+function ddAllowDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.add('drag-over');
+}
+function ddLeaveDrop(zone) {
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+}
+function ddDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+  if(!ddDragSrc) return;
+  const correct = ddDragSrc.dataset.answer === zone;
+  const placed = document.createElement('div');
+  placed.className = 'dd-placed ' + (correct ? 'correct' : 'wrong');
+  placed.textContent = ddDragSrc.textContent;
+  placed.title = 'Klik untuk hapus dan coba lagi';
+  const srcEl = ddDragSrc;
+  placed.onclick = function() {
+    placed.remove(); srcEl.classList.remove('placed'); ddDragSrc = null;
+    document.getElementById('ddResult').innerHTML = '';
+  };
+  document.getElementById('zone-'+zone).appendChild(placed);
+  ddDragSrc.classList.add('placed');
+  ddDragSrc = null;
+  ddCheckAll();
+}
+function ddCheckAll() {
+  const all = document.querySelectorAll('#ddItems .dd-item');
+  if(!Array.from(all).every(el => el.classList.contains('placed'))) return;
+  const correct = document.querySelectorAll('.dd-placed.correct').length;
+  document.getElementById('ddResult').innerHTML =
+    '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+(correct===8?'var(--teal-light)':'var(--amber-light)')+';color:'+(correct===8?'#085041':'#633806')+'">'+
+    (correct===8 ? '✓ Sempurna! Semua benar!' : correct+' dari 8 benar. Klik item untuk coba lagi.')+
+    '</div>';
+}
+function resetDD() { buildDD(); }
+buildDD();
+
+/* ─── MYTH VS FACT (S9) ───────────────────────────────────────── */
+const myths = [
+  {stmt:'Anak yang aktif dan tidak mau tidur berarti memang tidak butuh banyak tidur.',correct:'mitos',exp:'Anak yang tampak hiperaktif sore/malam justru sering adalah tanda overtiredness. Lonjakan kortisol membuat anak tampak berenergi padahal tubuhnya sangat kelelahan. Semua anak 1–3 tahun butuh 10–14 jam tidur/hari.'},
+  {stmt:'Menidurkan anak lebih larut agar lebih lelah akan membuat mereka tidur lebih nyenyak.',correct:'mitos',exp:'Sebaliknya — keterlambatan tidur menyebabkan overtiredness yang justru menyulitkan onset tidur. Sleep window toddler adalah jam 7–8 malam. Melewatkan window ini mempersulit, bukan mempermudah proses tidur.'},
+  {stmt:'Tidur siang membuat anak sulit tidur malam.',correct:'mitos',exp:'Untuk usia 1–3 tahun, tidur siang yang tepat waktu (tidak terlalu sore) justru memudahkan tidur malam. Anak yang overtired karena skip tidur siang sering justru lebih sulit tidur malam. Yang bermasalah adalah tidur siang terlalu sore atau terlalu lama.'},
+  {stmt:'Aktivitas fisik intensif sore hari membantu anak tidur lebih nyenyak malam hari.',correct:'mitos',exp:'Aktivitas fisik intens setelah jam 4–5 sore meningkatkan suhu tubuh dan adrenalin, yang justru menunda onset tidur. Aktivitas fisik intensif sebaiknya di pagi hari. Sore hari cocok untuk aktivitas lebih tenang.'},
+  {stmt:'Rutinitas tidur yang konsisten membantu otak anak memproduksi melatonin lebih tepat waktu.',correct:'fakta',exp:'Benar! Sirkadian ritme anak sangat responsif terhadap konsistensi. Rutinitas yang sama setiap malam "melatih" otak untuk mulai memproduksi melatonin di waktu yang sama — membuat onset tidur lebih cepat dan tidur lebih berkualitas.'}
+];
+(function buildMyths(){
+  document.getElementById('mythList').innerHTML = myths.map((m,i) =>
+    '<div class="myth-card" id="mc'+i+'">'+
+    '<div class="myth-statement">'+m.stmt+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'+
+    '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth(i, chosen) {
+  const correct = myths[i].correct;
+  const btnMitos = document.getElementById('mb'+i+'_mitos');
+  const btnFakta = document.getElementById('mb'+i+'_fakta');
+  btnMitos.disabled = true;
+  btnFakta.disabled = true;
+  if(chosen === 'mitos') btnMitos.classList.add(chosen === correct ? 'correct' : 'wrong');
+  else btnFakta.classList.add(chosen === correct ? 'correct' : 'wrong');
+  if(correct === 'mitos') btnMitos.classList.add('correct');
+  else btnFakta.classList.add('correct');
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ─── AGE TABS (S10) ─────────────────────────────────────────── */
+function showAge(idx, btn) {
+  document.querySelectorAll('.age-tab').forEach((t,i) => t.classList.toggle('active', i===idx));
+  document.querySelectorAll('.age-content').forEach((c,i) => c.classList.toggle('active', i===idx));
+}
+
+/* ─── DECISION TREE (S12) ───────────────────────────────────── */
+const dtRoot = {
+  q:'Apa tantangan tidur atau aktivitas yang sedang kamu hadapi?',
+  opts:[
+    {label:'Anak tiba-tiba sulit tidur (padahal sebelumnya baik)', next:{
+      q:'Sudah berapa lama kondisi ini berlangsung?',
+      opts:[
+        {label:'Kurang dari 2 minggu', next:{result:true,icon:'ti-heart',bg:'#E0E7FF',tc:'#3730A3',title:'Kemungkinan Sleep Regression',text:'Sleep regression biasanya berlangsung 2–6 minggu. Pertahankan rutinitas yang ada, tambah waktu kontak fisik siang hari (pelukan, gendongan), dan bersabarlah. Ini fase perkembangan yang normal dan akan berlalu.'}},
+        {label:'Lebih dari 4 minggu', next:{result:true,icon:'ti-stethoscope',bg:'#FAEEDA',tc:'#633806',title:'Perlu Evaluasi Lebih Lanjut',text:'Masalah tidur lebih dari 4 minggu perlu dievaluasi oleh dokter anak. Bisa jadi ada faktor lain: sleep apnea, alergi yang mengganggu pernapasan, kecemasan, atau perubahan perkembangan yang butuh pendekatan lebih spesifik.'}}
+      ]
+    }},
+    {label:'Anak menolak tidur siang sama sekali', next:{
+      q:'Berapa usia anak saat ini?',
+      opts:[
+        {label:'Usia 1–2,5 tahun', next:{result:true,icon:'ti-clock',bg:'#E0F5FF',tc:'#0369A1',title:'Jadwal Tidur Siang Mungkin Perlu Digeser',text:'Di usia ini, tidur siang masih sangat dibutuhkan. Coba geser waktu tidur siang 15–30 menit lebih awal. Pastikan ada wind-down 10–15 menit sebelumnya dan kamar cukup gelap. Jika anak tidak mau tidur, coba "quiet time" — berbaring dengan buku tanpa stimulasi.'}},
+        {label:'Usia 2,5–3 tahun ke atas', next:{result:true,icon:'ti-sun',bg:'#DCFCE7',tc:'#15803D',title:'Mungkin Sudah Siap Lepas Tidur Siang',text:'Di usia ini, sebagian anak memang siap melepas tidur siang. Yang penting: pastikan tidur malam mencukupi (10–13 jam) dan ganti dengan quiet time 30–45 menit. Amati mood anak sore hari — jika masih baik tanpa tidur siang, anak sudah siap transisi.'}}
+      ]
+    }},
+    {label:'Anak sangat hiperaktif, sulit ditenangkan', next:{
+      q:'Kapan hiperaktivitas ini paling terlihat?',
+      opts:[
+        {label:'Menjelang tidur malam (sore-malam)', next:{result:true,icon:'ti-alert-circle',bg:'#FAEEDA',tc:'#633806',title:'Kemungkinan Overtiredness',text:'Hiperaktivitas menjelang tidur adalah tanda klasik overtired. Coba majukan jam tidur 30 menit lebih awal selama 1 minggu. Kurangi stimulasi visual dan fisik sejak 2 jam sebelum tidur. Aktivitas fisik intensif seharusnya selesai sebelum jam 4–5 sore.'}},
+        {label:'Sepanjang hari, setiap hari', next:{result:true,icon:'ti-stethoscope',bg:'#FCEBEB',tc:'#791F1F',title:'Konsultasi ke Dokter Anak',text:'Hiperaktivitas yang persisten dan konsisten sepanjang hari perlu evaluasi profesional. Dokter anak dapat menilai apakah ini variasi normal perkembangan atau memerlukan pendekatan khusus. Jangan self-diagnose.'}}
+      ]
+    }},
+    {label:'Anak kurang aktivitas fisik, banyak duduk', next:{
+      q:'Apa hambatan utama aktivitas fisik saat ini?',
+      opts:[
+        {label:'Keterbatasan ruang/fasilitas outdoor', next:{result:true,icon:'ti-home',bg:'#E0E7FF',tc:'#3730A3',title:'Aktivitas Fisik Dalam Rumah',text:'Aktivitas fisik dalam rumah sangat memungkinkan: dance time, obstacle course dengan bantal/kardus, jumping jacks, merangkak di bawah meja, indoor play gym. Target tetap 180 menit/hari — tidak harus outdoor. Cari mall atau area bermain indoor di sekitarmu untuk variasi.'}},
+        {label:'Anak lebih tertarik gadget/TV', next:{result:true,icon:'ti-device-tv',bg:'#FFF0E6',tc:'#C2410C',title:'Strategi Mengurangi Screen Time',text:'Jangan larang screen time secara mendadak — ini sering kontraproduktif. Strategi lebih efektif: (1) Buat aktivitas fisik lebih menarik dari gadget — playdate, olahraga bersama orangtua. (2) Tetapkan aturan "fisik dulu baru screen time". (3) Batasi secara bertahap. Konsistensi aturan antara kedua orangtua sangat krusial.'}}
+      ]
+    }}
+  ]
+};
+let dtCurrent = dtRoot, dtPath = [];
+function renderDT() {
+  const container = document.getElementById('dtContainer');
+  if(!container) return;
+  if(dtCurrent.result) {
+    container.innerHTML =
+      '<div class="dt-breadcrumb">'+dtPath.join(' → ')+'</div>'+
+      '<div class="dt-result" style="background:'+dtCurrent.bg+';border:.5px solid rgba(0,0,0,.08)">'+
+      '<div class="dt-result-icon" style="background:rgba(255,255,255,.6)"><i class="ti '+dtCurrent.icon+'" style="color:'+dtCurrent.tc+';font-size:22px" aria-hidden="true"></i></div>'+
+      '<div class="dt-result-title" style="color:'+dtCurrent.tc+'">'+dtCurrent.title+'</div>'+
+      '<div class="dt-result-text">'+dtCurrent.text+'</div>'+
+      '</div>'+
+      '<button class="btn btn-blue" onclick="dtCurrent=dtRoot;dtPath=[];renderDT()">↺ Mulai Ulang</button>';
+    return;
+  }
+  container.innerHTML =
+    (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.join(' → ')+'</div>' : '')+
+    '<div class="dt-card">'+
+    '<div class="dt-q">'+dtCurrent.q+'</div>'+
+    '<div class="dt-opts">'+
+    dtCurrent.opts.map((o,i) => '<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>').join('')+
+    '</div></div>';
+}
+function chooseDT(i) {
+  dtPath.push(dtCurrent.opts[i].label.substring(0,30)+(dtCurrent.opts[i].label.length>30?'…':''));
+  dtCurrent = dtCurrent.opts[i].next;
+  renderDT();
+}
+renderDT();
+
+/* ─── QUIZ (S13) ────────────────────────────────────────────── */
+const quizData = [
+  {q:'Berapa total jam tidur yang direkomendasikan untuk anak usia 1–2 tahun per hari?',
+   opts:['8–10 jam','11–14 jam','15–17 jam','6–8 jam'],ans:1,
+   exp:'WHO dan AAP merekomendasikan 11–14 jam per hari untuk usia 1–2 tahun, termasuk tidur siang. Kurang dari ini secara konsisten berisiko mengganggu perkembangan otak, emosi, dan pertumbuhan fisik.'},
+  {q:'Apa yang dimaksud dengan "sleep window" dan mengapa penting?',
+   opts:['Jendela kamar yang harus dibuka saat tidur','Periode optimal untuk menidurkan anak sebelum overtired','Durasi tidur minimum per malam','Waktu tidur siang yang ideal'],ans:1,
+   exp:'Sleep window adalah jendela waktu optimal saat anak paling siap tidur. Jika terlewat, kortisol meningkat dan anak justru tampak lebih energik padahal overtired — membuat proses tidur jauh lebih sulit.'},
+  {q:'Berapa menit aktivitas fisik per hari yang direkomendasikan WHO untuk anak 1–3 tahun?',
+   opts:['60 menit','120 menit','180 menit','240 menit'],ans:2,
+   exp:'WHO merekomendasikan minimal 180 menit aktivitas fisik per hari untuk usia 1–3 tahun, dari berbagai intensitas. Bermain aktif, berjalan, menari, dan memanjat semua dihitung — tidak harus olahraga formal.'},
+  {q:'Mengapa aktivitas fisik intens sebaiknya dihindari setelah jam 4–5 sore?',
+   opts:['Karena anak sudah terlalu lelah untuk bermain','Karena meningkatkan suhu tubuh dan adrenalin yang menunda onset tidur','Karena makanan sore belum tercerna','Karena aktivitas sosial sore hari berbahaya'],ans:1,
+   exp:'Aktivitas fisik intens meningkatkan suhu inti tubuh dan kadar adrenalin. Tubuh butuh 2–3 jam untuk kembali ke kondisi optimal tidur. Aktivitas intensif sore hari karenanya menunda onset tidur malam.'},
+  {q:'Apa yang BENAR tentang sleep regression pada toddler?',
+   opts:['Ini adalah tanda masalah perkembangan yang perlu ditangani dokter','Ini normal dan biasanya berlangsung 2–6 minggu','Harus segera mengubah tempat tidur anak','Disebabkan oleh kurangnya aktivitas fisik'],ans:1,
+   exp:'Sleep regression adalah gangguan tidur sementara yang terjadi bersamaan dengan lompatan perkembangan besar. Ini normal, bukan tanda masalah. Solusi terbaik: pertahankan rutinitas, tambah waktu kontak fisik, dan bersabarlah — ini akan berlalu.'},
+  {q:'Mana waktu tidur malam yang paling ideal untuk anak usia 1–3 tahun?',
+   opts:['Jam 9–10 malam (setelah orang tua siap)','Jam 7–8 malam','Jam 10–11 malam (agar lelah cukup)','Fleksibel, tidak perlu konsisten'],ans:1,
+   exp:'Ritme sirkadian toddler membuat jam 7–8 malam adalah sweet spot biologis — melatonin mulai diproduksi alami di waktu ini. Tidur lebih larut tidak membuat anak lebih lelah, tapi justru menyebabkan overtiredness yang mempersulit tidur.'},
+  {q:'Apa perbedaan utama antara "rutinitas" dan "jadwal kaku" dalam konteks tidur anak?',
+   opts:['Tidak ada perbedaan — keduanya sama','Rutinitas fokus pada urutan konsisten; jadwal kaku pada jam spesifik','Jadwal kaku lebih baik untuk perkembangan anak','Rutinitas hanya untuk anak di bawah 1 tahun'],ans:1,
+   exp:'Anak membutuhkan predictability (urutan yang dapat diprediksi), bukan ketepatan jam. Rutinitas — urutan aktivitas yang sama setiap hari — memberikan rasa aman tanpa tekanan ketepatan waktu yang kaku.'},
+  {q:'Apa efek screen time sebelum tidur pada produksi melatonin anak?',
+   opts:['Tidak ada efek signifikan','Meningkatkan produksi melatonin','Menekan produksi melatonin dan menunda onset tidur','Hanya berpengaruh jika lebih dari 2 jam'],ans:2,
+   exp:'Cahaya biru dari layar menekan produksi melatonin secara signifikan. Bahkan 30 menit screen time sebelum tidur dapat menunda onset tidur hingga 1 jam. WHO merekomendasikan stop screen time minimal 1 jam sebelum waktu tidur.'},
+  {q:'Apa yang sebaiknya dilakukan saat anak usia 2,5–3 tahun mulai menolak tidur siang?',
+   opts:['Paksa tidur siang — semua anak butuh hingga 5 tahun','Biarkan saja — tidur siang tidak penting','Ganti dengan quiet time 30–45 menit dan pastikan tidur malam cukup','Pindahkan jam tidur siang ke sore hari'],ans:2,
+   exp:'Transisi melepas tidur siang adalah normal di usia 3 tahun. Solusi terbaik: ganti dengan quiet time (berbaring dengan buku/mainan tenang tanpa stimulasi tinggi) dan pastikan tidur malam mencukupi. Jangan paksakan tidur jika anak sudah tidak mau.'},
+  {q:'Aktivitas fisik seperti apa yang paling bermanfaat untuk toddler 1–3 tahun?',
+   opts:['Olahraga terstruktur seperti kelas formal senam','Bermain bebas aktif (outdoor play) dan aktivitas sehari-hari','Hanya aktivitas dalam rumah yang aman','Renang dan bersepeda sebagai satu-satunya aktivitas valid'],ans:1,
+   exp:'Bermain bebas aktif — berlari di taman, memanjat, bermain air/pasir, mengejar bola — adalah aktivitas fisik paling optimal untuk toddler. Ini mengembangkan motorik kasar, sosial, dan kognitif secara bersamaan dengan cara yang menyenangkan dan intrinsik.'}
+];
+let qCurr = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if(!container) return;
+  if(qCurr >= quizData.length) { showQuizResult(); return; }
+  const q = quizData[qCurr];
+  container.innerHTML =
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+
+    q.opts.map((o,i)=>'<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+
+    '</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+    (qCurr < quizData.length-1
+      ? '<button class="btn btn-blue" onclick="nextQuiz()">Soal Berikutnya →</button>'
+      : '<button class="btn btn-blue" onclick="showQuizResult()">Lihat Hasil →</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+function answerQuiz(chosen) {
+  if(qAnswered) return;
+  qAnswered = true;
+  const q = quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((btn,idx) => {
+    btn.disabled = true;
+    if(idx === q.ans) btn.classList.add('correct');
+    else if(idx === chosen) btn.classList.add('wrong');
+  });
+  if(chosen === q.ans) qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display = 'block';
+}
+function nextQuiz() { qCurr++; qAnswered = false; renderQuiz(); }
+function showQuizResult() {
+  const pct = Math.round((qScore/quizData.length)*100);
+  let level, title, interp, strength, area;
+  if(pct < 50) {
+    level='low'; title='Terus Belajar, Kamu Bisa!';
+    interp='Masih banyak yang bisa dipelajari. Coba baca ulang kartu belajar dan ulangi kuis ini.';
+    strength='Kamu sudah mengambil langkah penting — mencari tahu sebelum masalah muncul.';
+    area='Fokus ulang pada: kebutuhan tidur per usia, sleep window, dan manfaat aktivitas fisik.';
+  } else if(pct < 80) {
+    level='mid'; title='Sudah Paham, Tinggal Dipraktikkan!';
+    interp='Pemahaman dasarmu cukup baik. Beberapa detail praktis masih bisa diperdalam.';
+    strength='Kamu memahami konsep utama tidur dan pentingnya rutinitas untuk tumbuh kembang anak.';
+    area='Perkuat pemahaman tentang sleep regression, strategi wind-down, dan screen time.';
+  } else {
+    level='high'; title='Luar Biasa! Kamu Siap!';
+    interp='Pengetahuanmu tentang tidur dan rutinitas toddler sangat solid. Terapkan konsisten!';
+    strength='Kamu memahami semua aspek — dari sirkadian ritme hingga strategi praktis menghadapi sleep regression.';
+    area='Lanjutkan ke modul berikutnya: Nutrisi & Pola Makan Anak 1–3 Tahun.';
+  }
+  const bars = quizData.map((_,i) =>
+    '<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>').join('');
+  document.getElementById('quizContainer').innerHTML =
+    '<div class="insight-score-display">'+
+    '<span class="insight-score-num">'+qScore+'</span>'+
+    '<span class="insight-score-max"> / '+quizData.length+'</span>'+
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div>'+
+    '</div>'+
+    '<div class="insight-meter">'+bars+'</div>'+
+    '<div class="insight-block" style="background:#F8F7FF;border:.5px solid rgba(91,43,224,.1)">'+
+    '<div class="insight-block-label" style="color:var(--blue)">'+title+'</div>'+
+    '<div class="insight-block-text" style="color:var(--muted)">'+interp+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--teal-light)">'+
+    '<div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div>'+
+    '<div class="insight-block-text" style="color:#085041">'+strength+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--amber-light)">'+
+    '<div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div>'+
+    '<div class="insight-block-text" style="color:#633806">'+area+'</div>'+
+    '</div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+    '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+    '<button class="btn btn-blue" onclick="goTo(14)">Lanjutkan ke Refleksi →</button>'+
+    '</div>';
+}
+
+/* ─── REFLEKSI ─────────────────────────────────────────────────── */
+function setRefl(btn) {
+  const pair = btn.closest('.refl-btns');
+  pair.querySelectorAll('.refl-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+/* ─── ACTION PLAN ─────────────────────────────────────────────── */
+function toggleAction(el) {
+  el.classList.toggle('checked');
+  const all = document.querySelectorAll('#s14 .action-item');
+  const done = document.querySelectorAll('#s14 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent = done + ' dari ' + all.length + ' selesai';
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

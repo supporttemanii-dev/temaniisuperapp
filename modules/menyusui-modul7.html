@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peran Ayah dan Keluarga dalam Keberhasilan Menyusui — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+  --indigo:#3B5BDB;--indigo-light:#E8EDFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--p),var(--pink));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+.chip-indigo{background:var(--indigo-light);color:#2D46C0}
+
+/* LAYOUT */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTON */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK — indigo-to-teal (unik untuk modul ini) */
+.hook-hero{background:linear-gradient(145deg,#1E3A8A 0%,var(--indigo) 50%,var(--teal) 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-hero::after{content:'';position:absolute;left:-16px;bottom:-32px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:21px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:#1E3A8A;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--purple-light);color:var(--p);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--p);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--purple-light);font-size:13px;font-weight:500;color:#534AB7;line-height:1.5;border-top:.5px solid rgba(91,43,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--p)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(91,43,224,.2);transition:all .2s}
+.card-dot.active{background:var(--p);width:16px;border-radius:3px}
+
+/* PERAN AYAH — TIMELINE INTERAKTIF (S4) */
+.peran-list{display:flex;flex-direction:column;gap:0}
+.peran-step{display:flex;gap:14px;cursor:pointer}
+.peran-left{display:flex;flex-direction:column;align-items:center;min-width:44px}
+.peran-circle{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;transition:all .3s;border:1.5px solid rgba(59,91,219,.2);background:var(--indigo-light)}
+.peran-circle.act{box-shadow:0 0 0 4px rgba(59,91,219,.15);transform:scale(1.05)}
+.peran-vline{flex:1;width:1.5px;background:rgba(59,91,219,.12);margin:4px 0;min-height:16px}
+.peran-content{padding-bottom:18px;flex:1}
+.peran-label{font-size:11px;color:var(--indigo);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.peran-event{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.peran-desc{font-size:13px;color:var(--muted);line-height:1.65;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.peran-desc.open{max-height:240px}
+.peran-tip{font-size:12px;padding:8px 10px;border-radius:8px;margin-top:6px;background:var(--indigo-light);color:#2D46C0;line-height:1.5;font-weight:500}
+
+/* FAKTOR GRID */
+.factor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.factor-card{border-radius:14px;padding:14px;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.factor-card.open{border-color:var(--p);box-shadow:0 0 0 3px rgba(91,43,224,.08)}
+.factor-icon-wrap{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;background:rgba(255,255,255,.55)}
+.factor-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+.factor-impact{font-size:10px;font-weight:500;padding:2px 8px;border-radius:100px;display:inline-block}
+.factor-detail{font-size:11px;color:var(--muted);line-height:1.55;margin-top:8px;display:none}
+.factor-card.open .factor-detail{display:block}
+
+/* KOMUNIKASI CARDS (S6 — unik) */
+.comm-card{border-radius:14px;border:.5px solid rgba(91,43,224,.1);background:var(--card);margin-bottom:12px;overflow:hidden}
+.comm-scenario{padding:15px 16px 10px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5}
+.comm-context{font-size:12px;color:var(--muted);padding:0 16px 10px;line-height:1.5}
+.comm-opts{display:flex;flex-direction:column;gap:0;border-top:.5px solid rgba(91,43,224,.08)}
+.comm-opt{padding:12px 16px;font-size:13px;font-family:'Inter',sans-serif;line-height:1.5;cursor:pointer;border:none;background:transparent;width:100%;text-align:left;transition:background .15s;color:var(--text);border-bottom:.5px solid rgba(91,43,224,.06);display:flex;align-items:flex-start;gap:10px}
+.comm-opt:last-child{border-bottom:none}
+.comm-opt:hover:not(:disabled){background:#F8F7FF}
+.comm-opt:disabled{cursor:default}
+.comm-opt-icon{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:11px;font-weight:600}
+.comm-opt.best .comm-opt-icon{background:var(--teal-light);color:#085041}
+.comm-opt.ok .comm-opt-icon{background:var(--amber-light);color:#633806}
+.comm-opt.avoid .comm-opt-icon{background:#FCEBEB;color:#791F1F}
+.comm-opt-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.comm-opt.best .comm-opt-label{color:var(--teal)}
+.comm-opt.ok .comm-opt-label{color:var(--amber)}
+.comm-opt.avoid .comm-opt-label{color:#E24B4A}
+.comm-exp{padding:11px 16px;font-size:13px;line-height:1.65;border-top:.5px solid rgba(91,43,224,.08);display:none}
+.comm-exp.show{display:block}
+.comm-exp.best-exp{background:var(--teal-light);color:#085041}
+.comm-exp.ok-exp{background:var(--amber-light);color:#633806}
+.comm-exp.avoid-exp{background:#FCEBEB;color:#791F1F}
+
+/* FLIP */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.flip-wrap{perspective:1000px;height:138px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;border-radius:14px}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front i{font-size:26px;margin-bottom:8px}
+.flip-front-title{font-size:12px;font-weight:600}
+.flip-hint{font-size:10px;margin-top:4px;opacity:.65}
+.flip-back-title{font-size:11px;font-weight:600;margin-bottom:5px}
+.flip-back-text{font-size:11px;line-height:1.5}
+
+/* DRAG DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:44px}
+.dd-item{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:grab;border:.5px solid rgba(91,43,224,.2);background:var(--card);color:var(--text);user-select:none;transition:opacity .15s}
+.dd-item.placed{opacity:.3;pointer-events:none}
+.dd-zones{display:flex;flex-direction:column;gap:10px}
+.dd-zone{border:.5px dashed rgba(91,43,224,.3);border-radius:12px;padding:10px 14px;min-height:60px;display:flex;flex-direction:column;gap:6px;background:#F8F7FF;transition:background .2s}
+.dd-zone.drag-over{background:#EDE6FF;border-color:var(--p)}
+.dd-zone-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.dd-placed{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:var(--card);border:.5px solid rgba(91,43,224,.2);display:inline-block;margin:2px}
+.dd-placed.correct{background:var(--teal-light);border-color:var(--teal);color:#085041}
+.dd-placed.wrong{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+
+/* MYTH */
+.myth-card{border-radius:14px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.myth-statement{padding:15px 16px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5;border-bottom:.5px solid rgba(91,43,224,.08)}
+.myth-btns{display:flex}
+.myth-btn{flex:1;padding:13px;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F8F7FF;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.myth-btn:first-child{border-right:.5px solid rgba(91,43,224,.08)}
+.myth-btn:hover:not(:disabled){background:#EDE6FF;color:var(--p)}
+.myth-btn.correct{background:var(--teal-light) !important;color:#085041 !important;font-weight:600}
+.myth-btn.wrong{background:#FCEBEB !important;color:#791F1F !important;font-weight:600}
+.myth-btn:disabled{cursor:default}
+.myth-exp{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;line-height:1.7;color:var(--muted);transition:max-height .35s ease,padding .35s ease;border-top:0 solid rgba(91,43,224,.08)}
+.myth-exp.show{max-height:220px;padding:13px 16px;border-top-width:.5px}
+
+/* STORY */
+.story-card{border-radius:16px;overflow:hidden;margin-bottom:16px;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.story-header{padding:16px 18px 12px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-name{font-weight:600;font-size:15px;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted)}
+.story-section{padding:10px 18px;border-top:.5px solid rgba(91,43,224,.08)}
+.story-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:4px}
+.story-text{font-size:14px;color:var(--muted);line-height:1.65}
+.story-lesson{margin:0 18px 18px;background:var(--teal-light);border-radius:10px;padding:12px;font-size:13px;color:#085041;line-height:1.6}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border-radius:16px;padding:20px;border:.5px solid rgba(91,43,224,.1);margin-bottom:14px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:10px}
+.dt-opt{border:1.5px solid rgba(91,43,224,.18);border-radius:12px;padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);background:var(--card);text-align:left;transition:all .2s;font-family:'Inter',sans-serif;line-height:1.45;width:100%}
+.dt-opt:hover{border-color:var(--p);background:#F8F5FF}
+.dt-breadcrumb{font-size:11px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dt-crumb{padding:2px 8px;background:var(--purple-light);border-radius:100px;font-size:10px;color:#534AB7}
+.dt-result{border-radius:16px;padding:20px;margin-bottom:14px}
+.dt-result-icon{text-align:center;margin-bottom:10px}
+.dt-result-title{font-size:15px;font-weight:600;margin-bottom:7px}
+.dt-result-text{font-size:13px;line-height:1.65;color:var(--text)}
+
+/* QUIZ */
+.quiz-q-num{font-size:11px;color:var(--muted);margin-bottom:6px}
+.quiz-q-text{font-size:16px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(91,43,224,.15);font-size:14px;color:var(--text);cursor:pointer;background:var(--card);transition:all .2s;line-height:1.5;font-family:'Inter',sans-serif;text-align:left;width:100%}
+.quiz-opt:hover:not(:disabled){background:#F8F5FF;border-color:var(--p)}
+.quiz-opt.correct{background:var(--teal-light) !important;border-color:var(--teal) !important;color:#085041 !important;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB !important;border-color:#E24B4A !important;color:#791F1F !important;font-weight:500}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#F0EDFF;font-size:13px;color:#534AB7;line-height:1.7;display:none;border-left:3px solid var(--p)}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* REFLEKSI */
+.refl-item{padding:14px 0;border-bottom:.5px solid rgba(91,43,224,.08);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.refl-item:last-child{border-bottom:none}
+.refl-q{font-size:14px;line-height:1.65;color:var(--text);flex:1}
+.refl-btns{display:flex;gap:6px;flex-shrink:0}
+.refl-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
+.refl-btn:hover{background:#F8F5FF;border-color:var(--p);color:var(--p)}
+.refl-btn.ya.sel{background:var(--teal-light);border-color:var(--teal);color:#0F6E56}
+.refl-btn.belum.sel{background:var(--amber-light);border-color:#EF9F27;color:#633806}
+
+/* ACTION PLAN */
+.action-cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;color:var(--muted)}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08);cursor:pointer;transition:opacity .15s}
+.action-item:last-child{border-bottom:none}
+.action-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(91,43,224,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;color:white;font-size:12px;margin-top:1px}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal)}
+.action-text{font-size:14px;color:var(--text);line-height:1.6;transition:all .15s}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-counter{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* INSIGHT */
+.insight-meter{display:flex;gap:3px;margin:8px 0 16px}
+.insight-bar{flex:1;height:6px;border-radius:3px;background:rgba(91,43,224,.1)}
+.insight-bar.fill-low{background:#E24B4A}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-score-display{text-align:center;margin-bottom:18px}
+.insight-score-num{font-size:48px;font-weight:600;color:var(--p)}
+.insight-score-max{font-size:20px;color:var(--muted)}
+.insight-block{border-radius:12px;padding:14px;margin-bottom:10px}
+.insight-block-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.insight-block-text{font-size:14px;line-height:1.65}
+
+/* INFO NOTE */
+.info-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--amber-light);border-radius:12px;font-size:13px;color:#633806;line-height:1.6;margin-bottom:12px}
+.info-note i{font-size:16px;flex-shrink:0;margin-top:1px;color:var(--amber)}
+.info-ok{background:var(--teal-light);color:#085041}
+.info-ok i{color:var(--teal)}
+.info-indigo{background:var(--indigo-light);color:#2D46C0}
+.info-indigo i{color:var(--indigo)}
+
+/* COMPLETION */
+.completion-hero{text-align:center;padding:28px 16px 20px}
+.completion-badge{font-size:64px;display:block;margin-bottom:12px}
+.completion-title{font-size:22px;font-weight:600;color:var(--p);margin-bottom:6px}
+.completion-sub{font-size:14px;color:var(--muted);line-height:1.6}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{font-size:20px;min-width:28px;text-align:center;margin-top:1px}
+.summary-text{font-size:14px;color:var(--muted);line-height:1.65}
+.summary-text strong{color:var(--text);font-weight:500}
+.next-card{background:var(--purple-light);border-radius:14px;padding:16px 18px;margin-top:8px}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#534AB7;margin-bottom:6px}
+.next-title{font-size:16px;font-weight:500;color:#3C3489;margin-bottom:4px}
+.next-desc{font-size:13px;color:#534AB7;line-height:1.5}
+</style>
+
+  
+
+
+
+  
+</head>
+<body>
+<div class="module-wrap">
+
+<div class="nav-bar">
+  <span class="nav-logo">Temanii</span>
+  <span class="nav-title" id="navTitle">Ayah &amp; Keluarga dalam Menyusui</span>
+  <span class="nav-step" id="navStep">1 / 14</span>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S1: HOOK
+══════════════════════════════════════════════════════════════ -->
+<div class="screen active" id="s1">
+  <div style="padding:16px">
+    <div class="hook-hero">
+      <div class="hook-icon"><i class="ti ti-users" style="color:white;font-size:30px" aria-hidden="true"></i></div>
+      <h1 class="hook-title">Peran Ayah &amp; Keluarga dalam Keberhasilan Menyusui</h1>
+      <div class="hook-fact">Penelitian menunjukkan ibu yang mendapat <strong>dukungan aktif dari suami</strong> memiliki peluang berhasil menyusui eksklusif <strong>hingga 2× lebih tinggi</strong> dibanding yang tidak mendapat dukungan.</div>
+      <p class="hook-q">"Sudahkah kamu tahu apa saja yang bisa dilakukan — dan dihindari — untuk benar-benar mendukung menyusui?"</p>
+      <div class="hook-stats">
+        <div class="hook-stat"><div class="hook-stat-num">14</div><div class="hook-stat-label">Slide</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">±20</div><div class="hook-stat-label">Menit</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">6</div><div class="hook-stat-label">Interaktif</div></div>
+      </div>
+      <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S2: TUJUAN BELAJAR
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s2">
+  <div class="ph">
+    <span class="chip chip-purple">Tujuan Belajar</span>
+    <h2 class="ph-title">Yang akan kamu pelajari</h2>
+    <p class="ph-sub">Selesaikan modul ini dan kamu bisa:</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Memahami mengapa dukungan keluarga adalah faktor terbesar keberhasilan menyusui</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Mengenali peran konkret ayah sebelum, saat, dan setelah persalinan</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Mengetahui cara berkomunikasi yang mendukung — dan kalimat yang harus dihindari</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Memahami peran keluarga besar dan cara mengelola tekanan sosial seputar menyusui</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Menyusun rencana dukungan konkret bersama pasangan sejak masa kehamilan</div></div>
+    </div>
+    <div class="info-note info-ok">
+      <i class="ti ti-shield-check" aria-hidden="true"></i>
+      Modul ini dirancang untuk dibaca berdua — oleh ibu dan ayah/pendamping. Semakin banyak yang paham, semakin kuat dukungannya.
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-purple" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S3: KARTU BELAJAR
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s3">
+  <div class="ph">
+    <span class="chip chip-indigo">Kartu Belajar</span>
+    <h2 class="ph-title">Konsep Utama</h2>
+    <p class="ph-sub">Ketuk panah untuk baca satu per satu.</p>
+  </div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--indigo-light)"><i class="ti ti-chart-bar" style="color:var(--indigo);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Mengapa Dukungan Keluarga Sangat Menentukan?</div>
+          <div class="learn-card-body">Keberhasilan menyusui bukan semata soal kemampuan ibu. Data menunjukkan bahwa kurangnya dukungan sosial — terutama dari suami dan ibu mertua — adalah penyebab nomor satu ibu berhenti menyusui dini, jauh di atas masalah medis. Menyusui adalah urusan seluruh rumah tangga.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-home" aria-hidden="true"></i><span>Bayangkan menyusui seperti mendirikan tenda: ibu adalah tiangnya, tapi tanpa pasak (suami) dan tali pengikat (keluarga), tenda itu tidak akan bisa berdiri kokoh menghadapi angin.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Mendukung menyusui = mendukung kesehatan ibu, bayi, dan seluruh keluarga sekaligus.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-user-check" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Tiga Dimensi Peran Ayah</div>
+          <div class="learn-card-body">Peran ayah dalam menyusui mencakup tiga dimensi: (1) Fisik — membantu tugas rumah, menyiapkan bantal, memijat punggung ibu; (2) Emosional — memberi pujian, menemani sesi menyusu malam, mendengarkan; (3) Informatif — memahami proses menyusui agar bisa memberi respons yang tepat saat ada masalah.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-triangle" aria-hidden="true"></i><span>Tiga dimensi dukungan ini seperti segitiga kokoh. Hilangkan satu sudutnya, dan struktur dukungan akan menjadi tidak stabil bagi ibu menyusui.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Ayah yang paling membantu bukan hanya yang menggendong bayi — tapi yang juga hadir secara emosional dan paham prosesnya.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-clock" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Dukungan Ayah Sebelum Persalinan</div>
+          <div class="learn-card-body">Persiapan dimulai jauh sebelum bayi lahir. Ayah perlu: ikut kelas laktasi bersama ibu, membantu menyiapkan sudut menyusui di rumah, mendiskusikan rencana cuti, belajar mengenali tanda lapar bayi, dan memahami apa yang normal terjadi di minggu pertama menyusui.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-school" aria-hidden="true"></i><span>Ayah yang ikut kelas laktasi bukan sekadar formalitas — ia pulang dengan pengetahuan yang membuatnya bisa jadi konsultan pertama saat ibu panik di malam hari.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Investasi 2 jam di kelas laktasi bisa menyelamatkan perjalanan menyusui selama 6 bulan ke depan.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFF1E0"><i class="ti ti-moon" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Menyusui Malam: Peran Ayah yang Kritis</div>
+          <div class="learn-card-body">Sesi menyusu malam adalah titik paling rawan ibu menyerah. Di sinilah peran ayah paling dibutuhkan: membantu menggendong bayi ke ibu, mengganti popok sebelum/sesudah menyusu, menyiapkan air minum, dan yang paling penting — tidak mengeluh kelelahan karena hal tersebut membuat ibu merasa bersalah.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-heart" aria-hidden="true"></i><span>Mengganti popok tengah malam mungkin tampak kecil. Bagi ibu yang baru menyusui 45 menit, tindakan kecil itu artinya: "Aku di sini, kita hadapi ini bersama."</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Satu kalimat "Kamu sudah luar biasa, aku urus sisanya" di malam hari bisa menyelamatkan semangat menyusui esok paginya.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-home-2" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Manajemen "Tamu Bayi Baru"</div>
+          <div class="learn-card-body">Kunjungan keluarga dan teman di minggu pertama bisa menjadi beban besar bagi ibu menyusui. Ayah perlu menjadi "penjaga gerbang": mengatur jadwal kunjungan, memastikan tamu tidak terlalu lama, menyambut dan mengakhiri kunjungan sehingga ibu tidak harus basa-basi sambil menyusui.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-shield" aria-hidden="true"></i><span>Ayah sebagai "penjaga gerbang" bukan berarti menutup diri dari keluarga — tapi menjadi filter yang memastikan energi ibu terjaga untuk hal yang paling penting: menyusui.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>"Mama butuh istirahat, boleh kunjungi lagi 2–3 hari lagi ya" adalah kalimat yang perlu berani diucapkan ayah.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-building-community" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Peran Nenek &amp; Keluarga Besar</div>
+          <div class="learn-card-body">Nenek — baik dari pihak ibu maupun ayah — memiliki pengaruh besar terhadap keputusan menyusui. Nasihat yang tidak tepat seperti "ASI kamu tidak cukup" atau "kasih sufor saja biar kenyang" sering berasal dari niat baik namun bisa merusak kepercayaan diri ibu. Edukasi keluarga besar sebelum bayi lahir sangat penting.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-school" aria-hidden="true"></i><span>Ajak nenek membaca atau menonton konten edukasi menyusui bersama. Ketika nenek memahami mengapa kolostrum cukup, ia akan menjadi sekutu kuat — bukan penghalang.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Nenek yang teredukasi adalah aset terbesar dalam perjalanan menyusui. Luangkan waktu untuk berbagi informasi dengan penuh hormat.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-brain" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Kesehatan Mental Ibu &amp; Menyusui</div>
+          <div class="learn-card-body">Baby blues (hari 3–5 pasca lahir) dan depresi pasca melahirkan sangat umum dan sangat memengaruhi kemampuan menyusui. Dukungan emosional aktif dari suami — mendengarkan tanpa menghakimi, tidak meminimalisasi perasaan ibu — adalah perlindungan terbaik terhadap kondisi ini.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-heart-handshake" aria-hidden="true"></i><span>Ibu yang merasa didengar dan dipahami oleh suaminya memiliki kadar oksitosin lebih tinggi — yang secara biologis mendukung produksi dan aliran ASI lebih baik.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Dukungan emosional bukan kemewahan — ini adalah kebutuhan medis yang memengaruhi keberhasilan menyusui.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--indigo-light)"><i class="ti ti-briefcase" style="color:var(--indigo);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Menyusui &amp; Kembali Bekerja</div>
+          <div class="learn-card-body">Saat ibu kembali bekerja, peran ayah dan keluarga berubah: memastikan pengasuh tahu cara pemberian ASI perah, menyiapkan perlengkapan pumping, membantu pengelolaan stok ASIP, dan menjaga semangat ibu yang sering merasa bersalah saat meninggalkan bayi.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-milk" aria-hidden="true"></i><span>Sistem penyimpanan ASIP yang rapi dan pengasuh yang terlatih adalah dukungan infrastruktur yang membuat ibu bisa memompa dengan tenang di kantor tanpa was-was.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Menyusui bisa dilanjutkan setelah ibu bekerja — dengan perencanaan yang matang dan dukungan keluarga yang konsisten.</div>
+      </div></div>
+
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Kembali</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Lanjut →</button>
+  </div>
+  <div class="btn-row" style="margin-top:4px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(2)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(4)">Selesai, Lanjut →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S4: INTERAKTIF 1 — PERAN AYAH PER FASE
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s4">
+  <div class="ph">
+    <span class="chip chip-indigo">Interaktif</span>
+    <h2 class="ph-title">Peran Ayah: Fase per Fase</h2>
+    <p class="ph-sub">Ketuk tiap fase untuk melihat apa yang bisa dilakukan ayah secara konkret.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card" style="padding:14px 16px">
+      <div class="peran-list" id="peranList"></div>
+    </div>
+    <div class="info-note info-indigo">
+      <i class="ti ti-bulb" aria-hidden="true"></i>
+      Tidak harus semua dilakukan sekaligus. Diskusikan bersama pasangan mana yang paling dibutuhkan dan realistis.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(3)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(5)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S5: INTERAKTIF 2 — FAKTOR PENDUKUNG & PENGHAMBAT
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s5">
+  <div class="ph">
+    <span class="chip chip-teal">Faktor Dukungan</span>
+    <h2 class="ph-title">Apa yang Memengaruhi Keberhasilan Menyusui?</h2>
+    <p class="ph-sub">Ketuk kartu untuk melihat detail dampak tiap faktor.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="factor-grid" id="factorGrid"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(4)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(6)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S6: INTERAKTIF 3 — LATIHAN KOMUNIKASI
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s6">
+  <div class="ph">
+    <span class="chip chip-pink">Latihan Komunikasi</span>
+    <h2 class="ph-title">Kata-Kata yang Mendukung vs Menyakiti</h2>
+    <p class="ph-sub">Pilih respons terbaik untuk tiap situasi.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="commList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(5)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(7)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S7: FLIP CARDS — HAL YANG BISA DILAKUKAN AYAH SELAIN MENYUSUI
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s7">
+  <div class="ph">
+    <span class="chip chip-teal">Flip Cards</span>
+    <h2 class="ph-title">Ayah Tidak Bisa Menyusui — Tapi Bisa Ini</h2>
+    <p class="ph-sub">Ketuk kartu untuk ide konkret yang bisa langsung dipraktikkan.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="flip-grid" id="flipGrid"></div>
+    <div class="info-note info-ok">
+      <i class="ti ti-heart" aria-hidden="true"></i>
+      Setiap aksi kecil ini mengomunikasikan satu pesan besar kepada ibu: "Kamu tidak sendirian."
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(6)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(8)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S8: DRAG & DROP
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s8">
+  <div class="ph">
+    <span class="chip chip-purple">Latihan Interaktif</span>
+    <h2 class="ph-title">Drag &amp; Drop: Mendukung atau Menghambat?</h2>
+    <p class="ph-sub">Seret tiap tindakan/ucapan ke kategori yang tepat.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Tindakan dan ucapan keluarga:</div>
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-dukung"
+        ondragover="ddAllowDrop(event,'dukung')"
+        ondragleave="ddLeaveDrop('dukung')"
+        ondrop="ddDrop(event,'dukung')">
+        <div class="dd-zone-label"><i class="ti ti-circle-check" style="color:var(--teal)" aria-hidden="true"></i>Mendukung keberhasilan menyusui</div>
+      </div>
+      <div class="dd-zone" id="zone-hambat"
+        ondragover="ddAllowDrop(event,'hambat')"
+        ondragleave="ddLeaveDrop('hambat')"
+        ondrop="ddDrop(event,'hambat')">
+        <div class="dd-zone-label"><i class="ti ti-circle-x" style="color:#E24B4A" aria-hidden="true"></i>Menghambat keberhasilan menyusui</div>
+      </div>
+    </div>
+    <div id="ddResult"></div>
+    <div style="margin-top:12px">
+      <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(7)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(9)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S9: MITOS VS FAKTA
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s9">
+  <div class="ph">
+    <span class="chip chip-pink">Mitos vs Fakta</span>
+    <h2 class="ph-title">Luruskan Miskonsepsi Seputar Dukungan Menyusui</h2>
+    <p class="ph-sub">Untuk setiap pernyataan, pilih: Mitos atau Fakta?</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="mythList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(8)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(10)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S10: STUDI KASUS
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s10">
+  <div class="ph">
+    <span class="chip chip-rose">Studi Kasus</span>
+    <h2 class="ph-title">Belajar dari Pengalaman Nyata</h2>
+    <p class="ph-sub">Dua kisah tentang dampak nyata peran keluarga dalam perjalanan menyusui.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:var(--indigo-light)"><i class="ti ti-user" style="color:var(--indigo);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Farhan — Ayah yang Belajar</div><div class="story-age">Anak pertama, minggu kedua pasca lahir</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Istri Farhan menangis hampir setiap malam karena kesulitan menyusui. Farhan awalnya menyarankan "kasih sufor saja, yang penting bayi kenyang" — ia tidak tahu bahwa kalimat itu justru merobohkan kepercayaan diri istrinya.</div></div>
+      <div class="story-section"><div class="story-label">Perubahan yang dilakukan</div><div class="story-text">Setelah membaca tentang menyusui, Farhan mengubah pendekatannya: ia menemani setiap sesi menyusu malam, memijat punggung istrinya, dan mengganti kalimatnya menjadi "Kamu kuat sekali, aku bangga." Ia juga yang menghubungi konselor laktasi.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Kata-kata yang terucap di momen paling lelah meninggalkan bekas paling dalam. Ayah yang belajar mengubah cara bicaranya mengubah segalanya.</div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#FFE6F2"><i class="ti ti-heart" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Bu Ratna — Nenek yang Menjadi Sekutu</div><div class="story-age">Ibu mertua, tinggal satu rumah</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi awal</div><div class="story-text">Bu Ratna sering berkata "ASI kamu sedikit sekali, cucu saya pasti lapar" dan diam-diam sudah menyiapkan susu formula. Menantu merasa tertekan dan produksi ASI justru menurun karena stres.</div></div>
+      <div class="story-section"><div class="story-label">Yang berubah</div><div class="story-text">Anak Bu Ratna (sang ayah) mengajak ibunya menonton video edukasi menyusui bersama, lalu memberi konteks bahwa kolostrum memang sedikit tapi sangat bergizi. Bu Ratna akhirnya justru menjadi pendukung paling vokal — menjaga cucu saat ibu pumping dan mengusir tamu yang ganggu jadwal menyusu.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Nenek bukan musuh — ia hanya butuh informasi yang tepat, disampaikan dengan penuh rasa hormat. Luangkan waktu untuk mendidik, bukan hanya melarang.</div>
+    </div>
+
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(9)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(11)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S11: DECISION TREE — Bagaimana Merespons Tekanan Keluarga?
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s11">
+  <div class="ph">
+    <span class="chip chip-rose">Panduan</span>
+    <h2 class="ph-title">Bagaimana Merespons Tekanan Keluarga?</h2>
+    <p class="ph-sub">Ikuti panduan untuk menemukan respons yang tepat di tiap situasi.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="dtArea"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(10)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(12)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S12: KUIS
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s12">
+  <div class="ph">
+    <span class="chip chip-purple">Uji Pemahaman</span>
+    <h2 class="ph-title">Kuis: 10 Soal</h2>
+    <p class="ph-sub">Jawab setiap soal — ada penjelasan setelah menjawab.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S13: REFLEKSI & ACTION PLAN
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s13">
+  <div class="ph">
+    <span class="chip chip-teal">Refleksi</span>
+    <h2 class="ph-title">Cek Kesiapan Dukunganmu</h2>
+    <p class="ph-sub">Jujurlah — tidak ada jawaban yang salah, hanya langkah yang belum diambil.</p>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="refl-item">
+        <div class="refl-q">Saya (dan pasangan) sudah mendiskusikan rencana dukungan menyusui secara konkret.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya mengetahui kalimat-kalimat yang harus dihindari saat berbicara dengan ibu menyusui.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Keluarga besar (nenek, dll.) sudah mendapat edukasi dasar tentang menyusui.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya tahu ke mana harus mencari bantuan jika muncul tantangan menyusui yang berat.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px">Action plan — centang yang akan kamu lakukan</div>
+    <div class="action-counter" id="actionCounter">0 dari 10 selesai</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="action-cat">Persiapan bersama (sebelum lahir)</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Ikut kelas laktasi atau baca modul ini berdua bersama pasangan</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Siapkan sudut menyusui yang nyaman: kursi, bantal, lampu redup, air minum</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Diskusikan dan sepakati "kata-kata dukungan" yang akan diucapkan saat ibu kesulitan</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Bagikan informasi dasar menyusui kepada nenek dan keluarga besar secara perlahan</div>
+      </div>
+      <div class="action-cat">Dukungan aktif (pasca lahir)</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Ambil alih tugas rumah tangga sepenuhnya di minggu pertama pasca lahir</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Temani minimal satu sesi menyusu malam per hari — ganti popok, siapkan air</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Atur jadwal kunjungan tamu sehingga tidak mengganggu ritme menyusu dan tidur ibu</div>
+      </div>
+      <div class="action-cat">Dukungan jangka panjang</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Jika ada masalah menyusui, hubungi konselor laktasi sebelum memutuskan berhenti</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Bantu kelola stok ASIP dan koordinasikan dengan pengasuh saat ibu kembali bekerja</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Rayakan setiap milestone menyusui bersama — 1 bulan, 3 bulan, 6 bulan!</div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:8px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(12)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(14)">Selesai →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S14: SELESAI
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s14">
+  <div class="completion-hero">
+    <span class="completion-badge">👨‍👩‍👧</span>
+    <div class="completion-title">Modul Selesai!</div>
+    <div class="completion-sub">Kamu telah menyelesaikan modul Peran Ayah &amp; Keluarga dalam Keberhasilan Menyusui. Pengetahuan ini adalah fondasi tim yang solid untuk perjalanan menyusui.</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-chart-bar" style="color:var(--indigo)" aria-hidden="true"></i></div><div class="summary-text"><strong>Dukungan suami aktif</strong> meningkatkan peluang berhasil menyusui eksklusif hingga 2× lipat.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-triangle" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>Tiga dimensi dukungan:</strong> fisik, emosional, dan informatif — ketiganya sama pentingnya.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-message-circle" style="color:var(--rose)" aria-hidden="true"></i></div><div class="summary-text"><strong>Kata-kata yang dipilih</strong> saat ibu lelah memiliki dampak besar pada keputusan menyusui.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-building-community" style="color:var(--amber)" aria-hidden="true"></i></div><div class="summary-text"><strong>Nenek yang teredukasi</strong> adalah aset — luangkan waktu untuk berbagi informasi dengan hormat.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-heart" style="color:var(--p)" aria-hidden="true"></i></div><div class="summary-text"><strong>Menyusui adalah perjalanan tim</strong> — keberhasilannya adalah keberhasilan seluruh keluarga.</div></div>
+    </div>
+    <div class="next-card">
+      <div class="next-label">Modul Berikutnya</div>
+      <div class="next-title">Nutrisi &amp; Gaya Hidup Ibu Menyusui</div>
+      <div class="next-desc">Pelajari kebutuhan nutrisi ibu selama menyusui, makanan yang mendukung produksi ASI, dan kebiasaan sehari-hari yang menjaga kesehatan ibu dan kualitas ASI.</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-purple" onclick="restartModule()">Ulangi dari Awal</button></div>
+  </div>
+</div>
+
+</div><!-- /module-wrap -->
+
+<script>
+/* ─── NAVIGATION ──────────────────────────────────────────────── */
+const TOTAL = 14;
+const TITLES = {
+  1:'Ayah & Keluarga dalam Menyusui', 2:'Tujuan Belajar', 3:'Kartu Belajar',
+  4:'Peran Ayah per Fase', 5:'Faktor Dukungan', 6:'Latihan Komunikasi',
+  7:'Aksi Konkret Ayah', 8:'Drag & Drop', 9:'Mitos vs Fakta',
+  10:'Studi Kasus', 11:'Respons Tekanan Keluarga', 12:'Kuis',
+  13:'Refleksi & Rencana', 14:'Selesai'
+};
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent = TITLES[n] || '';
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progressFill').style.width = Math.round((n/TOTAL)*100) + '%';
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(n === 12) renderQuiz();
+}
+function restartModule() {
+  qCurr = 0; qScore = 0; qAnswered = false;
+  dtCurrent = dtRoot; dtPath = [];
+  goTo(1);
+}
+
+/* ─── CAROUSEL ────────────────────────────────────────────────── */
+let cardIdx = 0;
+const TOTAL_CARDS = 8;
+(function initDots(){
+  const wrap = document.getElementById('cardDots');
+  for(let i = 0; i < TOTAL_CARDS; i++){
+    const d = document.createElement('div');
+    d.className = 'card-dot' + (i===0?' active':'');
+    wrap.appendChild(d);
+  }
+})();
+function moveCard(dir) {
+  cardIdx = Math.max(0, Math.min(TOTAL_CARDS-1, cardIdx + dir));
+  document.getElementById('cardsTrack').style.transform = 'translateX(-'+(cardIdx*100)+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i) => d.classList.toggle('active', i===cardIdx));
+  document.getElementById('cardPrev').disabled = cardIdx === 0;
+  document.getElementById('cardNext').disabled = cardIdx === TOTAL_CARDS-1;
+}
+
+/* ─── PERAN AYAH TIMELINE (S4) ───────────────────────────────── */
+const peranData = [
+  {emoji:'🤰', label:'Saat Hamil', event:'Mempersiapkan diri & lingkungan',
+   desc:'Ikut kelas laktasi bersama ibu. Baca atau tonton konten edukasi menyusui. Siapkan sudut menyusui yang nyaman di rumah: kursi ergonomis, bantal menyusui, lampu tidur, meja kecil untuk air minum dan snack ibu.',
+   tip:'Tanyakan kepada ibu: "Apa yang paling kamu butuhkan dariku saat menyusui nanti?" — lalu tulis dan ingat jawabannya.'},
+  {emoji:'🏥', label:'Saat Persalinan', event:'Menjadi penjaga proses IMD',
+   desc:'Komunikasikan rencana IMD kepada tim medis. Pastikan bayi tidak dipisahkan dari ibu dalam 1 jam pertama. Jika sesar, siap melakukan skin-to-skin saat ibu belum bisa. Dokumentasikan momen tanpa mengganggu proses.',
+   tip:'Siapkan satu kalimat ringkas untuk tim medis: "Kami berencana melakukan IMD minimal 1 jam, tolong bantu kami ya."'},
+  {emoji:'🌙', label:'Minggu Pertama', event:'Hadir penuh di masa paling kritis',
+   desc:'Ambil alih semua urusan rumah tangga. Temani sesi menyusu malam: ganti popok, siapkan air minum ibu, pijat punggung. Atur kunjungan tamu agar tidak melelahkan ibu. Pantau popok basah bersama dan catat jika perlu.',
+   tip:'Buat "aturan rumah" sederhana: tamu maksimal 30 menit, tidak boleh datang sebelum jam 10 pagi, dan ibu tidak wajib memasak atau menyambut.'},
+  {emoji:'📅', label:'Bulan 1–3', event:'Menjaga konsistensi & semangat ibu',
+   desc:'Terus berikan pujian tulus. Bantu ibu mengenali dan mencatat pola menyusu bayi. Jika ada masalah (puting lecet, engorgement, bayi rewel), inisiasi pencarian bantuan — jangan tunggu ibu menyerah duluan. Kenali tanda-tanda baby blues.',
+   tip:'Jadwalkan "check-in" mingguan: "Bagaimana rasanya minggu ini? Ada yang perlu aku lakukan berbeda?" — pertanyaan ini lebih powerful dari sekadar bertanya "kamu baik-baik saja?"'},
+  {emoji:'💼', label:'Ibu Kembali Bekerja', event:'Mendukung keberlanjutan menyusui',
+   desc:'Bantu atur sistem penyimpanan ASIP: freezer bag, label tanggal, urutan pakai. Koordinasikan dengan pengasuh cara menyajikan ASIP dengan benar (tidak boleh dipanaskan di microwave). Dukung ibu memompa di tempat kerja dengan memastikan ia punya waktu dan privasi.',
+   tip:'Beri semangat dengan kalimat: "ASI-mu adalah hadiah terbaik yang bisa diberikan, dan aku akan pastikan sistemnya berjalan lancar di rumah."'}
+];
+(function buildPeran(){
+  document.getElementById('peranList').innerHTML = peranData.map((p,i) =>
+    '<div class="peran-step" onclick="togglePeran('+i+')" style="'+(i===peranData.length-1?'':'')+'">'+
+    '<div class="peran-left">'+
+    '<div class="peran-circle" id="pc'+i+'" style="font-size:20px">'+p.emoji+'</div>'+
+    (i < peranData.length-1 ? '<div class="peran-vline"></div>' : '')+
+    '</div>'+
+    '<div class="peran-content">'+
+    '<div class="peran-label">'+p.label+'</div>'+
+    '<div class="peran-event">'+p.event+'</div>'+
+    '<div class="peran-desc" id="pd'+i+'">'+
+    p.desc+
+    '<div class="peran-tip"><i class="ti ti-bulb" style="font-size:13px;margin-right:4px" aria-hidden="true"></i>'+p.tip+'</div>'+
+    '</div>'+
+    '</div></div>'
+  ).join('');
+})();
+function togglePeran(idx) {
+  for(let i = 0; i < peranData.length; i++){
+    const isOpen = i === idx && !document.getElementById('pd'+i).classList.contains('open');
+    document.getElementById('pc'+i).classList.toggle('act', isOpen);
+    document.getElementById('pd'+i).classList.toggle('open', isOpen);
+  }
+}
+
+/* ─── FACTOR GRID (S5) ────────────────────────────────────────── */
+const factors = [
+  {icon:'ti-user-check',bg:'var(--indigo-light)',ic:'#2D46C0',name:'Dukungan Suami',tag:'Dampak terbesar',tc:'#791F1F',tb:'#FCEBEB',detail:'Penelitian global konsisten: dukungan aktif suami adalah prediktor tunggal terkuat keberhasilan menyusui — bahkan lebih besar dari faktor medis.'},
+  {icon:'ti-building-community',bg:'#E1F5EE',ic:'#085041',name:'Dukungan Nenek',tag:'Dampak tinggi',tc:'#791F1F',tb:'#FCEBEB',detail:'Nenek (terutama ibu mertua) memiliki otoritas sosial besar. Nasihatnya yang tepat bisa menguatkan; yang tidak tepat bisa merobohkan kepercayaan diri ibu dalam hitungan menit.'},
+  {icon:'ti-message-circle',bg:'#FFE6F2',ic:'#72243E',name:'Kualitas Komunikasi',tag:'Dampak tinggi',tc:'#791F1F',tb:'#FCEBEB',detail:'Cara keluarga berbicara tentang menyusui memengaruhi kadar stres ibu secara langsung — dan stres menghambat refleks let-down serta produksi ASI.'},
+  {icon:'ti-home-2',bg:'var(--amber-light)',ic:'var(--amber)',name:'Lingkungan Rumah',tag:'Dampak sedang',tc:'#633806',tb:'#FAEEDA',detail:'Rumah yang tertata, ketersediaan makanan bergizi, dan suasana tenang memungkinkan ibu fokus pada menyusui tanpa distraksi energi.'},
+  {icon:'ti-moon',bg:'#EDE6FF',ic:'#5B2BE0',name:'Kualitas Tidur Ibu',tag:'Dampak tinggi',tc:'#3C3489',tb:'#EDE6FF',detail:'Kurang tidur adalah pemicu utama baby blues dan penurunan produksi ASI. Ayah yang membantu malam memberi ibu tidur yang ia butuhkan.'},
+  {icon:'ti-stethoscope',bg:'#E1F5EE',ic:'#085041',name:'Akses ke Konselor Laktasi',tag:'Dampak sedang',tc:'#3C3489',tb:'#EDE6FF',detail:'Keluarga yang proaktif mencari bantuan profesional saat ada masalah jauh lebih berhasil daripada yang menunggu hingga ibu menyerah.'},
+  {icon:'ti-briefcase',bg:'#FFF0E6',ic:'#C2410C',name:'Cuti & Fleksibilitas Kerja',tag:'Dampak sedang',tc:'#633806',tb:'#FFF0E6',detail:'Ayah yang mengambil cuti paternity memberi dampak signifikan — baik untuk ikatan dengan bayi maupun untuk pemulihan dan semangat menyusui ibu.'},
+  {icon:'ti-devices',bg:'#F0EDFF',ic:'#534AB7',name:'Paparan Informasi',tag:'Dampak sedang',tc:'#3C3489',tb:'#EDE6FF',detail:'Keluarga yang aktif mencari informasi berbasis bukti (bukan hoaks) membuat keputusan lebih baik saat menghadapi tantangan menyusui.'}
+];
+(function buildFactors(){
+  document.getElementById('factorGrid').innerHTML = factors.map(f =>
+    '<div class="factor-card" style="background:'+f.bg+'" onclick="toggleFactor(this)">'+
+    '<div class="factor-icon-wrap"><i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:19px" aria-hidden="true"></i></div>'+
+    '<div class="factor-name">'+f.name+'</div>'+
+    '<span class="factor-impact" style="background:'+f.tb+';color:'+f.tc+'">'+f.tag+'</span>'+
+    '<div class="factor-detail">'+f.detail+'</div>'+
+    '</div>').join('');
+})();
+function toggleFactor(el) { el.classList.toggle('open'); }
+
+/* ─── LATIHAN KOMUNIKASI (S6) ─────────────────────────────────── */
+const commData = [
+  {
+    scenario:'Ibu menangis dan berkata: "ASI-ku kayaknya sedikit banget, bayinya pasti lapar terus."',
+    context:'Malam hari, bayi baru saja menyusu 40 menit, ibu terlihat sangat kelelahan.',
+    opts:[
+      {type:'avoid',label:'Hindari',text:'"Ya sudah, kasih sufor saja biar kamu bisa istirahat."',
+       exp:'Kalimat ini — meski niatnya baik — mengonfirmasi ketakutan ibu bahwa ASI-nya tidak cukup, dan memberi kesan bahwa menyusui adalah beban yang perlu dihentikan.'},
+      {type:'ok',label:'Cukup',text:'"Sabar ya, pasti nanti lancar kok."',
+       exp:'Kata "pasti lancar" tanpa aksi konkret terasa seperti menghindari masalah. Ibu butuh lebih dari sekadar semangat abstrak.'},
+      {type:'best',label:'Terbaik',text:'"Kamu sudah luar biasa kuat hari ini. ASI kolostrum memang sedikit tapi sangat bergizi — aku baca ini tadi. Besok kita hubungi konselor laktasi ya, aku yang urus."',
+       exp:'Kalimat ini memvalidasi perasaan, memberi fakta yang menenangkan, dan menawarkan aksi konkret. Ibu merasa didukung secara emosional SEKALIGUS ada solusi nyata.'}
+    ]
+  },
+  {
+    scenario:'Ibu mertua berkata: "Zaman dulu bayi saya kasih pisang muda dari hari ke-3, sehat-sehat saja tuh."',
+    context:'Di hadapan banyak keluarga saat kunjungan pertama ke rumah.',
+    opts:[
+      {type:'avoid',label:'Hindari',text:'"Ibu kuno banget, sekarang zaman sudah beda!"',
+       exp:'Respons konfrontatif di depan umum melukai harga diri nenek dan menciptakan ketegangan keluarga yang justru merugikan ibu menyusui jangka panjang.'},
+      {type:'ok',label:'Cukup',text:'"Iya Bu, nanti kami pertimbangkan."',
+       exp:'Respons yang terlalu pasif membiarkan gagasan tidak tepat mengambang tanpa koreksi, dan berisiko diulang di waktu lain.'},
+      {type:'best',label:'Terbaik',text:'"Makasih sarannya Bu, dulu memang beda ya. Dokter anak kami bilang lambung bayi baru lahir masih sangat kecil, ASI saja sudah sempurna untuknya. Nanti kami cerita lebih ya Bu."',
+       exp:'Respons ini menghormati pengalaman nenek, memberi informasi berbasis otoritas yang diterima (dokter), dan menjanjikan dialog lebih lanjut — bukan konfrontasi.'}
+    ]
+  },
+  {
+    scenario:'Ibu berkata: "Aku mau nyerah saja ah, capek banget nyusuin terus tiap 2 jam."',
+    context:'Hari ke-10, tengah malam, ibu terlihat benar-benar lelah.',
+    opts:[
+      {type:'avoid',label:'Hindari',text:'"Kamu yang pilih mau ASI eksklusif, ya harus komitmen."',
+       exp:'Mengingatkan komitmen sambil mengabaikan kondisi emosional ibu terasa seperti menghakimi. Kemungkinan besar membuat ibu semakin merasa sendirian.'},
+      {type:'ok',label:'Cukup',text:'"Kamu pasti bisa, semangat!"',
+       exp:'Semangat tanpa empati yang nyata sering terasa kosong saat seseorang sedang di titik paling lelah. Ibu butuh didengar dulu, baru disemangati.'},
+      {type:'best',label:'Terbaik',text:'"Aku dengar kamu. Ini memang berat banget. Mau cerita dulu? Aku di sini. Habis itu tidur, aku jagain si kecil sampai menyusu berikutnya."',
+       exp:'Validasi perasaan dulu, tawarkan mendengar, lalu aksi konkret. Ibu tahu suaminya hadir — bukan hanya sebagai penonton yang menyemangati dari kejauhan.'}
+    ]
+  }
+];
+(function buildComm(){
+  document.getElementById('commList').innerHTML = commData.map((c,si) =>
+    '<div class="comm-card" id="cc'+si+'">'+
+    '<div class="comm-scenario"><strong>Situasi '+(si+1)+':</strong> '+c.scenario+'</div>'+
+    '<div class="comm-context">'+c.context+'</div>'+
+    '<div class="comm-opts">'+
+    c.opts.map((o,oi) =>
+      '<button class="comm-opt '+o.type+'" id="co'+si+'_'+oi+'" onclick="pickComm('+si+','+oi+')">'+
+      '<div class="comm-opt-icon" id="coi'+si+'_'+oi+'">?</div>'+
+      '<div><div class="comm-opt-label">'+o.label+'</div><div>'+o.text+'</div></div>'+
+      '</button>'
+    ).join('')+
+    '</div>'+
+    '<div class="comm-exp" id="cexp'+si+'"></div>'+
+    '</div>'
+  ).join('');
+})();
+function pickComm(si, oi) {
+  const card = commData[si];
+  const opt = card.opts[oi];
+  // disable all options in this card
+  card.opts.forEach((_,i) => {
+    const btn = document.getElementById('co'+si+'_'+i);
+    btn.disabled = true;
+  });
+  // update icon
+  const icons = {best:'✓', ok:'~', avoid:'✕'};
+  document.getElementById('coi'+si+'_'+oi).textContent = icons[opt.type] || '?';
+  // show explanation
+  const exp = document.getElementById('cexp'+si);
+  exp.className = 'comm-exp show ' + opt.type + '-exp';
+  exp.innerHTML = '<strong>'+(opt.type==='best'?'Mengapa ini terbaik':opt.type==='ok'?'Mengapa ini kurang optimal':'Mengapa ini harus dihindari')+':</strong> '+opt.exp;
+}
+
+/* ─── FLIP CARDS (S7) ─────────────────────────────────────────── */
+const flips = [
+  {icon:'ti-chef-hat',fg:'#E1F5EE',bg:'#C8EDE0',ic:'#085041',title:'Urus Dapur',bTitle:'Konkretnya:',bText:'Masak atau pesan makanan bergizi untuk ibu. Pastikan ibu selalu punya camilan sehat dan air minum dalam jangkauan saat menyusui.'},
+  {icon:'ti-moon',fg:'var(--indigo-light)',bg:'#D0D8FF',ic:'#2D46C0',title:'Jaga Malam Berdua',bTitle:'Konkretnya:',bText:'Ganti popok sebelum/sesudah menyusu. Bantu menggendong bayi ke ibu. Ibu menyusu, kamu jaga. Tim.'},
+  {icon:'ti-massage',fg:'#FFE6F2',bg:'#FFCCE3',ic:'#72243E',title:'Pijat Punggung Ibu',bTitle:'Konkretnya:',bText:'5–10 menit memijat punggung ibu setelah sesi menyusu panjang. Tindakan fisik ini melepaskan oksitosin yang juga mendukung aliran ASI.'},
+  {icon:'ti-shield',fg:'var(--amber-light)',bg:'#F5DCA0',ic:'#633806',title:'Filter Komentar Negatif',bTitle:'Konkretnya:',bText:'Tangani komentar meragukan ("ASI-mu kurang!") dari keluarga sendiri sebelum sampai ke telinga ibu, atau bekali ibu dengan kalimat respons yang ringan.'},
+  {icon:'ti-calendar',fg:'#EDE6FF',bg:'#D0C8FF',ic:'#5B2BE0',title:'Atur Jadwal Tamu',bTitle:'Konkretnya:',bText:'Jadikan dirimu "receptionist": atur jadwal kunjungan, sambut tamu, akhiri kunjungan saat ibu sudah lelah — tanpa ibu harus basa-basi.'},
+  {icon:'ti-books',fg:'#E1F5EE',bg:'#C8EDE0',ic:'#085041',title:'Belajar Terus',bTitle:'Konkretnya:',bText:'Baca tentang tanda lapar bayi, pelekatan, supply-demand ASI. Ayah yang paham lebih dari "penyemangat" — ia jadi konsultan pertama di malam hari.'}
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML = flips.map(f =>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.fg+'">'+
+    '<i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:26px" aria-hidden="true"></i>'+
+    '<div class="flip-front-title" style="color:'+f.ic+'">'+f.title+'</div>'+
+    '<div class="flip-hint">Ketuk untuk detail</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.bg+'">'+
+    '<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'+
+    '<div class="flip-back-text" style="color:var(--text)">'+f.bText+'</div>'+
+    '</div></div></div>').join('');
+})();
+
+/* ─── DRAG & DROP (S8) ────────────────────────────────────────── */
+const ddData = [
+  {label:'Temani menyusu malam',answer:'dukung'},
+  {label:'"ASI kamu kayaknya kurang"',answer:'hambat'},
+  {label:'Atur jadwal kunjungan tamu',answer:'dukung'},
+  {label:'Kasih dot/empeng dini-dini',answer:'hambat'},
+  {label:'Pijat punggung ibu',answer:'dukung'},
+  {label:'"Capek ya? Sufor saja deh"',answer:'hambat'},
+  {label:'Ikut kelas laktasi',answer:'dukung'},
+  {label:'Bandingkan dengan ibu lain',answer:'hambat'}
+];
+let ddDragSrc = null;
+function buildDD() {
+  ['dukung','hambat'].forEach(z => {
+    const zone = document.getElementById('zone-'+z);
+    const label = zone.querySelector('.dd-zone-label');
+    zone.innerHTML = '';
+    zone.appendChild(label);
+    zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult').innerHTML = '';
+  document.getElementById('ddItems').innerHTML = ddData.map((d,i) =>
+    '<div class="dd-item" draggable="true" id="ddi'+i+'" data-answer="'+d.answer+'"'+
+    ' ondragstart="ddDragSrc=this" ondragend="ddDragSrc=null">'+d.label+'</div>'
+  ).join('');
+}
+function ddAllowDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.add('drag-over');
+}
+function ddLeaveDrop(zone) {
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+}
+function ddDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+  if(!ddDragSrc) return;
+  const correct = ddDragSrc.dataset.answer === zone;
+  const placed = document.createElement('div');
+  placed.className = 'dd-placed ' + (correct ? 'correct' : 'wrong');
+  placed.textContent = ddDragSrc.textContent;
+  placed.title = 'Klik untuk hapus dan coba lagi';
+  const srcEl = ddDragSrc;
+  placed.onclick = function() {
+    placed.remove(); srcEl.classList.remove('placed'); ddDragSrc = null;
+    document.getElementById('ddResult').innerHTML = '';
+  };
+  document.getElementById('zone-'+zone).appendChild(placed);
+  ddDragSrc.classList.add('placed');
+  ddDragSrc = null;
+  ddCheckAll();
+}
+function ddCheckAll() {
+  const all = document.querySelectorAll('#ddItems .dd-item');
+  if(!Array.from(all).every(el => el.classList.contains('placed'))) return;
+  const correct = document.querySelectorAll('.dd-placed.correct').length;
+  document.getElementById('ddResult').innerHTML =
+    '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+(correct===8?'var(--teal-light)':'var(--amber-light)')+';color:'+(correct===8?'#085041':'#633806')+'">'+
+    (correct===8 ? '✓ Sempurna! Semua benar!' : correct+' dari 8 benar. Klik item untuk coba lagi.')+
+    '</div>';
+}
+function resetDD() { buildDD(); }
+buildDD();
+
+/* ─── MYTH VS FACT (S9) ───────────────────────────────────────── */
+const myths = [
+  {stmt:'Menyusui adalah urusan ibu saja — ayah tidak perlu ikut campur terlalu dalam.',correct:'mitos',
+   exp:'Menyusui adalah urusan seluruh keluarga. Data konsisten menunjukkan dukungan suami aktif adalah faktor terbesar keberhasilan menyusui, bahkan lebih besar dari faktor medis.'},
+  {stmt:'Ibu yang ASI-nya banyak tidak membutuhkan banyak dukungan dari keluarga.',correct:'mitos',
+   exp:'Dukungan emosional dibutuhkan semua ibu menyusui, terlepas dari volume ASI. Bahkan ibu dengan produksi berlimpah bisa berhenti menyusui jika merasa tidak didukung secara emosional.'},
+  {stmt:'Nenek yang menyarankan susu formula biasanya bermaksud baik, bukan bermaksud menggagalkan menyusui.',correct:'fakta',
+   exp:'Benar. Nenek umumnya bertindak dari rasa sayang dan pengalaman masa lalunya. Pendekatannya bukan konfrontasi, tapi edukasi penuh hormat yang mengapresiasi pengalamannya.'},
+  {stmt:'Ayah yang membantu mengganti popok di malam hari tidak terlalu berdampak pada keberhasilan menyusui.',correct:'mitos',
+   exp:'Sangat berdampak. Bantuan malam memungkinkan ibu tidur cukup — dan kurang tidur adalah penyebab utama penurunan produksi ASI dan peningkatan risiko baby blues.'},
+  {stmt:'Ibu yang merasa didukung penuh oleh suami secara biologis memiliki produksi ASI yang lebih baik.',correct:'fakta',
+   exp:'Benar secara ilmiah. Perasaan aman dan dicintai meningkatkan kadar oksitosin — hormon yang secara langsung mengatur refleks let-down (aliran ASI keluar) saat menyusui.'}
+];
+(function buildMyths(){
+  document.getElementById('mythList').innerHTML = myths.map((m,i) =>
+    '<div class="myth-card" id="mc'+i+'">'+
+    '<div class="myth-statement">'+m.stmt+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'+
+    '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth(i, chosen) {
+  const correct = myths[i].correct;
+  const bM = document.getElementById('mb'+i+'_mitos');
+  const bF = document.getElementById('mb'+i+'_fakta');
+  bM.disabled = true; bF.disabled = true;
+  if(chosen==='mitos') bM.classList.add(chosen===correct?'correct':'wrong');
+  else bF.classList.add(chosen===correct?'correct':'wrong');
+  if(correct==='mitos') bM.classList.add('correct');
+  else bF.classList.add('correct');
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ─── DECISION TREE (S11) ────────────────────────────────────── */
+const dtRoot = {
+  q:'Tekanan atau tantangan apa yang sedang dihadapi?',
+  opts:[
+    {label:'Keluarga menyarankan tambahan susu formula', next:{
+      q:'Siapa yang menyarankan ini?',
+      opts:[
+        {label:'Ibu/ibu mertua (nenek bayi)', next:{result:true,icon:'ti-heart-handshake',bg:'#EDE6FF',tc:'#3C3489',
+          title:'Edukasi dengan penuh hormat',
+          text:'Ajak nenek berbicara berdua (bukan di depan umum). Apresiasi niat baiknya dulu: "Makasih Bu, kami tahu Ibu sayang cucu." Lalu jelaskan dengan sederhana mengapa kolostrum cukup dan mengapa ASI eksklusif penting, sambil merujuk ke rekomendasi dokter. Jadikan nenek sekutu, bukan musuh.'}},
+        {label:'Teman atau tetangga', next:{result:true,icon:'ti-shield',bg:'#E1F5EE',tc:'#085041',
+          title:'Batasi paparan, perkuat keputusan',
+          text:'Ibu dan ayah bisa dengan santai menjawab: "Terima kasih, kami sudah diskusi sama dokter anak dan sekarang masih ASI eksklusif." Tidak perlu berdebat panjang. Setelah kunjungan, validasi keputusan ibu kembali.'}}
+      ]
+    }},
+    {label:'Ibu tampak sangat kelelahan dan mau berhenti menyusui', next:{
+      q:'Sudah berapa lama kondisi ini berlangsung?',
+      opts:[
+        {label:'Baru 1–3 hari ini', next:{result:true,icon:'ti-heart',bg:'#E1F5EE',tc:'#085041',
+          title:'Hadir, dengarkan, ambil alih beban',
+          text:'Validasi kelelahan ibu tanpa meminimalisasi. Segera ambil alih tugas yang bisa diambil alih: masak, ganti popok, atur tamu. Tanyakan apakah ada aspek menyusui yang paling menyulitkan — mungkin ada solusi teknis (posisi, pelekatan) yang bisa diperbaiki dengan konselor laktasi.'}},
+        {label:'Sudah lebih dari seminggu', next:{result:true,icon:'ti-stethoscope',bg:'#FFF1E0',tc:'#C2410C',
+          title:'Cari bantuan profesional segera',
+          text:'Kelelahan berkepanjangan bisa menjadi tanda baby blues atau masalah laktasi yang butuh penanganan. Hubungi konselor laktasi untuk masalah menyusui, dan pertimbangkan konsultasi dokter untuk kesehatan mental ibu. Jangan tunggu sampai ibu benar-benar menyerah.'}}
+      ]
+    }},
+    {label:'Konflik dengan pasangan tentang menyusui', next:{
+      q:'Sifat konfliknya:',
+      opts:[
+        {label:'Tidak sepakat tentang seberapa lama menyusui', next:{result:true,icon:'ti-message-circle',bg:'#EDE6FF',tc:'#3C3489',
+          title:'Cari titik temu berbasis data',
+          text:'Diskusikan kembali dengan kepala dingin, idealnya tidak di saat keduanya lelah. Baca bersama rekomendasi WHO (ASI eksklusif 6 bulan, dilanjutkan hingga 2 tahun). Fokus pada tujuan bersama: kesehatan bayi dan keseimbangan keluarga.'}},
+        {label:'Salah satu pihak merasa tidak dihargai atau diabaikan', next:{result:true,icon:'ti-heart-handshake',bg:'#FFE6F2',tc:'#72243E',
+          title:'Bicara tentang kebutuhan, bukan tindakan',
+          text:'Gunakan kalimat "Aku merasa..." bukan "Kamu selalu...". Menyusui menyita perhatian besar dari ibu — ayah bisa merasa ditinggalkan. Jadwalkan waktu berdua, bahkan jika singkat. Perihal menyusui dan perihal hubungan keduanya perlu dirawat bersamaan.'}}
+      ]
+    }},
+    {label:'Lingkungan kerja tidak mendukung ibu pumping', next:{
+      result:true,icon:'ti-briefcase',bg:'var(--indigo-light)',tc:'#2D46C0',
+      title:'Siapkan strategi & sistem',
+      text:'Ayah bisa membantu memetakan hak ibu: UU Ketenagakerjaan Indonesia mengatur hak ibu menyusui untuk memompa di tempat kerja. Bantu ibu berkomunikasi dengan HR. Di rumah, pastikan sistem ASIP rapi dan pengasuh terlatih — sehingga ibu bisa pumping dengan tenang tanpa khawatir kondisi di rumah.'}}
+  ]
+};
+let dtCurrent = dtRoot, dtPath = [];
+function renderDT() {
+  const a = document.getElementById('dtArea');
+  if(dtCurrent.result) {
+    a.innerHTML =
+      (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '')+
+      '<div class="dt-result" style="background:'+dtCurrent.bg+'">'+
+      '<div class="dt-result-icon"><i class="ti '+dtCurrent.icon+'" style="color:'+dtCurrent.tc+';font-size:36px" aria-hidden="true"></i></div>'+
+      '<div class="dt-result-title" style="color:'+dtCurrent.tc+'">'+dtCurrent.title+'</div>'+
+      '<div class="dt-result-text">'+dtCurrent.text+'</div>'+
+      '</div>'+
+      '<div class="info-note info-ok" style="margin-top:12px"><i class="ti ti-users" aria-hidden="true"></i>Ingat: tidak ada keluarga yang sempurna. Yang terpenting adalah kemauan untuk terus belajar dan saling mendukung.</div>'+
+      '<button class="btn btn-outline" style="margin-top:10px" onclick="dtCurrent=dtRoot;dtPath=[];renderDT()">Cek situasi lain</button>';
+    return;
+  }
+  a.innerHTML =
+    (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '')+
+    '<div class="dt-card"><div class="dt-q">'+dtCurrent.q+'</div>'+
+    '<div class="dt-opts">'+dtCurrent.opts.map((o,i)=>'<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>').join('')+'</div></div>';
+}
+function chooseDT(i) { dtPath.push(dtCurrent.opts[i].label); dtCurrent=dtCurrent.opts[i].next; renderDT(); }
+renderDT();
+
+/* ─── QUIZ (S12) ──────────────────────────────────────────────── */
+const quizData = [
+  {q:'Faktor utama yang paling memengaruhi keberhasilan menyusui eksklusif adalah:',
+   opts:['Volume produksi ASI ibu','Dukungan aktif dari suami','Pengalaman menyusui sebelumnya','Jenis persalinan (normal/sesar)'],
+   ans:1,exp:'Penelitian global konsisten menunjukkan dukungan suami aktif adalah prediktor tunggal terkuat — bahkan lebih besar dari faktor medis seperti volume ASI atau jenis persalinan.'},
+  {q:'Ketika ibu berkata "ASI-ku kayaknya kurang," respons ayah yang PALING tepat adalah:',
+   opts:['Langsung menyarankan tambahan susu formula','Berkata "Sabar, pasti lancar nanti"','Memvalidasi perasaannya, memberi fakta yang menenangkan, dan menawarkan aksi konkret','Mengingatkan komitmen awal untuk ASI eksklusif'],
+   ans:2,exp:'Ibu butuh merasa didengar dulu, baru informasi, baru solusi. Urutan ini penting: validasi → edukasi → aksi. Langsung memberi solusi tanpa validasi membuat ibu merasa tidak dipahami.'},
+  {q:'Cara terbaik merespons saran kurang tepat dari nenek bayi adalah:',
+   opts:['Langsung menolak dengan tegas di depan umum','Mengabaikan saja tanpa komentar','Berdebat menggunakan data ilmiah','Mengapresiasi niatnya lalu menjelaskan dengan penuh hormat'],
+   ans:3,exp:'Nenek biasanya bertindak dari rasa sayang. Konfrontasi di depan umum menciptakan konflik keluarga jangka panjang. Pendekatan hormat + informasi mengubah nenek dari penghalang menjadi sekutu.'},
+  {q:'Mengapa bantuan ayah saat menyusu malam sangat penting secara biologis?',
+   opts:['Agar ibu bisa istirahat dan tidur cukup — yang langsung memengaruhi produksi ASI','Karena bayi lebih nyaman dengan kehadiran dua orang tua sekaligus','Agar ayah bisa memantau berapa lama bayi menyusu','Untuk memastikan bayi tidak tersedak'],
+   ans:0,exp:'Kurang tidur adalah penyebab utama penurunan produksi ASI dan peningkatan risiko baby blues. Dengan membantu malam, ayah secara langsung melindungi kapasitas fisiologis ibu untuk memproduksi ASI.'},
+  {q:'Dari sisi biologis, mengapa ibu yang merasa dicintai dan didukung cenderung memiliki produksi ASI lebih baik?',
+   opts:['Karena lebih banyak minum air','Karena perasaan aman meningkatkan kadar oksitosin yang mengatur aliran ASI','Karena lebih jarang stres sehingga makan lebih banyak','Karena lebih termotivasi untuk menyusui lebih sering'],
+   ans:1,exp:'Oksitosin — "hormon cinta" — secara langsung mengatur refleks let-down (keluarnya ASI). Perasaan aman, dicintai, dan didukung meningkatkan kadar oksitosin. Ini bukan metafora — ini biokimia nyata.'},
+  {q:'Tindakan "manajemen tamu" yang tepat dilakukan ayah di minggu pertama setelah bayi lahir adalah:',
+   opts:['Membiarkan siapa saja datang kapan saja agar ibu tidak merasa terisolasi','Melarang semua kunjungan selama sebulan penuh','Mengatur jadwal kunjungan agar tidak mengganggu ritme menyusu dan tidur ibu','Menyerahkan sepenuhnya kepada ibu untuk memutuskan'],
+   ans:2,exp:'Kunjungan tanpa batas di minggu pertama menguras energi ibu yang sangat dibutuhkan untuk menyusui dan pemulihan. Ayah sebagai "penjaga gerbang" melindungi energi ibu tanpa harus menutup diri sepenuhnya.'},
+  {q:'Saat ibu kembali bekerja, dukungan paling konkret yang bisa diberikan ayah untuk melanjutkan menyusui adalah:',
+   opts:['Menyarankan ibu untuk berhenti menyusui agar lebih mudah','Membantu sistem pengelolaan ASIP dan melatih pengasuh cara menyajikannya','Membelikan breast pump terbaik','Menemani ibu pumping di kantor setiap hari'],
+   ans:1,exp:'Sistem ASIP yang rapi dan pengasuh yang terlatih adalah infrastruktur yang memungkinkan ibu pumping dengan tenang di kantor. Tanpa ini, ibu sering terpaksa berhenti bukan karena tidak mau, tapi karena sistemnya tidak mendukung.'},
+  {q:'Manakah yang BUKAN contoh dukungan emosional efektif dari ayah untuk ibu menyusui?',
+   opts:['Mengucapkan pujian tulus setelah sesi menyusu yang sulit','Mendengarkan keluhan ibu tanpa langsung memberi solusi','Mengingatkan ibu bahwa teman lain bisa menyusui dengan lebih mudah','Menemani tanpa berkata-kata saat ibu menyusu malam'],
+   ans:2,exp:'Membandingkan ibu dengan orang lain — meski tidak disengaja negatif — menciptakan tekanan dan rasa tidak cukup. Dukungan emosional yang efektif adalah yang membuat ibu merasa dihargai APA ADANYA.'},
+  {q:'Baby blues pada ibu pasca melahirkan paling sering terjadi pada:',
+   opts:['Hari ke-1 segera setelah melahirkan','Hari ke-3 hingga ke-5 pasca melahirkan','Minggu ke-3 pasca melahirkan','Bulan pertama setelah kembali bekerja'],
+   ans:1,exp:'Baby blues paling umum pada hari ke-3–5, bertepatan dengan turunnya kadar hormon progesteron dan estrogen secara drastis. Ini juga masa paling kritis menyusui — kehadiran dan dukungan ayah di periode ini sangat menentukan.'},
+  {q:'Pernyataan mana yang BENAR tentang peran keluarga dalam menyusui?',
+   opts:['Keluarga besar sebaiknya tidak dilibatkan dalam urusan menyusui','Hanya ibu yang perlu memahami seluk-beluk menyusui','Nenek yang teredukasi bisa menjadi pendukung menyusui yang paling kuat','Konflik tentang menyusui harus dihindari dengan tidak membicarakannya'],
+   ans:2,exp:'Nenek yang mendapat informasi yang tepat dan disampaikan dengan hormat sering berubah dari sumber tekanan menjadi pendukung paling vokal. Edukasi keluarga besar adalah investasi jangka panjang yang sangat berharga.'}
+];
+let qCurr = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if(!container) return;
+  if(qCurr >= quizData.length) { showQuizResult(); return; }
+  const q = quizData[qCurr];
+  container.innerHTML =
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+
+    q.opts.map((o,i)=>'<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+
+    '</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+    (qCurr<quizData.length-1
+      ? '<button class="btn btn-purple" onclick="nextQuiz()">Soal Berikutnya →</button>'
+      : '<button class="btn btn-purple" onclick="showQuizResult()">Lihat Hasil →</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+function answerQuiz(chosen) {
+  if(qAnswered) return; qAnswered = true;
+  const q = quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((btn,idx) => {
+    btn.disabled = true;
+    if(idx===q.ans) btn.classList.add('correct');
+    else if(idx===chosen) btn.classList.add('wrong');
+  });
+  if(chosen===q.ans) qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display = 'block';
+}
+function nextQuiz() { qCurr++; qAnswered = false; renderQuiz(); }
+function showQuizResult() {
+  const pct = Math.round((qScore/quizData.length)*100);
+  let level,title,interp,strength,area;
+  if(pct<50){
+    level='low';title='Terus Belajar — Niat Baikmu Sudah Terlihat!';
+    interp='Masih ada konsep yang perlu diperdalam. Coba baca ulang kartu belajar dan ulangi kuis.';
+    strength='Kamu sudah mengambil langkah besar dengan mau belajar tentang mendukung menyusui.';
+    area='Fokus ulang pada: tiga dimensi dukungan ayah, komunikasi yang tepat, dan cara merespons tekanan keluarga.';
+  } else if(pct<80){
+    level='mid';title='Hampir Sempurna — Tinggal Praktikkan!';
+    interp='Pemahaman dasarmu solid. Beberapa nuansa praktis masih bisa diperdalam.';
+    strength='Kamu memahami pentingnya dukungan keluarga dan dampak biologisnya pada produksi ASI.';
+    area='Perkuat pemahaman tentang komunikasi di momen kritis dan cara mengelola tekanan dari keluarga besar.';
+  } else {
+    level='high';title='Luar Biasa! Kamu Siap Jadi Tim Terbaik!';
+    interp='Pemahamanmu tentang peran keluarga dalam menyusui sangat komprehensif.';
+    strength='Kamu memahami semua aspek — dari biokimia oksitosin hingga strategi komunikasi yang tepat dengan nenek.';
+    area='Lanjutkan ke modul berikutnya dan praktikkan semua yang sudah kamu pelajari bersama pasangan.';
+  }
+  const bars = quizData.map((_,i)=>'<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>').join('');
+  document.getElementById('quizContainer').innerHTML =
+    '<div class="insight-score-display">'+
+    '<span class="insight-score-num">'+qScore+'</span><span class="insight-score-max"> / '+quizData.length+'</span>'+
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div>'+
+    '</div>'+
+    '<div class="insight-meter">'+bars+'</div>'+
+    '<div class="insight-block" style="background:#F8F7FF;border:.5px solid rgba(91,43,224,.1)">'+
+    '<div class="insight-block-label" style="color:var(--p)">'+title+'</div>'+
+    '<div class="insight-block-text" style="color:var(--muted)">'+interp+'</div></div>'+
+    '<div class="insight-block" style="background:var(--teal-light)">'+
+    '<div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div>'+
+    '<div class="insight-block-text" style="color:#085041">'+strength+'</div></div>'+
+    '<div class="insight-block" style="background:var(--amber-light)">'+
+    '<div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div>'+
+    '<div class="insight-block-text" style="color:#633806">'+area+'</div></div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+    '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+    '<button class="btn btn-purple" onclick="goTo(13)">Lanjutkan ke Refleksi →</button>'+
+    '</div>';
+}
+
+/* ─── REFLEKSI & ACTION PLAN ──────────────────────────────────── */
+function setRefl(btn) {
+  btn.closest('.refl-btns').querySelectorAll('.refl-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+function toggleAction(el) {
+  el.classList.toggle('checked');
+  const all = document.querySelectorAll('#s13 .action-item');
+  const done = document.querySelectorAll('#s13 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent = done + ' dari ' + all.length + ' selesai';
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

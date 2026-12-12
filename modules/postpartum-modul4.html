@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menyusui Awal & Perawatan Payudara — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--p),var(--pink));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+
+/* PAGE HEADER */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK */
+.hook-hero{background:linear-gradient(145deg,#D4537E 0%,#E8729A 50%,#FFA24B 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:22px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:var(--rose);border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+.hook-btn:active{opacity:.85}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--rose-light);color:var(--rose);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--rose);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--rose-light);font-size:13px;font-weight:500;color:#72243E;line-height:1.5;border-top:.5px solid rgba(212,83,126,.12);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--rose)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(212,83,126,.2);transition:all .2s}
+.card-dot.active{background:var(--rose);width:16px;border-radius:3px}
+
+/* STEP VISUAL (ganti cycle) */
+.step-track{display:flex;flex-direction:column;gap:0}
+.step-item{display:flex;gap:14px;cursor:pointer}
+.step-left{display:flex;flex-direction:column;align-items:center;min-width:38px}
+.step-circle{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0;transition:all .3s;border:.5px solid rgba(212,83,126,.2);background:#FFF0F5;color:var(--muted)}
+.step-circle.act{background:var(--rose);color:white;border-color:var(--rose)}
+.step-line{flex:1;width:1.5px;background:rgba(212,83,126,.15);margin:4px 0;min-height:16px}
+.step-content{padding-bottom:18px;flex:1}
+.step-tag{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:2px}
+.step-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+.step-desc{font-size:13px;color:var(--muted);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.step-desc.open{max-height:200px}
+
+/* POSITION CARDS (posisi menyusui) */
+.pos-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.pos-card{border-radius:14px;padding:14px;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.pos-card.open{border-color:var(--rose);box-shadow:0 0 0 3px rgba(212,83,126,.08)}
+.pos-icon-wrap{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;background:rgba(255,255,255,.6)}
+.pos-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+.pos-badge{font-size:10px;font-weight:500;padding:2px 8px;border-radius:100px;display:inline-block;margin-bottom:0}
+.pos-detail{font-size:11px;color:var(--muted);line-height:1.55;margin-top:8px;display:none}
+.pos-card.open .pos-detail{display:block}
+
+/* FLIP CARDS */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.flip-wrap{perspective:1000px;height:138px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;border-radius:14px}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front i{font-size:26px;margin-bottom:8px}
+.flip-front-title{font-size:12px;font-weight:600}
+.flip-hint{font-size:10px;margin-top:4px;opacity:.65}
+.flip-back-title{font-size:11px;font-weight:600;margin-bottom:5px}
+.flip-back-text{font-size:11px;line-height:1.5}
+
+/* DRAG & DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:44px}
+.dd-item{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:grab;border:.5px solid rgba(212,83,126,.2);background:var(--card);color:var(--text);user-select:none;transition:all .15s}
+.dd-item.placed{opacity:.3;pointer-events:none}
+.dd-zones{display:flex;flex-direction:column;gap:10px}
+.dd-zone{border:.5px dashed rgba(212,83,126,.3);border-radius:12px;padding:10px 14px;min-height:56px;display:flex;flex-direction:column;gap:6px;background:#FFF8FA;transition:background .2s}
+.dd-zone.drag-over{background:#FFE6F2;border-color:var(--rose)}
+.dd-zone-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.dd-placed{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:var(--card);border:.5px solid rgba(212,83,126,.2);display:inline-block;margin:2px}
+.dd-placed.correct{background:var(--teal-light);border-color:var(--teal);color:#085041}
+.dd-placed.wrong{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+
+/* MYTH */
+.myth-card{border-radius:14px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.myth-statement{padding:15px 16px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5;border-bottom:.5px solid rgba(91,43,224,.08)}
+.myth-btns{display:flex}
+.myth-btn{flex:1;padding:13px;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F8F7FF;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.myth-btn:first-child{border-right:.5px solid rgba(91,43,224,.08)}
+.myth-btn:hover:not(:disabled){background:var(--rose-light);color:var(--rose)}
+.myth-btn.correct{background:var(--teal-light) !important;color:#085041 !important;font-weight:600}
+.myth-btn.wrong{background:#FCEBEB !important;color:#791F1F !important;font-weight:600}
+.myth-btn:disabled{cursor:default}
+.myth-exp{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;line-height:1.7;color:var(--muted);transition:max-height .35s ease,padding .35s ease;border-top:0 solid rgba(91,43,224,.08)}
+.myth-exp.show{max-height:220px;padding:13px 16px;border-top-width:.5px}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border-radius:16px;padding:20px;border:.5px solid rgba(91,43,224,.1);margin-bottom:14px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:10px}
+.dt-opt{border:1.5px solid rgba(212,83,126,.18);border-radius:12px;padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);background:var(--card);text-align:left;transition:all .2s;font-family:'Inter',sans-serif;line-height:1.45;width:100%}
+.dt-opt:hover{border-color:var(--rose);background:#FFF5F8}
+.dt-opt:active{transform:scale(.98)}
+.dt-breadcrumb{font-size:11px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dt-crumb{padding:2px 8px;background:var(--rose-light);border-radius:100px;font-size:10px;color:var(--rose)}
+.dt-result{border-radius:16px;padding:20px;margin-bottom:14px}
+.dt-result-icon{text-align:center;margin-bottom:10px}
+.dt-result-title{font-size:15px;font-weight:600;margin-bottom:7px}
+.dt-result-text{font-size:13px;line-height:1.65;color:var(--text)}
+
+/* QUIZ */
+.quiz-q-num{font-size:11px;color:var(--muted);margin-bottom:6px}
+.quiz-q-text{font-size:16px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(212,83,126,.15);font-size:14px;color:var(--text);cursor:pointer;background:var(--card);transition:all .2s;line-height:1.5;font-family:'Inter',sans-serif;text-align:left;width:100%}
+.quiz-opt:hover:not(:disabled){background:#FFF5F8;border-color:var(--rose)}
+.quiz-opt.correct{background:var(--teal-light) !important;border-color:var(--teal) !important;color:#085041 !important;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB !important;border-color:#E24B4A !important;color:#791F1F !important;font-weight:500}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#FFF0F5;font-size:13px;color:#72243E;line-height:1.7;display:none;border-left:3px solid var(--rose)}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* STORY */
+.story-card{border-radius:16px;overflow:hidden;margin-bottom:16px;border:.5px solid rgba(212,83,126,.12);background:var(--card)}
+.story-header{padding:16px 18px 12px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-name{font-weight:600;font-size:15px;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted)}
+.story-section{padding:10px 18px;border-top:.5px solid rgba(212,83,126,.08)}
+.story-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:4px}
+.story-text{font-size:14px;color:var(--muted);line-height:1.65}
+.story-lesson{margin:0 18px 18px;background:var(--teal-light);border-radius:10px;padding:12px;font-size:13px;color:#085041;line-height:1.6}
+
+/* REFLECTION */
+.refl-item{padding:14px 0;border-bottom:.5px solid rgba(91,43,224,.08);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.refl-item:last-child{border-bottom:none}
+.refl-q{font-size:14px;line-height:1.65;color:var(--text);flex:1}
+.refl-btns{display:flex;gap:6px;flex-shrink:0}
+.refl-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
+.refl-btn:hover{background:var(--rose-light);border-color:var(--rose);color:var(--rose)}
+.refl-btn.ya.sel{background:var(--teal-light);border-color:var(--teal);color:#0F6E56}
+.refl-btn.belum.sel{background:var(--amber-light);border-color:#EF9F27;color:#633806}
+
+/* ACTION */
+.action-cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;color:var(--muted)}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08);cursor:pointer;transition:opacity .15s}
+.action-item:last-child{border-bottom:none}
+.action-item:active{opacity:.7}
+.action-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(212,83,126,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;color:white;font-size:12px;margin-top:1px}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal)}
+.action-text{font-size:14px;color:var(--text);line-height:1.6;transition:all .15s}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-counter{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* INSIGHT */
+.insight-meter{display:flex;gap:3px;margin:8px 0 16px}
+.insight-bar{flex:1;height:6px;border-radius:3px;background:rgba(212,83,126,.1)}
+.insight-bar.fill-low{background:#E24B4A}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-score-display{text-align:center;margin-bottom:18px}
+.insight-score-num{font-size:48px;font-weight:600;color:var(--rose)}
+.insight-score-max{font-size:20px;color:var(--muted)}
+.insight-block{border-radius:12px;padding:14px;margin-bottom:10px}
+.insight-block-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.insight-block-text{font-size:14px;line-height:1.65}
+
+/* INFO NOTE */
+.info-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--amber-light);border-radius:12px;font-size:13px;color:#633806;line-height:1.6;margin-bottom:12px}
+.info-note i{font-size:16px;flex-shrink:0;margin-top:1px;color:var(--amber)}
+.info-ok{background:var(--teal-light);color:#085041}
+.info-ok i{color:var(--teal)}
+.info-rose{background:var(--rose-light);color:#72243E}
+.info-rose i{color:var(--rose)}
+
+/* COMPLETION */
+.completion-hero{text-align:center;padding:28px 16px 20px}
+.completion-badge{font-size:64px;display:block;margin-bottom:12px}
+.completion-title{font-size:22px;font-weight:600;color:var(--rose);margin-bottom:6px}
+.completion-sub{font-size:14px;color:var(--muted);line-height:1.6}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{font-size:20px;min-width:28px;text-align:center;margin-top:1px}
+.summary-text{font-size:14px;color:var(--muted);line-height:1.65}
+.summary-text strong{color:var(--text);font-weight:500}
+.next-card{background:var(--rose-light);border-radius:14px;padding:16px 18px;margin-top:8px;border:.5px solid rgba(212,83,126,.15)}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--rose);margin-bottom:6px}
+.next-title{font-size:16px;font-weight:500;color:#3C1020;margin-bottom:4px}
+.next-desc{font-size:13px;color:var(--rose);line-height:1.5}
+
+/* TAP REVEAL */
+.tap-item{border:.5px solid rgba(212,83,126,.15);border-radius:14px;overflow:hidden;margin-bottom:10px;cursor:pointer;background:var(--card)}
+.tap-q{padding:15px 16px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500;color:var(--text)}
+.tap-arrow{transition:transform .3s;color:var(--muted);font-size:18px;flex-shrink:0}
+.tap-item.open .tap-arrow{transform:rotate(180deg)}
+.tap-a{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;color:var(--muted);line-height:1.7;transition:max-height .35s ease,padding .35s ease;background:#FFF8FA}
+.tap-item.open .tap-a{max-height:220px;padding:14px 16px}
+</style>
+
+  
+
+
+  
+</head>
+<body>
+<div class="module-wrap">
+
+  <div class="nav-bar">
+    <span class="nav-logo">Temanii</span>
+    <span class="nav-title" id="navTitle">Menyusui Awal</span>
+    <span class="nav-step" id="navStep">1 / 14</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- ═══ S1: HOOK ════════════════════════════════════════════════ -->
+<div class="screen active" id="s1">
+  <div style="padding:16px">
+    <div class="hook-hero">
+      <div class="hook-icon"><i class="ti ti-heart-filled" style="color:white;font-size:30px" aria-hidden="true"></i></div>
+      <h1 class="hook-title">Menyusui Awal & Perawatan Payudara</h1>
+      <div class="hook-fact">Tahukah kamu? <strong>Inisiasi Menyusu Dini (IMD)</strong> dalam 1 jam pertama setelah lahir terbukti meningkatkan keberhasilan menyusui dan memperkuat ikatan ibu-bayi secara signifikan.</div>
+      <p class="hook-q">"Sudahkah kamu tahu apa yang harus dilakukan di jam-jam pertama setelah melahirkan?"</p>
+      <div class="hook-stats">
+        <div class="hook-stat"><div class="hook-stat-num">14</div><div class="hook-stat-label">Slide</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">±20</div><div class="hook-stat-label">Menit</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">6</div><div class="hook-stat-label">Interaktif</div></div>
+      </div>
+      <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S2: TUJUAN BELAJAR ══════════════════════════════════════ -->
+<div class="screen" id="s2">
+  <div class="ph">
+    <span class="chip chip-rose">Tujuan Belajar</span>
+    <h2 class="ph-title">Yang akan kamu pelajari</h2>
+    <p class="ph-sub">Selesaikan modul ini dan kamu bisa:</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Memahami pentingnya IMD dan cara menyusui di jam pertama kehidupan bayi</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Mengenali kolostrum dan perannya yang luar biasa bagi kekebalan bayi</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Mempraktikkan posisi dan perlekatan menyusui yang benar</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Merawat payudara selama menyusui dan mengatasi masalah umum</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Mengetahui tanda-tanda bayi cukup ASI dan kapan harus minta bantuan</div></div>
+    </div>
+    <div class="info-note info-ok">
+      <i class="ti ti-shield-check" aria-hidden="true"></i>
+      Informasi dalam modul ini bersifat edukatif. Untuk kondisi medis spesifik, selalu konsultasikan dengan bidan, dokter, atau konselor laktasi.
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-purple" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- ═══ S3: KARTU BELAJAR ════════════════════════════════════════ -->
+<div class="screen" id="s3">
+  <div class="ph">
+    <span class="chip chip-teal">Kartu Belajar</span>
+    <h2 class="ph-title">Konsep Utama</h2>
+    <p class="ph-sub">Ketuk panah untuk baca satu per satu.</p>
+  </div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-clock-hour-1" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Inisiasi Menyusu Dini (IMD)</div>
+          <div class="learn-card-body">IMD adalah proses bayi menyusu pertama kali dalam 1 jam setelah lahir dengan cara meletakkan bayi di dada ibu (skin-to-skin). Refleks mencari puting pada bayi paling kuat dalam 1–2 jam pertama kehidupan. IMD membantu mengeluarkan kolostrum, menstabilkan suhu bayi, dan mempererat bonding.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-heart" aria-hidden="true"></i><span>Bayangkan bayi baru lahir diletakkan di dada ibu, diselimuti kehangatan. Dalam hitungan menit, instingnya membawanya mencari puting secara alami.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>1 jam pertama adalah "golden hour" — jangan lewatkan momen IMD jika kondisi memungkinkan.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFF1E0"><i class="ti ti-droplet-filled" style="color:var(--orange);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Kolostrum: Vaksin Pertama Bayi</div>
+          <div class="learn-card-body">Kolostrum adalah ASI pertama yang berwarna kuning keemasan, kental, dan diproduksi sejak kehamilan. Meski volumenya sedikit (2–10 ml per menyusui), kandungannya luar biasa: antibodi (IgA), protein tinggi, faktor pertumbuhan, dan laksatif alami yang membantu bayi BAB pertama (mekonium).</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-shield" aria-hidden="true"></i><span>Kolostrum sering disebut "liquid gold" — warnanya keemasan, volumenya sedikit, tapi manfaatnya setara ratusan vaksin di dalam satu tetes.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Jangan buang kolostrum — setiap tetesnya adalah perlindungan terbaik untuk bayi baru lahir.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-arrows-move" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Perlekatan (Latch-On) yang Benar</div>
+          <div class="learn-card-body">Perlekatan yang baik adalah kunci menyusui tanpa rasa sakit. Tanda perlekatan benar: mulut bayi terbuka lebar, areola (bukan hanya puting) masuk ke mulut, dagu bayi menyentuh payudara, bibir bawah terlipat keluar. Bunyi "klek-klek" pelan saat menelan adalah tanda bayi mendapat ASI dengan baik.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-eye" aria-hidden="true"></i><span>4 tanda perlekatan benar: mulut lebar, areola masuk lebih banyak, dagu menempel payudara, bibir bawah melipat keluar. Jika puting sakit, kemungkinan perlekatan belum benar.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Perlekatan yang benar = tidak sakit, bayi kenyang, ASI lancar. Perlekatan yang salah = puting lecet dan bayi frustrasi.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-clock" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Frekuensi & Durasi Menyusui</div>
+          <div class="learn-card-body">Bayi baru lahir menyusu 8–12 kali per hari (setiap 2–3 jam), termasuk malam hari. Durasi tiap sesi 10–20 menit per payudara, atau sampai bayi melepas sendiri. Menyusui on demand (sesuai permintaan bayi) lebih dianjurkan daripada jadwal kaku. Semua ini normal dan bukan tanda ASI kurang.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-repeat" aria-hidden="true"></i><span>Bayi yang menyusu sering bukan berarti ASI sedikit. Sebaliknya, semakin sering bayi menyusu, semakin banyak produksi ASI — karena prinsipnya: supply follows demand.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Sering menyusui = lebih banyak ASI. Ikuti isyarat lapar bayi, bukan jam.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-heart-rate-monitor" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Tanda Bayi Cukup ASI</div>
+          <div class="learn-card-body">Bayi cukup ASI jika: BAK minimal 6 kali sehari setelah hari ke-4, BAB kuning setelah hari ke-4, berat badan naik minimal 150–200g per minggu setelah hari ke-10, kulit elastis dan turgor baik, bayi aktif dan puas setelah menyusu.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-checklist" aria-hidden="true"></i><span>5 indikator utama: popok basah cukup, kotoran kuning, berat naik, kulit sehat, bayi puas. Jika semua terpenuhi, kamu tidak perlu khawatir tentang jumlah ASI.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Popok basah adalah alat ukur terbaik kecukupan ASI — bukan volume yang terlihat atau waktu menyusui.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFF1E0"><i class="ti ti-hand-sanitizer" style="color:var(--orange);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Perawatan Payudara Dasar</div>
+          <div class="learn-card-body">Payudara cukup dibersihkan dengan air hangat saat mandi — sabun dan alkohol dapat menghilangkan minyak alami pelindung areola. Setelah menyusui, oleskan sedikit ASI pada puting dan biarkan kering untuk mencegah lecet. Gunakan bra menyusui yang nyaman dan tidak terlalu ketat.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-droplet" aria-hidden="true"></i><span>ASI sendiri mengandung antibakteri alami — mengoleskannya pada puting setelah menyusui adalah cara perawatan paling sederhana dan efektif yang bisa dilakukan setiap saat.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Perawatan payudara terbaik adalah air hangat dan ASI itu sendiri — tidak perlu produk mahal.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FCEBEB"><i class="ti ti-alert-triangle" style="color:#E24B4A;font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Masalah Umum Menyusui</div>
+          <div class="learn-card-body">Puting lecet (penyebab utama: perlekatan salah), payudara bengkak/engorgement (atasi dengan sering menyusui atau pompa), saluran tersumbat (terasa benjolan keras, atasi dengan pijat dan kompres hangat), mastitis (payudara merah, panas, demam — butuh penanganan dokter).</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-stethoscope" aria-hidden="true"></i><span>Puting lecet → cek perlekatan. Engorgement → sering menyusui. Saluran tersumbat → pijat & kompres. Mastitis dengan demam → ke dokter segera.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Sebagian besar masalah menyusui bisa diselesaikan dengan perbaikan teknik — jangan menyerah sebelum mencoba dengan bantuan ahli.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-users" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Peran Pasangan & Dukungan Sosial</div>
+          <div class="learn-card-body">Menyusui adalah perjalanan dua orang. Pasangan dapat mendukung dengan: menjaga suasana tenang saat menyusui, membantu posisi ibu, mengurus kebutuhan ibu (minum, makanan), menjaga bayi saat ibu istirahat, dan memberikan dukungan emosional. Dukungan aktif pasangan terbukti meningkatkan durasi menyusui.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-heart" aria-hidden="true"></i><span>Penelitian menunjukkan ibu yang mendapat dukungan penuh dari pasangan menyusui rata-rata 2x lebih lama dibanding yang merasa sendirian dalam prosesnya.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Kesuksesan menyusui bukan hanya tanggung jawab ibu — ini adalah tim effort seluruh keluarga.</div>
+      </div></div>
+
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Kembali</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Lanjut →</button>
+  </div>
+  <div class="btn-row" style="margin-top:4px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(2)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(4)">Selesai, Lanjut →</button>
+  </div>
+</div>
+
+<!-- ═══ S4: POSISI MENYUSUI ══════════════════════════════════════ -->
+<div class="screen" id="s4">
+  <div class="ph">
+    <span class="chip chip-rose">Interaktif</span>
+    <h2 class="ph-title">Posisi Menyusui</h2>
+    <p class="ph-sub">Ketuk tiap posisi untuk melihat panduan dan kondisi terbaik penggunaannya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="pos-grid" id="posGrid"></div>
+    <div class="info-note info-rose">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      Tidak ada posisi yang "paling benar" — yang terpenting adalah ibu dan bayi sama-sama nyaman dan perlekatan baik.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(3)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(5)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S5: TAHAPAN MENYUSUI AWAL ════════════════════════════════ -->
+<div class="screen" id="s5">
+  <div class="ph">
+    <span class="chip chip-teal">Interaktif</span>
+    <h2 class="ph-title">Tahapan Menyusui Awal</h2>
+    <p class="ph-sub">Ketuk tiap tahap untuk mempelajari apa yang terjadi dan apa yang perlu dilakukan.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card" style="padding:14px 16px">
+      <div class="step-track" id="stepTrack"></div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(4)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(6)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S6: TANDA & SINYAL BAYI ══════════════════════════════════ -->
+<div class="screen" id="s6">
+  <div class="ph">
+    <span class="chip chip-teal">Interaktif</span>
+    <h2 class="ph-title">Isyarat Lapar & Kenyang Bayi</h2>
+    <p class="ph-sub">Ketuk tiap kartu untuk belajar membaca bahasa tubuh bayi.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="flip-grid" id="flipGrid"></div>
+    <div class="info-note">
+      <i class="ti ti-alert-circle" aria-hidden="true"></i>
+      Menangis adalah isyarat lapar paling akhir — sebaiknya menyusui sebelum bayi menangis agar perlekatan lebih mudah.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(5)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(7)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S7: DRAG & DROP ══════════════════════════════════════════ -->
+<div class="screen" id="s7">
+  <div class="ph">
+    <span class="chip chip-purple">Latihan Interaktif</span>
+    <h2 class="ph-title">Drag &amp; Drop: Perawatan Payudara</h2>
+    <p class="ph-sub">Kategorikan setiap tindakan: dianjurkan atau dihindari saat menyusui.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Tindakan yang perlu dikategorikan:</div>
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-anjuran"
+        ondragover="ddAllowDrop(event,'anjuran')"
+        ondragleave="ddLeaveDrop('anjuran')"
+        ondrop="ddDrop(event,'anjuran')">
+        <div class="dd-zone-label"><i class="ti ti-circle-check" style="color:var(--teal)" aria-hidden="true"></i>Dianjurkan</div>
+      </div>
+      <div class="dd-zone" id="zone-hindari"
+        ondragover="ddAllowDrop(event,'hindari')"
+        ondragleave="ddLeaveDrop('hindari')"
+        ondrop="ddDrop(event,'hindari')">
+        <div class="dd-zone-label"><i class="ti ti-circle-x" style="color:#E24B4A" aria-hidden="true"></i>Dihindari</div>
+      </div>
+    </div>
+    <div id="ddResult"></div>
+    <div style="margin-top:12px">
+      <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(6)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(8)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S8: MITOS VS FAKTA ══════════════════════════════════════ -->
+<div class="screen" id="s8">
+  <div class="ph">
+    <span class="chip chip-pink">Mitos vs Fakta</span>
+    <h2 class="ph-title">Luruskan Miskonsepsi Menyusui</h2>
+    <p class="ph-sub">Untuk setiap pernyataan, pilih: Mitos atau Fakta?</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="mythList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(7)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(9)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S9: TAP TO REVEAL — MASALAH UMUM ════════════════════════ -->
+<div class="screen" id="s9">
+  <div class="ph">
+    <span class="chip chip-orange">Panduan Praktis</span>
+    <h2 class="ph-title">Atasi Masalah Menyusui</h2>
+    <p class="ph-sub">Ketuk tiap masalah untuk melihat cara mengatasinya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="tapList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(8)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(10)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S10: STUDI KASUS ═════════════════════════════════════════ -->
+<div class="screen" id="s10">
+  <div class="ph">
+    <span class="chip chip-rose">Studi Kasus</span>
+    <h2 class="ph-title">Belajar dari Cerita Nyata</h2>
+    <p class="ph-sub">Dua kisah ibu menyusui yang sering dialami banyak orang.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#FFE6F2"><i class="ti ti-user-heart" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Rara</div><div class="story-age">28 tahun · ibu baru pertama kali</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Hari ke-3 setelah melahirkan, Rara menangis karena putingnya sangat sakit setiap kali menyusui. Bayinya juga terus rewel dan seperti tidak pernah kenyang. Ia mulai menyerah dan mempertimbangkan susu formula.</div></div>
+      <div class="story-section"><div class="story-label">Yang terjadi</div><div class="story-text">Konselor laktasi yang datang ke rumah menemukan bahwa perlekatan bayi Rara belum benar — hanya ujung puting yang masuk, bukan areola. Setelah diperbaiki tekniknya, rasa sakit berkurang dalam 24 jam. Bayinya pun lebih lama tenang setelah menyusu.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Puting sakit hampir selalu disebabkan perlekatan yang salah. Perbaikan teknik adalah solusi pertama — bukan berhenti menyusui.</div>
+    </div>
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#EDE6FF"><i class="ti ti-user" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Budi (suami Mira)</div><div class="story-age">32 tahun · bingung cara mendukung istri</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Mira, istri Budi, baru melahirkan anak pertama. Budi ingin membantu tapi tidak tahu harus berbuat apa. Ia malah membuat suasana tegang dengan terus bertanya "ASI-nya cukup nggak?" setiap jam.</div></div>
+      <div class="story-section"><div class="story-label">Perubahan yang dilakukan</div><div class="story-text">Setelah membaca tentang menyusui, Budi mulai memahami perannya: menyiapkan minum dan camilan untuk Mira, menjaga lampu tetap redup dan suasana tenang, menggendong bayi setelah menyusui, dan mengganti kata "cukup nggak?" dengan "kamu luar biasa, sayang."</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Dukungan pasangan yang paling berarti bukan tentang "memastikan" tapi tentang "hadir" — secara fisik dan emosional.</div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(9)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(11)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S11: KAPAN MINTA BANTUAN ════════════════════════════════ -->
+<div class="screen" id="s11">
+  <div class="ph">
+    <span class="chip chip-rose">Panduan</span>
+    <h2 class="ph-title">Kapan Harus Minta Bantuan?</h2>
+    <p class="ph-sub">Ikuti panduan untuk mengetahui apakah kamu perlu bantuan profesional segera.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="dtArea"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(10)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(12)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S12: KUIS ════════════════════════════════════════════════ -->
+<div class="screen" id="s12">
+  <div class="ph">
+    <span class="chip chip-purple">Uji Pemahaman</span>
+    <h2 class="ph-title">Kuis: 10 Soal</h2>
+    <p class="ph-sub">Jawab setiap soal, ada penjelasan setelah menjawab.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<!-- ═══ S13: REFLEKSI ════════════════════════════════════════════ -->
+<div class="screen" id="s13">
+  <div class="ph">
+    <span class="chip chip-teal">Refleksi</span>
+    <h2 class="ph-title">Cek Kesiapanmu</h2>
+    <p class="ph-sub">Jujurlah dengan dirimu — tidak ada jawaban yang salah.</p>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="refl-item">
+        <div class="refl-q">Saya (atau pasangan) sudah memahami pentingnya IMD dan akan mendukungnya.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya tahu minimal 2 posisi menyusui yang bisa dicoba.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya tahu tanda-tanda perlekatan yang benar dan cara mengoreksinya.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya tahu harus menghubungi siapa jika mengalami masalah menyusui.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px">Action plan — centang yang akan kamu lakukan</div>
+    <div class="action-counter" id="actionCounter">0 dari 8 selesai</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="action-cat">Persiapan sebelum melahirkan</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Diskusikan rencana IMD dengan bidan/dokter sebelum persalinan</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Pelajari minimal 2 posisi menyusui bersama pasangan</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Siapkan kontak konselor laktasi atau bidan laktasi terdekat</div>
+      </div>
+      <div class="action-cat">Saat menyusui dimulai</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Pastikan perlekatan benar sejak sesi pertama menyusui</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Catat frekuensi menyusui dan popok basah di 3 hari pertama</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Oleskan ASI pada puting setelah setiap sesi menyusui</div>
+      </div>
+      <div class="action-cat">Peran pasangan</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Selalu sediakan minum untuk ibu saat sedang menyusui</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Pelajari cara menggendong dan sendawakan bayi setelah menyusu</div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:8px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(12)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(14)">Selesai →</button>
+  </div>
+</div>
+
+<!-- ═══ S14: SELESAI ════════════════════════════════════════════ -->
+<div class="screen" id="s14">
+  <div class="completion-hero">
+    <span class="completion-badge">🤱</span>
+    <div class="completion-title">Modul Selesai!</div>
+    <div class="completion-sub">Kamu telah menyelesaikan modul Menyusui Awal &amp; Perawatan Payudara. Pengetahuan ini akan membantumu melewati minggu-minggu awal menyusui dengan lebih percaya diri.</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-clock-hour-1" style="color:var(--rose)" aria-hidden="true"></i></div><div class="summary-text"><strong>IMD dalam 1 jam pertama</strong> adalah kunci awal keberhasilan menyusui — manfaatkan golden hour.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-droplet-filled" style="color:var(--orange)" aria-hidden="true"></i></div><div class="summary-text"><strong>Kolostrum</strong> adalah cairan emas yang tidak boleh dibuang — berisi antibodi dan nutrisi penting untuk bayi baru lahir.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-arrows-move" style="color:var(--p)" aria-hidden="true"></i></div><div class="summary-text"><strong>Perlekatan yang benar</strong> mencegah puting lecet dan memastikan bayi mendapat ASI dengan optimal.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-heart-rate-monitor" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>Popok basah</strong> adalah indikator terbaik kecukupan ASI — minimal 6 popok basah per hari setelah hari ke-4.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-users" style="color:var(--p2)" aria-hidden="true"></i></div><div class="summary-text"><strong>Dukungan pasangan</strong> terbukti meningkatkan durasi dan keberhasilan menyusui secara signifikan.</div></div>
+    </div>
+    <div class="next-card">
+      <div class="next-label">Modul Berikutnya</div>
+      <div class="next-title">ASI Eksklusif &amp; MPASI Pertama</div>
+      <div class="next-desc">Pelajari panduan ASI eksklusif 6 bulan, cara memompa dan menyimpan ASI, serta persiapan pemberian makanan pendamping.</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-purple" onclick="restartModule()">Ulangi dari Awal</button></div>
+  </div>
+</div>
+
+</div><!-- /module-wrap -->
+
+<script>
+/* ─── NAVIGATION ──────────────────────────────────────────────── */
+const TOTAL = 14;
+const TITLES = {
+  1:'Menyusui Awal', 2:'Tujuan Belajar', 3:'Kartu Belajar',
+  4:'Posisi Menyusui', 5:'Tahapan Menyusui', 6:'Isyarat Bayi',
+  7:'Drag & Drop', 8:'Mitos vs Fakta', 9:'Atasi Masalah',
+  10:'Studi Kasus', 11:'Kapan Minta Bantuan?', 12:'Kuis',
+  13:'Refleksi & Rencana', 14:'Selesai'
+};
+
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent = TITLES[n] || '';
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progressFill').style.width = Math.round((n/TOTAL)*100) + '%';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function restartModule() {
+  qCurr = 0; qScore = 0; qAnswered = false;
+  dtCurrent = dtRoot; dtPath = [];
+  renderQuiz();
+  goTo(1);
+}
+
+/* ─── CAROUSEL ────────────────────────────────────────────────── */
+let cardIdx = 0;
+const TOTAL_CARDS = 8;
+(function initDots(){
+  const wrap = document.getElementById('cardDots');
+  for(let i = 0; i < TOTAL_CARDS; i++){
+    const d = document.createElement('div');
+    d.className = 'card-dot' + (i===0?' active':'');
+    wrap.appendChild(d);
+  }
+})();
+function moveCard(dir) {
+  cardIdx = Math.max(0, Math.min(TOTAL_CARDS-1, cardIdx + dir));
+  document.getElementById('cardsTrack').style.transform = 'translateX(-'+(cardIdx*100)+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i) => d.classList.toggle('active', i===cardIdx));
+  document.getElementById('cardPrev').disabled = cardIdx === 0;
+  document.getElementById('cardNext').disabled = cardIdx === TOTAL_CARDS-1;
+}
+
+/* ─── POSISI MENYUSUI ─────────────────────────────────────────── */
+const positions = [
+  {icon:'ti-baby-carriage',bg:'#FFE6F2',ic:'#C03060',name:'Cradle Hold',badge:'Paling umum',bc:'#72243E',bb:'#FFE6F2',detail:'Posisi klasik — kepala bayi di lekukan siku ibu, perut bayi menghadap perut ibu. Cocok untuk bayi yang sudah bisa mengontrol kepala (>1 minggu). Pastikan telinga, bahu, pinggul bayi sejajar.'},
+  {icon:'ti-rotate',bg:'#EDE6FF',ic:'#5B2BE0',name:'Cross-Cradle',badge:'Untuk newborn',bc:'#534AB7',bb:'#EDE6FF',detail:'Tangan berlawanan menopang kepala bayi — memberi kontrol lebih pada posisi kepala. Sangat dianjurkan untuk bayi baru lahir dan ibu yang baru belajar menyusui karena perlekatan lebih mudah dikontrol.'},
+  {icon:'ti-football',bg:'#E1F5EE',ic:'#085041',name:'Football Hold',badge:'Pasca operasi',bc:'#085041',bb:'#E1F5EE',detail:'Bayi di bawah ketiak seperti memegang bola. Cocok untuk ibu pasca SC, payudara besar, bayi kembar, atau bayi yang kesulitan menyusu. Kepala bayi di tangan, tubuh di samping ibu.'},
+  {icon:'ti-bed',bg:'#FFF1E0',ic:'#C05000',name:'Side-Lying',badge:'Menyusui malam',bc:'#633806',bb:'#FFF1E0',detail:'Ibu dan bayi berbaring miring saling berhadapan. Sangat nyaman untuk menyusui malam atau saat ibu kelelahan. Pastikan tidak ada bantal besar atau selimut tebal di dekat bayi untuk keamanan.'},
+  {icon:'ti-arrow-down',bg:'#FBEAF0',ic:'#72243E',name:'Laid-Back',badge:'Refleks kuat',bc:'#72243E',bb:'#FBEAF0',detail:'Ibu bersandar dengan posisi semi-tegak (30–45°), bayi tengkurap di dada ibu. Gravitasi membantu bayi melekat lebih dalam dan refleks menelan lebih mudah. Ideal saat ASI deras atau bayi tersedak.'},
+  {icon:'ti-arrows-up',bg:'#EDE6FF',ic:'#3C3489',name:'Koala Hold',badge:'Bayi lebih besar',bc:'#534AB7',bb:'#EDE6FF',detail:'Bayi duduk tegak di atas paha ibu, menghadap ke depan. Cocok untuk bayi yang lebih besar, bayi dengan refluks atau telinga bermasalah, atau bayi yang suka posisi tegak setelah menyusu.'}
+];
+(function buildPositions(){
+  document.getElementById('posGrid').innerHTML = positions.map(p =>
+    '<div class="pos-card" style="background:'+p.bg+'" onclick="this.classList.toggle(\'open\')">'+
+    '<div class="pos-icon-wrap"><i class="ti '+p.icon+'" style="color:'+p.ic+';font-size:19px" aria-hidden="true"></i></div>'+
+    '<div class="pos-name">'+p.name+'</div>'+
+    '<span class="pos-badge" style="background:'+p.bb+';color:'+p.bc+';font-size:10px;font-weight:500;padding:2px 8px;border-radius:100px">'+p.badge+'</span>'+
+    '<div class="pos-detail">'+p.detail+'</div>'+
+    '</div>'
+  ).join('');
+})();
+
+/* ─── TAHAPAN MENYUSUI AWAL ───────────────────────────────────── */
+const steps = [
+  {tag:'Segera setelah lahir',title:'Skin-to-skin & IMD dimulai',desc:'Bayi diletakkan di dada ibu dalam kondisi kering dan hangat. Jangan terburu-buru — biarkan bayi bergerak mencari puting sendiri. Proses ini bisa berlangsung 30–60 menit. Ayah bisa mendekat dan menyaksikan momen ini.'},
+  {tag:'Hari 1–3',title:'Kolostrum — volume kecil, manfaat besar',desc:'Produksi kolostrum hanya 2–10 ml per sesi tapi cukup untuk lambung bayi baru lahir yang seukuran kelereng. Menyusui sesering mungkin (8–12 kali/hari) merangsang produksi ASI matang. Jangan khawatir jika terasa "kurang" — ini normal.'},
+  {tag:'Hari 3–5',title:'ASI mulai "turun" (let-down)',desc:'Payudara terasa penuh, keras, dan mungkin agak nyeri — ini tanda ASI matang mulai diproduksi. Sering menyusui adalah cara terbaik mengatasi engorgement. Hindari membatasi frekuensi menyusui di fase ini karena justru akan memperparah bengkak.'},
+  {tag:'Minggu 1–2',title:'Membangun ritme dan pasokan',desc:'Tubuh mempelajari kebutuhan bayi melalui seberapa sering dan lama ia menyusu. Ini fase paling krusial — konsistensi adalah kunci. Jika ada masalah teknik, sekarang adalah waktu terbaik untuk minta bantuan konselor laktasi.'},
+  {tag:'Minggu 2–6',title:'Menyusui mulai lebih mudah',desc:'Kebanyakan ibu mulai merasa lebih nyaman setelah 4–6 minggu. Produksi ASI sudah menyesuaikan kebutuhan bayi, waktu menyusui lebih singkat, dan bayi mulai punya pola yang lebih terprediksi. Tantangan terbesar sudah terlewati!'}
+];
+(function buildSteps(){
+  document.getElementById('stepTrack').innerHTML = steps.map((s,i) =>
+    '<div class="step-item" onclick="toggleStep('+i+')">'+
+    '<div class="step-left">'+
+    '<div class="step-circle" id="sc'+i+'">'+(i+1)+'</div>'+
+    (i<steps.length-1?'<div class="step-line"></div>':'')+
+    '</div>'+
+    '<div class="step-content">'+
+    '<div class="step-tag">'+s.tag+'</div>'+
+    '<div class="step-title">'+s.title+'</div>'+
+    '<div class="step-desc" id="sd'+i+'">'+s.desc+'</div>'+
+    '</div></div>'
+  ).join('');
+})();
+function toggleStep(idx) {
+  const isOpen = document.getElementById('sd'+idx).classList.contains('open');
+  for(let i=0;i<steps.length;i++){
+    document.getElementById('sc'+i).classList.remove('act');
+    document.getElementById('sd'+i).classList.remove('open');
+  }
+  if(!isOpen){
+    document.getElementById('sc'+idx).classList.add('act');
+    document.getElementById('sd'+idx).classList.add('open');
+  }
+}
+
+/* ─── FLIP CARDS — ISYARAT BAYI ──────────────────────────────── */
+const flips = [
+  {icon:'ti-mouth',fg:'#FFF0F5',bg:'#FFE6F2',ic:'#72243E',title:'Rooting Reflex',bTitle:'Tanda lapar awal',bText:'Bayi memutar kepala ke kiri-kanan, membuka mulut mencari puting. Ini isyarat paling awal — menyusuikan sekarang sebelum bayi menangis.'},
+  {icon:'ti-hand',fg:'#FFF8F0',bg:'#FFF1E0',ic:'#C05000',title:'Tangan ke Mulut',bTitle:'Tanda lapar sedang',bText:'Bayi memasukkan tangan atau jari ke mulut dan mengisap. Ini isyarat lapar sedang — masih mudah untuk menyusui karena bayi belum frustrasi.'},
+  {icon:'ti-baby',fg:'#F3EDFF',bg:'#EDE6FF',ic:'#5B2BE0',title:'Gelisah & Menekuk',bTitle:'Tanda lapar akhir',bText:'Bayi mulai mengepalkan tangan, menekuk lutut, dan bergerak tidak tenang. Segera susui sebelum menangis. Jika sudah menangis, tenangkan dulu baru susui.'},
+  {icon:'ti-mood-smile',fg:'#F0FFF9',bg:'#E1F5EE',ic:'#085041',title:'Melepas Puting',bTitle:'Tanda kenyang',bText:'Bayi melepas puting sendiri, tubuh rileks, tangan terbuka, ekspresi puas. Ini tanda bayi kenyang — jangan paksa untuk menyusu lagi dari payudara yang sama.'},
+  {icon:'ti-zzz',fg:'#F5F0FF',bg:'#EDE6FF',ic:'#3C3489',title:'Mengantuk di Puting',bTitle:'Perlu dibangunkan',bText:'Bayi tertidur sebelum selesai menyusu di hari-hari awal. Usap telapak kaki, lepas baju bayi, atau kompres basah lembut untuk membangunkan agar menyusu cukup.'}
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML = flips.map(f =>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.fg+'">'+
+    '<i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:26px" aria-hidden="true"></i>'+
+    '<div class="flip-front-title" style="color:'+f.ic+'">'+f.title+'</div>'+
+    '<div class="flip-hint">Ketuk untuk detail</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.bg+'">'+
+    '<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'+
+    '<div class="flip-back-text" style="color:var(--text)">'+f.bText+'</div>'+
+    '</div></div></div>'
+  ).join('');
+})();
+
+/* ─── DRAG & DROP ─────────────────────────────────────────────── */
+const ddData = [
+  {label:'Oleskan ASI pada puting',answer:'anjuran'},
+  {label:'Sabun langsung ke puting',answer:'hindari'},
+  {label:'Kompres hangat sebelum menyusui',answer:'anjuran'},
+  {label:'Memakai bra terlalu ketat',answer:'hindari'},
+  {label:'Biarkan puting kering setelah menyusui',answer:'anjuran'},
+  {label:'Menarik bayi dari puting paksa',answer:'hindari'}
+];
+let ddDragSrc = null;
+
+function buildDD() {
+  ['anjuran','hindari'].forEach(z => {
+    const zone = document.getElementById('zone-'+z);
+    const label = zone.querySelector('.dd-zone-label');
+    zone.innerHTML = '';
+    zone.appendChild(label);
+    zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult').innerHTML = '';
+  document.getElementById('ddItems').innerHTML = ddData.map((d,i) =>
+    '<div class="dd-item" draggable="true" id="ddi'+i+'" data-idx="'+i+'" data-answer="'+d.answer+'"'+
+    ' ondragstart="ddDragSrc=this" ondragend="ddDragSrc=null">'+d.label+'</div>'
+  ).join('');
+}
+function ddAllowDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.add('drag-over');
+}
+function ddLeaveDrop(zone) {
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+}
+function ddDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+  if(!ddDragSrc) return;
+  const correct = ddDragSrc.dataset.answer === zone;
+  const placed = document.createElement('div');
+  placed.className = 'dd-placed ' + (correct ? 'correct' : 'wrong');
+  placed.textContent = ddDragSrc.textContent;
+  placed.title = 'Klik untuk hapus dan coba lagi';
+  const srcEl = ddDragSrc;
+  placed.onclick = function() {
+    placed.remove();
+    srcEl.classList.remove('placed');
+    document.getElementById('ddResult').innerHTML = '';
+  };
+  document.getElementById('zone-'+zone).appendChild(placed);
+  ddDragSrc.classList.add('placed');
+  ddDragSrc = null;
+  ddCheckAll();
+}
+function ddCheckAll() {
+  const all = document.querySelectorAll('#ddItems .dd-item');
+  if(!Array.from(all).every(el => el.classList.contains('placed'))) return;
+  const correct = document.querySelectorAll('.dd-placed.correct').length;
+  document.getElementById('ddResult').innerHTML =
+    '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+(correct===6?'var(--teal-light)':'var(--amber-light)')+';color:'+(correct===6?'#085041':'#633806')+'">'+
+    (correct===6 ? 'Sempurna! Semua benar!' : correct+' dari 6 benar. Klik item untuk coba lagi.')+
+    '</div>';
+}
+function resetDD() { buildDD(); }
+buildDD();
+
+/* ─── TAP TO REVEAL ───────────────────────────────────────────── */
+const tapData = [
+  {q:'Puting lecet dan nyeri saat menyusui',a:'<strong>Penyebab utama:</strong> perlekatan yang belum benar. Cara atasi: (1) Periksa apakah areola cukup masuk ke mulut bayi. (2) Jika sakit, lepas perlekatan dengan cara memasukkan jari kelingking ke sudut mulut bayi, lalu susui ulang. (3) Oleskan ASI pada puting setelah menyusui. (4) Jika tidak membaik dalam 24-48 jam setelah perbaikan teknik, hubungi konselor laktasi.'},
+  {q:'Payudara bengkak dan keras (Engorgement)',a:'<strong>Terjadi saat:</strong> produksi ASI tiba-tiba meningkat, menyusui jarang, atau tiba-tiba berhenti. Cara atasi: (1) Susui lebih sering — ini cara paling efektif. (2) Kompres hangat 1-2 menit sebelum menyusui untuk melancarkan aliran. (3) Pijat lembut payudara dari arah luar ke puting saat menyusui. (4) Kompres dingin setelah menyusui untuk mengurangi nyeri dan pembengkakan.'},
+  {q:'Saluran ASI tersumbat (benjolan keras)',a:'<strong>Tanda-tanda:</strong> benjolan keras, nyeri lokal, kulit mungkin kemerahan. Cara atasi: (1) Susui lebih sering dan mulai dari payudara yang tersumbat. (2) Posisikan dagu bayi mengarah ke area benjolan. (3) Pijat lembut benjolan ke arah puting saat menyusui. (4) Kompres hangat sebelum menyusui. (5) Jika tidak membaik dalam 24-48 jam atau disertai demam, segera ke dokter — bisa berkembang menjadi mastitis.'},
+  {q:'Mastitis (peradangan payudara)',a:'<strong>Tanda darurat:</strong> payudara merah, panas, bengkak, nyeri, disertai demam >38°C dan gejala seperti flu. Langkah segera: (1) Terus menyusui atau pompa ASI — ini justru membantu penyembuhan. (2) Istirahat total dan minum banyak air. (3) SEGERA ke dokter — mastitis membutuhkan antibiotik. (4) Kompres hangat dan pijat lembut membantu meredakan gejala. ASI tetap aman untuk bayi saat mastitis.'},
+  {q:'Bayi menolak menyusu (nursing strike)',a:'<strong>Bukan berarti bayi mau berhenti menyusu.</strong> Penyebab umum: bayi kesakitan (tumbuh gigi, sariawan, infeksi telinga), perubahan bau tubuh/sabun/parfum ibu, aliran ASI terlalu deras/lemah, atau stres. Cara atasi: (1) Tawarkan ASI saat bayi mengantuk atau setengah tidur. (2) Ubah posisi menyusui. (3) Skin-to-skin lebih banyak. (4) Pompa ASI sementara agar produksi tidak menurun. (5) Nursing strike biasanya berlangsung 2-5 hari.'},
+  {q:'ASI terasa tidak cukup',a:'<strong>Ingat:</strong> perasaan "ASI kurang" sangat umum tapi jarang merupakan kenyataan. Ukuran payudara, rasa kenyang/kempis, atau tidak ada sensasi let-down bukan indikator produksi ASI. Indikator ASI cukup yang akurat: (1) ≥6 popok basah/hari setelah hari ke-4. (2) Bayi BAB kuning setelah hari ke-4. (3) Berat badan naik setelah hari ke-10. Jika semua terpenuhi, ASI kamu cukup. Cara meningkatkan: sering menyusui, istirahat cukup, makan bergizi, hidrasi baik.'}
+];
+(function buildTap(){
+  document.getElementById('tapList').innerHTML = tapData.map((t,i) =>
+    '<div class="tap-item" id="tap'+i+'" onclick="toggleTap('+i+')">'+
+    '<div class="tap-q">'+
+    '<span>'+t.q+'</span>'+
+    '<i class="ti ti-chevron-down tap-arrow" aria-hidden="true"></i>'+
+    '</div>'+
+    '<div class="tap-a">'+t.a+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function toggleTap(idx) {
+  const isOpen = document.getElementById('tap'+idx).classList.contains('open');
+  document.querySelectorAll('.tap-item').forEach(el => el.classList.remove('open'));
+  if(!isOpen) document.getElementById('tap'+idx).classList.add('open');
+}
+
+/* ─── MYTH VS FACT ────────────────────────────────────────────── */
+const myths = [
+  {stmt:'Payudara kecil menghasilkan lebih sedikit ASI.',correct:'mitos',exp:'Ukuran payudara ditentukan oleh jaringan lemak, bukan jaringan kelenjar susu. Perempuan dengan payudara kecil dapat menghasilkan ASI sama banyaknya dengan payudara besar — produksi ditentukan oleh seberapa sering dan efektif bayi menyusu.'},
+  {stmt:'Bayi yang sering menyusu berarti ASI ibu kurang.',correct:'mitos',exp:'Bayi baru lahir memang perlu menyusu 8–12 kali per hari karena lambungnya kecil. Menyusu sering justru adalah cara alamiah bayi membangun pasokan ASI ibunya. Ini bukan tanda kekurangan — ini normal.'},
+  {stmt:'Ibu sakit ringan (flu, batuk) tetap bisa menyusui.',correct:'fakta',exp:'Benar! Saat ibu sakit, tubuhnya memproduksi antibodi yang masuk ke ASI dan melindungi bayi. Menghentikan menyusui saat sakit ringan justru merugikan bayi. Hanya beberapa kondisi tertentu yang memerlukan penghentian — konsultasikan dengan dokter.'},
+  {stmt:'Kolostrum harus dibuang karena sudah basi atau kotor.',correct:'mitos',exp:'Kolostrum adalah ASI pertama yang paling berharga — disebut "liquid gold" karena kandungan imunologinya. Tidak perlu dipompa terlebih dahulu. Bayikan langsung ke bayi sejak pertama kali lahir.'},
+  {stmt:'Ibu yang menyusui harus diet ketat dan pantang berbagai makanan.',correct:'mitos',exp:'Ibu menyusui justru membutuhkan kalori lebih banyak (sekitar +500 kkal/hari). Pantangan makanan selama menyusui tidak berdasar ilmiah — makan bergizi seimbang adalah yang terbaik. Jika bayi bereaksi terhadap makanan tertentu yang ibu makan, eliminasi satu per satu dengan panduan dokter.'}
+];
+(function buildMyths(){
+  document.getElementById('mythList').innerHTML = myths.map((m,i) =>
+    '<div class="myth-card" id="mc'+i+'">'+
+    '<div class="myth-statement">'+m.stmt+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'+
+    '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth(i, chosen) {
+  const correct = myths[i].correct;
+  const btnMitos = document.getElementById('mb'+i+'_mitos');
+  const btnFakta = document.getElementById('mb'+i+'_fakta');
+  btnMitos.disabled = true;
+  btnFakta.disabled = true;
+  if(chosen === 'mitos') btnMitos.classList.add(chosen === correct ? 'correct' : 'wrong');
+  else btnFakta.classList.add(chosen === correct ? 'correct' : 'wrong');
+  if(correct === 'mitos') btnMitos.classList.add('correct');
+  else btnFakta.classList.add('correct');
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ─── DECISION TREE ───────────────────────────────────────────── */
+const dtRoot = {
+  q:'Apa yang sedang kamu alami saat ini?',
+  opts:[
+    {label:'Puting sangat sakit atau lecet berdarah', next:{
+      q:'Sudah lebih dari 1 minggu dan tidak membaik setelah perbaikan perlekatan?',
+      opts:[
+        {label:'Ya, sudah lebih dari seminggu', next:{result:true,icon:'ti-stethoscope',bg:'#FCEBEB',tc:'#791F1F',title:'Segera hubungi konselor laktasi',text:'Puting lecet yang tidak membaik setelah perbaikan teknik bisa disebabkan thrush (infeksi jamur), tongue-tie pada bayi, atau kondisi lain. Konselor laktasi atau dokter perlu mengevaluasi langsung untuk menemukan penyebabnya.'}},
+        {label:'Baru 1–3 hari, belum coba perbaikan', next:{result:true,icon:'ti-bulb',bg:'#FFF1E0',tc:'#633806',title:'Coba perbaiki perlekatan dulu',text:'90% kasus puting lecet disebabkan perlekatan yang belum tepat. Pastikan areola masuk lebih banyak ke mulut bayi, bukan hanya ujung puting. Oleskan ASI setelah menyusui. Jika tidak membaik dalam 24–48 jam, hubungi konselor laktasi.'}}
+      ]
+    }},
+    {label:'Payudara merah, panas, bengkak, dan demam', next:{
+      result:true,icon:'ti-alert-circle',bg:'#FCEBEB',tc:'#791F1F',
+      title:'Segera ke dokter hari ini',
+      text:'Gejala ini menunjukkan kemungkinan mastitis yang memerlukan antibiotik. Terus menyusui atau pompa untuk mencegah memburuknya kondisi. Jangan tunggu — mastitis yang tidak ditangani bisa berkembang menjadi abses payudara yang lebih serius.'
+    }},
+    {label:'Bayi tidak mau menyusu atau terus menangis', next:{
+      q:'Berapa usia bayimu?',
+      opts:[
+        {label:'Kurang dari 1 bulan', next:{result:true,icon:'ti-stethoscope',bg:'#EDE6FF',tc:'#3C3489',title:'Perlu evaluasi segera',text:'Bayi di bawah 1 bulan yang terus menolak menyusu atau menangis tak henti perlu dievaluasi oleh dokter atau konselor laktasi. Bisa jadi ada masalah medis (tongue-tie, refluks, dll.) atau masalah teknik yang perlu diperbaiki segera.'}},
+        {label:'1 bulan atau lebih', next:{result:true,icon:'ti-clock',bg:'#FFF1E0',tc:'#633806',title:'Kemungkinan nursing strike',text:'Nursing strike pada bayi yang lebih besar biasanya berlangsung 2–5 hari dan bisa diatasi. Tawarkan saat bayi mengantuk, perbanyak skin-to-skin, dan pompa ASI sementara. Jika berlangsung lebih dari 5 hari, konsultasikan ke dokter.'}}
+      ]
+    }},
+    {label:'Khawatir ASI tidak cukup tapi bayi tampak sehat', next:{
+      result:true,icon:'ti-heart',bg:'#E1F5EE',tc:'#085041',
+      title:'Kemungkinan besar ASI kamu cukup',
+      text:'Cek 3 indikator ini: (1) ≥6 popok basah per hari setelah hari ke-4? (2) Berat badan bayi naik setelah hari ke-10? (3) Bayi aktif dan ada periode puas setelah menyusu? Jika ya, ASI kamu cukup. Perasaan "kurang" sangat umum tapi sering tidak akurat. Konsultasikan ke posyandu atau dokter anak untuk konfirmasi berat badan.'
+    }}
+  ]
+};
+let dtCurrent = dtRoot, dtPath = [];
+function renderDT() {
+  const a = document.getElementById('dtArea');
+  if(dtCurrent.result) {
+    a.innerHTML =
+      (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '') +
+      '<div class="dt-result" style="background:'+dtCurrent.bg+'">'+
+      '<div class="dt-result-icon"><i class="ti '+dtCurrent.icon+'" style="color:'+dtCurrent.tc+';font-size:36px" aria-hidden="true"></i></div>'+
+      '<div class="dt-result-title" style="color:'+dtCurrent.tc+'">'+dtCurrent.title+'</div>'+
+      '<div class="dt-result-text">'+dtCurrent.text+'</div>'+
+      '</div>'+
+      '<div class="info-note info-ok" style="margin-top:12px"><i class="ti ti-heart" aria-hidden="true"></i>Minta bantuan bukan tanda lemah — itu tanda kamu peduli pada dirimu dan bayimu.</div>'+
+      '<button class="btn btn-outline" style="margin-top:10px" onclick="dtCurrent=dtRoot;dtPath=[];renderDT()">Mulai ulang panduan</button>';
+    return;
+  }
+  a.innerHTML =
+    (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '') +
+    '<div class="dt-card">'+
+    '<div class="dt-q">'+dtCurrent.q+'</div>'+
+    '<div class="dt-opts">'+
+    dtCurrent.opts.map((o,i)=>'<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>').join('')+
+    '</div></div>';
+}
+function chooseDT(i) {
+  dtPath.push(dtCurrent.opts[i].label);
+  dtCurrent = dtCurrent.opts[i].next;
+  renderDT();
+}
+renderDT();
+
+/* ─── QUIZ ────────────────────────────────────────────────────── */
+const quizData = [
+  {q:'IMD (Inisiasi Menyusu Dini) sebaiknya dilakukan dalam waktu…',opts:['30 menit pertama setelah lahir','1 jam pertama setelah lahir','3 jam pertama setelah lahir','Kapan saja di hari pertama'],ans:1,exp:'IMD idealnya dilakukan dalam 1 jam pertama kehidupan bayi. Refleks mencari puting bayi (rooting reflex) paling kuat dalam 1–2 jam pertama dan akan melemah setelahnya.'},
+  {q:'Kolostrum berbeda dari ASI matang karena…',opts:['Volumenya jauh lebih banyak','Warnanya putih bersih','Kandungan antibodinya sangat tinggi dan berwarna kekuningan','Hanya diproduksi setelah hari ke-3'],ans:2,exp:'Kolostrum berwarna kuning keemasan karena kandungan beta-karoten dan antibodinya yang tinggi. Volumenya sedikit (2–10 ml per sesi) tapi sangat konsentrasi dan sesuai kapasitas lambung bayi baru lahir.'},
+  {q:'Tanda perlekatan yang BENAR adalah…',opts:['Hanya ujung puting masuk ke mulut bayi','Bayi terdengar bunyi kecap-kecap keras','Areola masuk lebih banyak ke mulut, dagu menempel payudara','Ibu merasakan nyeri tajam setiap menyusui'],ans:2,exp:'Perlekatan benar: mulut terbuka lebar, areola masuk (terutama bagian bawah), dagu bayi menyentuh payudara, bibir bawah terlipat keluar. Bunyi yang benar adalah klek-klek pelan saat menelan — bukan bunyi kecap keras.'},
+  {q:'Bayi baru lahir normal perlu menyusu berapa kali per hari?',opts:['3–4 kali','5–6 kali','8–12 kali','15–20 kali'],ans:2,exp:'Bayi baru lahir perlu menyusu 8–12 kali per hari (setiap 2–3 jam) karena lambungnya masih sangat kecil. Ini normal dan bukan tanda ASI kurang — justru frekuensi ini yang membangun produksi ASI.'},
+  {q:'Indikator paling akurat bahwa bayi cukup mendapat ASI adalah…',opts:['Ibu merasa payudara sudah kosong','Bayi tidur lebih dari 4 jam','Minimal 6 popok basah per hari setelah hari ke-4','Bayi tidak menangis sama sekali'],ans:2,exp:'Popok basah adalah indikator paling objektif dan dapat dihitung. Minimal 6 popok basah/hari setelah hari ke-4, BAB kuning, dan kenaikan berat badan adalah tanda-tanda utama bayi cukup ASI.'},
+  {q:'Saat terjadi engorgement (payudara bengkak keras), cara terbaik mengatasinya adalah…',opts:['Kurangi frekuensi menyusui agar payudara istirahat','Susui lebih sering dan mulai dari payudara yang lebih penuh','Hentikan menyusui dan gunakan susu formula','Ikat payudara dengan kencang'],ans:1,exp:'Sering menyusui adalah cara paling efektif mengatasi engorgement. Kompres hangat sebelum menyusui membantu aliran ASI. Membatasi menyusui justru memperparah kondisi dan bisa menyebabkan saluran tersumbat.'},
+  {q:'Mastitis membutuhkan penanganan khusus yaitu…',opts:['Langsung berhenti menyusui','Antibiotik dari dokter dan tetap menyusui','Hanya istirahat dan kompres saja','Pompa ASI dan buang hasilnya'],ans:1,exp:'Mastitis adalah infeksi bakteri yang membutuhkan antibiotik. Yang penting: TETAP menyusui atau pompa untuk mencegah stasis ASI yang memperparah infeksi. ASI tetap aman untuk bayi saat mastitis. Segera ke dokter jika ada demam dan tanda infeksi.'},
+  {q:'Perawatan payudara terbaik setelah menyusui adalah…',opts:['Oleskan krim antiseptik pada puting','Bersihkan dengan alkohol untuk sterilisasi','Oleskan sedikit ASI dan biarkan kering','Langsung tutup dengan breast pad tebal'],ans:2,exp:'ASI mengandung antibakteri alami (IgA sekretori, lisozim, laktoferin) yang melindungi puting dari infeksi. Membiarkan sedikit ASI mengering di puting adalah cara perawatan paling efektif dan gratis. Alkohol dan sabun menghilangkan minyak pelindung alami areola.'},
+  {q:'Payudara kecil menghasilkan ASI yang lebih sedikit dibanding payudara besar. Pernyataan ini…',opts:['Benar — ukuran menentukan kapasitas','Benar hanya untuk payudara sangat kecil','Salah — ukuran payudara tidak menentukan produksi ASI','Tergantung faktor genetik'],ans:2,exp:'Ukuran payudara ditentukan oleh jaringan lemak, bukan kelenjar susu (alveoli). Produksi ASI ditentukan oleh seberapa sering dan efektif payudara dikosongkan — bukan ukurannya. Perempuan dengan payudara kecil bisa menghasilkan ASI sebanyak perempuan dengan payudara besar.'},
+  {q:'Saat ibu mengalami flu ringan, yang sebaiknya dilakukan adalah…',opts:['Berhenti menyusui sampai sembuh','Pompa dan buang ASI selama sakit','Tetap menyusui — antibodi ibu masuk ke ASI','Ganti dengan susu formula sementara'],ans:2,exp:'Saat ibu sakit, tubuhnya memproduksi antibodi spesifik terhadap penyakit tersebut yang kemudian masuk ke ASI dan melindungi bayi. Menghentikan menyusui saat sakit ringan justru merugikan bayi. Cuci tangan sesering mungkin dan pakai masker jika perlu.'}
+];
+let qCurr = 0, qScore = 0, qAnswered = false;
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if(!container) return;
+  if(qCurr >= quizData.length) { showQuizResult(); return; }
+  const q = quizData[qCurr];
+  container.innerHTML =
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+
+    q.opts.map((o,i)=>'<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+
+    '</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+    (qCurr < quizData.length-1
+      ? '<button class="btn btn-purple" onclick="nextQuiz()">Soal Berikutnya →</button>'
+      : '<button class="btn btn-purple" onclick="showQuizResult()">Lihat Hasil →</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+
+function answerQuiz(chosen) {
+  if(qAnswered) return;
+  qAnswered = true;
+  const q = quizData[qCurr];
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach((btn, idx) => {
+    btn.disabled = true;
+    if(idx === q.ans) btn.classList.add('correct');
+    else if(idx === chosen) btn.classList.add('wrong');
+  });
+  if(chosen === q.ans) qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display = 'block';
+}
+
+function nextQuiz() {
+  qCurr++;
+  qAnswered = false;
+  renderQuiz();
+}
+
+function showQuizResult() {
+  const pct = Math.round((qScore / quizData.length) * 100);
+  let level, title, interp, strength, area;
+  if(pct < 50) {
+    level='low'; title='Terus Belajar, Kamu Bisa!';
+    interp='Kamu masih di tahap awal memahami menyusui. Tidak apa-apa! Baca ulang kartu belajar dan ulangi kuis.';
+    strength='Kamu sudah mengambil langkah belajar — ini yang paling penting sebelum bayi lahir.';
+    area='Fokus pada: perlekatan yang benar, tanda bayi cukup ASI, dan cara mengatasi masalah umum.';
+  } else if(pct < 80) {
+    level='mid'; title='Sudah Paham, Tinggal Dipraktikkan!';
+    interp='Pemahaman dasarmu sudah baik. Beberapa detail teknis mungkin masih perlu diperdalam.';
+    strength='Kamu memahami pentingnya IMD, kolostrum, dan peran dukungan pasangan dalam menyusui.';
+    area='Perdalam tentang perlekatan yang benar dan cara mengenali serta mengatasi mastitis.';
+  } else {
+    level='high'; title='Luar Biasa! Kamu Sudah Sangat Siap!';
+    interp='Pengetahuanmu tentang menyusui sangat baik. Kamu punya bekal yang kuat untuk memulai perjalanan menyusui.';
+    strength='Kamu memahami semua aspek penting — dari IMD, kolostrum, teknik menyusui, hingga perawatan payudara.';
+    area='Bagikan pengetahuan ini ke pasangan dan keluarga — dukungan mereka sangat menentukan keberhasilan menyusuimu.';
+  }
+  const bars = quizData.map((_,i) =>
+    '<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>'
+  ).join('');
+  document.getElementById('quizContainer').innerHTML =
+    '<div class="insight-score-display">'+
+    '<span class="insight-score-num">'+qScore+'</span>'+
+    '<span class="insight-score-max"> / '+quizData.length+'</span>'+
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div>'+
+    '</div>'+
+    '<div class="insight-meter">'+bars+'</div>'+
+    '<div class="insight-block" style="background:#FFF0F5;border:.5px solid rgba(212,83,126,.15)">'+
+    '<div class="insight-block-label" style="color:var(--rose)">'+title+'</div>'+
+    '<div class="insight-block-text" style="color:var(--muted)">'+interp+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--teal-light)">'+
+    '<div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div>'+
+    '<div class="insight-block-text" style="color:#085041">'+strength+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--amber-light)">'+
+    '<div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div>'+
+    '<div class="insight-block-text" style="color:#633806">'+area+'</div>'+
+    '</div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+    '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+    '<button class="btn btn-purple" onclick="goTo(13)">Lanjutkan ke Refleksi →</button>'+
+    '</div>';
+}
+renderQuiz();
+
+/* ─── REFLECTION ──────────────────────────────────────────────── */
+function setRefl(btn) {
+  const pair = btn.closest('.refl-btns');
+  pair.querySelectorAll('.refl-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+/* ─── ACTION PLAN ─────────────────────────────────────────────── */
+function toggleAction(el) {
+  el.classList.toggle('checked');
+  const all = document.querySelectorAll('#s13 .action-item');
+  const done = document.querySelectorAll('#s13 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent = done + ' dari ' + all.length + ' selesai';
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pelekatan & Posisi Menyusui — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+  --sage:#2D7D5A;--sage-light:#E4F4EC;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--teal),var(--p));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+.chip-sage{background:var(--sage-light);color:var(--sage)}
+
+/* LAYOUT */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTON */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-teal{background:linear-gradient(135deg,var(--teal),#27AE7A);color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK — teal-to-sage gradient (unik modul ini) */
+.hook-hero{background:linear-gradient(145deg,#0F6E56 0%,var(--teal) 50%,#2D9B6A 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-hero::after{content:'';position:absolute;left:-16px;bottom:-32px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:21px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:#0F6E56;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--purple-light);color:var(--p);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--p);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--purple-light);font-size:13px;font-weight:500;color:#534AB7;line-height:1.5;border-top:.5px solid rgba(91,43,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--p)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(91,43,224,.2);transition:all .2s}
+.card-dot.active{background:var(--p);width:16px;border-radius:3px}
+
+/* LATCH CHECKLIST — S4 interaktif unik */
+.latch-tabs{display:flex;gap:6px;margin-bottom:14px}
+.latch-tab{flex:1;padding:9px 8px;border-radius:10px;font-size:12px;font-weight:600;border:1.5px solid transparent;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;text-align:center}
+.latch-tab.benar{border-color:var(--teal);background:var(--teal-light);color:#085041}
+.latch-tab.salah{border-color:#E24B4A;background:#FCEBEB;color:#791F1F}
+.latch-tab.active.benar{background:var(--teal);color:white}
+.latch-tab.active.salah{background:#E24B4A;color:white}
+.latch-panel{display:none}
+.latch-panel.active{display:block;animation:fadeIn .2s ease}
+.latch-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.07)}
+.latch-item:last-child{border-bottom:none}
+.latch-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px;margin-top:1px}
+.latch-icon.ok{background:var(--teal-light);color:var(--teal)}
+.latch-icon.ng{background:#FCEBEB;color:#E24B4A}
+.latch-text{font-size:13px;color:var(--text);line-height:1.6;flex:1}
+.latch-sub{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
+
+/* POSISI ACCORDION — S5 */
+.posisi-card{border-radius:14px;border:.5px solid rgba(91,43,224,.12);background:var(--card);overflow:hidden;margin-bottom:10px;transition:all .2s}
+.posisi-card.open{border-color:var(--teal);box-shadow:0 0 0 3px rgba(29,158,117,.1)}
+.posisi-header{display:flex;align-items:center;gap:12px;padding:14px 14px;cursor:pointer}
+.posisi-emoji{font-size:26px;flex-shrink:0;width:40px;text-align:center}
+.posisi-meta{flex:1}
+.posisi-name{font-size:14px;font-weight:600;color:var(--text)}
+.posisi-tag{font-size:11px;color:var(--muted);margin-top:1px}
+.posisi-chevron{color:var(--muted);font-size:16px;transition:transform .25s;flex-shrink:0}
+.posisi-card.open .posisi-chevron{transform:rotate(180deg)}
+.posisi-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.posisi-card.open .posisi-body{max-height:400px}
+.posisi-body-inner{padding:0 14px 14px;border-top:.5px solid rgba(91,43,224,.08)}
+.posisi-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-top:12px;margin-bottom:10px}
+.posisi-steps{display:flex;flex-direction:column;gap:6px}
+.posisi-step{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--text);line-height:1.55}
+.posisi-step-num{min-width:22px;height:22px;border-radius:50%;background:var(--teal-light);color:var(--teal);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.posisi-tip-box{background:var(--sage-light);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--sage);margin-top:10px;font-weight:500;line-height:1.55}
+
+/* FAKTOR GRID — S6 */
+.factor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.factor-card{border-radius:14px;padding:14px;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.factor-card.open{border-color:var(--p);box-shadow:0 0 0 3px rgba(91,43,224,.08)}
+.factor-icon-wrap{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;background:rgba(255,255,255,.55)}
+.factor-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+.factor-impact{font-size:10px;font-weight:500;padding:2px 8px;border-radius:100px;display:inline-block}
+.factor-detail{font-size:11px;color:var(--muted);line-height:1.55;margin-top:8px;display:none}
+.factor-card.open .factor-detail{display:block}
+
+/* FLIP CARDS — S7 */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.flip-wrap{perspective:1000px;height:148px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;border-radius:14px}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front i{font-size:26px;margin-bottom:8px}
+.flip-front-title{font-size:12px;font-weight:600}
+.flip-hint{font-size:10px;margin-top:4px;opacity:.65}
+.flip-back-title{font-size:11px;font-weight:600;margin-bottom:5px}
+.flip-back-text{font-size:11px;line-height:1.5}
+
+/* DRAG & DROP — S8 */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:44px}
+.dd-item{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:grab;border:.5px solid rgba(91,43,224,.2);background:var(--card);color:var(--text);user-select:none;transition:opacity .15s}
+.dd-item.placed{opacity:.3;pointer-events:none}
+.dd-zones{display:flex;flex-direction:column;gap:10px}
+.dd-zone{border:.5px dashed rgba(91,43,224,.3);border-radius:12px;padding:10px 14px;min-height:56px;display:flex;flex-direction:column;gap:6px;background:#F8F7FF;transition:background .2s}
+.dd-zone.drag-over{background:#EDE6FF;border-color:var(--p)}
+.dd-zone-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.dd-placed{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;display:inline-block;margin:2px;border:.5px solid transparent}
+.dd-placed.correct{background:var(--teal-light);border-color:var(--teal);color:#085041}
+.dd-placed.wrong{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+
+/* MYTH — S9 */
+.myth-card{border-radius:14px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.myth-statement{padding:15px 16px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5;border-bottom:.5px solid rgba(91,43,224,.08)}
+.myth-btns{display:flex}
+.myth-btn{flex:1;padding:13px;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F8F7FF;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.myth-btn:first-child{border-right:.5px solid rgba(91,43,224,.08)}
+.myth-btn:hover:not(:disabled){background:#EDE6FF;color:var(--p)}
+.myth-btn.correct{background:var(--teal-light)!important;color:#085041!important;font-weight:600}
+.myth-btn.wrong{background:#FCEBEB!important;color:#791F1F!important;font-weight:600}
+.myth-btn:disabled{cursor:default}
+.myth-exp{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;line-height:1.7;color:var(--muted);transition:max-height .35s ease,padding .35s ease;border-top:0 solid rgba(91,43,224,.08)}
+.myth-exp.show{max-height:220px;padding:13px 16px;border-top-width:.5px}
+
+/* STORY — S10 */
+.story-card{border-radius:16px;overflow:hidden;margin-bottom:16px;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.story-header{padding:16px 18px 12px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-name{font-weight:600;font-size:15px;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted)}
+.story-section{padding:10px 18px;border-top:.5px solid rgba(91,43,224,.08)}
+.story-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:4px}
+.story-text{font-size:14px;color:var(--muted);line-height:1.65}
+.story-lesson{margin:0 18px 18px;background:var(--teal-light);border-radius:10px;padding:12px;font-size:13px;color:#085041;line-height:1.6}
+
+/* DECISION TREE — S11 */
+.dt-card{background:var(--card);border-radius:16px;padding:20px;border:.5px solid rgba(91,43,224,.1);margin-bottom:14px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:10px}
+.dt-opt{border:1.5px solid rgba(91,43,224,.18);border-radius:12px;padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);background:var(--card);text-align:left;transition:all .2s;font-family:'Inter',sans-serif;line-height:1.45;width:100%}
+.dt-opt:hover{border-color:var(--p);background:#F8F5FF}
+.dt-breadcrumb{font-size:11px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dt-crumb{padding:2px 8px;background:var(--purple-light);border-radius:100px;font-size:10px;color:#534AB7}
+.dt-result{border-radius:16px;padding:20px;margin-bottom:14px}
+.dt-result-icon{text-align:center;margin-bottom:10px}
+.dt-result-title{font-size:15px;font-weight:600;margin-bottom:7px}
+.dt-result-text{font-size:13px;line-height:1.65;color:var(--text)}
+
+/* QUIZ — S12 */
+.quiz-q-num{font-size:11px;color:var(--muted);margin-bottom:6px}
+.quiz-q-text{font-size:16px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(91,43,224,.15);font-size:14px;color:var(--text);cursor:pointer;background:var(--card);transition:all .2s;line-height:1.5;font-family:'Inter',sans-serif;text-align:left;width:100%}
+.quiz-opt:hover:not(:disabled){background:#F8F5FF;border-color:var(--p)}
+.quiz-opt.correct{background:var(--teal-light)!important;border-color:var(--teal)!important;color:#085041!important;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB!important;border-color:#E24B4A!important;color:#791F1F!important;font-weight:500}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#F0EDFF;font-size:13px;color:#534AB7;line-height:1.7;display:none;border-left:3px solid var(--p)}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* REFLEKSI — S13 */
+.refl-item{padding:14px 0;border-bottom:.5px solid rgba(91,43,224,.08);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.refl-item:last-child{border-bottom:none}
+.refl-q{font-size:14px;line-height:1.65;color:var(--text);flex:1}
+.refl-btns{display:flex;gap:6px;flex-shrink:0}
+.refl-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
+.refl-btn:hover{background:#F8F5FF;border-color:var(--p);color:var(--p)}
+.refl-btn.ya.sel{background:var(--teal-light);border-color:var(--teal);color:#0F6E56}
+.refl-btn.belum.sel{background:var(--amber-light);border-color:#EF9F27;color:#633806}
+
+/* ACTION PLAN */
+.action-cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;color:var(--muted)}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08);cursor:pointer;transition:opacity .15s}
+.action-item:last-child{border-bottom:none}
+.action-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(91,43,224,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;color:white;font-size:12px;margin-top:1px}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal)}
+.action-text{font-size:14px;color:var(--text);line-height:1.6;transition:all .15s}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-counter{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* INSIGHT / QUIZ RESULT */
+.insight-meter{display:flex;gap:3px;margin:8px 0 16px}
+.insight-bar{flex:1;height:6px;border-radius:3px;background:rgba(91,43,224,.1)}
+.insight-bar.fill-low{background:#E24B4A}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-score-display{text-align:center;margin-bottom:18px}
+.insight-score-num{font-size:48px;font-weight:600;color:var(--p)}
+.insight-score-max{font-size:20px;color:var(--muted)}
+.insight-block{border-radius:12px;padding:14px;margin-bottom:10px}
+.insight-block-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.insight-block-text{font-size:14px;line-height:1.65}
+
+/* INFO NOTE */
+.info-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--amber-light);border-radius:12px;font-size:13px;color:#633806;line-height:1.6;margin-bottom:12px}
+.info-note i{font-size:16px;flex-shrink:0;margin-top:1px;color:var(--amber)}
+.info-ok{background:var(--teal-light);color:#085041}
+.info-ok i{color:var(--teal)}
+.info-purple{background:var(--purple-light);color:#3C3489}
+.info-purple i{color:var(--p)}
+
+/* COMPLETION */
+.completion-hero{text-align:center;padding:28px 16px 20px}
+.completion-badge{font-size:64px;display:block;margin-bottom:12px}
+.completion-title{font-size:22px;font-weight:600;color:var(--p);margin-bottom:6px}
+.completion-sub{font-size:14px;color:var(--muted);line-height:1.6}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{font-size:20px;min-width:28px;text-align:center;margin-top:1px}
+.summary-text{font-size:14px;color:var(--muted);line-height:1.65}
+.summary-text strong{color:var(--text);font-weight:500}
+.next-card{background:var(--purple-light);border-radius:14px;padding:16px 18px;margin-top:8px}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#534AB7;margin-bottom:6px}
+.next-title{font-size:16px;font-weight:500;color:#3C3489;margin-bottom:4px}
+.next-desc{font-size:13px;color:#534AB7;line-height:1.5}
+
+/* NYERI TRACKER — S4 unique tool */
+.nyeri-scale{display:flex;gap:5px;margin:12px 0}
+.nyeri-btn{flex:1;padding:10px 4px;border-radius:10px;border:1.5px solid rgba(91,43,224,.15);font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;text-align:center;background:var(--card);color:var(--muted)}
+.nyeri-btn.active{border-color:var(--teal);background:var(--teal);color:white}
+.nyeri-result{border-radius:12px;padding:14px;font-size:13px;line-height:1.7;margin-top:8px;display:none}
+.nyeri-result.show{display:block}
+</style>
+
+  
+
+
+
+
+  
+</head>
+<body>
+<div class="module-wrap">
+
+<div class="nav-bar">
+  <span class="nav-logo">Temanii</span>
+  <span class="nav-title" id="navTitle">Pelekatan &amp; Posisi Menyusui</span>
+  <span class="nav-step" id="navStep">1 / 14</span>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- ══ S1: HOOK ══════════════════════════════════════════════════ -->
+<div class="screen active" id="s1">
+  <div style="padding:16px">
+    <div class="hook-hero">
+      <div class="hook-icon"><i class="ti ti-milk" style="color:white;font-size:30px" aria-hidden="true"></i></div>
+      <h1 class="hook-title">Pelekatan &amp; Posisi Menyusui yang Benar</h1>
+      <div class="hook-fact"><strong>80% masalah menyusui</strong> — puting lecet, ASI terasa sedikit, bayi rewel setelah menyusu — berakar dari satu hal: pelekatan yang kurang dalam. Perbaiki pelekatan, ubah seluruh pengalaman menyusu.</div>
+      <p class="hook-q">"Apakah kamu tahu perbedaan antara pelekatan yang benar dan yang terasa cukup-cukup saja?"</p>
+      <div class="hook-stats">
+        <div class="hook-stat"><div class="hook-stat-num">14</div><div class="hook-stat-label">Slide</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">±20</div><div class="hook-stat-label">Menit</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">6</div><div class="hook-stat-label">Interaktif</div></div>
+      </div>
+      <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S2: TUJUAN BELAJAR ════════════════════════════════════════ -->
+<div class="screen" id="s2">
+  <div class="ph">
+    <span class="chip chip-purple">Tujuan Belajar</span>
+    <h2 class="ph-title">Yang akan kamu pelajari</h2>
+    <p class="ph-sub">Selesaikan modul ini dan kamu bisa:</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Memahami anatomi payudara dan cara kerja refleks let-down dalam produksi ASI</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Membedakan ciri-ciri pelekatan benar dan pelekatan yang perlu diperbaiki</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Mempraktikkan minimal 5 posisi menyusu beserta langkah-langkahnya</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Mengenali dan mengatasi masalah pelekatan umum: puting lecet, engorgement, mastitis</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Mengetahui kapan harus mencari bantuan konselor laktasi</div></div>
+    </div>
+    <div class="info-note info-ok">
+      <i class="ti ti-shield-check" aria-hidden="true"></i>
+      Modul ini bersifat edukatif dan tidak menggantikan evaluasi langsung konselor laktasi. Jika mengalami nyeri atau kesulitan persisten, segera konsultasikan.
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-purple" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- ══ S3: KARTU BELAJAR ═════════════════════════════════════════ -->
+<div class="screen" id="s3">
+  <div class="ph">
+    <span class="chip chip-teal">Kartu Belajar</span>
+    <h2 class="ph-title">Konsep Dasar Pelekatan &amp; Menyusu</h2>
+    <p class="ph-sub">Ketuk panah untuk baca satu per satu.</p>
+  </div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--sage-light)"><i class="ti ti-microscope" style="color:var(--sage);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Anatomi Payudara &amp; ASI</div>
+          <div class="learn-card-body">Payudara tersusun dari jaringan kelenjar (alveoli) tempat ASI diproduksi, saluran susu (duktus) yang mengantarkan ASI ke puting, dan areola — area cokelat di sekitar puting. Bayi tidak mengisap puting, melainkan memompa areola dengan lidah dan rahangnya.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-bulb" aria-hidden="true"></i><span>Puting hanya "pegangan awal." Areola yang harus masuk ke mulut bayi agar isapan efektif. Inilah mengapa disebut pe-LE-kat-an, bukan pe-puting-an.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Semakin banyak areola yang masuk mulut bayi → semakin dalam pelekatan → semakin efisien pemindahan ASI.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-wave-square" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Refleks Let-Down (Milk Ejection)</div>
+          <div class="learn-card-body">Saat bayi mulai mengisap, otak ibu melepaskan oksitosin yang memicu kontraksi alveoli — memompa ASI keluar melalui saluran. Inilah refleks let-down. Proses ini terjadi dalam 30–90 detik, dan bisa terjadi 2–4 kali per sesi menyusu. Stres dapat menghambatnya.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-heart" aria-hidden="true"></i><span>Let-down terasa seperti sensasi "kesemutan" atau "aliran" di payudara. Beberapa ibu merasakannya jelas, sebagian tidak — keduanya normal.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Menciptakan suasana tenang sebelum menyusu membantu let-down bekerja lebih lancar dan cepat.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-check" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">4 Ciri Pelekatan Sempurna</div>
+          <div class="learn-card-body">Pelekatan yang benar ditandai dengan: (1) Mulut bayi terbuka lebar ≥120°. (2) Bibir atas dan bawah mekar keluar seperti ikan. (3) Areola lebih banyak terlihat di atas daripada di bawah. (4) Dagu bayi menempel rapat ke payudara, hidung sedikit menyentuh atau mendekat.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-fish" aria-hidden="true"></i><span>Bibir bayi yang mekar keluar seperti "bibir ikan" adalah tanda pelekatan dalam yang sering diabaikan. Cek ini setiap kali memulai sesi menyusu.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Hafal 4 tanda ini. Jika semua terpenuhi, kamu menyusu dengan benar — meski payudara terasa sedikit tidak nyaman di awal.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--purple-light)"><i class="ti ti-rotate" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Cara Memasukkan Payudara (Latch-On)</div>
+          <div class="learn-card-body">Langkah kunci: (1) Posisikan bayi perut-ke-perut dengan ibu. (2) Arahkan puting ke hidung bayi, bukan mulut. (3) Tunggu bayi membuka mulut lebar-lebar. (4) Saat mulut terbuka lebar, dekatkan bayi dengan cepat — bukan payudara yang mendekat ke bayi. (5) Pastikan dagu menyentuh payudara lebih dulu.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-arrow-right" aria-hidden="true"></i><span>Prinsip emas: BAYI yang bergerak menuju payudara, bukan payudara yang "disuapkan" ke bayi. Perbedaan arah ini memengaruhi kedalaman pelekatan secara signifikan.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Arahkan puting ke hidung bayi, tunggu mulut terbuka lebar, lalu dekatkan kepala bayi dengan gerakan cepat dan mantap.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--sage-light)"><i class="ti ti-alert-triangle" style="color:var(--sage);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Tanda Pelekatan Kurang Baik</div>
+          <div class="learn-card-body">Waspadai: nyeri yang menetap lebih dari 30 detik setelah bayi mulai menyusu, puting terlihat gepeng/miring/lecet setelah bayi lepas, suara "kecap-kecap" saat bayi mengisap, pipi bayi kelihatan cekung saat mengisap, dan sesi menyusu sangat lama (>45 menit) tanpa bayi tampak puas.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-pencil" aria-hidden="true"></i><span>Puting yang berbentuk "lipstik" (gepeng di satu sisi seperti ujung lipstik) setelah sesi menyusu adalah tanda klasik pelekatan dangkal yang perlu segera diperbaiki.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Jika tanda-tanda ini muncul, hentikan sesi dengan memasukkan jari kelingking ke sudut mulut bayi, lalu mulai ulang dengan pelekatan yang lebih dalam.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-clock" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Durasi &amp; Frekuensi Menyusu</div>
+          <div class="learn-card-body">Bayi baru lahir menyusu 8–12 kali per 24 jam dengan durasi 10–45 menit per sesi. Selesaikan satu payudara penuh sebelum pindah ke payudara lain agar bayi mendapat hindmilk (ASI akhir yang kaya lemak). "Bayi yang puas" melepas sendiri dengan tenang.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-droplet" aria-hidden="true"></i><span>Foremilk (ASI awal) encer dan haus-memuaskan. Hindmilk (ASI akhir) kaya lemak dan mengenyangkan. Keduanya penting — jangan pindah payudara terlalu cepat.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Selesaikan satu payudara dulu. Sesi berikutnya mulai dari payudara yang terakhir dipakai.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-alert-circle" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Puting Lecet: Penyebab &amp; Penanganan</div>
+          <div class="learn-card-body">Puting lecet hampir selalu disebabkan oleh pelekatan yang dangkal, bukan menyusu itu sendiri. Penanganan: perbaiki pelekatan, oleskan ASI perah ke puting setelah menyusu (biarkan kering), gunakan nipple cream berbasis lanolin jika diperlukan. Jangan berhenti menyusu — justru terus menyusu dengan pelekatan benar yang menyembuhkan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-first-aid-kit" aria-hidden="true"></i><span>ASI yang dioleskan ke puting dan dibiarkan kering di udara adalah obat terbaik puting lecet — mengandung antibakteri alami dan faktor penyembuhan luka.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Puting lecet = sinyal pelekatan perlu diperbaiki, bukan alasan berhenti menyusu.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--purple-light)"><i class="ti ti-heart-handshake" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Kapan Harus ke Konselor Laktasi</div>
+          <div class="learn-card-body">Segera konsultasi jika: puting lecet/berdarah lebih dari 5 hari, bayi tidak kembali ke berat lahir dalam 14 hari, payudara terasa keras dan nyeri (engorgement tidak membaik), ada benjolan nyeri atau kemerahan pada payudara (kemungkinan mastitis), atau bayi terus menerus rewel setelah menyusu.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-stethoscope" aria-hidden="true"></i><span>Konselor laktasi adalah spesialis yang terlatih khusus. Satu sesi konsultasi bisa mengubah seluruh perjalanan menyusu — jangan tunda terlalu lama.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Mencari bantuan bukan tanda gagal — itu tanda ibu yang proaktif dan peduli pada bayinya.</div>
+      </div></div>
+
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Kembali</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Lanjut →</button>
+  </div>
+  <div class="btn-row" style="margin-top:4px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(2)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(4)">Selesai, Lanjut →</button>
+  </div>
+</div>
+
+<!-- ══ S4: INTERAKTIF 1 — CHECKLIST PELEKATAN BENAR vs SALAH ════ -->
+<div class="screen" id="s4">
+  <div class="ph">
+    <span class="chip chip-teal">Interaktif</span>
+    <h2 class="ph-title">Pelekatan Benar vs Kurang Tepat</h2>
+    <p class="ph-sub">Pilih tab untuk melihat ciri-ciri dan cara membedakannya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card" style="padding:14px 16px">
+      <div class="latch-tabs">
+        <button class="latch-tab benar active" onclick="showLatch('benar',this)">✓ Pelekatan Benar</button>
+        <button class="latch-tab salah" onclick="showLatch('salah',this)">✗ Perlu Diperbaiki</button>
+      </div>
+
+      <div class="latch-panel active" id="latchBenar">
+        <div class="latch-item">
+          <div class="latch-icon ok"><i class="ti ti-mouth" aria-hidden="true"></i></div>
+          <div><div class="latch-text">Mulut terbuka lebar ≥120° seperti "menguap"</div><div class="latch-sub">Sudut bukaan ini memungkinkan areola masuk cukup dalam sehingga lidah bayi bisa memompa dengan efisien.</div></div>
+        </div>
+        <div class="latch-item">
+          <div class="latch-icon ok"><i class="ti ti-fish" aria-hidden="true"></i></div>
+          <div><div class="latch-text">Bibir mekar keluar (atas dan bawah)</div><div class="latch-sub">Seperti "bibir ikan" — ini tanda bahwa jaringan payudara sudah terpegang dengan benar oleh bibir bayi.</div></div>
+        </div>
+        <div class="latch-item">
+          <div class="latch-icon ok"><i class="ti ti-eye" aria-hidden="true"></i></div>
+          <div><div class="latch-text">Areola lebih banyak terlihat di atas puting</div><div class="latch-sub">Areola bagian bawah lebih banyak masuk ke mulut bayi. Asimetri ini adalah ciri pelekatan dalam yang benar.</div></div>
+        </div>
+        <div class="latch-item">
+          <div class="latch-icon ok"><i class="ti ti-face-id" aria-hidden="true"></i></div>
+          <div><div class="latch-text">Dagu menempel rapat ke payudara</div><div class="latch-sub">Dagu yang menempel memastikan sudut kepala bayi optimal untuk menelan dengan mudah dan bernapas tanpa hambatan.</div></div>
+        </div>
+        <div class="latch-item">
+          <div class="latch-icon ok"><i class="ti ti-ear" aria-hidden="true"></i></div>
+          <div><div class="latch-text">Terdengar suara menelan, bukan kecap</div><div class="latch-sub">Suara menelan ("kgluk") menandakan ASI berhasil berpindah. Suara "kecap-kecap" menandakan ada udara masuk — pelekatan kurang rapat.</div></div>
+        </div>
+        <div class="latch-item">
+          <div class="latch-icon ok"><i class="ti ti-heart" aria-hidden="true"></i></div>
+          <div><div class="latch-text">Tidak terasa nyeri setelah 30 detik pertama</div><div class="latch-sub">Sedikit ketidaknyamanan di detik pertama adalah normal. Nyeri yang berlanjut sepanjang sesi adalah sinyal pelekatan perlu diperbaiki.</div></div>
+        </div>
+      </div>
+
+      <div class="latch-panel" id="latchSalah">
+        <div class="latch-item">
+          <div class="latch-icon ng"><i class="ti ti-x" aria-hidden="true"></i></div>
+          <div><div class="latch-text">Mulut bayi hanya terbuka sedikit / mengerucutkan bibir</div><div class="latch-sub">Mulut seperti "minum sedotan" hanya memasukkan ujung puting — menyebabkan nyeri intens dan ASI tidak mengalir efisien.</div></div>
+        </div>
+        <div class="latch-item">
+          <div class="latch-icon ng"><i class="ti ti-x" aria-hidden="true"></i></div>
+          <div><div class="latch-text">Bibir menggulung ke dalam (terutama bibir bawah)</div><div class="latch-sub">Bibir bawah yang terlipat ke dalam menciptakan gesekan pada puting dan mengurangi efisiensi isapan. Perlu diperbaiki dengan jari.</div></div>
+        </div>
+        <div class="latch-item">
+          <div class="latch-icon ng"><i class="ti ti-x" aria-hidden="true"></i></div>
+          <div><div class="latch-text">Pipi bayi tampak cekung saat mengisap</div><div class="latch-sub">Menandakan bayi mengisap dengan membuat vakum udara, bukan memompa jaringan payudara — tidak efisien dan melelahkan bayi.</div></div>
+        </div>
+        <div class="latch-item">
+          <div class="latch-icon ng"><i class="ti ti-x" aria-hidden="true"></i></div>
+          <div><div class="latch-text">Puting berbentuk gepeng / miring setelah lepas</div><div class="latch-sub">Bentuk "lipstik" ini tanda jaringan payudara tertekan tidak merata. Sering berujung lecet dan retak dalam beberapa hari.</div></div>
+        </div>
+        <div class="latch-item">
+          <div class="latch-icon ng"><i class="ti ti-x" aria-hidden="true"></i></div>
+          <div><div class="latch-text">Kepala bayi menengadah ke atas saat menyusu</div><div class="latch-sub">Sudut kepala yang tidak sejalan dengan tubuh membuat bayi sulit menelan dan ibu merasa payudara "ditarik".</div></div>
+        </div>
+        <div class="latch-item">
+          <div class="latch-icon ng"><i class="ti ti-x" aria-hidden="true"></i></div>
+          <div><div class="latch-text">Nyeri menetap sepanjang sesi menyusu</div><div class="latch-sub">Nyeri bukan bagian normal menyusu. Hentikan sesi dengan jari kelingking di sudut mulut bayi, lalu mulai ulang dengan pelekatan lebih dalam.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="info-note info-purple">
+      <i class="ti ti-refresh" aria-hidden="true"></i>
+      Jika pelekatan kurang tepat: masukkan jari kelingking (bersih) ke sudut mulut bayi untuk melepaskannya dengan aman, lalu mulai ulang. Tidak apa-apa memulai ulang berkali-kali sampai benar.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(3)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(5)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══ S5: INTERAKTIF 2 — POSISI MENYUSU ACCORDION ═════════════ -->
+<div class="screen" id="s5">
+  <div class="ph">
+    <span class="chip chip-sage">Posisi Menyusu</span>
+    <h2 class="ph-title">5 Posisi Menyusu &amp; Cara Melakukannya</h2>
+    <p class="ph-sub">Ketuk tiap posisi untuk panduan langkah demi langkah.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="posisiGrid"></div>
+    <div class="info-note info-ok">
+      <i class="ti ti-star" aria-hidden="true"></i>
+      Tidak ada posisi yang "terbaik" secara universal. Yang terbaik adalah posisi yang membuat ibu dan bayi sama-sama nyaman dan pelekatan bisa dalam.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(4)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(6)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══ S6: INTERAKTIF 3 — FAKTOR POSISI & PELEKATAN ════════════ -->
+<div class="screen" id="s6">
+  <div class="ph">
+    <span class="chip chip-orange">Faktor Penting</span>
+    <h2 class="ph-title">Hal-Hal yang Memengaruhi Pelekatan</h2>
+    <p class="ph-sub">Ketuk kartu untuk memahami tiap faktor dan tips mengatasinya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="factor-grid" id="factorGrid"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(5)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(7)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══ S7: FLIP CARDS — MASALAH UMUM & SOLUSINYA ═══════════════ -->
+<div class="screen" id="s7">
+  <div class="ph">
+    <span class="chip chip-rose">Flip Cards</span>
+    <h2 class="ph-title">Masalah Umum Menyusu &amp; Solusinya</h2>
+    <p class="ph-sub">Ketuk kartu untuk membalik dan lihat solusi praktisnya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="flip-grid" id="flipGrid"></div>
+    <div class="info-note">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      Sebagian besar masalah menyusu dapat diatasi dengan perbaikan pelekatan dan konsultasi konselor laktasi. Tidak perlu langsung menyerah atau beralih ke susu formula.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(6)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(8)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══ S8: DRAG & DROP ══════════════════════════════════════════ -->
+<div class="screen" id="s8">
+  <div class="ph">
+    <span class="chip chip-purple">Latihan Interaktif</span>
+    <h2 class="ph-title">Drag &amp; Drop: Tanda Pelekatan</h2>
+    <p class="ph-sub">Seret tiap tanda ke kategori yang tepat.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Kategorikan tanda-tanda berikut:</div>
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-benar"
+        ondragover="ddAllowDrop(event,'benar')"
+        ondragleave="ddLeaveDrop('benar')"
+        ondrop="ddDrop(event,'benar')">
+        <div class="dd-zone-label"><i class="ti ti-circle-check" style="color:var(--teal)" aria-hidden="true"></i>Tanda pelekatan BENAR</div>
+      </div>
+      <div class="dd-zone" id="zone-salah"
+        ondragover="ddAllowDrop(event,'salah')"
+        ondragleave="ddLeaveDrop('salah')"
+        ondrop="ddDrop(event,'salah')">
+        <div class="dd-zone-label"><i class="ti ti-circle-x" style="color:#E24B4A" aria-hidden="true"></i>Tanda pelekatan PERLU DIPERBAIKI</div>
+      </div>
+    </div>
+    <div id="ddResult"></div>
+    <div style="margin-top:12px">
+      <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(7)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(9)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══ S9: MITOS VS FAKTA ════════════════════════════════════════ -->
+<div class="screen" id="s9">
+  <div class="ph">
+    <span class="chip chip-pink">Mitos vs Fakta</span>
+    <h2 class="ph-title">Luruskan Miskonsepsi Menyusu</h2>
+    <p class="ph-sub">Untuk setiap pernyataan, pilih: Mitos atau Fakta?</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="mythList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(8)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(10)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══ S10: STUDI KASUS ══════════════════════════════════════════ -->
+<div class="screen" id="s10">
+  <div class="ph">
+    <span class="chip chip-rose">Studi Kasus</span>
+    <h2 class="ph-title">Belajar dari Pengalaman Nyata</h2>
+    <p class="ph-sub">Dua kisah tentang tantangan pelekatan dan bagaimana mereka mengatasinya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:var(--sage-light)"><i class="ti ti-user-heart" style="color:var(--sage);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Dewi &amp; Bayi Arya</div><div class="story-age">Minggu pertama menyusu — puting lecet parah</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Di hari ke-3, puting Dewi sudah lecet dan berdarah. Setiap sesi menyusu terasa seperti menyiksa. Dewi mulai mempertimbangkan susu formula karena mengira "mungkin memang tidak bisa menyusu."</div></div>
+      <div class="story-section"><div class="story-label">Akar masalah</div><div class="story-text">Konselor laktasi menemukan bahwa Arya memiliki tongue-tie ringan (frenulum pendek) yang membatasi gerakan lidahnya. Selain itu, Dewi terbiasa "menyuapkan" payudara ke Arya — bukan mendekatkan kepala bayi ke payudara.</div></div>
+      <div class="story-section"><div class="story-label">Perubahan yang dilakukan</div><div class="story-text">Tongue-tie Arya dirujuk ke dokter anak untuk evaluasi. Dewi belajar teknik latch-on yang benar: tunggu mulut terbuka lebar, dekatkan kepala bayi dengan gerakan cepat. Dalam 5 hari, puting mulai sembuh dan menyusu terasa jauh lebih nyaman.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Nyeri saat menyusu hampir selalu ada penyebabnya yang bisa diatasi. Satu sesi dengan konselor laktasi mengubah segalanya — jangan tunggu sampai menyerah.</div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:var(--purple-light)"><i class="ti ti-users" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Reza &amp; Nita</div><div class="story-age">Pasangan — belajar posisi menyusu bersama</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Nita merasa punggung dan bahunya sakit setiap kali menyusu. Setelah 2 minggu, ia mulai memperpendek waktu menyusu karena tidak tahan. Reza, sang suami, merasa tidak bisa membantu.</div></div>
+      <div class="story-section"><div class="story-label">Akar masalah</div><div class="story-text">Nita selalu membungkuk ke arah bayi alih-alih membawa bayi ke payudara. Bantal menyusui juga tidak digunakan, sehingga tangannya harus menopang seluruh berat bayi.</div></div>
+      <div class="story-section"><div class="story-label">Perubahan yang dilakukan</div><div class="story-text">Reza belajar cara menyiapkan posisi menyusu: meletakkan bantal, membantu menggendong bayi sampai posisi siap, dan memastikan punggung Nita tegak dan bersandar. Nita mulai menggunakan side-lying position di malam hari. Sakit punggung hilang dalam seminggu.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Kenyamanan ibu adalah bagian dari pelekatan yang benar. Suami/pendamping yang tahu cara menyiapkan posisi menyusu adalah support system terkuat.</div>
+    </div>
+
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(9)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(11)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══ S11: DECISION TREE — Solusi Masalah Pelekatan ═══════════ -->
+<div class="screen" id="s11">
+  <div class="ph">
+    <span class="chip chip-rose">Panduan</span>
+    <h2 class="ph-title">Diagnosis Masalah Pelekatan</h2>
+    <p class="ph-sub">Ceritakan masalahmu — kami bantu cari akar penyebab dan solusinya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="dtArea"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(10)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(12)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══ S12: KUIS ══════════════════════════════════════════════════ -->
+<div class="screen" id="s12">
+  <div class="ph">
+    <span class="chip chip-purple">Uji Pemahaman</span>
+    <h2 class="ph-title">Kuis: 10 Soal</h2>
+    <p class="ph-sub">Jawab setiap soal — ada penjelasan setelah menjawab.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<!-- ══ S13: REFLEKSI & ACTION PLAN ══════════════════════════════ -->
+<div class="screen" id="s13">
+  <div class="ph">
+    <span class="chip chip-teal">Refleksi</span>
+    <h2 class="ph-title">Cek Kesiapanmu</h2>
+    <p class="ph-sub">Jujurlah dengan dirimu — persiapan adalah bentuk cinta terbaik.</p>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="refl-item">
+        <div class="refl-q">Saya sudah bisa menyebutkan 4 ciri pelekatan yang benar.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya mengetahui minimal 3 posisi menyusu dan cara melakukannya.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya tahu cara melepaskan pelekatan yang salah tanpa menyakiti bayi.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Pasangan/pendamping saya juga memahami cara membantu menyiapkan posisi menyusu.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px">Action plan — centang yang akan kamu lakukan</div>
+    <div class="action-counter" id="actionCounter">0 dari 9 selesai</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="action-cat">Sebelum menyusu</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Siapkan bantal menyusui atau bantal biasa untuk menopang lengan dan bayi</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Pastikan punggung tegak dan bersandar sebelum memulai — bawa bayi ke payudara, bukan sebaliknya</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Tunggu bayi membuka mulut LEBAR sebelum mendekatkan ke payudara</div>
+      </div>
+      <div class="action-cat">Saat menyusu</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Cek 4 tanda pelekatan benar di setiap sesi (mulut lebar, bibir mekar, dagu nempel, tidak nyeri)</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Selesaikan satu payudara penuh sebelum pindah ke payudara lain</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Jika nyeri menetap, hentikan dengan jari kelingking dan mulai ulang pelekatan</div>
+      </div>
+      <div class="action-cat">Perawatan dan dukungan</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Oleskan ASI perah ke puting setelah menyusu dan biarkan kering di udara</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Catat kontak konselor laktasi terdekat sebelum bayi lahir</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Ajak pasangan membaca modul ini atau pelajari bersama posisi menyusu favorit</div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:8px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(12)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(14)">Selesai →</button>
+  </div>
+</div>
+
+<!-- ══ S14: SELESAI ══════════════════════════════════════════════ -->
+<div class="screen" id="s14">
+  <div class="completion-hero">
+    <span class="completion-badge">🌿</span>
+    <div class="completion-title">Modul Selesai!</div>
+    <div class="completion-sub">Kamu telah menyelesaikan modul Pelekatan &amp; Posisi Menyusui. Pengetahuan ini adalah fondasi keberhasilan menyusu jangka panjang.</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-check" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>4 tanda pelekatan benar:</strong> mulut lebar, bibir mekar, areola asimetri, dagu nempel, tidak nyeri.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-rotate" style="color:var(--p)" aria-hidden="true"></i></div><div class="summary-text"><strong>Latch-on yang benar:</strong> arahkan puting ke hidung, tunggu mulut lebar, dekatkan kepala bayi — bukan payudara.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-heart" style="color:var(--rose)" aria-hidden="true"></i></div><div class="summary-text"><strong>Nyeri saat menyusu</strong> hampir selalu tanda pelekatan dangkal — bukan sesuatu yang harus diterima.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-users" style="color:var(--p2)" aria-hidden="true"></i></div><div class="summary-text"><strong>Kenyamanan ibu</strong> adalah bagian dari pelekatan yang baik — posisi yang nyaman = sesi yang lebih lama dan efisien.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-stethoscope" style="color:var(--amber)" aria-hidden="true"></i></div><div class="summary-text"><strong>Konselor laktasi</strong> adalah investasi terbaik — satu sesi bisa mengubah seluruh perjalanan menyusu.</div></div>
+    </div>
+    <div class="next-card">
+      <div class="next-label">Modul Berikutnya</div>
+      <div class="next-title">Produksi ASI &amp; Cara Mempertahankannya</div>
+      <div class="next-desc">Pelajari faktor-faktor yang memengaruhi produksi ASI, cara memompa dan menyimpan ASI dengan benar, serta strategi mempertahankan suplai selama berbulan-bulan.</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-purple" onclick="restartModule()">Ulangi dari Awal</button></div>
+  </div>
+</div>
+
+</div><!-- /module-wrap -->
+<script>
+/* ─── NAVIGATION ──────────────────────────────────────────────── */
+const TOTAL = 14;
+const TITLES = {
+  1:'Pelekatan & Posisi Menyusui',2:'Tujuan Belajar',3:'Kartu Belajar',
+  4:'Checklist Pelekatan',5:'Posisi Menyusu',6:'Faktor Pelekatan',
+  7:'Masalah & Solusi',8:'Drag & Drop',9:'Mitos vs Fakta',
+  10:'Studi Kasus',11:'Diagnosis Masalah',12:'Kuis',
+  13:'Refleksi & Rencana',14:'Selesai'
+};
+function goTo(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent=TITLES[n]||'';
+  document.getElementById('navStep').textContent=n+' / '+TOTAL;
+  document.getElementById('progressFill').style.width=Math.round((n/TOTAL)*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===12) renderQuiz();
+}
+function restartModule(){
+  qCurr=0;qScore=0;qAnswered=false;
+  dtCurrent=dtRoot;dtPath=[];
+  goTo(1);
+}
+
+/* ─── CAROUSEL ────────────────────────────────────────────────── */
+let cardIdx=0;
+const TOTAL_CARDS=8;
+(function initDots(){
+  const w=document.getElementById('cardDots');
+  for(let i=0;i<TOTAL_CARDS;i++){
+    const d=document.createElement('div');
+    d.className='card-dot'+(i===0?' active':'');
+    w.appendChild(d);
+  }
+})();
+function moveCard(dir){
+  cardIdx=Math.max(0,Math.min(TOTAL_CARDS-1,cardIdx+dir));
+  document.getElementById('cardsTrack').style.transform='translateX(-'+(cardIdx*100)+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i)=>d.classList.toggle('active',i===cardIdx));
+  document.getElementById('cardPrev').disabled=cardIdx===0;
+  document.getElementById('cardNext').disabled=cardIdx===TOTAL_CARDS-1;
+}
+
+/* ─── LATCH TABS (S4) ─────────────────────────────────────────── */
+function showLatch(type, btn){
+  document.querySelectorAll('.latch-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.latch-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('latch'+type.charAt(0).toUpperCase()+type.slice(1)).classList.add('active');
+}
+
+/* ─── POSISI ACCORDION (S5) ──────────────────────────────────── */
+const posisiData=[
+  {emoji:'🤱',name:'Cradle Hold — Gendongan Klasik',tag:'Paling umum · cocok setelah minggu pertama',
+   desc:'Bayi berbaring di lekukan siku ibu dengan perut menghadap perut ibu, tubuh bayi lurus. Ibu menopang kepala bayi dengan siku dan bokong dengan tangan. Posisi paling intuitif namun membutuhkan kekuatan lengan lebih banyak.',
+   steps:['Duduk tegak dengan punggung bersandar, letakkan bantal di pangkuan','Letakkan kepala bayi di lekukan siku tangan kanan untuk payudara kanan','Tubuh bayi lurus, perut bayi menyentuh perut ibu sepanjang badan','Lengan bawah ibu menopang punggung bayi hingga ke bokong','Gunakan tangan bebas untuk menopang payudara jika diperlukan'],
+   tip:'Bantal menyusui sangat membantu posisi ini — mengurangi beban lengan dan menjaga tubuh bayi tetap sejajar.'},
+  {emoji:'✋',name:'Cross-Cradle — Gendongan Silang',tag:'Terbaik untuk bayi baru lahir & pelekatan awal',
+   desc:'Tangan yang berlawanan dari sisi payudara menyusu memegang kepala bayi. Ini memberi kontrol lebih tepat pada kepala dan memudahkan pelekatan yang dalam — sangat direkomendasikan di minggu pertama.',
+   steps:['Pegang kepala bayi dengan tangan berlawanan sisi payudara (payudara kanan → tangan kiri)','Posisikan ibu jari di belakang telinga, jari-jari di sepanjang tengkuk — BUKAN di belakang kepala','Arahkan hidung bayi ke puting untuk memicu refleks rooting','Saat mulut terbuka lebar, dekatkan kepala bayi dengan cepat dan mantap','Dagu harus menyentuh payudara lebih dulu sebelum bibir'],
+   tip:'Jangan menekan belakang kepala bayi — ini bisa membuat bayi melawan dan mengangkat kepala. Pegang tengkuk, biarkan kepala bergerak bebas ke belakang sedikit saat melekat.'},
+  {emoji:'🏈',name:'Football Hold — Posisi Rugby',tag:'Ideal pasca sesar · payudara besar · kembar',
+   desc:'Bayi dipegang di bawah lengan seperti membawa bola rugby, tubuh bayi di sisi tubuh ibu dengan kaki ke arah belakang. Memberi pandangan langsung ke wajah bayi dan menghindari tekanan pada perut/luka sesar.',
+   steps:['Duduk tegak, letakkan bantal di sisi tubuh sebagai tumpuan lengan','Pegang bayi dengan tangan, tubuh bayi di bawah ketiak ibu, kaki ke belakang','Kepala bayi di telapak tangan ibu, muka menghadap payudara','Arahkan puting ke hidung, tunggu mulut terbuka lebar','Dekatkan kepala bayi ke payudara — dagu lebih dulu'],
+   tip:'Posisi ini memberi kendali terbaik untuk memandu pelekatan. Sangat berguna untuk payudara besar atau puting datar karena ibu bisa melihat dan mengontrol dengan jelas.'},
+  {emoji:'🛌',name:'Side-Lying — Berbaring Miring',tag:'Terbaik untuk menyusu malam & pemulihan',
+   desc:'Ibu dan bayi berbaring miring berhadapan, posisi mulut bayi sejajar dengan puting. Ideal untuk menyusu malam tanpa harus duduk, membantu ibu beristirahat, dan cocok untuk pemulihan pasca melahirkan.',
+   steps:['Berbaring miring, tekuk lutut sedikit untuk stabilitas','Posisikan bayi berbaring miring menghadap ibu, perut ke perut','Pastikan kepala bayi sejajar dengan payudara bawah','Gunakan lengan bawah untuk menopang kepala atau biarkan bayi di atas bantal datar','Setelah menyusu, kembalikan bayi ke tempat tidurnya'],
+   tip:'Jaga jarak bantal dari wajah bayi untuk keamanan. Posisi ini sangat efektif untuk menyusu malam — ibu tidak perlu duduk dan bayi merasa tenang karena kontak fisik maksimal.'},
+  {emoji:'↘️',name:'Laid-Back — Biological Nurturing',tag:'Paling alami · direkomendasikan saat IMD',
+   desc:'Ibu bersandar dengan sudut 30–45° (bukan berbaring rata), bayi tengkurap di dada/perut ibu. Gravitasi membantu tubuh bayi menempel dan refleks primitif bayi aktif secara alami. Posisi paling intuitif secara biologis.',
+   steps:['Duduk bersandar di sandaran sofa atau bantal bertumpuk dengan sudut 30–45°','Letakkan bayi tengkurap di dada/perut ibu, perut ke perut','Kepala bayi di dekat payudara, biarkan bayi bergerak mencari puting','Ibu cukup menopang bokong bayi dengan satu tangan, biarkan kepala bebas','Biarkan gravitasi dan refleks bayi bekerja — intervensi minimal'],
+   tip:'Ini posisi default yang direkomendasikan saat IMD. Tidak perlu "mengajari" bayi — biarkan refleks biologisnya memandu. Semakin rileks ibu, semakin mudah bayi menemukan posisi optimal.'}
+];
+(function buildPosisi(){
+  document.getElementById('posisiGrid').innerHTML=posisiData.map((p,i)=>
+    '<div class="posisi-card" id="pos'+i+'">'+
+    '<div class="posisi-header" onclick="togglePosisi('+i+')">'+
+    '<div class="posisi-emoji">'+p.emoji+'</div>'+
+    '<div class="posisi-meta"><div class="posisi-name">'+p.name+'</div><div class="posisi-tag">'+p.tag+'</div></div>'+
+    '<i class="ti ti-chevron-down posisi-chevron" aria-hidden="true"></i>'+
+    '</div>'+
+    '<div class="posisi-body"><div class="posisi-body-inner">'+
+    '<div class="posisi-desc">'+p.desc+'</div>'+
+    '<div class="posisi-steps">'+
+    p.steps.map((s,si)=>'<div class="posisi-step"><span class="posisi-step-num">'+(si+1)+'</span><span>'+s+'</span></div>').join('')+
+    '</div>'+
+    '<div class="posisi-tip-box"><i class="ti ti-bulb" style="font-size:13px;margin-right:5px" aria-hidden="true"></i>'+p.tip+'</div>'+
+    '</div></div></div>'
+  ).join('');
+})();
+function togglePosisi(idx){
+  document.querySelectorAll('.posisi-card').forEach((c,i)=>{
+    if(i===idx) c.classList.toggle('open');
+    else c.classList.remove('open');
+  });
+}
+
+/* ─── FACTOR GRID (S6) ────────────────────────────────────────── */
+const factors=[
+  {icon:'ti-mouth',bg:'#E1F5EE',ic:'#085041',name:'Anatomi Bayi',tag:'Sangat kritis',tc:'#791F1F',tb:'#FCEBEB',detail:'Tongue-tie (frenulum pendek), lip-tie, atau palatum tinggi bisa membatasi gerakan mulut. Konsultasi ke dokter anak atau konselor laktasi untuk evaluasi.'},
+  {icon:'ti-circle',bg:'#FFE6F2',ic:'#72243E',name:'Bentuk Puting',tag:'Dapat diatasi',tc:'#633806',tb:'var(--amber-light)',detail:'Puting datar atau terbalik bisa jadi tantangan awal. Teknik breast sandwich, nipple shield sementara, atau pemanasan puting sebelum menyusu bisa membantu.'},
+  {icon:'ti-sofa',bg:'var(--purple-light)',ic:'#5B2BE0',name:'Posisi & Ergonomi',tag:'Paling berdampak',tc:'#791F1F',tb:'#FCEBEB',detail:'Ibu yang membungkuk atau tegang mengurangi kedalaman pelekatan dan menyebabkan sakit punggung. Bantal penopang dan sandaran yang baik adalah "alat utama" menyusu.'},
+  {icon:'ti-baby',bg:'var(--amber-light)',ic:'var(--amber)',name:'Usia & Ukuran Bayi',tag:'Adaptasi waktu',tc:'#085041',tb:'var(--teal-light)',detail:'Bayi prematur atau sangat kecil mungkin perlu posisi khusus dan waktu lebih lama. Seiring bayi tumbuh, pelekatan biasanya semakin mudah karena mulutnya membesar.'},
+  {icon:'ti-brain',bg:'#FFF0E6',ic:'#C2410C',name:'Stres & Kelelahan',tag:'Menghambat let-down',tc:'#633806',tb:'var(--amber-light)',detail:'Kortisol akibat stres menghambat oksitosin, memperlambat let-down. Teknik relaksasi, musik tenang, atau mandi hangat sebelum menyusu membantu melancarkan aliran ASI.'},
+  {icon:'ti-droplet-half',bg:'#E6F1FB',ic:'#0C447C',name:'Engorgement',tag:'Perlu diatasi dulu',tc:'#3C3489',tb:'var(--purple-light)',detail:'Payudara sangat penuh membuatnya keras sehingga sulit untuk dipegang bayi. Pompa sedikit (sampai payudara agak lunak) sebelum menyusu untuk memudahkan pelekatan.'},
+  {icon:'ti-clock',bg:'var(--teal-light)',ic:'var(--teal)',name:'Timing Menyusu',tag:'Kunci frekuensi',tc:'#085041',tb:'var(--teal-light)',detail:'Menyusu saat bayi menunjukkan tanda lapar awal (gerakan mulut, tangan ke mulut) lebih mudah daripada saat bayi sudah menangis kencang dan frustrasi.'},
+  {icon:'ti-heart',bg:'#FFE6F2',ic:'#72243E',name:'Kondisi Emosional',tag:'Sering diabaikan',tc:'#3C3489',tb:'var(--purple-light)',detail:'Kecemasan pertama kali menyusu bisa membuat ibu kaku dan pelekatan menjadi kurang optimal. Berlatih teknik pernapasan dan minta dukungan dari orang sekitar.'}
+];
+(function buildFactors(){
+  document.getElementById('factorGrid').innerHTML=factors.map(f=>
+    '<div class="factor-card" style="background:'+f.bg+'" onclick="toggleFactor(this)">'+
+    '<div class="factor-icon-wrap"><i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:19px" aria-hidden="true"></i></div>'+
+    '<div class="factor-name">'+f.name+'</div>'+
+    '<span class="factor-impact" style="background:'+f.tb+';color:'+f.tc+'">'+f.tag+'</span>'+
+    '<div class="factor-detail">'+f.detail+'</div>'+
+    '</div>').join('');
+})();
+function toggleFactor(el){el.classList.toggle('open');}
+
+/* ─── FLIP CARDS (S7) ─────────────────────────────────────────── */
+const flips=[
+  {icon:'ti-circle-x',fg:'#FCEBEB',bg:'#F5D0D0',ic:'#791F1F',title:'Puting Lecet',bTitle:'Solusi',bText:'Perbaiki pelekatan (penyebab utama). Oleskan ASI perah ke puting dan biarkan kering. Lanolin food-grade jika perlu. Jangan berhenti menyusu.'},
+  {icon:'ti-alert-triangle',fg:'#FFF1E0',bg:'#FFE0C0',ic:'#C05000',title:'Engorgement',bTitle:'Solusi',bText:'Kompres hangat + pijat lembut sebelum menyusu. Pompa sedikit untuk melunak. Kompres dingin 10 menit setelah menyusu untuk kurangi bengkak.'},
+  {icon:'ti-flame',fg:'#FCEBEB',bg:'#F5D0D0',ic:'#791F1F',title:'Mastitis',bTitle:'Solusi segera',bText:'TERUS menyusu — pengosongan payudara adalah pengobatan. Istirahat, hidrasi, kompres hangat. Jika ada demam >38°C, segera ke dokter untuk antibiotik.'},
+  {icon:'ti-plug',fg:'#FFF1E0',bg:'#FFE0C0',ic:'#C05000',title:'Saluran Tersumbat',bTitle:'Solusi',bText:'Pijat lembut dari area keras ke arah puting saat menyusu. Posisi football hold membantu mengosongkan area tertentu. Kompres hangat sebelum menyusu.'},
+  {icon:'ti-mood-sad',fg:'#E1F5EE',bg:'#C8EDE0',ic:'#085041',title:'Bayi Rewel di Payudara',bTitle:'Kemungkinan penyebab',bText:'Let-down terlambat (bayi frustrasi), aliran terlalu deras, pelekatan kurang nyaman, atau bayi terlalu lapar. Coba posisi laid-back untuk mengatur aliran.'},
+  {icon:'ti-trending-down',fg:'#EDE6FF',bg:'#DDD8FF',ic:'#5B2BE0',title:'ASI Terasa Sedikit',bTitle:'Yang bisa dilakukan',bText:'Tambah frekuensi menyusu atau pompa. Power pumping 1x/hari. Pastikan pelekatan dalam agar payudara benar-benar kosong. Hidrasi dan nutrisi ibu cukup.'}
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML=flips.map(f=>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.fg+'">'+
+    '<i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:26px" aria-hidden="true"></i>'+
+    '<div class="flip-front-title" style="color:'+f.ic+'">'+f.title+'</div>'+
+    '<div class="flip-hint">Ketuk untuk solusi</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.bg+'">'+
+    '<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'+
+    '<div class="flip-back-text" style="color:var(--text)">'+f.bText+'</div>'+
+    '</div></div></div>').join('');
+})();
+
+/* ─── DRAG & DROP (S8) ────────────────────────────────────────── */
+const ddData=[
+  {label:'Mulut bayi terbuka lebar',answer:'benar'},
+  {label:'Pipi bayi tampak cekung',answer:'salah'},
+  {label:'Dagu menempel payudara',answer:'benar'},
+  {label:'Puting gepeng setelah lepas',answer:'salah'},
+  {label:'Bibir atas & bawah mekar',answer:'benar'},
+  {label:'Terdengar suara kecap-kecap',answer:'salah'},
+  {label:'Areola lebih banyak di atas',answer:'benar'},
+  {label:'Nyeri sepanjang sesi',answer:'salah'}
+];
+let ddDragSrc=null;
+function buildDD(){
+  ['benar','salah'].forEach(z=>{
+    const zone=document.getElementById('zone-'+z);
+    const label=zone.querySelector('.dd-zone-label');
+    zone.innerHTML='';zone.appendChild(label);zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult').innerHTML='';
+  document.getElementById('ddItems').innerHTML=ddData.map((d,i)=>
+    '<div class="dd-item" draggable="true" id="ddi'+i+'" data-answer="'+d.answer+'"'+
+    ' ondragstart="ddDragSrc=this" ondragend="ddDragSrc=null">'+d.label+'</div>'
+  ).join('');
+}
+function ddAllowDrop(e,zone){e.preventDefault();document.getElementById('zone-'+zone).classList.add('drag-over');}
+function ddLeaveDrop(zone){document.getElementById('zone-'+zone).classList.remove('drag-over');}
+function ddDrop(e,zone){
+  e.preventDefault();document.getElementById('zone-'+zone).classList.remove('drag-over');
+  if(!ddDragSrc)return;
+  const correct=ddDragSrc.dataset.answer===zone;
+  const placed=document.createElement('div');
+  placed.className='dd-placed '+(correct?'correct':'wrong');
+  placed.textContent=ddDragSrc.textContent;
+  placed.title='Klik untuk hapus dan coba lagi';
+  const srcEl=ddDragSrc;
+  placed.onclick=function(){placed.remove();srcEl.classList.remove('placed');ddDragSrc=null;document.getElementById('ddResult').innerHTML='';};
+  document.getElementById('zone-'+zone).appendChild(placed);
+  ddDragSrc.classList.add('placed');ddDragSrc=null;ddCheckAll();
+}
+function ddCheckAll(){
+  const all=document.querySelectorAll('#ddItems .dd-item');
+  if(!Array.from(all).every(el=>el.classList.contains('placed')))return;
+  const correct=document.querySelectorAll('.dd-placed.correct').length;
+  document.getElementById('ddResult').innerHTML=
+    '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+(correct===8?'var(--teal-light)':'var(--amber-light)')+';color:'+(correct===8?'#085041':'#633806')+'">'+
+    (correct===8?'✓ Sempurna! Semua benar!':correct+' dari 8 benar. Klik item untuk coba lagi.')+'</div>';
+}
+function resetDD(){buildDD();}
+buildDD();
+
+/* ─── MYTH VS FACT (S9) ───────────────────────────────────────── */
+const myths=[
+  {stmt:'Nyeri saat menyusu adalah hal yang normal dan harus diterima oleh semua ibu menyusui.',correct:'mitos',exp:'Nyeri yang menetap sepanjang sesi menyusu hampir selalu tanda pelekatan yang kurang dalam — bukan sesuatu yang harus diterima. Sedikit ketidaknyamanan di detik pertama adalah normal, tapi nyeri berkelanjutan adalah sinyal yang perlu ditangani.'},
+  {stmt:'Semakin sering bayi menyusu, ASI akan semakin cepat habis.',correct:'mitos',exp:'Prinsip produksi ASI adalah supply-demand. Semakin sering dan efektif payudara dikosongkan, semakin banyak ASI diproduksi. Bayi yang menyusu sering justru MEMBANGUN suplai, bukan menghabiskannya.'},
+  {stmt:'Bayi hanya mengisap ujung puting saat menyusu.',correct:'mitos',exp:'Bayi memompa areola dengan lidah dan rahangnya, bukan hanya mengisap puting. Puting hanya sebagai "pegangan awal". Itulah mengapa areola harus masuk cukup dalam ke mulut bayi untuk pelekatan yang efektif.'},
+  {stmt:'Ukuran payudara kecil menghasilkan lebih sedikit ASI.',correct:'mitos',exp:'Ukuran payudara tidak menentukan kapasitas produksi ASI. Ukuran ditentukan oleh lemak, bukan jaringan kelenjar penghasil ASI. Yang menentukan produksi adalah frekuensi pengosongan dan hormon, bukan ukuran payudara.'},
+  {stmt:'Memasukkan jari kelingking ke sudut mulut bayi adalah cara aman melepaskan pelekatan.',correct:'fakta',exp:'Benar! Masukkan jari kelingking yang bersih (kuku pendek) ke sudut mulut bayi untuk melepaskan vakum sebelum melepaskan bayi dari payudara. Cara ini aman dan mencegah tarikan pada puting yang bisa menyebabkan lecet.'}
+];
+(function buildMyths(){
+  document.getElementById('mythList').innerHTML=myths.map((m,i)=>
+    '<div class="myth-card" id="mc'+i+'">'+
+    '<div class="myth-statement">'+m.stmt+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'+
+    '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth(i,chosen){
+  const correct=myths[i].correct;
+  const bM=document.getElementById('mb'+i+'_mitos');
+  const bF=document.getElementById('mb'+i+'_fakta');
+  bM.disabled=true;bF.disabled=true;
+  if(chosen==='mitos') bM.classList.add(chosen===correct?'correct':'wrong');
+  else bF.classList.add(chosen===correct?'correct':'wrong');
+  if(correct==='mitos') bM.classList.add('correct');
+  else bF.classList.add('correct');
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ─── DECISION TREE (S11) ─────────────────────────────────────── */
+const dtRoot={
+  q:'Masalah menyusu apa yang sedang kamu alami?',
+  opts:[
+    {label:'Puting lecet atau nyeri saat menyusu', next:{
+      q:'Sudah berapa lama masalah ini berlangsung?',
+      opts:[
+        {label:'Baru 1–3 hari (bayi baru lahir)', next:{result:true,icon:'ti-adjustments',bg:'#EDE6FF',tc:'#3C3489',title:'Fokus perbaikan pelekatan',text:'Nyeri di hari-hari pertama paling sering disebabkan pelekatan yang belum optimal. Terapkan teknik cross-cradle hold untuk kontrol lebih baik. Cek: apakah mulut bayi terbuka lebar? Apakah dagu menempel? Oleskan ASI perah ke puting setelah setiap sesi. Dalam 3–5 hari seharusnya membaik.'}},
+        {label:'Lebih dari 5 hari, semakin parah', next:{result:true,icon:'ti-stethoscope',bg:'#FCEBEB',tc:'#791F1F',title:'Konsultasi konselor laktasi segera',text:'Nyeri yang menetap atau memburuk setelah 5 hari perlu evaluasi langsung. Kemungkinan ada tongue-tie/lip-tie pada bayi, infeksi (thrush), atau masalah anatomis lain yang tidak bisa diperbaiki hanya dengan perubahan teknik. Jangan tunda — satu sesi konsultasi bisa mengubah segalanya.'}}
+      ]
+    }},
+    {label:'ASI terasa sedikit atau tidak keluar', next:{
+      q:'Seberapa sering bayi menyusu dalam 24 jam?',
+      opts:[
+        {label:'Kurang dari 8 kali sehari', next:{result:true,icon:'ti-refresh',bg:'#FFF1E0',tc:'#C2410C',title:'Tingkatkan frekuensi menyusu',text:'Produksi ASI mengikuti prinsip supply-demand. Targetkan 8–12 sesi per 24 jam. Tawarkan payudara setiap 2–3 jam, bahkan jika bayi tidak meminta. Pastikan pelekatan dalam agar payudara benar-benar kosong di setiap sesi.'}},
+        {label:'Sudah 8–12 kali, tapi masih sedikit', next:{result:true,icon:'ti-heart-handshake',bg:'#EDE6FF',tc:'#3C3489',title:'Evaluasi pelekatan dan konsultasi',text:'Dengan frekuensi yang cukup tapi ASI masih sedikit, kemungkinan ada masalah pelekatan (bayi tidak mengosongkan payudara secara efektif) atau faktor hormonal. Coba power pumping 1x/hari: pompa 20 menit, istirahat 10 menit, pompa 10 menit, istirahat 10 menit, pompa 10 menit. Konsultasi konselor laktasi untuk evaluasi lengkap.'}}
+      ]
+    }},
+    {label:'Payudara bengkak, keras, dan sangat penuh', next:{
+      q:'Apakah ada demam atau kemerahan pada payudara?',
+      opts:[
+        {label:'Tidak ada demam, hanya sangat penuh', next:{result:true,icon:'ti-droplet',bg:'#E1F5EE',tc:'#085041',title:'Engorgement — atasi sebelum menyusu',text:'Kompres hangat payudara 3–5 menit dan pijat lembut ke arah puting untuk melunak sebelum menyusu. Pompa sedikit sampai payudara cukup lunak agar bayi bisa melekat. Setelah menyusu, kompres dingin 10–15 menit untuk mengurangi bengkak. Terus menyusu sesering mungkin.'}},
+        {label:'Ada demam dan bagian payudara kemerahan', next:{result:true,icon:'ti-alert-circle',bg:'#FCEBEB',tc:'#791F1F',title:'Kemungkinan mastitis — ke dokter',text:'Demam disertai payudara kemerahan dan nyeri adalah tanda kemungkinan mastitis. PENTING: terus menyusu dari payudara yang terkena — pengosongan adalah bagian dari pengobatan. Istirahat cukup, minum banyak air, dan segera ke dokter untuk evaluasi. Mungkin memerlukan antibiotik.'}}
+      ]
+    }},
+    {label:'Bayi sulit melekat atau terus menolak', next:{
+      q:'Kapan bayi mulai menolak?',
+      opts:[
+        {label:'Dari awal / sejak lahir', next:{result:true,icon:'ti-stethoscope',bg:'#EDE6FF',tc:'#3C3489',title:'Evaluasi tongue-tie dan teknik',text:'Kesulitan latch sejak lahir bisa tanda tongue-tie, lip-tie, atau palatum tinggi yang membatasi gerakan mulut bayi. Coba posisi laid-back (biological nurturing) yang paling alami. Konsultasi ke dokter anak untuk evaluasi oral-motor bayi.'}},
+        {label:'Tiba-tiba berhenti mau menyusu (nursing strike)', next:{result:true,icon:'ti-refresh',bg:'#FFF1E0',tc:'#C2410C',title:'Nursing strike — bisa diatasi',text:'Nursing strike berbeda dengan berhenti menyusu secara permanen. Penyebab umum: puting berbau berbeda (parfum/sabun baru), sakit telinga pada bayi, aliran ASI berubah, atau pengalaman negatif. Coba menyusu saat bayi mengantuk, berikan kontak kulit banyak, dan kurangi botol sementara waktu.'}}
+      ]
+    }}
+  ]
+};
+let dtCurrent=dtRoot,dtPath=[];
+function renderDT(){
+  const a=document.getElementById('dtArea');
+  if(dtCurrent.result){
+    a.innerHTML=
+      (dtPath.length?'<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>':'')+
+      '<div class="dt-result" style="background:'+dtCurrent.bg+'">'+
+      '<div class="dt-result-icon"><i class="ti '+dtCurrent.icon+'" style="color:'+dtCurrent.tc+';font-size:36px" aria-hidden="true"></i></div>'+
+      '<div class="dt-result-title" style="color:'+dtCurrent.tc+'">'+dtCurrent.title+'</div>'+
+      '<div class="dt-result-text">'+dtCurrent.text+'</div>'+
+      '</div>'+
+      '<div class="info-note info-ok" style="margin-top:12px"><i class="ti ti-heart-handshake" aria-hidden="true"></i>Konselor laktasi adalah investasi terbaik. Tidak ada masalah menyusu yang terlalu kecil untuk dikonsultasikan.</div>'+
+      '<button class="btn btn-outline" style="margin-top:10px" onclick="dtCurrent=dtRoot;dtPath=[];renderDT()">Cek masalah lain</button>';
+    return;
+  }
+  a.innerHTML=
+    (dtPath.length?'<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>':'')+
+    '<div class="dt-card"><div class="dt-q">'+dtCurrent.q+'</div>'+
+    '<div class="dt-opts">'+dtCurrent.opts.map((o,i)=>'<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>').join('')+'</div></div>';
+}
+function chooseDT(i){dtPath.push(dtCurrent.opts[i].label);dtCurrent=dtCurrent.opts[i].next;renderDT();}
+renderDT();
+
+/* ─── QUIZ (S12) ──────────────────────────────────────────────── */
+const quizData=[
+  {q:'Saat menyusu, bayi sebaiknya mengisap bagian mana dari payudara ibu?',
+   opts:['Hanya ujung puting','Puting dan sedikit areola','Areola cukup banyak, terutama bagian bawah','Seluruh payudara sebanyak mungkin'],ans:2,
+   exp:'Bayi memompa areola dengan lidah dan rahangnya — bukan hanya mengisap puting. Areola bagian bawah harus masuk lebih banyak ke mulut bayi (asimetris). Semakin dalam pelekatan, semakin efisien transfer ASI.'},
+  {q:'Cara yang benar melepaskan pelekatan bayi dari payudara adalah:',
+   opts:['Langsung tarik payudara keluar dari mulut bayi','Tekan hidung bayi agar lepas sendiri','Masukkan jari kelingking bersih ke sudut mulut bayi dulu','Tunggu bayi melepas sendiri meski terasa sakit'],ans:2,
+   exp:'Masukkan jari kelingking (bersih, kuku pendek) ke sudut mulut bayi untuk melepaskan vakum sebelum melepas payudara. Langsung menarik payudara tanpa melepas vakum bisa menyebabkan lecet parah.'},
+  {q:'Manakah tanda pelekatan yang BENAR?',
+   opts:['Pipi bayi tampak cekung saat mengisap','Bibir bayi menggulung ke dalam','Puting ibu terasa gepeng setelah lepas','Dagu bayi menempel rapat ke payudara'],ans:3,
+   exp:'Dagu yang menempel ke payudara memastikan sudut kepala bayi optimal untuk menelan dengan mudah. Pipi cekung, bibir masuk ke dalam, dan puting gepeng adalah tanda-tanda pelekatan yang perlu diperbaiki.'},
+  {q:'Posisi menyusu mana yang paling direkomendasikan untuk persalinan sesar?',
+   opts:['Cradle hold','Cross-cradle hold','Football hold','Laid-back position'],ans:2,
+   exp:'Football hold (posisi rugby) menempatkan kaki bayi ke arah belakang ibu, sehingga tidak ada tekanan pada luka sesar di perut. Posisi ini juga memberi pandangan langsung ke wajah bayi untuk mengontrol pelekatan.'},
+  {q:'Apa yang sebaiknya dilakukan ibu saat puting terasa lecet?',
+   opts:['Berhenti menyusu dan beralih ke pompa ASI','Oleskan krim antibiotik dan tunggu sembuh dulu','Perbaiki pelekatan dan oleskan ASI perah ke puting setelah menyusu','Gunakan nipple shield setiap sesi sampai sembuh'],ans:2,
+   exp:'Puting lecet hampir selalu disebabkan pelekatan dangkal — jadi memperbaiki pelekatan adalah penanganan utama. ASI perah yang dioleskan mengandung antibakteri alami dan faktor penyembuhan. Berhenti menyusu justru bisa memperburuk engorgement.'},
+  {q:'Hindmilk berbeda dari foremilk dalam hal:',
+   opts:['Warnanya lebih putih dan mengandung lebih sedikit kalori','Kandungan lemaknya lebih tinggi dan lebih mengenyangkan','Diproduksi di payudara yang berlawanan','Hanya keluar pada sesi menyusu pertama di pagi hari'],ans:1,
+   exp:'Hindmilk adalah ASI yang keluar di bagian akhir sesi menyusu — lebih kental, putih pekat, dan kaya lemak sehingga lebih mengenyangkan. Foremilk di awal sesi lebih encer dan memuaskan dahaga. Keduanya sama penting.'},
+  {q:'Berapa lama sedikit ketidaknyamanan saat awal menyusu masih dianggap normal?',
+   opts:['Sepanjang seluruh sesi menyusu','Hanya di detik-detik pertama saat bayi mulai mengisap','Selama 5–10 menit pertama setiap sesi','Sampai puting mengeras dan terbiasa'],ans:1,
+   exp:'Sedikit ketidaknyamanan di detik pertama saat vakum terbentuk adalah normal. Namun nyeri yang berlanjut lebih dari 30 detik adalah sinyal bahwa pelekatan perlu diperbaiki — bukan sesuatu yang harus ditahan.'},
+  {q:'Refleks let-down paling mudah terhambat oleh:',
+   opts:['Bayi terlalu kenyang','Suhu ruangan terlalu dingin','Stres dan kecemasan ibu','Posisi bayi yang terlalu tinggi'],ans:2,
+   exp:'Stres meningkatkan kortisol yang menghambat pelepasan oksitosin — hormon kunci refleks let-down. Menciptakan suasana tenang, musik lembut, atau teknik relaksasi sebelum menyusu membantu let-down bekerja lebih lancar.'},
+  {q:'Dalam posisi cross-cradle, ibu memegang kepala bayi dengan:',
+   opts:['Tangan yang sama dengan sisi payudara yang menyusu','Tangan berlawanan dari sisi payudara yang menyusu','Kedua tangan sekaligus','Tidak perlu memegang kepala — bayi menopang sendiri'],ans:1,
+   exp:'Cross-cradle menggunakan tangan yang berlawanan — payudara kanan berarti tangan kiri memegang kepala bayi. Ini memberi kontrol lebih pada posisi kepala dan memudahkan panduan menuju pelekatan yang dalam, terutama di minggu-minggu pertama.'},
+  {q:'Mana pernyataan yang BENAR tentang posisi menyusu?',
+   opts:['Ibu harus selalu duduk tegak untuk menyusu yang benar','Satu posisi terbaik berlaku untuk semua ibu dan bayi','Ibu sebaiknya membungkuk ke arah bayi agar lebih mudah','Posisi terbaik adalah yang membuat keduanya nyaman dan pelekatan dalam'],ans:3,
+   exp:'Tidak ada satu posisi universal yang benar untuk semua orang. Prinsipnya: ibu nyaman (tidak membungkuk, punggung tersangga), bayi nyaman (perut ke perut, telinga-bahu-pinggul satu garis), dan pelekatan bisa dalam. Setiap ibu dan bayi menemukan kombinasi posisi favorit mereka sendiri.'}
+];
+let qCurr=0,qScore=0,qAnswered=false;
+function renderQuiz(){
+  const c=document.getElementById('quizContainer');
+  if(!c)return;
+  if(qCurr>=quizData.length){showQuizResult();return;}
+  const q=quizData[qCurr];
+  c.innerHTML=
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+
+    q.opts.map((o,i)=>'<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+
+    '</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+    (qCurr<quizData.length-1
+      ?'<button class="btn btn-purple" onclick="nextQuiz()">Soal Berikutnya →</button>'
+      :'<button class="btn btn-purple" onclick="showQuizResult()">Lihat Hasil →</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+function answerQuiz(chosen){
+  if(qAnswered)return;qAnswered=true;
+  const q=quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((btn,idx)=>{
+    btn.disabled=true;
+    if(idx===q.ans)btn.classList.add('correct');
+    else if(idx===chosen)btn.classList.add('wrong');
+  });
+  if(chosen===q.ans)qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display='block';
+}
+function nextQuiz(){qCurr++;qAnswered=false;renderQuiz();}
+function showQuizResult(){
+  const pct=Math.round((qScore/quizData.length)*100);
+  let level,title,interp,strength,area;
+  if(pct<50){
+    level='low';title='Terus Belajar, Kamu Bisa!';
+    interp='Masih banyak hal baru yang bisa dipelajari. Coba baca ulang kartu belajar dan ulangi kuis ini.';
+    strength='Kamu sudah mengambil langkah paling penting — belajar sebelum menghadapi tantangan nyata.';
+    area='Fokus ulang pada: 4 tanda pelekatan benar, cara latch-on, dan cara melepas pelekatan yang aman.';
+  }else if(pct<80){
+    level='mid';title='Sudah Paham, Tinggal Dipraktikkan!';
+    interp='Pemahaman dasarmu sudah baik. Beberapa detail teknis masih bisa diperkuat.';
+    strength='Kamu memahami konsep pelekatan dan perbedaan antara posisi-posisi menyusu.';
+    area='Perkuat pemahaman tentang refleks let-down, cara mengatasi masalah spesifik, dan kapan konsultasi.';
+  }else{
+    level='high';title='Luar Biasa! Fondasi yang Kuat!';
+    interp='Pengetahuanmu tentang pelekatan dan posisi menyusu sangat komprehensif.';
+    strength='Kamu memahami anatomi, teknik, troubleshooting, dan tahu kapan harus mencari bantuan profesional.';
+    area='Lanjutkan ke modul berikutnya: Produksi ASI & Cara Mempertahankannya.';
+  }
+  const bars=quizData.map((_,i)=>'<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>').join('');
+  document.getElementById('quizContainer').innerHTML=
+    '<div class="insight-score-display">'+
+    '<span class="insight-score-num">'+qScore+'</span>'+
+    '<span class="insight-score-max"> / '+quizData.length+'</span>'+
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div>'+
+    '</div>'+
+    '<div class="insight-meter">'+bars+'</div>'+
+    '<div class="insight-block" style="background:#F8F7FF;border:.5px solid rgba(91,43,224,.1)">'+
+    '<div class="insight-block-label" style="color:var(--p)">'+title+'</div>'+
+    '<div class="insight-block-text" style="color:var(--muted)">'+interp+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--teal-light)">'+
+    '<div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div>'+
+    '<div class="insight-block-text" style="color:#085041">'+strength+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--amber-light)">'+
+    '<div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div>'+
+    '<div class="insight-block-text" style="color:#633806">'+area+'</div>'+
+    '</div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+    '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+    '<button class="btn btn-purple" onclick="goTo(13)">Lanjutkan ke Refleksi →</button>'+
+    '</div>';
+}
+
+/* ─── REFLEKSI ────────────────────────────────────────────────── */
+function setRefl(btn){
+  const pair=btn.closest('.refl-btns');
+  pair.querySelectorAll('.refl-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+/* ─── ACTION PLAN ─────────────────────────────────────────────── */
+function toggleAction(el){
+  el.classList.toggle('checked');
+  const all=document.querySelectorAll('#s13 .action-item');
+  const done=document.querySelectorAll('#s13 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent=done+' dari '+all.length+' selesai';
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Persiapan Bayi Baru Lahir & Masa Nifas Awal — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--p),var(--pink));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+
+/* PAGE HEADER */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK */
+.hook-hero{background:linear-gradient(145deg,#FF5EA8 0%,#7B4CFF 55%,#5B2BE0 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:22px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:var(--p);border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+.hook-btn:active{opacity:.85}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--purple-light);color:var(--p);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--p);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--purple-light);font-size:13px;font-weight:500;color:#534AB7;line-height:1.5;border-top:.5px solid rgba(91,43,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--p)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(91,43,224,.2);transition:all .2s}
+.card-dot.active{background:var(--p);width:16px;border-radius:3px}
+
+/* TIMELINE */
+.tl-item{display:flex;gap:14px;cursor:pointer}
+.tl-left{display:flex;flex-direction:column;align-items:center;min-width:36px}
+.tl-circle{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0;transition:all .3s;border:.5px solid rgba(91,43,224,.2);background:#F0EDFF;color:var(--muted)}
+.tl-circle.act{background:var(--p);color:white;border-color:var(--p)}
+.tl-line-v{flex:1;width:1.5px;background:rgba(91,43,224,.15);margin:4px 0;min-height:16px}
+.tl-content{padding-bottom:18px;flex:1}
+.tl-day{font-size:11px;color:var(--muted);margin-bottom:2px}
+.tl-event{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+.tl-desc{font-size:13px;color:var(--muted);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.tl-desc.open{max-height:200px}
+
+/* CHECKLIST INTERAKTIF */
+.check-grid{display:flex;flex-direction:column;gap:8px}
+.check-item{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:12px;cursor:pointer;transition:all .2s}
+.check-item:active{transform:scale(.98)}
+.check-item.checked{background:#F0FFF7;border-color:var(--teal)}
+.check-box{width:22px;height:22px;border-radius:7px;border:1.5px solid rgba(91,43,224,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;margin-top:1px;color:transparent}
+.check-item.checked .check-box{background:var(--teal);border-color:var(--teal);color:white}
+.check-label{font-size:13px;color:var(--text);line-height:1.5;flex:1}
+.check-item.checked .check-label{color:var(--muted)}
+.check-counter{text-align:center;font-size:13px;color:var(--muted);margin-bottom:12px}
+
+/* FLIP CARDS */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.flip-wrap{perspective:1000px;height:138px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;border-radius:14px}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front i{font-size:26px;margin-bottom:8px}
+.flip-front-title{font-size:12px;font-weight:600}
+.flip-hint{font-size:10px;margin-top:4px;opacity:.65}
+.flip-back-title{font-size:11px;font-weight:600;margin-bottom:5px}
+.flip-back-text{font-size:11px;line-height:1.5}
+
+/* MYTH VS FACT */
+.myth-card{border-radius:14px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.myth-statement{padding:15px 16px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5;border-bottom:.5px solid rgba(91,43,224,.08)}
+.myth-btns{display:flex}
+.myth-btn{flex:1;padding:13px;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F8F7FF;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.myth-btn:first-child{border-right:.5px solid rgba(91,43,224,.08)}
+.myth-btn:hover:not(:disabled){background:#EDE6FF;color:var(--p)}
+.myth-btn.correct{background:var(--teal-light) !important;color:#085041 !important;font-weight:600}
+.myth-btn.wrong{background:#FCEBEB !important;color:#791F1F !important;font-weight:600}
+.myth-btn:disabled{cursor:default}
+.myth-exp{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;line-height:1.7;color:var(--muted);transition:max-height .35s ease,padding .35s ease;border-top:0 solid rgba(91,43,224,.08)}
+.myth-exp.show{max-height:220px;padding:13px 16px;border-top-width:.5px}
+
+/* DRAG DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:44px}
+.dd-item{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:grab;border:.5px solid rgba(91,43,224,.2);background:var(--card);color:var(--text);user-select:none;transition:all .15s}
+.dd-item.placed{opacity:.3;pointer-events:none}
+.dd-zones{display:flex;flex-direction:column;gap:10px}
+.dd-zone{border:.5px dashed rgba(91,43,224,.3);border-radius:12px;padding:10px 14px;min-height:56px;display:flex;flex-direction:column;gap:6px;background:#F8F7FF;transition:background .2s}
+.dd-zone.drag-over{background:#EDE6FF;border-color:var(--p)}
+.dd-zone-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.dd-placed{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:var(--card);border:.5px solid rgba(91,43,224,.2);display:inline-block;margin:2px}
+.dd-placed.correct{background:var(--teal-light);border-color:var(--teal);color:#085041}
+.dd-placed.wrong{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border-radius:16px;padding:20px;border:.5px solid rgba(91,43,224,.1);margin-bottom:14px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:10px}
+.dt-opt{border:1.5px solid rgba(91,43,224,.18);border-radius:12px;padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);background:var(--card);text-align:left;transition:all .2s;font-family:'Inter',sans-serif;line-height:1.45;width:100%}
+.dt-opt:hover{border-color:var(--p);background:#F8F5FF}
+.dt-opt:active{transform:scale(.98)}
+.dt-breadcrumb{font-size:11px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dt-crumb{padding:2px 8px;background:var(--purple-light);border-radius:100px;font-size:10px;color:#534AB7}
+.dt-result{border-radius:16px;padding:20px;margin-bottom:14px}
+.dt-result-icon{text-align:center;margin-bottom:10px}
+.dt-result-title{font-size:15px;font-weight:600;margin-bottom:7px}
+.dt-result-text{font-size:13px;line-height:1.65;color:var(--text)}
+
+/* QUIZ */
+.quiz-q-num{font-size:11px;color:var(--muted);margin-bottom:6px}
+.quiz-q-text{font-size:16px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(91,43,224,.15);font-size:14px;color:var(--text);cursor:pointer;background:var(--card);transition:all .2s;line-height:1.5;font-family:'Inter',sans-serif;text-align:left;width:100%}
+.quiz-opt:hover:not(:disabled){background:#F8F5FF;border-color:var(--p)}
+.quiz-opt.correct{background:var(--teal-light) !important;border-color:var(--teal) !important;color:#085041 !important;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB !important;border-color:#E24B4A !important;color:#791F1F !important;font-weight:500}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#F0EDFF;font-size:13px;color:#534AB7;line-height:1.7;display:none;border-left:3px solid var(--p)}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* STORY */
+.story-card{border-radius:16px;overflow:hidden;margin-bottom:16px;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.story-header{padding:16px 18px 12px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-name{font-weight:600;font-size:15px;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted)}
+.story-section{padding:10px 18px;border-top:.5px solid rgba(91,43,224,.08)}
+.story-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:4px}
+.story-text{font-size:14px;color:var(--muted);line-height:1.65}
+.story-lesson{margin:0 18px 18px;background:var(--teal-light);border-radius:10px;padding:12px;font-size:13px;color:#085041;line-height:1.6}
+
+/* REFLECTION */
+.refl-item{padding:14px 0;border-bottom:.5px solid rgba(91,43,224,.08);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.refl-item:last-child{border-bottom:none}
+.refl-q{font-size:14px;line-height:1.65;color:var(--text);flex:1}
+.refl-btns{display:flex;gap:6px;flex-shrink:0}
+.refl-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
+.refl-btn:hover{background:#F8F5FF;border-color:var(--p);color:var(--p)}
+.refl-btn.ya.sel{background:var(--teal-light);border-color:var(--teal);color:#0F6E56}
+.refl-btn.belum.sel{background:var(--amber-light);border-color:#EF9F27;color:#633806}
+
+/* ACTION */
+.action-cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;color:var(--muted)}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08);cursor:pointer;transition:opacity .15s}
+.action-item:last-child{border-bottom:none}
+.action-item:active{opacity:.7}
+.action-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(91,43,224,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;color:transparent;font-size:12px;margin-top:1px}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal);color:white}
+.action-text{font-size:14px;color:var(--text);line-height:1.6;transition:all .15s}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-counter{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* INSIGHT / RESULT */
+.insight-meter{display:flex;gap:3px;margin:8px 0 16px}
+.insight-bar{flex:1;height:6px;border-radius:3px;background:rgba(91,43,224,.1)}
+.insight-bar.fill-low{background:#E24B4A}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-score-display{text-align:center;margin-bottom:18px}
+.insight-score-num{font-size:48px;font-weight:600;color:var(--p)}
+.insight-score-max{font-size:20px;color:var(--muted)}
+.insight-block{border-radius:12px;padding:14px;margin-bottom:10px}
+.insight-block-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.insight-block-text{font-size:14px;line-height:1.65}
+
+/* INFO NOTE */
+.info-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--amber-light);border-radius:12px;font-size:13px;color:#633806;line-height:1.6;margin-bottom:12px}
+.info-note i{font-size:16px;flex-shrink:0;margin-top:1px;color:var(--amber)}
+.info-ok{background:var(--teal-light);color:#085041}
+.info-ok i{color:var(--teal)}
+.info-pink{background:#FFE6F2;color:#72243E}
+.info-pink i{color:var(--rose)}
+
+/* COMPLETION */
+.completion-hero{text-align:center;padding:28px 16px 20px}
+.completion-badge{font-size:64px;display:block;margin-bottom:12px}
+.completion-title{font-size:22px;font-weight:600;color:var(--p);margin-bottom:6px}
+.completion-sub{font-size:14px;color:var(--muted);line-height:1.6}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{font-size:20px;min-width:28px;text-align:center;margin-top:1px}
+.summary-text{font-size:14px;color:var(--muted);line-height:1.65}
+.summary-text strong{color:var(--text);font-weight:500}
+.next-card{background:var(--purple-light);border-radius:14px;padding:16px 18px;margin-top:8px}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#534AB7;margin-bottom:6px}
+.next-title{font-size:16px;font-weight:500;color:#3C3489;margin-bottom:4px}
+.next-desc{font-size:13px;color:#534AB7;line-height:1.5}
+
+/* DANGER SIGN — red alert box */
+.danger-item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:#FCEBEB;border:.5px solid #F4C0C0;border-radius:10px;margin-bottom:8px}
+.danger-item i{font-size:16px;color:#E24B4A;flex-shrink:0;margin-top:1px}
+.danger-text{font-size:13px;color:#791F1F;line-height:1.55}
+.danger-text strong{font-weight:600}
+</style>
+</head>
+<body>
+<div class="module-wrap">
+
+  <div class="nav-bar">
+    <span class="nav-logo">Temanii</span>
+    <span class="nav-title" id="navTitle">Bayi Baru Lahir &amp; Nifas</span>
+    <span class="nav-step" id="navStep">1 / 14</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- ═══ S1: HOOK ════════════════════════════════════════════════ -->
+<div class="screen active" id="s1">
+  <div style="padding:16px">
+    <div class="hook-hero">
+      <div class="hook-icon"><i class="ti ti-baby-carriage" style="color:white;font-size:30px" aria-hidden="true"></i></div>
+      <h1 class="hook-title">Persiapan Bayi Baru Lahir &amp; Masa Nifas Awal</h1>
+      <div class="hook-fact">Tahukah kamu? <strong>40 hari pertama</strong> setelah melahirkan adalah periode paling kritis bagi ibu dan bayi — namun juga yang paling sering kurang dipersiapkan.</div>
+      <p class="hook-q">"Seberapa siap kamu menyambut momen pertama bersama si kecil?"</p>
+      <div class="hook-stats">
+        <div class="hook-stat"><div class="hook-stat-num">14</div><div class="hook-stat-label">Slide</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">±20</div><div class="hook-stat-label">Menit</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">6</div><div class="hook-stat-label">Interaktif</div></div>
+      </div>
+      <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S2: TUJUAN BELAJAR ══════════════════════════════════════ -->
+<div class="screen" id="s2">
+  <div class="ph">
+    <span class="chip chip-purple">Tujuan Belajar</span>
+    <h2 class="ph-title">Yang akan kamu pelajari</h2>
+    <p class="ph-sub">Selesaikan modul ini dan kamu bisa:</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Mempersiapkan perlengkapan bayi baru lahir yang benar-benar dibutuhkan</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Memahami kondisi fisik dan emosional ibu selama masa nifas</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Mengenali tanda bahaya pada ibu dan bayi yang butuh penanganan segera</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Memahami dasar-dasar merawat bayi: menyusui, memandikan, dan tidur aman</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Menyusun rencana dukungan pasca melahirkan yang realistis</div></div>
+    </div>
+    <div class="info-note info-ok">
+      <i class="ti ti-shield-check" aria-hidden="true"></i>
+      Informasi dalam modul ini bersifat edukatif. Untuk kondisi medis spesifik, selalu konsultasikan dengan dokter atau bidan.
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-purple" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- ═══ S3: KARTU BELAJAR ════════════════════════════════════════ -->
+<div class="screen" id="s3">
+  <div class="ph">
+    <span class="chip chip-teal">Kartu Belajar</span>
+    <h2 class="ph-title">Konsep Utama</h2>
+    <p class="ph-sub">Ketuk panah untuk baca satu per satu.</p>
+  </div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-baby" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Masa Nifas: 40 Hari Pemulihan</div>
+          <div class="learn-card-body">Masa nifas (puerperium) adalah periode 6–8 minggu setelah melahirkan saat tubuh ibu kembali ke kondisi sebelum hamil. Rahim mengecil, hormon berubah drastis, dan luka (jika ada) menyembuh. Ini bukan sekadar "istirahat" — ini proses pemulihan yang serius dan butuh dukungan nyata.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-clock" aria-hidden="true"></i><span>Bayangkan tubuh ibu seperti maraton 9 bulan yang baru selesai — butuh pemulihan bertahap, bukan langsung sprint kembali ke rutinitas.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Masa nifas bukan tanda kelemahan — ini proses biologis yang perlu dihormati dan didukung.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-droplet" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Lochia: Perdarahan Pasca Melahirkan</div>
+          <div class="learn-card-body">Lochia adalah pengeluaran darah dan jaringan dari rahim setelah melahirkan. Normal berlangsung 4–6 minggu. Minggu 1–3: merah segar (lochia rubra). Minggu 2–3: merah muda/coklat (lochia serosa). Minggu 3–6: putih kekuningan (lochia alba). Perdarahan hebat, bergumpal besar, atau berbau busuk adalah tanda bahaya.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-alert-circle" aria-hidden="true"></i><span>Lochia yang normal mirip haid hari pertama. Jika membasahi lebih dari satu pembalut per jam selama 2 jam berturut-turut, segera hubungi tenaga kesehatan.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Pantau warna, jumlah, dan bau lochia — ini indikator penting kesehatan rahim pasca melahirkan.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-mood-happy" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Baby Blues vs Depresi Pascamelahirkan</div>
+          <div class="learn-card-body">Baby blues (50–80% ibu) adalah perasaan sedih, mudah menangis, dan lelah di hari ke-3–5 pasca melahirkan — normal dan biasanya reda dalam 2 minggu. Depresi pascamelahirkan (PPD) lebih intens, berlangsung lebih dari 2 minggu, dan butuh bantuan profesional. Gejala: sedih berkepanjangan, tidak bisa tidur meski lelah, tidak ada ikatan dengan bayi, pikiran menyakiti diri.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-heart" aria-hidden="true"></i><span>Baby blues: awan hujan yang cepat berlalu. Depresi pascamelahirkan: badai yang butuh bantuan untuk dilewati — tidak ada yang salah dengan meminta pertolongan.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Perasaan sedih pasca melahirkan adalah hal nyata dan valid. Jangan diam saja — ceritakan ke pasangan atau tenaga kesehatan.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-milk" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">ASI dan Proses Menyusui Awal</div>
+          <div class="learn-card-body">Kolostrum — ASI pertama berwarna kekuningan — diproduksi sejak trimester ke-3 dan sangat kaya antibodi. ASI matang biasanya keluar hari ke-3–5. Kunci keberhasilan menyusui: perlekatan (latch) yang benar, menyusui sering (8–12x/hari di awal), dan tidak memberikan dot/sufor tanpa indikasi medis. Produksi ASI mengikuti prinsip supply-demand.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-droplet-half-2" aria-hidden="true"></i><span>Perlekatan yang benar: mulut bayi terbuka lebar, areola masuk sebagian besar ke mulut, dagu menyentuh payudara, dan bayi tidak kesakitan saat menyusu.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Semakin sering bayi menyusu, semakin banyak ASI diproduksi. Kesabaran di 2 minggu pertama adalah investasi terbesar.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-moon" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Tidur Aman Bayi (Safe Sleep)</div>
+          <div class="learn-card-body">Prinsip safe sleep mengurangi risiko SIDS (Sudden Infant Death Syndrome). Aturan ABCDE: Alone (sendiri di tempat tidurnya), Back (telentang), Crib yang aman (kasur keras, tanpa bantal/selimut tebal), tidak merokok di sekitar bayi, dan suhu kamar nyaman (20–22°C). Tidur bersama (bedsharing) di kasur orang dewasa meningkatkan risiko SIDS.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-shield" aria-hidden="true"></i><span>Bayangkan tempat tidur bayi seperti kapsul aman: keras, datar, tanpa penghalang. Sesederhana itu, tapi dampaknya sangat besar untuk keselamatan bayi.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Selalu tidurkan bayi telentang di permukaan keras dan rata — ini satu-satunya posisi yang terbukti aman.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-bath" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Merawat Tali Pusat &amp; Kulit Bayi</div>
+          <div class="learn-card-body">Tali pusat akan mengering dan lepas sendiri dalam 1–3 minggu. Rawat dengan: jaga agar kering dan bersih, jangan direndam, biarkan terbuka (atau gunakan kasa steril). Jangan beri betadine, alkohol, atau obat tradisional. Tanda infeksi: merah melebar, bengkak, bernanah, atau berbau. Kulit bayi normal bisa: mengelupas, berbintik, atau berwarna kuning ringan di hari ke-3–5 (jaundice fisiologis).</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-droplet" aria-hidden="true"></i><span>Prinsip perawatan tali pusat modern: biarkan kering secara alami. "Less is more" — tidak perlu banyak obat atau ritual, cukup bersih dan kering.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Jaga tali pusat tetap kering dan terbuka — biarkan alam yang bekerja, jangan ditambah bahan apapun.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-users" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Peran Ayah di Masa Nifas</div>
+          <div class="learn-card-body">Ayah bukan sekadar "asisten" — ia adalah tulang punggung pemulihan ibu. Peran konkret: mengurus rumah dan kebutuhan makan ibu, membantu menidurkan bayi agar ibu bisa istirahat, menjadi buffer dari kunjungan yang melelahkan, dan hadir emosional untuk mendengarkan tanpa menghakimi. Penelitian menunjukkan keterlibatan ayah yang tinggi menurunkan risiko depresi pascamelahirkan pada ibu.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-heart-handshake" aria-hidden="true"></i><span>Bayangkan ibu sebagai pasien yang baru sembuh dari operasi besar — butuh nutrisi cukup, istirahat, dan dukungan emosional. Ayah adalah "perawat utamanya".</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Keterlibatan ayah bukan pilihan — ini kebutuhan medis ibu dan pondasi ikatan keluarga yang kuat.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-stethoscope" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Kunjungan Nifas &amp; Imunisasi Awal</div>
+          <div class="learn-card-body">Jadwal kunjungan nifas: KF1 (6–48 jam), KF2 (3–7 hari), KF3 (8–28 hari), KF4 (29–42 hari). Imunisasi bayi: Hepatitis B (segera setelah lahir), BCG dan Polio 0 (sebelum pulang RS). Pemeriksaan bayi: berat badan, panjang, lingkar kepala, ikterus, dan refleks. Jangan lewatkan kunjungan ini — banyak masalah terdeteksi lebih awal di sini.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-calendar-check" aria-hidden="true"></i><span>4 kunjungan nifas bukan formalitas — ini checkpoint keselamatan ibu dan bayi. Tandai di kalender sejak sebelum melahirkan.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Jadwal kunjungan nifas dan imunisasi adalah hak bayi — pastikan tidak ada yang terlewat.</div>
+      </div></div>
+
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Kembali</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Lanjut →</button>
+  </div>
+  <div class="btn-row" style="margin-top:4px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(2)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(4)">Selesai, Lanjut →</button>
+  </div>
+</div>
+
+<!-- ═══ S4: TIMELINE NIFAS ═══════════════════════════════════════ -->
+<div class="screen" id="s4">
+  <div class="ph">
+    <span class="chip chip-teal">Interaktif</span>
+    <h2 class="ph-title">Timeline Pemulihan Nifas</h2>
+    <p class="ph-sub">Ketuk tiap tahap untuk melihat apa yang terjadi pada tubuh ibu.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card" style="padding:14px 16px">
+      <div class="tl-item" onclick="toggleTL('tl',0,6)">
+        <div class="tl-left"><div class="tl-circle" id="tl0">1</div><div class="tl-line-v"></div></div>
+        <div class="tl-content">
+          <div class="tl-day">Jam 0–24</div>
+          <div class="tl-event">Golden hour &amp; pemulihan awal</div>
+          <div class="tl-desc" id="tld0">Inisiasi menyusu dini (IMD) segera setelah lahir meningkatkan bonding dan produksi kolostrum. Ibu dipantau tanda vital tiap 15 menit. Rahim dipijat untuk mencegah perdarahan. Nyeri jahitan mulai terasa. Dokter/bidan memantau produksi urin dan perdarahan lochia.</div>
+        </div>
+      </div>
+      <div class="tl-item" onclick="toggleTL('tl',1,6)">
+        <div class="tl-left"><div class="tl-circle" id="tl1">2</div><div class="tl-line-v"></div></div>
+        <div class="tl-content">
+          <div class="tl-day">Hari 1–3</div>
+          <div class="tl-event">Kolostrum &amp; hormon turun</div>
+          <div class="tl-desc" id="tld1">Produksi kolostrum aktif — cukup untuk bayi meski terlihat sedikit. Hormon estrogen dan progesteron turun drastis → pemicu baby blues. ASI matang mulai terbentuk, payudara terasa penuh/keras (engorgement). Ibu mulai belajar menyusui, memegang, dan menenangkan bayi.</div>
+        </div>
+      </div>
+      <div class="tl-item" onclick="toggleTL('tl',2,6)">
+        <div class="tl-left"><div class="tl-circle" id="tl2">3</div><div class="tl-line-v"></div></div>
+        <div class="tl-content">
+          <div class="tl-day">Hari 4–7</div>
+          <div class="tl-event">Puncak perubahan fisik &amp; emosi</div>
+          <div class="tl-desc" id="tld2">Lochia berubah warna dari merah ke merah muda/coklat. Nyeri jahitan perineum atau SC memuncak. Baby blues sering dirasakan di periode ini. Bayi kuning (jaundice) fisiologis mungkin muncul — pantau warna kulit dan mata. Berat bayi boleh turun max 10% dari berat lahir.</div>
+        </div>
+      </div>
+      <div class="tl-item" onclick="toggleTL('tl',3,6)">
+        <div class="tl-left"><div class="tl-circle" id="tl3">4</div><div class="tl-line-v"></div></div>
+        <div class="tl-content">
+          <div class="tl-day">Minggu 2–3</div>
+          <div class="tl-event">Ritme mulai terbentuk</div>
+          <div class="tl-desc" id="tld3">Produksi ASI mulai stabil. Tali pusat biasanya sudah lepas. Luka perineum mulai membaik. Baby blues seharusnya mereda — jika belum, evaluasi kemungkinan PPD. Bayi mulai menunjukkan pola tidur-bangun yang lebih terprediksi. Kunjungan nifas KF3 penting dilakukan.</div>
+        </div>
+      </div>
+      <div class="tl-item" onclick="toggleTL('tl',4,6)">
+        <div class="tl-left"><div class="tl-circle" id="tl4">5</div><div class="tl-line-v"></div></div>
+        <div class="tl-content">
+          <div class="tl-day">Minggu 4–6</div>
+          <div class="tl-event">Pemulihan lanjutan</div>
+          <div class="tl-desc" id="tld4">Lochia biasanya sudah berhenti. Rahim kembali ke ukuran normal. Ibu SC biasanya baru boleh mengangkat benda berat atau berkendara. Pelvic floor masih dalam pemulihan — hindari olahraga berat. Kontrasepsi pasca melahirkan mulai dipertimbangkan bersama dokter.</div>
+        </div>
+      </div>
+      <div class="tl-item" onclick="toggleTL('tl',5,6)">
+        <div class="tl-left"><div class="tl-circle" id="tl5">6</div></div>
+        <div class="tl-content" style="padding-bottom:0">
+          <div class="tl-day">Minggu 6–8</div>
+          <div class="tl-event">Kunjungan nifas akhir (KF4)</div>
+          <div class="tl-desc" id="tld5">Pemeriksaan lengkap ibu: rahim, luka, tekanan darah, dan kondisi emosional. Diskusi KB dan rencana kesehatan ke depan. Bagi ibu SC: evaluasi luka operasi. Secara fisik ibu sudah pulih, namun penyesuaian psikologis bisa membutuhkan waktu lebih lama — ini normal.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(3)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(5)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S5: CHECKLIST PERSIAPAN ══════════════════════════════════ -->
+<div class="screen" id="s5">
+  <div class="ph">
+    <span class="chip chip-orange">Interaktif</span>
+    <h2 class="ph-title">Checklist Persiapan Bayi</h2>
+    <p class="ph-sub">Centang item yang sudah kamu siapkan. Fokus pada yang benar-benar dibutuhkan.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="check-counter" id="checkCounter">0 dari 16 item siap</div>
+
+    <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:8px">Perlengkapan Tidur &amp; Keamanan</div>
+    <div class="check-grid" id="checkGrid1">
+      <div class="check-item" onclick="toggleCheck(this,'checkGrid1','checkGrid2','checkGrid3','checkGrid4')">
+        <div class="check-box"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i></div>
+        <div class="check-label">Tempat tidur/boks bayi dengan kasur keras dan rata</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this,'checkGrid1','checkGrid2','checkGrid3','checkGrid4')">
+        <div class="check-box"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i></div>
+        <div class="check-label">Sprei kasur bayi (minimal 3 helai)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this,'checkGrid1','checkGrid2','checkGrid3','checkGrid4')">
+        <div class="check-box"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i></div>
+        <div class="check-label">Sleeping bag/bedong yang aman (bukan selimut longgar)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this,'checkGrid1','checkGrid2','checkGrid3','checkGrid4')">
+        <div class="check-box"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i></div>
+        <div class="check-label">Baby monitor (opsional tapi sangat membantu)</div>
+      </div>
+    </div>
+
+    <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin:16px 0 8px">Pakaian &amp; Kebersihan</div>
+    <div class="check-grid" id="checkGrid2">
+      <div class="check-item" onclick="toggleCheck(this,'checkGrid1','checkGrid2','checkGrid3','checkGrid4')">
+        <div class="check-box"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i></div>
+        <div class="check-label">Baju bayi newborn bahan katun (5–7 stel)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this,'checkGrid1','checkGrid2','checkGrid3','checkGrid4')">
+        <div class="check-box"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i></div>
+        <div class="check-label">Popok (disposable untuk awal, bisa beralih ke kain)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this,'checkGrid1','checkGrid2','checkGrid3','checkGrid4')">
+        <div class="check-box"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i></div>
+        <div class="check-label">Waslap lembut, bak mandi bayi, sabun bayi hypoallergenic</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this,'checkGrid1','checkGrid2','checkGrid3','checkGrid4')">
+        <div class="check-box"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i></div>
+        <div class="check-label">Gunting kuku bayi atau kikir kuku</div>
+      </div>
+    </div>
+
+    <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin:16px 0 8px">Menyusui &amp; Nutrisi</div>
+    <div class="check-grid" id="checkGrid3">
+      <div class="check-item" onclick="toggleCheck(this,'checkGrid1','checkGrid2','checkGrid3','checkGrid4')">
+        <div class="check-box"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i></div>
+        <div class="check-label">Bra menyusui dan breast pad (minimal 4)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this,'checkGrid1','checkGrid2','checkGrid3','checkGrid4')">
+        <div class="check-box"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i></div>
+        <div class="check-label">Bantal menyusui (nursing pillow)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this,'checkGrid1','checkGrid2','checkGrid3','checkGrid4')">
+        <div class="check-box"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i></div>
+        <div class="check-label">Lanolin cream untuk puting lecet (jika menyusui)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this,'checkGrid1','checkGrid2','checkGrid3','checkGrid4')">
+        <div class="check-box"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i></div>
+        <div class="check-label">Botol ASIP dan kantong ASI (jika berencana pumping)</div>
+      </div>
+    </div>
+
+    <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin:16px 0 8px">Kesehatan &amp; Keselamatan</div>
+    <div class="check-grid" id="checkGrid4">
+      <div class="check-item" onclick="toggleCheck(this,'checkGrid1','checkGrid2','checkGrid3','checkGrid4')">
+        <div class="check-box"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i></div>
+        <div class="check-label">Termometer digital bayi</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this,'checkGrid1','checkGrid2','checkGrid3','checkGrid4')">
+        <div class="check-box"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i></div>
+        <div class="check-label">Car seat yang sesuai usia (wajib untuk perjalanan)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this,'checkGrid1','checkGrid2','checkGrid3','checkGrid4')">
+        <div class="check-box"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i></div>
+        <div class="check-label">Buku catatan kesehatan bayi &amp; kartu imunisasi</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this,'checkGrid1','checkGrid2','checkGrid3','checkGrid4')">
+        <div class="check-box"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i></div>
+        <div class="check-label">Nomor darurat: dokter anak, bidan, RS terdekat tersimpan di HP</div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(4)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(6)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S6: TANDA BAHAYA (FLIP) ══════════════════════════════════ -->
+<div class="screen" id="s6">
+  <div class="ph">
+    <span class="chip chip-rose">Penting</span>
+    <h2 class="ph-title">Tanda Bahaya yang Harus Dikenali</h2>
+    <p class="ph-sub">Ketuk tiap kartu untuk melihat detail tanda bahaya pada ibu dan bayi.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="flip-grid" id="flipGrid"></div>
+    <div class="info-note" style="background:#FCEBEB;color:#791F1F">
+      <i class="ti ti-alert-triangle" style="color:#E24B4A" aria-hidden="true"></i>
+      Jika menemukan tanda bahaya di bawah ini, <strong>segera pergi ke fasilitas kesehatan</strong> — jangan tunggu sampai besok.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(5)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(7)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S7: DRAG & DROP ══════════════════════════════════════════ -->
+<div class="screen" id="s7">
+  <div class="ph">
+    <span class="chip chip-purple">Latihan Interaktif</span>
+    <h2 class="ph-title">Drag &amp; Drop: Normal atau Perlu Diwaspadai?</h2>
+    <p class="ph-sub">Seret tiap kondisi bayi ke kategori yang tepat.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Kondisi bayi baru lahir yang perlu dikategorikan:</div>
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-normal"
+        ondragover="ddAllowDrop(event,'normal')"
+        ondragleave="ddLeaveDrop('normal')"
+        ondrop="ddDrop(event,'normal')">
+        <div class="dd-zone-label"><i class="ti ti-circle-check" style="color:var(--teal)" aria-hidden="true"></i>Normal pada bayi baru lahir</div>
+      </div>
+      <div class="dd-zone" id="zone-waspada"
+        ondragover="ddAllowDrop(event,'waspada')"
+        ondragleave="ddLeaveDrop('waspada')"
+        ondrop="ddDrop(event,'waspada')">
+        <div class="dd-zone-label"><i class="ti ti-alert-circle" style="color:#E24B4A" aria-hidden="true"></i>Perlu diwaspadai / konsultasi dokter</div>
+      </div>
+    </div>
+    <div id="ddResult"></div>
+    <div style="margin-top:12px">
+      <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(6)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(8)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S8: MITOS VS FAKTA ══════════════════════════════════════ -->
+<div class="screen" id="s8">
+  <div class="ph">
+    <span class="chip chip-pink">Mitos vs Fakta</span>
+    <h2 class="ph-title">Luruskan Miskonsepsi</h2>
+    <p class="ph-sub">Untuk setiap pernyataan, pilih: Mitos atau Fakta?</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="mythList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(7)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(9)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S9: STUDI KASUS ══════════════════════════════════════════ -->
+<div class="screen" id="s9">
+  <div class="ph">
+    <span class="chip chip-rose">Studi Kasus</span>
+    <h2 class="ph-title">Belajar dari Cerita Nyata</h2>
+    <p class="ph-sub">Dua kisah yang mencerminkan tantangan umum di masa nifas.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#FFE6F2"><i class="ti ti-user-heart" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Rina</div><div class="story-age">28 tahun · ibu baru, melahirkan normal</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Hari ke-5 setelah melahirkan, Rina menangis tanpa sebab yang jelas, merasa tidak mampu menjadi ibu yang baik, dan payudaranya sangat nyeri. Ia tidak mau cerita ke suami karena takut dianggap lebay.</div></div>
+      <div class="story-section"><div class="story-label">Apa yang terjadi</div><div class="story-text">Suami Rina akhirnya menyadari sendiri dan mengajak bicara. Ternyata Rina mengalami baby blues + mastitis awal. Setelah konsultasi ke bidan, teknik menyusui diperbaiki dan Rina dianjurkan untuk minta bantuan lebih kepada keluarga.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Baby blues adalah nyata dan bukan tanda kelemahan. Komunikasi terbuka dengan pasangan dan tenaga kesehatan bisa mencegah masalah berkembang lebih jauh.</div>
+    </div>
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#EDE6FF"><i class="ti ti-users" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Deni &amp; Putri</div><div class="story-age">Pasangan baru · bayi usia 2 minggu</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Bayi mereka menangis terus di malam hari. Mereka berdua kelelahan, saling menyalahkan, dan tergoda menggunakan dot dan sufor agar bayi "kenyang lebih lama" dan bisa tidur lebih nyenyak.</div></div>
+      <div class="story-section"><div class="story-label">Apa yang terjadi</div><div class="story-text">Setelah berkonsultasi dengan konselor laktasi, mereka memahami bahwa tangisan malam hari adalah normal dan dot bisa mengganggu perlekatan ASI. Mereka membuat jadwal giliran jaga malam dan situasi berangsur membaik.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Tangisan bayi di malam hari adalah fase normal, bukan tanda ASI tidak cukup. Kelelahan berdua bisa diatasi dengan sistem giliran yang jelas dan komunikasi yang baik.</div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(8)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(10)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S10: PANDUAN TANDA BAHAYA (DECISION TREE) ════════════════ -->
+<div class="screen" id="s10">
+  <div class="ph">
+    <span class="chip chip-rose">Panduan</span>
+    <h2 class="ph-title">Perlu ke Dokter Sekarang?</h2>
+    <p class="ph-sub">Gunakan panduan ini untuk menilai kondisi ibu atau bayi.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="dtArea"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(9)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(11)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S11: KUIS ════════════════════════════════════════════════ -->
+<div class="screen" id="s11">
+  <div class="ph">
+    <span class="chip chip-purple">Uji Pemahaman</span>
+    <h2 class="ph-title">Kuis: 10 Soal</h2>
+    <p class="ph-sub">Jawab setiap soal, ada penjelasan setelah menjawab.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<!-- ═══ S12: PERAWATAN BAYI VISUAL ══════════════════════════════ -->
+<div class="screen" id="s12">
+  <div class="ph">
+    <span class="chip chip-teal">Panduan Praktis</span>
+    <h2 class="ph-title">Cara Merawat Bayi Sehari-hari</h2>
+    <p class="ph-sub">Ketuk tiap kartu untuk panduan singkat yang bisa langsung dipraktikkan.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="flip-grid" id="flipGrid2"></div>
+    <div class="info-note info-ok">
+      <i class="ti ti-heart-check" aria-hidden="true"></i>
+      Tidak ada orang tua yang sempurna sejak hari pertama. Setiap hari adalah proses belajar — dan itu sudah lebih dari cukup.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(11)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(13)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S13: REFLEKSI & ACTION PLAN ═════════════════════════════ -->
+<div class="screen" id="s13">
+  <div class="ph">
+    <span class="chip chip-teal">Refleksi</span>
+    <h2 class="ph-title">Cek Kesiapanmu</h2>
+    <p class="ph-sub">Jujurlah dengan dirimu — ini bukan ujian, ini panduan.</p>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="refl-item">
+        <div class="refl-q">Saya sudah mempersiapkan perlengkapan dasar bayi sebelum hari H.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya (dan pasangan) sudah mengetahui tanda bahaya ibu dan bayi pasca melahirkan.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya sudah punya rencana dukungan (siapa yang membantu di rumah) pasca melahirkan.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya tahu jadwal kunjungan nifas dan imunisasi bayi yang harus dilakukan.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px">Action plan — centang yang akan kamu lakukan</div>
+    <div class="action-counter" id="actionCounter">0 dari 9 selesai</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="action-cat">Sebelum melahirkan</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Siapkan hospital bag ibu dan bayi minimal 2 minggu sebelum HPL</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Diskusikan rencana bantuan pasca melahirkan dengan pasangan dan keluarga</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Cari kelas persiapan menyusui (prenatal breastfeeding class)</div>
+      </div>
+      <div class="action-cat">Pasca melahirkan (minggu pertama)</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Catat jumlah popok basah bayi per hari (minimal 6 per hari = ASI cukup)</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Pantau warna dan jumlah lochia setiap hari</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Minta pasangan ambil alih urusan rumah tangga minimal 4 minggu pertama</div>
+      </div>
+      <div class="action-cat">Kesehatan jangka panjang</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Jadwalkan kunjungan nifas KF1–KF4 di kalender sekarang</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Diskusikan pilihan KB dengan dokter di kunjungan nifas terakhir</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Jika merasa sedih, cemas, atau tidak baik-baik saja — ceritakan ke seseorang hari itu juga</div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:8px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(12)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(14)">Selesai →</button>
+  </div>
+</div>
+
+<!-- ═══ S14: SELESAI ════════════════════════════════════════════ -->
+<div class="screen" id="s14">
+  <div class="completion-hero">
+    <span class="completion-badge">👶</span>
+    <div class="completion-title">Modul Selesai!</div>
+    <div class="completion-sub">Kamu telah menyelesaikan modul Persiapan Bayi Baru Lahir &amp; Masa Nifas Awal. Pengetahuan ini adalah bekal nyata untuk menyambut si kecil dengan percaya diri.</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-clock" style="color:var(--p)" aria-hidden="true"></i></div><div class="summary-text"><strong>Masa nifas 6–8 minggu</strong> adalah periode pemulihan serius yang butuh dukungan nyata dari pasangan dan keluarga.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-milk" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>Menyusui</strong> butuh perlekatan yang benar dan frekuensi tinggi — kesabaran 2 minggu pertama adalah investasi terbesar.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-mood-happy" style="color:var(--rose)" aria-hidden="true"></i></div><div class="summary-text"><strong>Baby blues</strong> normal hingga 2 minggu; jika lebih lama dan intens, kemungkinan depresi pascamelahirkan yang butuh bantuan profesional.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-moon" style="color:var(--p2)" aria-hidden="true"></i></div><div class="summary-text"><strong>Tidur aman bayi</strong>: selalu telentang, kasur keras, sendiri di tempat tidurnya — tidak ada pengecualian.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-calendar-check" style="color:var(--orange)" aria-hidden="true"></i></div><div class="summary-text"><strong>4 kunjungan nifas</strong> dan imunisasi awal bayi adalah hak yang tidak boleh dilewatkan.</div></div>
+    </div>
+    <div class="next-card">
+      <div class="next-label">Modul Berikutnya</div>
+      <div class="next-title">Nutrisi Ibu Menyusui &amp; MPASI Pertama</div>
+      <div class="next-desc">Pelajari kebutuhan nutrisi ibu menyusui, makanan yang mendukung produksi ASI, dan panduan memulai MPASI di usia 6 bulan.</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-purple" onclick="restartModule()">Ulangi dari Awal</button></div>
+  </div>
+</div>
+
+</div><!-- /module-wrap -->
+
+<script>
+/* ─── NAVIGATION ──────────────────────────────────────────────── */
+const TOTAL = 14;
+const TITLES = {
+  1:'Bayi Baru Lahir & Nifas', 2:'Tujuan Belajar', 3:'Kartu Belajar',
+  4:'Timeline Nifas', 5:'Checklist Persiapan', 6:'Tanda Bahaya',
+  7:'Drag & Drop', 8:'Mitos vs Fakta', 9:'Studi Kasus',
+  10:'Perlu ke Dokter?', 11:'Kuis', 12:'Panduan Perawatan',
+  13:'Refleksi & Rencana', 14:'Selesai'
+};
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent = TITLES[n] || '';
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progressFill').style.width = Math.round((n/TOTAL)*100) + '%';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function restartModule() {
+  qCurr = 0; qScore = 0; qAnswered = false;
+  dtCurrent = dtRoot; dtPath = [];
+  renderQuiz();
+  goTo(1);
+}
+
+/* ─── CAROUSEL ────────────────────────────────────────────────── */
+let cardIdx = 0;
+const TOTAL_CARDS = 8;
+(function initDots(){
+  const wrap = document.getElementById('cardDots');
+  for(let i = 0; i < TOTAL_CARDS; i++){
+    const d = document.createElement('div');
+    d.className = 'card-dot' + (i===0?' active':'');
+    wrap.appendChild(d);
+  }
+})();
+function moveCard(dir) {
+  cardIdx = Math.max(0, Math.min(TOTAL_CARDS-1, cardIdx+dir));
+  document.getElementById('cardsTrack').style.transform = 'translateX(-'+(cardIdx*100)+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i) => d.classList.toggle('active', i===cardIdx));
+  document.getElementById('cardPrev').disabled = cardIdx===0;
+  document.getElementById('cardNext').disabled = cardIdx===TOTAL_CARDS-1;
+}
+
+/* ─── TIMELINE (generic) ──────────────────────────────────────── */
+function toggleTL(prefix, idx, total) {
+  for(let i = 0; i < total; i++) {
+    const circle = document.getElementById(prefix+i);
+    const desc = document.getElementById(prefix+'d'+i);
+    if(!circle || !desc) continue;
+    const isOpen = desc.classList.contains('open') && i === idx;
+    circle.classList.toggle('act', i === idx && !isOpen);
+    desc.classList.toggle('open', i === idx && !isOpen);
+  }
+}
+
+/* ─── CHECKLIST ───────────────────────────────────────────────── */
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  const all = document.querySelectorAll('#s5 .check-item');
+  const done = document.querySelectorAll('#s5 .check-item.checked').length;
+  document.getElementById('checkCounter').textContent = done + ' dari ' + all.length + ' item siap';
+}
+
+/* ─── FLIP CARDS SET 1 — Tanda Bahaya ────────────────────────── */
+const flips = [
+  {icon:'ti-droplet',fg:'#FCEBEB',bg:'#FFD6D6',ic:'#E24B4A',
+   title:'Perdarahan Ibu',bTitle:'Tanda bahaya',
+   bText:'Membasahi >1 pembalut/jam selama 2 jam, gumpalan besar (>bola golf), atau perdarahan yang tiba-tiba deras setelah membaik → segera ke IGD.'},
+  {icon:'ti-thermometer',fg:'#FFF1E0',bg:'#FFE0B2',ic:'#C05000',
+   title:'Demam Ibu',bTitle:'Kapan ke dokter',
+   bText:'Suhu ≥38°C setelah hari ke-2 nifas, disertai nyeri payudara (mastitis), nyeri perut bawah, atau luka berbau busuk → tanda infeksi, butuh antibiotik.'},
+  {icon:'ti-baby',fg:'#FFE6F2',bg:'#FFCCE5',ic:'#72243E',
+   title:'Kuning Bayi',bTitle:'Normal vs bahaya',
+   bText:'Kuning ringan di wajah hari ke-2–3 = fisiologis normal. Bahaya: kuning muncul hari pertama, menyebar ke perut/kaki, bayi lemas, tidak mau minum → segera ke dokter.'},
+  {icon:'ti-brain',fg:'#EEEDFE',bg:'#D9C8FF',ic:'#5B2BE0',
+   title:'Tanda PPD',bTitle:'Kapan mencari bantuan',
+   bText:'Sedih/menangis >2 minggu, tidak bisa bonding dengan bayi, pikiran menyakiti diri/bayi, tidak bisa tidur meski bayi tidur → segera ke dokter atau psikiater.'},
+  {icon:'ti-baby-carriage',fg:'#E1F5EE',bg:'#B2F5E0',ic:'#085041',
+   title:'Tanda Bahaya Bayi',bTitle:'Segera ke IGD jika',
+   bText:'Napas cepat (>60x/menit), warna biru di bibir/kuku, tidak mau minum sama sekali, tangisan melengking tidak biasa, suhu >38°C atau <36.5°C pada bayi <1 bulan.'}
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML = flips.map(f =>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.fg+'">'+
+    '<i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:26px" aria-hidden="true"></i>'+
+    '<div class="flip-front-title" style="color:'+f.ic+'">'+f.title+'</div>'+
+    '<div class="flip-hint">Ketuk untuk detail</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.bg+'">'+
+    '<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'+
+    '<div class="flip-back-text" style="color:var(--text)">'+f.bText+'</div>'+
+    '</div></div></div>').join('');
+})();
+
+/* ─── FLIP CARDS SET 2 — Panduan Perawatan ───────────────────── */
+const flips2 = [
+  {icon:'ti-milk',fg:'#F3EDFF',bg:'#EDE6FF',ic:'#5B2BE0',
+   title:'Menyusui',bTitle:'Langkah kunci',
+   bText:'Posisi: perut bayi menempel perut ibu. Perlekatan: mulut terbuka lebar, areola masuk banyak. Durasi: biarkan bayi selesai sendiri di satu payudara. Frekuensi: 8–12x/hari.'},
+  {icon:'ti-bath',fg:'#E0F8FF',bg:'#B2EEFF',ic:'#005C7A',
+   title:'Memandikan Bayi',bTitle:'Panduan aman',
+   bText:'Air hangat 36–37°C (tes dengan siku). Sebelum tali pusat lepas: seka saja (tidak direndam). Durasi: max 5–10 menit. Sabun: sedikit, hypoallergenic. Langsung keringkan & bedong.'},
+  {icon:'ti-moon',fg:'#FFF8F0',bg:'#FFE8C2',ic:'#C05000',
+   title:'Menidurkan Bayi',bTitle:'Safe sleep practice',
+   bText:'Selalu telentang, kasur keras. Tidak perlu bantal. Suhu kamar 20–22°C. Bedong ringan boleh tapi jangan ketat di pinggul. Bayi yang sudah bisa balik sendiri boleh tengkurap (siang, diawasi).'},
+  {icon:'ti-heart-rate-monitor',fg:'#FFE6F2',bg:'#FFCCE5',ic:'#72243E',
+   title:'Menangani Tangisan',bTitle:'5 S Metode Karp',
+   bText:'Swaddle (bedong), Side/Stomach (pegang miring), Shush (suara desisan), Swing (ayun lembut), Suck (isap jari/empeng). Lakukan berurutan — biasanya berhasil di kombinasi 3–4 pertama.'},
+  {icon:'ti-droplet-half-2',fg:'#F0FFF7',bg:'#C0FFE4',ic:'#085041',
+   title:'Tanda ASI Cukup',bTitle:'Cara memantau',
+   bText:'6+ popok basah per hari setelah hari ke-4. Berat bayi kembali ke berat lahir di usia 2 minggu. Bayi tampak puas setelah menyusu, kulit tidak keriput, dan BAB kuning mustard 3–4x/hari.'}
+];
+(function buildFlips2(){
+  document.getElementById('flipGrid2').innerHTML = flips2.map(f =>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.fg+'">'+
+    '<i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:26px" aria-hidden="true"></i>'+
+    '<div class="flip-front-title" style="color:'+f.ic+'">'+f.title+'</div>'+
+    '<div class="flip-hint">Ketuk untuk detail</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.bg+'">'+
+    '<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'+
+    '<div class="flip-back-text" style="color:var(--text)">'+f.bText+'</div>'+
+    '</div></div></div>').join('');
+})();
+
+/* ─── DRAG & DROP ─────────────────────────────────────────────── */
+const ddData = [
+  {label:'Kulit mengelupas',answer:'normal'},
+  {label:'Napas cepat >60x/menit',answer:'waspada'},
+  {label:'Berat turun 7% dari lahir',answer:'normal'},
+  {label:'Suhu 38.5°C pada usia 3 hari',answer:'waspada'},
+  {label:'BAB kuning berbiji hari ke-5',answer:'normal'},
+  {label:'Kuning di perut & kaki hari ke-2',answer:'waspada'}
+];
+let ddDragSrc = null;
+function buildDD() {
+  ['normal','waspada'].forEach(z => {
+    const zone = document.getElementById('zone-'+z);
+    const label = zone.querySelector('.dd-zone-label');
+    zone.innerHTML = '';
+    zone.appendChild(label);
+    zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult').innerHTML = '';
+  document.getElementById('ddItems').innerHTML = ddData.map((d,i) =>
+    '<div class="dd-item" draggable="true" id="ddi'+i+'" data-idx="'+i+'" data-answer="'+d.answer+'"'+
+    ' ondragstart="ddDragSrc=this" ondragend="ddDragSrc=null">'+d.label+'</div>'
+  ).join('');
+}
+function ddAllowDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.add('drag-over');
+}
+function ddLeaveDrop(zone) {
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+}
+function ddDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+  if(!ddDragSrc) return;
+  const correct = ddDragSrc.dataset.answer === zone;
+  const placed = document.createElement('div');
+  placed.className = 'dd-placed ' + (correct ? 'correct' : 'wrong');
+  placed.textContent = ddDragSrc.textContent;
+  placed.title = 'Klik untuk hapus dan coba lagi';
+  const srcEl = ddDragSrc;
+  placed.onclick = function() {
+    placed.remove();
+    srcEl.classList.remove('placed');
+    document.getElementById('ddResult').innerHTML = '';
+  };
+  document.getElementById('zone-'+zone).appendChild(placed);
+  ddDragSrc.classList.add('placed');
+  ddDragSrc = null;
+  ddCheckAll();
+}
+function ddCheckAll() {
+  const all = document.querySelectorAll('#ddItems .dd-item');
+  const done = Array.from(all).every(el => el.classList.contains('placed'));
+  if(!done) return;
+  const correct = document.querySelectorAll('.dd-placed.correct').length;
+  document.getElementById('ddResult').innerHTML =
+    '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+(correct===6?'var(--teal-light)':'var(--amber-light)')+';color:'+(correct===6?'#085041':'#633806')+'">'+
+    (correct===6 ? 'Sempurna! Kamu sudah bisa membedakan kondisi normal dan yang perlu diwaspadai.' : correct+' dari 6 benar. Klik item untuk coba lagi.')+
+    '</div>';
+}
+function resetDD() { buildDD(); }
+buildDD();
+
+/* ─── MYTH VS FACT ────────────────────────────────────────────── */
+const myths = [
+  {stmt:'Kolostrum tidak bergizi dan harus dibuang sebelum menyusui.',correct:'mitos',
+   exp:'Kolostrum adalah ASI paling berharga! Kaya antibodi, protein, dan faktor pertumbuhan. Ini "vaksin pertama" bayi — justru harus diberikan sesegera mungkin setelah lahir.'},
+  {stmt:'Bayi yang sering menangis di malam hari berarti ASI ibu tidak cukup.',correct:'mitos',
+   exp:'Tangisan malam hari adalah kebutuhan biologis bayi — untuk makan, kenyamanan, dan stimulasi. Bukan indikator kecukupan ASI. Indikator yang benar: jumlah popok basah dan kenaikan berat badan.'},
+  {stmt:'Ibu yang operasi caesar tidak bisa menyusui langsung.',correct:'mitos',
+   exp:'Ibu SC tetap bisa dan dianjurkan untuk menyusui segera setelah kondisi stabil — biasanya dalam 1–2 jam. IMD pasca SC di meja operasi pun sudah banyak dilakukan.'},
+  {stmt:'Bayi baru lahir perlu dibedong sangat ketat agar kakinya lurus.',correct:'mitos',
+   exp:'Bedong terlalu ketat di area pinggul bisa menyebabkan displasia pinggul (hip dysplasia). Bedong yang benar: tubuh atas rapat, pinggul dan kaki bisa bergerak bebas membentuk posisi "katak".'},
+  {stmt:'Baby blues dan depresi pascamelahirkan adalah hal yang sama.',correct:'mitos',
+   exp:'Baby blues (2 minggu, ringan) dan PPD (lebih dari 2 minggu, intens, mengganggu fungsi) adalah dua kondisi berbeda. PPD butuh bantuan profesional, bukan sekadar "dibawa santai" atau "sabar saja".'}
+];
+(function buildMyths(){
+  document.getElementById('mythList').innerHTML = myths.map((m,i) =>
+    '<div class="myth-card" id="mc'+i+'">'+
+    '<div class="myth-statement">'+m.stmt+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'+
+    '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth(i, chosen) {
+  const correct = myths[i].correct;
+  const btnMitos = document.getElementById('mb'+i+'_mitos');
+  const btnFakta = document.getElementById('mb'+i+'_fakta');
+  btnMitos.disabled = true;
+  btnFakta.disabled = true;
+  if(chosen === 'mitos') btnMitos.classList.add(chosen === correct ? 'correct' : 'wrong');
+  else btnFakta.classList.add(chosen === correct ? 'correct' : 'wrong');
+  if(correct === 'mitos') btnMitos.classList.add('correct');
+  else btnFakta.classList.add('correct');
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ─── DECISION TREE ───────────────────────────────────────────── */
+const dtRoot = {
+  q:'Siapa yang mengalami kondisi yang mengkhawatirkan?',
+  opts:[
+    {label:'Ibu', next:{
+      q:'Apa yang dirasakan ibu?',
+      opts:[
+        {label:'Perdarahan banyak atau bergumpal besar', next:{result:true,icon:'ti-urgent',bg:'#FCEBEB',tc:'#791F1F',
+          title:'SEGERA ke IGD',text:'Perdarahan hebat pasca melahirkan (PPH sekunder) adalah darurat medis. Jangan menunggu — langsung ke IGD rumah sakit terdekat. Baringkan ibu, jangan biarkan sendirian.'}},
+        {label:'Demam tinggi (≥38°C) + nyeri', next:{result:true,icon:'ti-stethoscope',bg:'#FCEBEB',tc:'#791F1F',
+          title:'Ke dokter hari ini',text:'Demam disertai nyeri payudara (mastitis), nyeri perut (endometritis), atau luka berbau busuk mengindikasikan infeksi. Butuh antibiotik — jangan tunda lebih dari 24 jam.'}},
+        {label:'Sedih/menangis berlebihan >2 minggu', next:{result:true,icon:'ti-heart',bg:'#EDE6FF',tc:'#3C3489',
+          title:'Konsultasi tenaga kesehatan',text:'Kemungkinan depresi pascamelahirkan (PPD). Ini kondisi medis nyata, bukan kelemahan karakter. Ceritakan ke dokter atau bidan — ada bantuan yang efektif tersedia.'}},
+        {label:'Nyeri biasa atau baby blues ringan', next:{result:true,icon:'ti-clock',bg:'#E1F5EE',tc:'#085041',
+          title:'Pantau dan istirahat',text:'Nyeri nifas ringan dan baby blues di 2 minggu pertama adalah normal. Pastikan cukup makan, minum, dan istirahat. Hubungi bidan jika tidak membaik dalam 2–3 hari atau gejala memburuk.'}}
+      ]
+    }},
+    {label:'Bayi', next:{
+      q:'Apa yang terjadi pada bayi?',
+      opts:[
+        {label:'Napas cepat/biru, tidak mau minum sama sekali', next:{result:true,icon:'ti-urgent',bg:'#FCEBEB',tc:'#791F1F',
+          title:'SEGERA ke IGD',text:'Gejala pernapasan atau bayi yang sama sekali tidak mau minum adalah tanda darurat. Bawa segera ke IGD — jangan tunggu janji dokter biasa.'}},
+        {label:'Kuning menyebar ke perut/kaki atau muncul hari pertama', next:{result:true,icon:'ti-stethoscope',bg:'#FCEBEB',tc:'#791F1F',
+          title:'Ke dokter hari ini',text:'Jaundice patologis (kuning muncul cepat/menyebar jauh) butuh penanganan fototerapi. Cek kadar bilirubin segera — hari ini, bukan besok.'}},
+        {label:'Suhu tinggi (>38°C) atau sangat rendah (<36.5°C)', next:{result:true,icon:'ti-stethoscope',bg:'#FCEBEB',tc:'#791F1F',
+          title:'Ke dokter hari ini',text:'Bayi di bawah 1 bulan yang demam atau hipotermi harus dievaluasi hari itu juga — sistem imun bayi belum berkembang, infeksi bisa memburuk sangat cepat.'}},
+        {label:'Kuning ringan di wajah saja, bayi aktif minum', next:{result:true,icon:'ti-heart',bg:'#E1F5EE',tc:'#085041',
+          title:'Pantau di rumah',text:'Kuning fisiologis ringan di wajah pada hari ke 2–5 adalah normal. Pastikan bayi menyusu sering (8–12x/hari), jemur pagi (7–9 pagi, 10–15 menit). Lapor ke dokter di kunjungan rutin berikutnya.'}}
+      ]
+    }}
+  ]
+};
+let dtCurrent = dtRoot, dtPath = [];
+function renderDT() {
+  const a = document.getElementById('dtArea');
+  if(dtCurrent.result) {
+    a.innerHTML =
+      (dtPath.length ? '<div class="dt-breadcrumb">'+
+        dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '') +
+      '<div class="dt-result" style="background:'+dtCurrent.bg+'">'+
+      '<div class="dt-result-icon"><i class="ti '+dtCurrent.icon+'" style="color:'+dtCurrent.tc+';font-size:36px" aria-hidden="true"></i></div>'+
+      '<div class="dt-result-title" style="color:'+dtCurrent.tc+'">'+dtCurrent.title+'</div>'+
+      '<div class="dt-result-text">'+dtCurrent.text+'</div>'+
+      '</div>'+
+      '<div class="info-note info-ok" style="margin-top:4px"><i class="ti ti-heart" aria-hidden="true"></i>Lebih baik datang dan ternyata normal, daripada menunggu dan terlambat mendapat pertolongan.</div>'+
+      '<button class="btn btn-outline" style="margin-top:10px" onclick="dtCurrent=dtRoot;dtPath=[];renderDT()">Mulai ulang panduan</button>';
+    return;
+  }
+  a.innerHTML =
+    (dtPath.length ? '<div class="dt-breadcrumb">'+
+      dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '') +
+    '<div class="dt-card">'+
+    '<div class="dt-q">'+dtCurrent.q+'</div>'+
+    '<div class="dt-opts">'+
+    dtCurrent.opts.map((o,i)=>'<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>').join('')+
+    '</div></div>';
+}
+function chooseDT(i) {
+  dtPath.push(dtCurrent.opts[i].label);
+  dtCurrent = dtCurrent.opts[i].next;
+  renderDT();
+}
+renderDT();
+
+/* ─── QUIZ ────────────────────────────────────────────────────── */
+const quizData = [
+  {q:'Berapa lama masa nifas berlangsung secara umum?',
+   opts:['1–2 minggu','4–6 minggu (6–8 minggu)','3 bulan','6 bulan'],ans:1,
+   exp:'Masa nifas berlangsung 6–8 minggu setelah melahirkan. Selama periode ini, tubuh ibu kembali ke kondisi sebelum hamil — rahim mengecil, hormon berubah, dan luka menyembuh.'},
+  {q:'Apa yang dimaksud dengan "baby blues"?',
+   opts:['Depresi berat yang butuh obat antidepresan','Perasaan sedih ringan di hari ke 3–5 yang normal dan reda dalam 2 minggu','Kondisi di mana ibu tidak mau menyusui','Gangguan tidur kronis pada ibu baru'],ans:1,
+   exp:'Baby blues adalah perasaan sedih, mudah menangis, dan sensitif yang muncul di hari ke 3–5 pasca melahirkan. Dipicu oleh penurunan hormon drastis. Normal dan biasanya reda sendiri dalam 2 minggu.'},
+  {q:'Posisi tidur yang aman untuk bayi baru lahir adalah…',
+   opts:['Tengkurap agar tidak tersedak','Miring ke kiri','Telentang di permukaan keras dan rata','Telentang di kasur empuk dengan bantal kepala'],ans:2,
+   exp:'Selalu tidurkan bayi telentang di permukaan keras dan rata — ini satu-satunya posisi yang terbukti mengurangi risiko SIDS. Kasur empuk, bantal, dan selimut tebal justru berbahaya.'},
+  {q:'Tanda bahaya lochia yang harus segera ditangani adalah…',
+   opts:['Warna berubah dari merah ke merah muda di minggu ke-2','Membasahi lebih dari 1 pembalut per jam selama 2 jam','Sedikit berbau amis seperti haid biasa','Berhenti total di minggu ke-4'],ans:1,
+   exp:'Perdarahan yang membasahi lebih dari satu pembalut per jam selama dua jam berturut-turut adalah tanda PPH (perdarahan pascamelahirkan) sekunder — darurat medis, segera ke IGD.'},
+  {q:'Kolostrum yang berwarna kekuningan pada hari pertama setelah melahirkan…',
+   opts:['Harus dibuang karena belum "ASI beneran"','Diganti susu formula dulu sambil menunggu ASI matang','Adalah ASI paling berharga, kaya antibodi, dan harus segera diberikan','Hanya cocok untuk bayi yang lahir prematur'],ans:2,
+   exp:'Kolostrum adalah "emas cair" — kaya antibodi, protein, dan faktor pertumbuhan. Ini vaksin pertama dan perlindungan terbaik bayi. Harus segera diberikan, bukan dibuang.'},
+  {q:'Cara merawat tali pusat yang benar adalah…',
+   opts:['Olesi betadine setiap hari agar cepat kering','Beri alkohol 70% 2x sehari','Biarkan kering secara alami, jaga agar tidak terbasahi','Tutup rapat dengan plester kedap air'],ans:2,
+   exp:'Perawatan modern: biarkan tali pusat kering secara alami. Tidak perlu alkohol, betadine, atau bahan apapun. Yang penting: jangan direndam, jangan ditutup rapat, dan lipat popok di bawah tali pusat.'},
+  {q:'Depresi pascamelahirkan (PPD) berbeda dari baby blues karena…',
+   opts:['PPD hanya dialami ibu yang melahirkan SC','PPD berlangsung lebih dari 2 minggu, lebih intens, dan mengganggu fungsi sehari-hari','PPD tidak membutuhkan bantuan profesional','PPD hanya terjadi pada kehamilan pertama'],ans:1,
+   exp:'PPD lebih intens dan berlangsung lebih dari 2 minggu. Gejalanya mengganggu kemampuan ibu merawat diri dan bayi. Ini kondisi medis yang butuh bantuan profesional — bukan sekadar "sabar" atau "berdoa lebih banyak".'},
+  {q:'Bedong bayi yang benar adalah…',
+   opts:['Sangat ketat di seluruh tubuh termasuk kaki agar lurus','Tubuh atas rapat, pinggul dan kaki bisa bergerak bebas seperti katak','Wajib sampai usia 6 bulan','Tidak perlu sama sekali karena berbahaya'],ans:1,
+   exp:'Bedong yang benar membuat tubuh atas terbungkus nyaman, tapi pinggul dan kaki bisa bergerak bebas. Bedong ketat di pinggul meningkatkan risiko displasia pinggul (hip dysplasia).'},
+  {q:'Tanda bahwa bayi mendapat ASI yang cukup adalah…',
+   opts:['Bayi jarang menangis dan selalu tidur panjang','Minimal 6 popok basah per hari setelah hari ke-4 dan berat balik ke berat lahir di usia 2 minggu','Ibu merasakan payudara selalu penuh','Bayi menyusu hanya 4–5x per hari'],ans:1,
+   exp:'Indikator paling akurat: minimal 6 popok basah per hari (setelah hari ke-4) dan berat bayi kembali ke berat lahir di usia 2 minggu. Tangisan dan durasi tidur bukan indikator yang bisa diandalkan.'},
+  {q:'Jadwal kunjungan nifas yang benar menurut standar Kemenkes adalah…',
+   opts:['Hanya 1x di minggu ke-6','2x: hari ke-7 dan minggu ke-6','4x: 6–48 jam, 3–7 hari, 8–28 hari, dan 29–42 hari','Setiap hari selama seminggu pertama'],ans:2,
+   exp:'Standar 4 kunjungan nifas (KF1–KF4): 6–48 jam pertama, hari ke 3–7, hari ke 8–28, dan hari ke 29–42. Setiap kunjungan memiliki tujuan spesifik untuk memantau pemulihan ibu dan tumbuh kembang bayi.'}
+];
+let qCurr = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if(!container) return;
+  if(qCurr >= quizData.length) { showQuizResult(); return; }
+  const q = quizData[qCurr];
+  container.innerHTML =
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+
+    q.opts.map((o,i)=>'<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+
+    '</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+    (qCurr < quizData.length-1
+      ? '<button class="btn btn-purple" onclick="nextQuiz()">Soal Berikutnya →</button>'
+      : '<button class="btn btn-purple" onclick="showQuizResult()">Lihat Hasil →</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+function answerQuiz(chosen) {
+  if(qAnswered) return;
+  qAnswered = true;
+  const q = quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((btn, idx) => {
+    btn.disabled = true;
+    if(idx === q.ans) btn.classList.add('correct');
+    else if(idx === chosen) btn.classList.add('wrong');
+  });
+  if(chosen === q.ans) qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display = 'block';
+}
+function nextQuiz() { qCurr++; qAnswered = false; renderQuiz(); }
+function showQuizResult() {
+  const pct = Math.round((qScore/quizData.length)*100);
+  let level, title, interp, strength, area;
+  if(pct < 50) {
+    level='low'; title='Terus Belajar, Kamu Bisa!';
+    interp='Kamu masih di tahap awal memahami perawatan nifas dan bayi baru lahir. Itu wajar — baca ulang kartu belajar dan coba lagi.';
+    strength='Kamu sudah memulai persiapan lebih awal dari kebanyakan orang tua baru — itu sangat berarti.';
+    area='Fokus ulang pada: tanda bahaya, perawatan tali pusat, dan tanda ASI cukup.';
+  } else if(pct < 80) {
+    level='mid'; title='Sudah Paham, Tinggal Siapkan!';
+    interp='Pemahaman cukup baik. Beberapa detail perawatan mungkin masih perlu diperdalam.';
+    strength='Kamu memahami konsep dasar masa nifas, menyusui, dan safe sleep dengan baik.';
+    area='Perdalam tentang tanda bahaya spesifik dan jadwal kunjungan nifas.';
+  } else {
+    level='high'; title='Luar Biasa! Kamu Sangat Siap!';
+    interp='Pemahaman masa nifas dan perawatan bayimu sangat baik. Kamu sudah siap menyambut si kecil dengan penuh keyakinan.';
+    strength='Kamu memahami semua aspek kritis: dari tanda bahaya, menyusui, safe sleep, hingga kesehatan mental ibu.';
+    area='Lanjutkan ke modul nutrisi ibu menyusui untuk melengkapi persiapanmu.';
+  }
+  const bars = quizData.map((_,i) =>
+    '<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>').join('');
+  document.getElementById('quizContainer').innerHTML =
+    '<div class="insight-score-display">'+
+    '<span class="insight-score-num">'+qScore+'</span>'+
+    '<span class="insight-score-max"> / '+quizData.length+'</span>'+
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div>'+
+    '</div>'+
+    '<div class="insight-meter">'+bars+'</div>'+
+    '<div class="insight-block" style="background:#F8F7FF;border:.5px solid rgba(91,43,224,.1)">'+
+    '<div class="insight-block-label" style="color:var(--p)">'+title+'</div>'+
+    '<div class="insight-block-text" style="color:var(--muted)">'+interp+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--teal-light)">'+
+    '<div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div>'+
+    '<div class="insight-block-text" style="color:#085041">'+strength+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--amber-light)">'+
+    '<div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div>'+
+    '<div class="insight-block-text" style="color:#633806">'+area+'</div>'+
+    '</div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+    '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+    '<button class="btn btn-purple" onclick="goTo(12)">Lanjutkan →</button>'+
+    '</div>';
+}
+renderQuiz();
+
+/* ─── REFLECTION ──────────────────────────────────────────────── */
+function setRefl(btn) {
+  const pair = btn.closest('.refl-btns');
+  pair.querySelectorAll('.refl-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+/* ─── ACTION PLAN ─────────────────────────────────────────────── */
+function toggleAction(el) {
+  el.classList.toggle('checked');
+  const all = document.querySelectorAll('#s13 .action-item');
+  const done = document.querySelectorAll('#s13 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent = done + ' dari ' + all.length + ' selesai';
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faktor Kesuburan Wanita — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--p),var(--pink));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+
+/* PAGE HEADER */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK */
+.hook-hero{background:linear-gradient(145deg,#C2185B 0%,var(--rose) 50%,var(--pink) 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:22px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:var(--rose);border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+.hook-btn:active{opacity:.85}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--rose-light);color:var(--rose);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--rose);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--rose-light);font-size:13px;font-weight:500;color:#72243E;line-height:1.5;border-top:.5px solid rgba(91,43,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--rose)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(91,43,224,.2);transition:all .2s}
+.card-dot.active{background:var(--rose);width:16px;border-radius:3px}
+
+/* FACTOR ACCORDION */
+.factor-acc{border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden;margin-bottom:10px;background:var(--card)}
+.factor-acc-head{display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;user-select:none;transition:background .15s}
+.factor-acc-head:hover{background:#FAFAFE}
+.factor-acc-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.factor-acc-info{flex:1}
+.factor-acc-name{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
+.factor-acc-tag{font-size:11px;font-weight:500;padding:2px 8px;border-radius:100px;display:inline-block}
+.factor-acc-arrow{font-size:18px;color:var(--muted);transition:transform .3s;flex-shrink:0}
+.factor-acc.open .factor-acc-arrow{transform:rotate(180deg)}
+.factor-acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.factor-acc.open .factor-acc-body{max-height:300px}
+.factor-acc-content{padding:0 16px 16px;font-size:13px;color:var(--muted);line-height:1.7;border-top:.5px solid rgba(91,43,224,.08);padding-top:12px}
+.factor-acc-content strong{color:var(--text);font-weight:500}
+
+/* AGE CHART */
+.age-chart{display:flex;flex-direction:column;gap:10px}
+.age-row{display:flex;gap:12px;align-items:center}
+.age-label{font-size:12px;font-weight:500;color:var(--text);min-width:68px;flex-shrink:0}
+.age-bar-wrap{flex:1;background:#F0EDFF;border-radius:100px;height:10px;overflow:hidden}
+.age-bar{height:10px;border-radius:100px;transition:width 1s ease}
+.age-pct{font-size:12px;font-weight:600;min-width:36px;text-align:right;flex-shrink:0}
+
+/* HORMONE TABS */
+.tab-row{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.tab-btn{padding:7px 14px;border-radius:100px;font-size:12px;font-weight:500;cursor:pointer;border:.5px solid rgba(91,43,224,.2);background:transparent;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.tab-btn.active{background:var(--p);color:white;border-color:var(--p)}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadeIn .25s ease}
+
+/* CONDITION CARDS */
+.cond-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cond-card{border-radius:14px;padding:14px;cursor:pointer;border:1.5px solid transparent;transition:all .15s}
+.cond-card.open{border-color:var(--rose);box-shadow:0 0 0 3px rgba(212,83,126,.08)}
+.cond-card-icon{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;background:rgba(255,255,255,.6)}
+.cond-card-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+.cond-card-tag{font-size:10px;font-weight:500;padding:2px 8px;border-radius:100px;display:inline-block}
+.cond-card-detail{font-size:11px;color:var(--muted);line-height:1.55;margin-top:8px;display:none}
+.cond-card.open .cond-card-detail{display:block}
+
+/* FLIP */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.flip-wrap{perspective:1000px;height:138px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;border-radius:14px}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front i{font-size:26px;margin-bottom:8px}
+.flip-front-title{font-size:12px;font-weight:600}
+.flip-hint{font-size:10px;margin-top:4px;opacity:.65}
+.flip-back-title{font-size:11px;font-weight:600;margin-bottom:5px}
+.flip-back-text{font-size:11px;line-height:1.5}
+
+/* DRAG DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:44px}
+.dd-item{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:grab;border:.5px solid rgba(91,43,224,.2);background:var(--card);color:var(--text);user-select:none;transition:all .15s}
+.dd-item.placed{opacity:.3;pointer-events:none}
+.dd-zones{display:flex;flex-direction:column;gap:10px}
+.dd-zone{border:.5px dashed rgba(91,43,224,.3);border-radius:12px;padding:10px 14px;min-height:56px;display:flex;flex-direction:column;gap:6px;background:#F8F7FF;transition:background .2s}
+.dd-zone.drag-over{background:#EDE6FF;border-color:var(--p)}
+.dd-zone-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.dd-placed{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:var(--card);border:.5px solid rgba(91,43,224,.2);display:inline-block;margin:2px}
+.dd-placed.correct{background:var(--teal-light);border-color:var(--teal);color:#085041}
+.dd-placed.wrong{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+
+/* MYTH */
+.myth-card{border-radius:14px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.myth-statement{padding:15px 16px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5;border-bottom:.5px solid rgba(91,43,224,.08)}
+.myth-btns{display:flex}
+.myth-btn{flex:1;padding:13px;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F8F7FF;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.myth-btn:first-child{border-right:.5px solid rgba(91,43,224,.08)}
+.myth-btn:hover:not(:disabled){background:#EDE6FF;color:var(--p)}
+.myth-btn.correct{background:var(--teal-light)!important;color:#085041!important;font-weight:600}
+.myth-btn.wrong{background:#FCEBEB!important;color:#791F1F!important;font-weight:600}
+.myth-btn:disabled{cursor:default}
+.myth-exp{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;line-height:1.7;color:var(--muted);transition:max-height .35s ease,padding .35s ease;border-top:0 solid rgba(91,43,224,.08)}
+.myth-exp.show{max-height:200px;padding:13px 16px;border-top-width:.5px}
+
+/* STORY */
+.story-card{border-radius:16px;overflow:hidden;margin-bottom:16px;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.story-header{padding:16px 18px 12px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-name{font-weight:600;font-size:15px;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted)}
+.story-section{padding:10px 18px;border-top:.5px solid rgba(91,43,224,.08)}
+.story-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:4px}
+.story-text{font-size:14px;color:var(--muted);line-height:1.65}
+.story-lesson{margin:0 18px 18px;background:var(--teal-light);border-radius:10px;padding:12px;font-size:13px;color:#085041;line-height:1.6}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border-radius:16px;padding:20px;border:.5px solid rgba(91,43,224,.1);margin-bottom:14px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:10px}
+.dt-opt{border:1.5px solid rgba(91,43,224,.18);border-radius:12px;padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);background:var(--card);text-align:left;transition:all .2s;font-family:'Inter',sans-serif;line-height:1.45;width:100%}
+.dt-opt:hover{border-color:var(--rose);background:#FFF5F8}
+.dt-opt:active{transform:scale(.98)}
+.dt-breadcrumb{font-size:11px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dt-crumb{padding:2px 8px;background:var(--rose-light);border-radius:100px;font-size:10px;color:#72243E}
+.dt-result{border-radius:16px;padding:20px;margin-bottom:14px}
+.dt-result-icon{text-align:center;margin-bottom:10px}
+.dt-result-title{font-size:15px;font-weight:600;margin-bottom:7px}
+.dt-result-text{font-size:13px;line-height:1.65;color:var(--text)}
+
+/* QUIZ */
+.quiz-q-num{font-size:11px;color:var(--muted);margin-bottom:6px}
+.quiz-q-text{font-size:16px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(91,43,224,.15);font-size:14px;color:var(--text);cursor:pointer;background:var(--card);transition:all .2s;line-height:1.5;font-family:'Inter',sans-serif;text-align:left;width:100%}
+.quiz-opt:hover:not(:disabled){background:#FFF5F8;border-color:var(--rose)}
+.quiz-opt.correct{background:var(--teal-light)!important;border-color:var(--teal)!important;color:#085041!important;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB!important;border-color:#E24B4A!important;color:#791F1F!important;font-weight:500}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--rose-light);font-size:13px;color:#72243E;line-height:1.7;display:none;border-left:3px solid var(--rose)}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* REFLECTION */
+.refl-item{padding:14px 0;border-bottom:.5px solid rgba(91,43,224,.08);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.refl-item:last-child{border-bottom:none}
+.refl-q{font-size:14px;line-height:1.65;color:var(--text);flex:1}
+.refl-btns{display:flex;gap:6px;flex-shrink:0}
+.refl-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
+.refl-btn:hover{background:#FFF5F8;border-color:var(--rose);color:var(--rose)}
+.refl-btn.ya.sel{background:var(--teal-light);border-color:var(--teal);color:#0F6E56}
+.refl-btn.belum.sel{background:var(--amber-light);border-color:#EF9F27;color:#633806}
+
+/* ACTION */
+.action-cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;color:var(--muted)}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08);cursor:pointer;transition:opacity .15s}
+.action-item:last-child{border-bottom:none}
+.action-item:active{opacity:.7}
+.action-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(212,83,126,.35);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;color:white;font-size:12px;margin-top:1px}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal)}
+.action-text{font-size:14px;color:var(--text);line-height:1.6;transition:all .15s}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-counter{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* INSIGHT */
+.insight-meter{display:flex;gap:3px;margin:8px 0 16px}
+.insight-bar{flex:1;height:6px;border-radius:3px;background:rgba(91,43,224,.1)}
+.insight-bar.fill-low{background:#E24B4A}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-score-display{text-align:center;margin-bottom:18px}
+.insight-score-num{font-size:48px;font-weight:600;color:var(--rose)}
+.insight-score-max{font-size:20px;color:var(--muted)}
+.insight-block{border-radius:12px;padding:14px;margin-bottom:10px}
+.insight-block-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.insight-block-text{font-size:14px;line-height:1.65}
+
+/* INFO NOTE */
+.info-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--amber-light);border-radius:12px;font-size:13px;color:#633806;line-height:1.6;margin-bottom:12px}
+.info-note i{font-size:16px;flex-shrink:0;margin-top:1px;color:var(--amber)}
+.info-ok{background:var(--teal-light);color:#085041}
+.info-ok i{color:var(--teal)}
+.info-rose{background:var(--rose-light);color:#72243E}
+.info-rose i{color:var(--rose)}
+
+/* COMPLETION */
+.completion-hero{text-align:center;padding:28px 16px 20px}
+.completion-badge{font-size:64px;display:block;margin-bottom:12px}
+.completion-title{font-size:22px;font-weight:600;color:var(--rose);margin-bottom:6px}
+.completion-sub{font-size:14px;color:var(--muted);line-height:1.6}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{font-size:20px;min-width:28px;text-align:center;margin-top:1px}
+.summary-text{font-size:14px;color:var(--muted);line-height:1.65}
+.summary-text strong{color:var(--text);font-weight:500}
+.next-card{background:var(--purple-light);border-radius:14px;padding:16px 18px;margin-top:8px}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#534AB7;margin-bottom:6px}
+.next-title{font-size:16px;font-weight:500;color:#3C3489;margin-bottom:4px}
+.next-desc{font-size:13px;color:#534AB7;line-height:1.5}
+
+/* DIVIDER */
+.divider{height:.5px;background:rgba(91,43,224,.08);margin:14px 0}
+</style>
+
+  
+
+
+
+
+  
+</head>
+<body>
+<div class="module-wrap">
+
+  <div class="nav-bar">
+    <span class="nav-logo">Temanii</span>
+    <span class="nav-title" id="navTitle">Faktor Kesuburan Wanita</span>
+    <span class="nav-step" id="navStep">1 / 14</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- ═══ S1: HOOK ════════════════════════════════════════════════ -->
+<div class="screen active" id="s1">
+  <div style="padding:16px">
+    <div class="hook-hero">
+      <div class="hook-icon"><i class="ti ti-flower" style="color:white;font-size:30px" aria-hidden="true"></i></div>
+      <h1 class="hook-title">Faktor Kesuburan Wanita</h1>
+      <div class="hook-fact">Tahukah kamu? Sekitar <strong>1 dari 6 pasangan</strong> mengalami kesulitan hamil — dan hampir separuhnya berkaitan dengan faktor kesuburan wanita yang seringkali bisa diidentifikasi dan ditangani.</div>
+      <p class="hook-q">"Seberapa banyak yang kamu tahu tentang faktor yang memengaruhi kesuburanmu sendiri?"</p>
+      <div class="hook-stats">
+        <div class="hook-stat"><div class="hook-stat-num">14</div><div class="hook-stat-label">Slide</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">±20</div><div class="hook-stat-label">Menit</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">6</div><div class="hook-stat-label">Interaktif</div></div>
+      </div>
+      <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S2: TUJUAN BELAJAR ══════════════════════════════════════ -->
+<div class="screen" id="s2">
+  <div class="ph">
+    <span class="chip chip-rose">Tujuan Belajar</span>
+    <h2 class="ph-title">Yang akan kamu pelajari</h2>
+    <p class="ph-sub">Setelah menyelesaikan modul ini, kamu bisa:</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Memahami bagaimana usia memengaruhi cadangan dan kualitas sel telur</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Mengenali kondisi medis yang dapat mengganggu kesuburan wanita</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Memahami peran hormon dalam mengatur siklus ovulasi</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Mengidentifikasi faktor gaya hidup yang bisa diubah untuk mendukung kesuburan</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Mengetahui tanda-tanda yang perlu diwaspadai dan kapan harus berkonsultasi</div></div>
+    </div>
+    <div class="info-note info-ok">
+      <i class="ti ti-shield-check" aria-hidden="true"></i>
+      Informasi dalam modul ini bersifat edukatif. Untuk kondisi medis spesifik, selalu konsultasikan dengan dokter kandungan atau spesialis reproduksi.
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-purple" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- ═══ S3: KARTU BELAJAR ════════════════════════════════════════ -->
+<div class="screen" id="s3">
+  <div class="ph">
+    <span class="chip chip-teal">Kartu Belajar</span>
+    <h2 class="ph-title">Konsep Utama</h2>
+    <p class="ph-sub">Ketuk panah untuk membaca satu per satu.</p>
+  </div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-clock" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Usia &amp; Cadangan Sel Telur</div>
+          <div class="learn-card-body">Wanita lahir dengan cadangan sel telur yang jumlahnya tidak bertambah seumur hidup — sekitar 1–2 juta saat lahir, turun menjadi ~300.000 saat pubertas. Kualitas dan kuantitasnya terus menurun seiring usia, dengan penurunan signifikan mulai usia 35 dan lebih tajam setelah 37–38 tahun.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-chart-line" aria-hidden="true"></i><span>Bayangkan sebuah jam pasir: semakin tua usia, semakin cepat pasir berjatuhan. Namun dengan pemahaman yang tepat, kita bisa mengoptimalkan waktu yang ada.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Usia adalah faktor terbesar dalam kesuburan wanita — semakin dini memahaminya, semakin banyak pilihan yang tersedia.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-drop" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Peran Hormon dalam Kesuburan</div>
+          <div class="learn-card-body">Empat hormon utama mengatur siklus reproduksi wanita: FSH (mendorong pematangan folikel), LH (memicu ovulasi), Estrogen (menebalkan rahim dan menandakan kesehatan folikel), dan Progesteron (mempersiapkan rahim untuk implantasi). Ketidakseimbangan salah satu hormon ini dapat mengganggu ovulasi dan peluang kehamilan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-arrows-exchange" aria-hidden="true"></i><span>Bayangkan orkestra: setiap hormon adalah pemain yang harus bermain tepat waktu dan nada yang benar. Jika satu pemain meleset, keseluruhan harmoni terganggu.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Keseimbangan hormon bukan sekadar "merasa baik" — ini adalah fondasi dari setiap siklus yang sehat.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--rose-light)"><i class="ti ti-circle-dotted" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">PCOS: Kondisi Paling Umum</div>
+          <div class="learn-card-body">Polycystic Ovary Syndrome (PCOS) memengaruhi 1 dari 10 wanita usia reproduktif dan menjadi penyebab infertilitas ovulasi paling umum. PCOS menyebabkan ketidakseimbangan hormon androgen yang mengganggu perkembangan folikel normal sehingga ovulasi tidak terjadi atau tidak teratur. Tanda khasnya: siklus haid tidak teratur, jerawat, rambut berlebihan, dan kista kecil di ovarium.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-stethoscope" aria-hidden="true"></i><span>PCOS bukan berarti tidak bisa hamil — banyak wanita dengan PCOS berhasil hamil dengan penanganan yang tepat, mulai dari perubahan gaya hidup hingga terapi medis.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>PCOS dapat dikelola. Diagnosis dini dan pendekatan yang tepat membuka peluang kehamilan yang nyata.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-layers-difference" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Endometriosis</div>
+          <div class="learn-card-body">Endometriosis terjadi ketika jaringan seperti lapisan rahim (endometrium) tumbuh di luar rahim — di ovarium, tuba falopi, atau area panggul lainnya. Kondisi ini memengaruhi sekitar 10% wanita dan bisa menyebabkan nyeri haid hebat, hubungan seksual yang menyakitkan, serta mengganggu kesuburan. Endometriosis sering terlambat terdiagnosis karena gejalanya dianggap "normal".</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-alert-triangle" aria-hidden="true"></i><span>Nyeri haid yang sangat mengganggu aktivitas sehari-hari bukanlah hal yang "harus ditahan." Ini adalah tanda yang perlu dievaluasi oleh dokter.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Jangan normalisasi nyeri haid yang berlebihan — ini bisa jadi tanda endometriosis yang perlu segera ditangani.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-route" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Kondisi Tuba Falopi &amp; Rahim</div>
+          <div class="learn-card-body">Tuba falopi yang tersumbat (karena infeksi, PID, atau bekas luka) mencegah sperma bertemu sel telur. Kelainan rahim seperti fibroid, polip, septum, atau bentuk rahim yang tidak normal dapat mengganggu implantasi embrio. Keduanya sering tidak menimbulkan gejala yang jelas namun berpengaruh besar pada kesuburan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-road" aria-hidden="true"></i><span>Bayangkan jalan raya antara sperma dan sel telur: tuba falopi yang sehat adalah jalan bebas hambatan. Sumbatan sekecil apapun bisa membuat perjalanan itu terhenti.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Kondisi tuba dan rahim sering tersembunyi — pemeriksaan seperti HSG bisa mengungkap masalah yang tidak terlihat dari luar.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-butterfly" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Gangguan Tiroid &amp; Prolaktin</div>
+          <div class="learn-card-body">Kelenjar tiroid yang kurang aktif (hipotiroid) atau terlalu aktif (hipertiroid) dapat mengganggu siklus menstruasi dan ovulasi. Kadar prolaktin tinggi (hiperprolaktinemia) — hormon yang biasanya meningkat saat menyusui — juga dapat menekan ovulasi bahkan pada wanita yang tidak menyusui. Kedua kondisi ini dapat dideteksi melalui tes darah sederhana.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-activity" aria-hidden="true"></i><span>Kelelahan berlebihan, perubahan berat badan tanpa sebab jelas, atau siklus haid yang kacau bisa menjadi petunjuk penting adanya gangguan tiroid atau prolaktin.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Tes tiroid dan prolaktin adalah pemeriksaan sederhana dengan dampak besar — wajib masuk daftar pemeriksaan prekonepsi.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--teal-light)"><i class="ti ti-salad" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Gaya Hidup &amp; Kesuburan Wanita</div>
+          <div class="learn-card-body">Berat badan sangat berpengaruh: BMI terlalu rendah (di bawah 18.5) menyebabkan amenorrhea karena tubuh tidak punya cukup energi untuk berovulasi, sedangkan obesitas meningkatkan kadar estrogen dan mengganggu ovulasi. Rokok mempercepat penuaan ovarium, alkohol mengganggu hormon, dan stres kronis meningkatkan kortisol yang menekan GnRH — hormon pengatur ovulasi.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-heart" aria-hidden="true"></i><span>Gaya hidup bukan hanya soal kesehatan umum — setiap keputusan harian, dari apa yang dimakan hingga jam tidur, berdampak langsung pada kualitas sel telur dan regularitas ovulasi.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Kabar baiknya: faktor gaya hidup adalah yang paling bisa kamu kendalikan mulai hari ini.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--purple-light)"><i class="ti ti-dna" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Faktor Genetik &amp; Autoimun</div>
+          <div class="learn-card-body">Kondisi genetik seperti sindrom Turner atau premature ovarian insufficiency (POI) dapat memengaruhi cadangan sel telur sejak dini. Penyakit autoimun seperti lupus, penyakit tiroid autoimun, atau antibodi antifosfolipid dapat memengaruhi implantasi dan mempertahankan kehamilan. Riwayat keluarga dengan menopause dini juga menjadi faktor risiko yang perlu diwaspadai.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-microscope" aria-hidden="true"></i><span>Beberapa faktor kesuburan diwariskan dari keluarga. Mengetahui riwayat kesehatan reproduksi ibu atau saudari dapat memberikan petunjuk penting tentang kondisi kesuburanmu.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Riwayat keluarga adalah informasi berharga — ceritakan pada dokter saat konsultasi prekonepsi.</div>
+      </div></div>
+
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Kembali</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Lanjut →</button>
+  </div>
+  <div class="btn-row" style="margin-top:4px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(2)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(4)">Selesai, Lanjut →</button>
+  </div>
+</div>
+
+<!-- ═══ S4: FAKTOR USIA ══════════════════════════════════════════ -->
+<div class="screen" id="s4">
+  <div class="ph">
+    <span class="chip chip-rose">Faktor Usia</span>
+    <h2 class="ph-title">Usia &amp; Peluang Kehamilan</h2>
+    <p class="ph-sub">Usia adalah faktor terbesar yang tidak bisa dibalik — pahami datanya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:14px">Peluang hamil alami per siklus berdasarkan usia</div>
+      <div class="age-chart" id="ageChart"></div>
+      <div style="margin-top:16px;padding:12px;background:var(--rose-light);border-radius:12px;font-size:12px;color:#72243E;line-height:1.6">
+        Data di atas adalah estimasi rata-rata untuk pasangan sehat. Setiap individu bisa berbeda berdasarkan cadangan ovarium, kondisi kesehatan, dan faktor lainnya.
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:12px">Apa yang berubah seiring usia?</div>
+      <div class="factor-acc" id="acc_usia_0">
+        <div class="factor-acc-head" onclick="toggleAcc('usia',0)">
+          <div class="factor-acc-icon" style="background:#FFE6F2"><i class="ti ti-eggs" style="color:var(--rose);font-size:18px" aria-hidden="true"></i></div>
+          <div class="factor-acc-info"><div class="factor-acc-name">Kuantitas sel telur menurun</div><span class="factor-acc-tag" style="background:var(--rose-light);color:#72243E">Tidak bisa dibalik</span></div>
+          <i class="ti ti-chevron-down factor-acc-arrow" aria-hidden="true"></i>
+        </div>
+        <div class="factor-acc-body"><div class="factor-acc-content">Jumlah folikel yang tersisa (ovarian reserve) berkurang setiap tahun. Setelah usia 37, penurunan ini semakin cepat. Tes AMH (Anti-Müllerian Hormone) dan AFC (Antral Follicle Count) lewat USG dapat mengukur cadangan ovarium yang tersisa.</div></div>
+      </div>
+      <div class="factor-acc" id="acc_usia_1">
+        <div class="factor-acc-head" onclick="toggleAcc('usia',1)">
+          <div class="factor-acc-icon" style="background:#EDE6FF"><i class="ti ti-dna-2" style="color:var(--p);font-size:18px" aria-hidden="true"></i></div>
+          <div class="factor-acc-info"><div class="factor-acc-name">Kualitas sel telur menurun</div><span class="factor-acc-tag" style="background:var(--rose-light);color:#72243E">Risiko kelainan kromosom meningkat</span></div>
+          <i class="ti ti-chevron-down factor-acc-arrow" aria-hidden="true"></i>
+        </div>
+        <div class="factor-acc-body"><div class="factor-acc-content">Sel telur yang lebih tua lebih rentan mengalami kesalahan kromosom (aneuploidy). Ini meningkatkan risiko keguguran dan kelainan genetik seperti Down Syndrome. Pada usia 40+, sekitar 40–50% sel telur memiliki kelainan kromosom.</div></div>
+      </div>
+      <div class="factor-acc" id="acc_usia_2">
+        <div class="factor-acc-head" onclick="toggleAcc('usia',2)">
+          <div class="factor-acc-icon" style="background:#E1F5EE"><i class="ti ti-shield-check" style="color:var(--teal);font-size:18px" aria-hidden="true"></i></div>
+          <div class="factor-acc-info"><div class="factor-acc-name">Langkah proaktif yang bisa dilakukan</div><span class="factor-acc-tag" style="background:var(--teal-light);color:#0F6E56">Yang bisa kamu kontrol</span></div>
+          <i class="ti ti-chevron-down factor-acc-arrow" aria-hidden="true"></i>
+        </div>
+        <div class="factor-acc-body"><div class="factor-acc-content">Pemeriksaan AMH sejak dini memberi gambaran cadangan ovarium. Pembekuan sel telur (oocyte cryopreservation) bisa jadi pilihan bagi yang belum siap hamil. Gaya hidup sehat memperlambat penurunan kualitas sel telur. Konsultasi lebih awal meningkatkan pilihan yang tersedia.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(3)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(5)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S5: KONDISI MEDIS ════════════════════════════════════════ -->
+<div class="screen" id="s5">
+  <div class="ph">
+    <span class="chip chip-pink">Kondisi Medis</span>
+    <h2 class="ph-title">Kondisi yang Memengaruhi Kesuburan</h2>
+    <p class="ph-sub">Ketuk kartu untuk memahami tiap kondisi dan dampaknya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="cond-grid" id="condGrid"></div>
+    <div class="info-note info-rose">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      Memiliki salah satu kondisi ini bukan berarti tidak bisa hamil. Diagnosis yang tepat membuka jalan penanganan yang sesuai.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(4)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(6)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S6: HORMON — TAB ══════════════════════════════════════════ -->
+<div class="screen" id="s6">
+  <div class="ph">
+    <span class="chip chip-purple">Interaktif</span>
+    <h2 class="ph-title">Hormon &amp; Kesuburan</h2>
+    <p class="ph-sub">Pilih hormon untuk melihat peran dan tanda ketidakseimbangannya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="tab-row" id="hormTab">
+      <button class="tab-btn active" onclick="switchTab(0)">FSH</button>
+      <button class="tab-btn" onclick="switchTab(1)">LH</button>
+      <button class="tab-btn" onclick="switchTab(2)">Estrogen</button>
+      <button class="tab-btn" onclick="switchTab(3)">Progesteron</button>
+      <button class="tab-btn" onclick="switchTab(4)">AMH</button>
+    </div>
+    <div id="hormPanels"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(5)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(7)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S7: GAYA HIDUP — FLIP CARDS ══════════════════════════════ -->
+<div class="screen" id="s7">
+  <div class="ph">
+    <span class="chip chip-teal">Interaktif</span>
+    <h2 class="ph-title">Gaya Hidup &amp; Kesuburan</h2>
+    <p class="ph-sub">Ketuk tiap kartu untuk melihat dampak dan cara mengatasinya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="flip-grid" id="flipGrid"></div>
+    <div class="info-note info-ok">
+      <i class="ti ti-star" aria-hidden="true"></i>
+      Faktor gaya hidup adalah yang paling bisa kamu ubah. Perubahan kecil yang konsisten memberikan dampak nyata dalam 3–6 bulan.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(6)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(8)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S8: DRAG & DROP ══════════════════════════════════════════ -->
+<div class="screen" id="s8">
+  <div class="ph">
+    <span class="chip chip-purple">Latihan Interaktif</span>
+    <h2 class="ph-title">Kenali Faktor Risikonya</h2>
+    <p class="ph-sub">Seret tiap item ke kategori yang tepat: bisa diubah atau tidak bisa diubah.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Item yang perlu dikategorikan:</div>
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-ubah"
+        ondragover="ddAllowDrop(event,'ubah')"
+        ondragleave="ddLeaveDrop('ubah')"
+        ondrop="ddDrop(event,'ubah')">
+        <div class="dd-zone-label"><i class="ti ti-adjustments" style="color:var(--teal)" aria-hidden="true"></i>Bisa diubah / dimodifikasi</div>
+      </div>
+      <div class="dd-zone" id="zone-tetap"
+        ondragover="ddAllowDrop(event,'tetap')"
+        ondragleave="ddLeaveDrop('tetap')"
+        ondrop="ddDrop(event,'tetap')">
+        <div class="dd-zone-label"><i class="ti ti-lock" style="color:#E24B4A" aria-hidden="true"></i>Tidak bisa diubah (perlu penanganan medis)</div>
+      </div>
+    </div>
+    <div id="ddResult"></div>
+    <div style="margin-top:12px">
+      <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(7)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(9)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S9: MITOS VS FAKTA ══════════════════════════════════════ -->
+<div class="screen" id="s9">
+  <div class="ph">
+    <span class="chip chip-pink">Mitos vs Fakta</span>
+    <h2 class="ph-title">Luruskan Miskonsepsi</h2>
+    <p class="ph-sub">Untuk setiap pernyataan, pilih: Mitos atau Fakta?</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="mythList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(8)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(10)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S10: STUDI KASUS ═════════════════════════════════════════ -->
+<div class="screen" id="s10">
+  <div class="ph">
+    <span class="chip chip-rose">Studi Kasus</span>
+    <h2 class="ph-title">Belajar dari Cerita Nyata</h2>
+    <p class="ph-sub">Dua perjalanan berbeda yang mencerminkan kondisi yang sering ditemui.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#FFE6F2"><i class="ti ti-user-heart" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Rara, 29 tahun</div><div class="story-age">Siklus haid tidak teratur sejak remaja</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Rara selalu punya haid yang tidak teratur — kadang 2 bulan tidak datang, kadang sangat deras. Ia menganggap itu normal hingga sudah 10 bulan mencoba hamil tanpa hasil.</div></div>
+      <div class="story-section"><div class="story-label">Temuan</div><div class="story-text">Setelah konsultasi, dokter mendiagnosis PCOS. Kadar androgen tinggi menghambat ovulasi teratur. Dengan manajemen berat badan, pola makan rendah gula, dan obat pemacu ovulasi, Rara berhasil ovulasi teratur.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Siklus tidak teratur bukanlah hal yang harus dianggap biasa. Itu sinyal tubuh yang perlu dievaluasi — dan PCOS yang terdiagnosis bisa ditangani.</div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#EDE6FF"><i class="ti ti-user" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Mira, 36 tahun</div><div class="story-age">Nyeri haid ekstrem sejak usia 20an</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Mira sudah terbiasa dengan nyeri haid yang memaksanya berbaring seharian. Selama 15 tahun ia menganggap itu wajar karena ibunya juga merasakannya. Baru saat memutuskan promil di usia 36, ia konsultasi.</div></div>
+      <div class="story-section"><div class="story-label">Temuan</div><div class="story-text">Diagnosis: endometriosis stadium 3. Satu tuba falopi tersumbat dan ovarium kiri memiliki kista endometrioma. Dengan laparoskopi dan pendampingan dokter reproduksi, Mira berhasil hamil melalui IVF.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Nyeri haid yang berat adalah tanda merah, bukan takdir. Diagnosis lebih awal memberi lebih banyak pilihan pengobatan dengan hasil yang lebih baik.</div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(9)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(11)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S11: KAPAN KE DOKTER ════════════════════════════════════ -->
+<div class="screen" id="s11">
+  <div class="ph">
+    <span class="chip chip-rose">Panduan</span>
+    <h2 class="ph-title">Kapan Harus ke Dokter?</h2>
+    <p class="ph-sub">Panduan personal berdasarkan kondisimu saat ini.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="dtArea"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(10)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(12)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S12: KUIS ════════════════════════════════════════════════ -->
+<div class="screen" id="s12">
+  <div class="ph">
+    <span class="chip chip-purple">Uji Pemahaman</span>
+    <h2 class="ph-title">Kuis: 10 Soal</h2>
+    <p class="ph-sub">Jawab setiap soal, ada penjelasan setelah menjawab.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<!-- ═══ S13: REFLEKSI ════════════════════════════════════════════ -->
+<div class="screen" id="s13">
+  <div class="ph">
+    <span class="chip chip-teal">Refleksi</span>
+    <h2 class="ph-title">Cek Dirimu Sekarang</h2>
+    <p class="ph-sub">Jujurlah pada dirimu — tidak ada jawaban yang salah.</p>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="refl-item">
+        <div class="refl-q">Siklus menstruasi saya teratur (21–35 hari) setiap bulannya.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Ya</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Tidak</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya tidak mengalami nyeri haid yang mengganggu aktivitas sehari-hari.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Ya</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Tidak</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya sudah tahu kadar AMH atau cadangan ovarium saya (jika di atas 30 tahun).</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Gaya hidup saya saat ini (berat badan, tidur, stres, rokok) sudah mendukung kesuburan.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Ya</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Perlu diperbaiki</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px">Action plan — centang yang akan kamu lakukan</div>
+    <div class="action-counter" id="actionCounter">0 dari 9 selesai</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="action-cat">Kenali siklus &amp; kondisi tubuh</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Catat tanggal, durasi, dan karakter haid setiap bulan selama 3 siklus</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Konsultasi ke dokter jika siklus tidak teratur atau nyeri haid berlebihan</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Periksakan AMH dan tiroid jika berusia 30+ atau merencanakan kehamilan</div>
+      </div>
+      <div class="action-cat">Gaya hidup pendukung kesuburan</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Pertahankan BMI 18.5–24.9 dengan pola makan seimbang</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Tidur 7–8 jam per malam dan kelola stres secara aktif</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Hentikan rokok dan batasi alkohol jika masih mengonsumsinya</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Mulai konsumsi asam folat 400mcg setiap hari</div>
+      </div>
+      <div class="action-cat">Langkah medis proaktif</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Lakukan cek kesehatan umum dan tes hormon dasar sebelum promil</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Berbagi riwayat kesehatan keluarga (terutama reproduksi) dengan dokter</div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:8px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(12)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(14)">Selesai →</button>
+  </div>
+</div>
+
+<!-- ═══ S14: SELESAI ════════════════════════════════════════════ -->
+<div class="screen" id="s14">
+  <div class="completion-hero">
+    <span class="completion-badge">🌸</span>
+    <div class="completion-title">Modul Selesai!</div>
+    <div class="completion-sub">Kamu telah menyelesaikan modul Faktor Kesuburan Wanita. Pemahaman ini adalah langkah penting dalam perjalanan merencanakan kehamilan dengan percaya diri.</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-clock" style="color:var(--rose)" aria-hidden="true"></i></div><div class="summary-text"><strong>Usia</strong> adalah faktor terbesar yang memengaruhi kualitas dan kuantitas sel telur — semakin dini dipahami, semakin banyak pilihan.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-circle-dotted" style="color:var(--p)" aria-hidden="true"></i></div><div class="summary-text"><strong>PCOS, endometriosis, dan kondisi tuba</strong> adalah kondisi yang umum namun bisa ditangani jika terdiagnosis tepat waktu.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-drop" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>Keseimbangan hormon</strong> FSH, LH, estrogen, dan progesteron adalah fondasi dari siklus yang sehat dan ovulasi yang teratur.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-heart" style="color:var(--rose)" aria-hidden="true"></i></div><div class="summary-text"><strong>Gaya hidup</strong> adalah faktor yang paling bisa kamu kontrol — berat badan, tidur, stres, dan rokok semuanya berpengaruh nyata.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-stethoscope" style="color:var(--amber)" aria-hidden="true"></i></div><div class="summary-text"><strong>Konsultasi lebih awal</strong> membuka lebih banyak pilihan — jangan tunggu terlalu lama untuk mencari bantuan profesional.</div></div>
+    </div>
+    <div class="next-card">
+      <div class="next-label">Modul Berikutnya</div>
+      <div class="next-title">Faktor Kesuburan Pria</div>
+      <div class="next-desc">Pelajari bagaimana kualitas sperma dipengaruhi gaya hidup, kondisi medis, dan apa yang bisa dilakukan untuk mengoptimalkannya.</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-purple" onclick="restartModule()">Ulangi dari Awal</button></div>
+  </div>
+</div>
+
+</div><!-- /module-wrap -->
+
+<script>
+/* ─── NAVIGATION ──────────────────────────────────────────────── */
+const TOTAL = 14;
+const TITLES = {
+  1:'Faktor Kesuburan Wanita', 2:'Tujuan Belajar', 3:'Kartu Belajar',
+  4:'Usia & Sel Telur', 5:'Kondisi Medis', 6:'Hormon & Kesuburan',
+  7:'Gaya Hidup', 8:'Drag & Drop', 9:'Mitos vs Fakta',
+  10:'Studi Kasus', 11:'Kapan ke Dokter?', 12:'Kuis',
+  13:'Refleksi & Rencana', 14:'Selesai'
+};
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent = TITLES[n] || '';
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progressFill').style.width = Math.round((n/TOTAL)*100) + '%';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function restartModule() {
+  qCurr = 0; qScore = 0; qAnswered = false;
+  dtCurrent = dtRoot; dtPath = [];
+  renderDT();
+  renderQuiz();
+  goTo(1);
+}
+
+/* ─── CAROUSEL ────────────────────────────────────────────────── */
+let cardIdx = 0;
+const TOTAL_CARDS = 8;
+(function initDots(){
+  const wrap = document.getElementById('cardDots');
+  for(let i = 0; i < TOTAL_CARDS; i++){
+    const d = document.createElement('div');
+    d.className = 'card-dot' + (i===0 ? ' active' : '');
+    wrap.appendChild(d);
+  }
+})();
+function moveCard(dir) {
+  cardIdx = Math.max(0, Math.min(TOTAL_CARDS-1, cardIdx + dir));
+  document.getElementById('cardsTrack').style.transform = 'translateX(-'+(cardIdx*100)+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i) => d.classList.toggle('active', i===cardIdx));
+  document.getElementById('cardPrev').disabled = cardIdx === 0;
+  document.getElementById('cardNext').disabled = cardIdx === TOTAL_CARDS-1;
+}
+
+/* ─── AGE CHART ───────────────────────────────────────────────── */
+const ageData = [
+  {label:'20–24 th', pct:93, color:'#5DCAA5'},
+  {label:'25–29 th', pct:86, color:'#7BC8A4'},
+  {label:'30–34 th', pct:75, color:'#FFA24B'},
+  {label:'35–37 th', pct:54, color:'#FF7A6B'},
+  {label:'38–40 th', pct:36, color:'#E24B4A'},
+  {label:'41–43 th', pct:18, color:'#C0392B'},
+];
+(function buildAgeChart(){
+  const el = document.getElementById('ageChart');
+  if(!el) return;
+  el.innerHTML = ageData.map(d =>
+    '<div class="age-row">'+
+    '<div class="age-label">'+d.label+'</div>'+
+    '<div class="age-bar-wrap"><div class="age-bar" style="width:0%;background:'+d.color+'" data-target="'+d.pct+'"></div></div>'+
+    '<div class="age-pct" style="color:'+d.color+'">'+d.pct+'%</div>'+
+    '</div>'
+  ).join('');
+  // animate on first view of s4
+  setTimeout(() => {
+    document.querySelectorAll('.age-bar').forEach(b => {
+      b.style.width = b.dataset.target + '%';
+    });
+  }, 300);
+})();
+
+// Re-animate when s4 becomes active
+const s4obs = new MutationObserver(() => {
+  if(document.getElementById('s4').classList.contains('active')){
+    setTimeout(() => {
+      document.querySelectorAll('.age-bar').forEach(b => { b.style.width = '0%'; });
+      setTimeout(() => {
+        document.querySelectorAll('.age-bar').forEach(b => { b.style.width = b.dataset.target + '%'; });
+      }, 100);
+    }, 50);
+  }
+});
+s4obs.observe(document.getElementById('s4'), {attributeFilter:['class']});
+
+/* ─── ACCORDION (USIA) ────────────────────────────────────────── */
+function toggleAcc(group, idx) {
+  const el = document.getElementById('acc_'+group+'_'+idx);
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('[id^="acc_'+group+'_"]').forEach(a => a.classList.remove('open'));
+  if(!wasOpen) el.classList.add('open');
+}
+
+/* ─── CONDITION CARDS ─────────────────────────────────────────── */
+const conditions = [
+  {icon:'ti-circle-dotted',bg:'#FFE6F2',ic:'var(--rose)',name:'PCOS',tag:'1 dari 10 wanita',tc:'#72243E',tb:'var(--rose-light)',detail:'Ketidakseimbangan androgen mengganggu ovulasi. Gejala: siklus tidak teratur, jerawat, rambut berlebih. Dapat dikelola dengan perubahan gaya hidup dan obat pemacu ovulasi.'},
+  {icon:'ti-layers-difference',bg:'var(--amber-light)',ic:'var(--amber)',name:'Endometriosis',tag:'Sering terlambat',tc:'#633806',tb:'var(--amber-light)',detail:'Jaringan endometrium tumbuh di luar rahim. Gejala khas: nyeri haid hebat. Memengaruhi tuba, ovarium. Penanganan via laparoskopi atau ART.'},
+  {icon:'ti-route',bg:'#E1F5EE',ic:'var(--teal)',name:'Tuba Tersumbat',tag:'Sering tanpa gejala',tc:'#085041',tb:'var(--teal-light)',detail:'Sumbatan mencegah pertemuan sperma-sel telur. Bisa karena infeksi, PID, atau luka operasi. Terdeteksi via HSG. Penanganan: laparoskopi atau IVF.'},
+  {icon:'ti-building',bg:'#EDE6FF',ic:'var(--p)',name:'Fibroid &amp; Polip',tag:'Sangat umum',tc:'#3C3489',tb:'var(--purple-light)',detail:'Fibroid (miom) adalah tumor jinak pada rahim. Polip adalah pertumbuhan kecil di lapisan rahim. Keduanya bisa mengganggu implantasi tergantung lokasi.'},
+  {icon:'ti-butterfly',bg:'var(--purple-light)',ic:'var(--p2)',name:'Gangguan Tiroid',tag:'Bisa diobati',tc:'#3C3489',tb:'var(--purple-light)',detail:'Hipotiroid dan hipertiroid mengganggu siklus haid dan ovulasi. Deteksi via TSH, FT4. Sangat bisa diobati dengan hormon tiroid atau terapi anti-tiroid.'},
+  {icon:'ti-droplet-half',bg:'var(--rose-light)',ic:'var(--rose)',name:'Hiperprolaktinemia',tag:'Bisa diobati',tc:'#72243E',tb:'var(--rose-light)',detail:'Kadar prolaktin tinggi menekan ovulasi meski tidak sedang menyusui. Bisa karena adenoma hipofisis kecil. Deteksi via tes darah. Diobati dengan cabergoline.'},
+  {icon:'ti-sparkles',bg:'var(--teal-light)',ic:'var(--teal)',name:'POI (Menopause Dini)',tag:'Jarang, tapi ada',tc:'#085041',tb:'var(--teal-light)',detail:'Premature Ovarian Insufficiency terjadi sebelum usia 40. Cadangan sel telur habis lebih cepat dari normal. Faktor genetik atau autoimun sering jadi penyebab.'},
+  {icon:'ti-dna',bg:'#EDE6FF',ic:'var(--p)',name:'Faktor Autoimun',tag:'Perlu evaluasi',tc:'#3C3489',tb:'var(--purple-light)',detail:'Antibodi antifosfolipid dan kondisi autoimun lain (lupus) bisa memengaruhi implantasi dan kehamilan. Terdeteksi melalui panel pemeriksaan darah khusus.'},
+];
+(function buildConds(){
+  document.getElementById('condGrid').innerHTML = conditions.map((c,i) =>
+    '<div class="cond-card" style="background:'+c.bg+'" onclick="this.classList.toggle(\'open\')">'+
+    '<div class="cond-card-icon"><i class="ti '+c.icon+'" style="color:'+c.ic+';font-size:18px" aria-hidden="true"></i></div>'+
+    '<div class="cond-card-name">'+c.name+'</div>'+
+    '<span class="cond-card-tag" style="background:'+c.tb+';color:'+c.tc+'">'+c.tag+'</span>'+
+    '<div class="cond-card-detail">'+c.detail+'</div>'+
+    '</div>'
+  ).join('');
+})();
+
+/* ─── HORMONE TABS ────────────────────────────────────────────── */
+const hormones = [
+  {name:'FSH',full:'Follicle-Stimulating Hormone',role:'Memicu pertumbuhan dan pematangan folikel di ovarium. Kadar FSH yang tinggi pada awal siklus (hari 2–3) bisa menandakan cadangan ovarium yang menurun.',normal:'3–10 IU/L (hari 2–3 siklus)',high:'Cadangan ovarium rendah, menopause hampir tiba',low:'Kondisi hipofisis bermasalah, gangguan siklus',test:'Tes darah hari ke-2 atau ke-3 haid',bg:'#EDE6FF',color:'var(--p)'},
+  {name:'LH',full:'Luteinizing Hormone',role:'Memicu ovulasi saat lonjakan (LH surge) terjadi. Tes OPK (ovulation predictor kit) mendeteksi lonjakan LH ini untuk memprediksi ovulasi 24–36 jam sebelumnya.',normal:'Lonjakan > 20–100 IU/L saat ovulasi',high:'PCOS (rasio LH:FSH terbalik), sindrom LH tinggi',low:'Gangguan hipofisis, berat badan sangat rendah',test:'Tes OPK atau darah di pertengahan siklus',bg:'var(--rose-light)',color:'var(--rose)'},
+  {name:'Estrogen',full:'Estradiol (E2)',role:'Diproduksi oleh folikel yang berkembang. Menebalkan lapisan rahim, menghasilkan lendir serviks yang ramah sperma, dan memicu lonjakan LH. Kadar estrogen mencerminkan kualitas folikel.',normal:'100–200 pg/mL saat pertengahan siklus',high:'Kista ovarium, obesitas, endometriosis berat',low:'Cadangan ovarium rendah, gangguan makan, olahraga berlebihan',test:'Tes darah, bisa juga diukur via USG folikel',bg:'#FFE6F2',color:'#C2185B'},
+  {name:'Progesteron',full:'Progesteron',role:'Diproduksi oleh corpus luteum setelah ovulasi. Mempersiapkan dinding rahim untuk menerima embrio dan mempertahankan kehamilan awal. Kadar rendah pasca ovulasi bisa menyebabkan kegagalan implantasi.',normal:'> 10 ng/mL pada 7 hari pasca ovulasi (mid-luteal)',high:'Jarang bermasalah sendiri; bisa dari suplemen',low:'Defisiensi fase luteal, keguguran berulang',test:'Tes darah 7 hari setelah ovulasi (bukan haid)',bg:'#E1F5EE',color:'var(--teal)'},
+  {name:'AMH',full:'Anti-Müllerian Hormone',role:'Diproduksi oleh folikel kecil di ovarium. Mencerminkan cadangan ovarium saat ini. Tidak bergantung siklus — bisa dites kapan saja. Makin tinggi AMH, makin banyak sel telur yang tersisa.',normal:'1.0–3.5 ng/mL (usia 25–35 tahun)',high:'PCOS (banyak folikel kecil namun tidak matang)',low:'Cadangan ovarium rendah, POI, pernah operasi ovarium',test:'Tes darah kapan saja dalam siklus (tidak perlu saat haid)',bg:'var(--amber-light)',color:'var(--amber)'},
+];
+(function buildHormTabs(){
+  document.getElementById('hormPanels').innerHTML = hormones.map((h,i) =>
+    '<div class="tab-panel'+(i===0?' active':'')+'" id="hp'+i+'">'+
+    '<div class="card" style="border-color:rgba(91,43,224,.12)">'+
+    '<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">'+
+    '<div style="width:44px;height:44px;border-radius:14px;background:'+h.bg+';display:flex;align-items:center;justify-content:center;flex-shrink:0">'+
+    '<span style="font-size:13px;font-weight:700;color:'+h.color+'">'+h.name+'</span></div>'+
+    '<div><div style="font-size:14px;font-weight:600;color:var(--text)">'+h.name+'</div>'+
+    '<div style="font-size:12px;color:var(--muted)">'+h.full+'</div></div></div>'+
+    '<div style="font-size:13px;color:var(--text);line-height:1.65;margin-bottom:14px">'+h.role+'</div>'+
+    '<div class="divider"></div>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">'+
+    '<div style="background:var(--teal-light);border-radius:10px;padding:10px">'+
+    '<div style="font-size:10px;font-weight:600;color:#0F6E56;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Jika Tinggi</div>'+
+    '<div style="font-size:12px;color:#085041;line-height:1.5">'+h.high+'</div></div>'+
+    '<div style="background:#FCEBEB;border-radius:10px;padding:10px">'+
+    '<div style="font-size:10px;font-weight:600;color:#791F1F;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Jika Rendah</div>'+
+    '<div style="font-size:12px;color:#791F1F;line-height:1.5">'+h.low+'</div></div></div>'+
+    '<div style="background:var(--purple-light);border-radius:10px;padding:10px">'+
+    '<div style="font-size:10px;font-weight:600;color:#534AB7;margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px">Rentang Normal</div>'+
+    '<div style="font-size:12px;color:#3C3489">'+h.normal+'</div>'+
+    '<div style="font-size:11px;color:var(--muted);margin-top:4px">Cara tes: '+h.test+'</div></div>'+
+    '</div></div>'
+  ).join('');
+})();
+function switchTab(i) {
+  document.querySelectorAll('#hormTab .tab-btn').forEach((b,idx) => b.classList.toggle('active', idx===i));
+  document.querySelectorAll('.tab-panel').forEach((p,idx) => p.classList.toggle('active', idx===i));
+}
+
+/* ─── FLIP CARDS ──────────────────────────────────────────────── */
+const flips = [
+  {icon:'ti-scale',fg:'#EDE6FF',bg:'var(--purple-light)',ic:'var(--p)',title:'Berat Badan',bTitle:'Dampak & solusi',bText:'BMI <18.5: amenorrhea karena tubuh matikan reproduksi. BMI >30: estrogen berlebih ganggu ovulasi. Targetkan BMI 18.5–24.9 dengan diet seimbang.'},
+  {icon:'ti-flame-off',fg:'#FCEBEB',bg:'#F5D5D5',ic:'#791F1F',title:'Merokok',bTitle:'Dampak & solusi',bText:'Mempercepat penuaan ovarium hingga 2 tahun lebih cepat. Merusak DNA sel telur. Berhenti merokok adalah intervensi kesuburan terbaik yang bisa dilakukan sekarang.'},
+  {icon:'ti-brain',fg:'var(--rose-light)',bg:'#F8DDE8',ic:'var(--rose)',title:'Stres Kronis',bTitle:'Dampak & solusi',bText:'Kortisol tinggi menekan GnRH → LH tidak lonjak → ovulasi terlambat atau tidak terjadi. Mindfulness, olahraga teratur, dan tidur cukup adalah pengobatan nyatanya.'},
+  {icon:'ti-moon',fg:'#E1F5EE',bg:'#C5EDE0',ic:'var(--teal)',title:'Kualitas Tidur',bTitle:'Dampak & solusi',bText:'Melatonin melindungi kualitas sel telur dari stres oksidatif. Kurang tidur mengganggu ritme sirkadian hormon reproduksi. Target: 7–8 jam, tidur sebelum pukul 23.00.'},
+  {icon:'ti-beer-off',fg:'#FFF1E0',bg:'var(--amber-light)',ic:'var(--amber)',title:'Alkohol',bTitle:'Dampak & solusi',bText:'Alkohol mengganggu sekresi GnRH dan merusak kualitas sel telur. Tidak ada dosis "aman" saat promil. Hindari sepenuhnya atau minimalkan jauh sebelum mencoba hamil.'},
+  {icon:'ti-salad',fg:'#EAF3DE',bg:'#D4EDBB',ic:'#27500A',title:'Nutrisi',bTitle:'Dampak & solusi',bText:'Defisiensi folat, zat besi, vitamin D, dan zinc berpengaruh nyata pada kualitas sel telur. Diet mediterania (buah, sayur, ikan, kacang) adalah pola makan terbaik untuk kesuburan.'},
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML = flips.map(f =>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.fg+'">'+
+    '<i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:26px" aria-hidden="true"></i>'+
+    '<div class="flip-front-title" style="color:'+f.ic+'">'+f.title+'</div>'+
+    '<div class="flip-hint">Ketuk untuk detail</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.bg+'">'+
+    '<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'+
+    '<div class="flip-back-text" style="color:var(--text)">'+f.bText+'</div>'+
+    '</div></div></div>'
+  ).join('');
+})();
+
+/* ─── DRAG & DROP ─────────────────────────────────────────────── */
+const ddData = [
+  {label:'Berat badan berlebih',answer:'ubah'},
+  {label:'PCOS',answer:'tetap'},
+  {label:'Kebiasaan merokok',answer:'ubah'},
+  {label:'Tuba falopi tersumbat',answer:'tetap'},
+  {label:'Stres kronis',answer:'ubah'},
+  {label:'Kista endometrioma',answer:'tetap'},
+  {label:'Pola makan tidak sehat',answer:'ubah'},
+  {label:'Sindrom Turner',answer:'tetap'},
+];
+let ddDragSrc = null;
+function buildDD() {
+  ['ubah','tetap'].forEach(z => {
+    const zone = document.getElementById('zone-'+z);
+    const label = zone.querySelector('.dd-zone-label');
+    zone.innerHTML = '';
+    zone.appendChild(label);
+    zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult').innerHTML = '';
+  document.getElementById('ddItems').innerHTML = ddData.map((d,i) =>
+    '<div class="dd-item" draggable="true" id="ddi'+i+'" data-idx="'+i+'" data-answer="'+d.answer+'"'+
+    ' ondragstart="ddDragSrc=this" ondragend="ddDragSrc=null">'+d.label+'</div>'
+  ).join('');
+}
+function ddAllowDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.add('drag-over');
+}
+function ddLeaveDrop(zone) {
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+}
+function ddDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+  if(!ddDragSrc) return;
+  const correct = ddDragSrc.dataset.answer === zone;
+  const placed = document.createElement('div');
+  placed.className = 'dd-placed ' + (correct ? 'correct' : 'wrong');
+  placed.textContent = ddDragSrc.textContent;
+  placed.title = 'Klik untuk hapus dan coba lagi';
+  const srcEl = ddDragSrc;
+  placed.onclick = function() {
+    placed.remove();
+    srcEl.classList.remove('placed');
+    document.getElementById('ddResult').innerHTML = '';
+  };
+  document.getElementById('zone-'+zone).appendChild(placed);
+  ddDragSrc.classList.add('placed');
+  ddDragSrc = null;
+  ddCheckAll();
+}
+function ddCheckAll() {
+  const all = document.querySelectorAll('#ddItems .dd-item');
+  if(!Array.from(all).every(el => el.classList.contains('placed'))) return;
+  const correct = document.querySelectorAll('.dd-placed.correct').length;
+  document.getElementById('ddResult').innerHTML =
+    '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+(correct===8?'var(--teal-light)':'var(--amber-light)')+';color:'+(correct===8?'#085041':'#633806')+'">'+
+    (correct===8 ? 'Sempurna! Semua kategori benar!' : correct+' dari 8 benar. Klik item untuk coba lagi.')+
+    '</div>';
+}
+function resetDD() { buildDD(); }
+buildDD();
+
+/* ─── MYTH VS FACT ────────────────────────────────────────────── */
+const myths = [
+  {stmt:'Wanita dengan PCOS tidak bisa hamil secara alami.',correct:'mitos',exp:'PCOS adalah penyebab infertilitas ovulasi yang paling umum — namun juga yang paling bisa ditangani. Banyak wanita dengan PCOS berhasil hamil secara alami dengan manajemen berat badan, pola makan, dan jika perlu, obat pemacu ovulasi.'},
+  {stmt:'Nyeri haid yang sangat parah adalah hal normal dan tidak berbahaya.',correct:'mitos',exp:'Nyeri haid yang mengganggu aktivitas sehari-hari (dismenore berat) bisa menjadi tanda endometriosis, fibroid, atau adenomiosis — bukan sesuatu yang harus "ditahan." Konsultasi ke dokter adalah langkah yang tepat.'},
+  {stmt:'Tes AMH bisa dilakukan kapan saja dalam siklus menstruasi.',correct:'fakta',exp:'Benar! AMH (Anti-Müllerian Hormone) adalah penanda cadangan ovarium yang kadarnya relatif stabil sepanjang siklus — tidak seperti FSH yang harus diukur di hari 2–3. Ini menjadikannya sangat praktis untuk pemeriksaan kapan saja.'},
+  {stmt:'Wanita muda (di bawah 30) tidak perlu khawatir soal cadangan ovarium.',correct:'mitos',exp:'Premature Ovarian Insufficiency (POI) bisa terjadi pada wanita muda. Beberapa kondisi autoimun, genetik, atau riwayat operasi ovarium dapat memengaruhi cadangan ovarium lebih awal dari yang diperkirakan. Pemeriksaan tidak ada salahnya dilakukan lebih awal.'},
+  {stmt:'Kadar prolaktin tinggi hanya terjadi pada wanita yang sedang menyusui.',correct:'mitos',exp:'Hiperprolaktinemia bisa terjadi tanpa kehamilan atau menyusui — bisa disebabkan oleh tumor hipofisis kecil (prolaktinoma), obat-obatan, atau gangguan tiroid. Kondisi ini menekan ovulasi dan sangat bisa diobati.'},
+];
+(function buildMyths(){
+  document.getElementById('mythList').innerHTML = myths.map((m,i) =>
+    '<div class="myth-card" id="mc'+i+'">'+
+    '<div class="myth-statement">'+m.stmt+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'+
+    '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth(i, chosen) {
+  const correct = myths[i].correct;
+  const bM = document.getElementById('mb'+i+'_mitos');
+  const bF = document.getElementById('mb'+i+'_fakta');
+  bM.disabled = true; bF.disabled = true;
+  if(chosen==='mitos') bM.classList.add(chosen===correct?'correct':'wrong');
+  else bF.classList.add(chosen===correct?'correct':'wrong');
+  if(correct==='mitos') bM.classList.add('correct');
+  else bF.classList.add('correct');
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ─── DECISION TREE ───────────────────────────────────────────── */
+const dtRoot = {
+  q:'Apa kondisi yang paling menggambarkan situasimu saat ini?',
+  opts:[
+    {label:'Siklus haid tidak teratur atau jarang', next:{
+      q:'Apakah kamu juga mengalami gejala seperti jerawat, rambut berlebih, atau berat badan sulit turun?',
+      opts:[
+        {label:'Ya, ada beberapa gejala tersebut', next:{result:true,icon:'ti-stethoscope',bg:'#FFE6F2',tc:'#72243E',title:'Evaluasi PCOS direkomendasikan',text:'Kombinasi siklus tidak teratur dan gejala hiperandrogen seperti yang kamu sebutkan sangat perlu dievaluasi. Dokter akan melakukan tes hormon (FSH, LH, testosteron, insulin) dan USG ovarium. Diagnosis dini PCOS membuka banyak pilihan penanganan.'}},
+        {label:'Tidak ada gejala tersebut', next:{result:true,icon:'ti-drop',bg:'#EDE6FF',tc:'#3C3489',title:'Evaluasi hormon &amp; tiroid',text:'Siklus tidak teratur tanpa gejala hiperandrogen bisa disebabkan gangguan tiroid, hiperprolaktinemia, atau stres berlebihan. Tes TSH, prolaktin, dan panel hormon dasar adalah langkah awal yang tepat.'}}
+      ]
+    }},
+    {label:'Nyeri haid yang sangat parah setiap bulan', next:{
+      q:'Apakah nyeri juga terjadi saat berhubungan seksual atau saat buang air besar selama haid?',
+      opts:[
+        {label:'Ya, salah satu atau keduanya', next:{result:true,icon:'ti-alert-circle',bg:'#FCEBEB',tc:'#791F1F',title:'Evaluasi endometriosis mendesak',text:'Nyeri haid berat disertai dispareunia (nyeri saat berhubungan) atau nyeri usus saat haid adalah tanda klasik endometriosis. Konsultasi ke dokter spesialis obstetri-ginekologi untuk evaluasi, kemungkinan termasuk USG transvaginal dan laparoskopi diagnostik.'}},
+        {label:'Tidak, hanya nyeri haid biasa yang berat', next:{result:true,icon:'ti-stethoscope',bg:'var(--amber-light)',tc:'#633806',title:'Evaluasi penyebab dismenore',text:'Nyeri haid berat (dismenore primer atau sekunder) perlu dievaluasi — bisa karena fibroid, adenomiosis, atau IUD. USG panggul adalah langkah pertama yang direkomendasikan. Jangan normalisasi nyeri yang mengganggu aktivitas.'}}
+      ]
+    }},
+    {label:'Sudah mencoba hamil tanpa hasil', next:{
+      q:'Sudah berapa lama mencoba?',
+      opts:[
+        {label:'6–12 bulan (usia di bawah 35)', next:{result:true,icon:'ti-clock',bg:'#FFF1E0',tc:'#633806',title:'Pertimbangkan evaluasi awal',text:'Untuk usia di bawah 35, panduan standar adalah 12 bulan. Namun jika ada riwayat kondisi (siklus tidak teratur, nyeri haid berat, operasi panggul), evaluasi lebih awal sangat dianjurkan. Diskusikan dengan dokter kandungan.'}},
+        {label:'Lebih dari 12 bulan (atau 6 bulan usia 35+)', next:{result:true,icon:'ti-stethoscope',bg:'#FCEBEB',tc:'#791F1F',title:'Waktunya evaluasi menyeluruh',text:'Ini adalah waktu yang tepat untuk evaluasi kesuburan komprehensif — mencakup pemeriksaan AMH, HSG (tuba), USG ovarium, dan pemeriksaan sperma pasangan. Hubungi dokter kandungan atau spesialis reproduksi segera.'}}
+      ]
+    }},
+    {label:'Ingin pemeriksaan proaktif (belum mencoba hamil)', next:{result:true,icon:'ti-heart',bg:'var(--teal-light)',tc:'#085041',title:'Kamu sudah selangkah lebih maju!',text:'Pemeriksaan prekonepsi adalah keputusan yang sangat bijak. Langkah dasar yang direkomendasikan: tes AMH, panel hormon (FSH, LH, estradiol, prolaktin, TSH), USG panggul, dan konsultasi dokter kandungan. Lakukan idealnya 3–6 bulan sebelum mulai mencoba.'}}
+  ]
+};
+let dtCurrent = dtRoot, dtPath = [];
+function renderDT() {
+  const a = document.getElementById('dtArea');
+  if(!a) return;
+  if(dtCurrent.result) {
+    a.innerHTML =
+      (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '') +
+      '<div class="dt-result" style="background:'+dtCurrent.bg+'">'+
+      '<div class="dt-result-icon"><i class="ti '+dtCurrent.icon+'" style="color:'+dtCurrent.tc+';font-size:36px" aria-hidden="true"></i></div>'+
+      '<div class="dt-result-title" style="color:'+dtCurrent.tc+'">'+dtCurrent.title+'</div>'+
+      '<div class="dt-result-text">'+dtCurrent.text+'</div>'+
+      '</div>'+
+      '<div class="info-note info-ok" style="margin-top:12px"><i class="ti ti-heart" aria-hidden="true"></i>Konsultasi ke dokter adalah langkah proaktif — semakin awal, semakin banyak pilihan yang tersedia.</div>'+
+      '<button class="btn btn-outline" style="margin-top:10px" onclick="dtCurrent=dtRoot;dtPath=[];renderDT()">Mulai ulang panduan</button>';
+    return;
+  }
+  a.innerHTML =
+    (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '') +
+    '<div class="dt-card"><div class="dt-q">'+dtCurrent.q+'</div>'+
+    '<div class="dt-opts">'+dtCurrent.opts.map((o,i)=>'<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>').join('')+
+    '</div></div>';
+}
+function chooseDT(i) {
+  dtPath.push(dtCurrent.opts[i].label);
+  dtCurrent = dtCurrent.opts[i].next;
+  renderDT();
+}
+renderDT();
+
+/* ─── QUIZ ────────────────────────────────────────────────────── */
+const quizData = [
+  {q:'Hormon apa yang diukur untuk mengetahui cadangan ovarium seseorang?',opts:['FSH','LH','AMH (Anti-Müllerian Hormone)','Progesteron'],ans:2,exp:'AMH diproduksi oleh folikel kecil di ovarium dan mencerminkan jumlah sel telur yang tersisa. Keunggulannya: kadarnya stabil sepanjang siklus sehingga bisa dites kapan saja.'},
+  {q:'Kondisi apa yang paling umum menyebabkan infertilitas karena gangguan ovulasi pada wanita?',opts:['Endometriosis','PCOS (Polycystic Ovary Syndrome)','Fibroid rahim','Hiperprolaktinemia'],ans:1,exp:'PCOS adalah penyebab infertilitas ovulasi paling umum, memengaruhi sekitar 1 dari 10 wanita usia reproduktif. Ketidakseimbangan androgen mengganggu pematangan folikel dan ovulasi.'},
+  {q:'Apa tanda khas yang paling perlu diwaspadai sebagai gejala endometriosis?',opts:['Siklus haid pendek (kurang dari 21 hari)','Nyeri haid sangat berat yang mengganggu aktivitas','Lendir serviks berlebihan','Kadar progesteron rendah'],ans:1,exp:'Dismenore berat (nyeri haid yang sangat mengganggu) adalah gejala paling umum endometriosis. Ditambah nyeri saat berhubungan atau nyeri panggul kronis semakin menguatkan dugaan endometriosis.'},
+  {q:'Pada usia berapa penurunan kesuburan wanita mulai terjadi secara signifikan?',opts:['Setelah usia 25','Setelah usia 30','Setelah usia 35','Setelah usia 45'],ans:2,exp:'Meskipun penurunan dimulai bertahap dari usia 30, penurunan yang signifikan — baik kuantitas maupun kualitas sel telur — terjadi mulai usia 35, dan semakin cepat setelah 37–38 tahun.'},
+  {q:'Hormon apa yang memicu terjadinya ovulasi secara langsung?',opts:['FSH','Estrogen','LH (Luteinizing Hormone)','Progesteron'],ans:2,exp:'Lonjakan LH (LH surge) adalah pemicu langsung terjadinya ovulasi, sekitar 24–36 jam setelah lonjakan tersebut. Inilah yang dideteksi oleh tes OPK (ovulation predictor kit).'},
+  {q:'Bagaimana BMI yang terlalu rendah memengaruhi kesuburan wanita?',opts:['Meningkatkan estrogen berlebih','Menyebabkan amenorrhea karena tubuh mematikan fungsi reproduksi','Meningkatkan risiko PCOS','Tidak berpengaruh pada ovulasi'],ans:1,exp:'Ketika BMI sangat rendah (<18.5), tubuh memprioritaskan kelangsungan hidup daripada reproduksi. Kadar leptin yang sangat rendah menekan GnRH, menghentikan produksi FSH dan LH, sehingga ovulasi terhenti (amenorrhea).'},
+  {q:'Apa fungsi utama progesteron dalam mendukung kehamilan?',opts:['Memicu pematangan folikel','Menebalkan lapisan rahim untuk implantasi embrio','Memicu ovulasi','Menghasilkan lendir serviks'],ans:1,exp:'Setelah ovulasi, corpus luteum memproduksi progesteron yang mempersiapkan dan mempertahankan lapisan rahim agar embrio bisa berimplantasi. Kadar progesteron rendah pasca ovulasi bisa menjadi penyebab kegagalan implantasi atau keguguran dini.'},
+  {q:'Tes apa yang digunakan untuk mengevaluasi kondisi tuba falopi?',opts:['Tes AMH','HSG (Hysterosalpingography)','Tes progesteron','Biopsi endometrium'],ans:1,exp:'HSG adalah prosedur rontgen dengan kontras yang memetakan bentuk rahim dan memeriksa apakah tuba falopi terbuka atau tersumbat. Ini adalah pemeriksaan standar dalam evaluasi kesuburan wanita.'},
+  {q:'Kebiasaan mana yang paling cepat berdampak negatif pada kualitas sel telur?',opts:['Minum kopi 1 cangkir per hari','Merokok','Olahraga ringan rutin','Tidur 7 jam per malam'],ans:1,exp:'Merokok mengandung ribuan toksin yang mempercepat penuaan ovarium, merusak DNA sel telur, dan menurunkan cadangan ovarium lebih cepat. Dampaknya bisa terasa bahkan setelah berhenti merokok.'},
+  {q:'Mana pernyataan yang BENAR tentang faktor kesuburan wanita?',opts:['PCOS berarti tidak bisa hamil secara alami','Nyeri haid berat adalah hal yang normal dan tidak perlu dievaluasi','AMH yang rendah berarti mustahil hamil','Kondisi gaya hidup seperti berat badan dan stres berpengaruh nyata pada kesuburan'],ans:3,exp:'Faktor gaya hidup seperti berat badan, tingkat stres, pola tidur, dan kebiasaan merokok/alkohol semuanya berpengaruh nyata dan terukur pada kualitas sel telur, regularitas ovulasi, dan peluang kehamilan — dan semua bisa diubah.'},
+];
+let qCurr = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if(!container) return;
+  if(qCurr >= quizData.length) { showQuizResult(); return; }
+  const q = quizData[qCurr];
+  container.innerHTML =
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+
+    q.opts.map((o,i)=>'<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+
+    '</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+    (qCurr < quizData.length-1
+      ? '<button class="btn btn-purple" onclick="nextQuiz()">Soal Berikutnya →</button>'
+      : '<button class="btn btn-purple" onclick="showQuizResult()">Lihat Hasil →</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+function answerQuiz(chosen) {
+  if(qAnswered) return;
+  qAnswered = true;
+  const q = quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((btn, idx) => {
+    btn.disabled = true;
+    if(idx === q.ans) btn.classList.add('correct');
+    else if(idx === chosen) btn.classList.add('wrong');
+  });
+  if(chosen === q.ans) qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display = 'block';
+}
+function nextQuiz() { qCurr++; qAnswered = false; renderQuiz(); }
+function showQuizResult() {
+  const pct = Math.round((qScore / quizData.length) * 100);
+  let level, title, interp, strength, area;
+  if(pct < 50) {
+    level='low'; title='Terus Belajar, Kamu Bisa!';
+    interp='Masih banyak konsep yang bisa diperdalam. Baca ulang kartu belajar dan coba lagi!';
+    strength='Kamu berani mencari tahu tentang kesuburanmu — itu langkah terpenting.';
+    area='Fokus pada: kondisi PCOS, endometriosis, peran hormon, dan pengaruh gaya hidup.';
+  } else if(pct < 80) {
+    level='mid'; title='Sudah Bagus, Tinggal Diperdalam!';
+    interp='Pemahaman dasarmu cukup baik. Beberapa konsep medis masih perlu diperkuat.';
+    strength='Kamu memahami faktor-faktor utama yang memengaruhi kesuburan wanita.';
+    area='Perdalam pemahaman tentang tes hormon spesifik dan kondisi yang membutuhkan penanganan medis.';
+  } else {
+    level='high'; title='Luar Biasa! Pengetahuanmu Solid!';
+    interp='Pemahamanmu tentang faktor kesuburan wanita sangat baik dan komprehensif.';
+    strength='Kamu memahami dari biologi sel telur hingga kondisi medis dan faktor gaya hidup secara menyeluruh.';
+    area='Lanjutkan ke modul Faktor Kesuburan Pria untuk melengkapi pemahaman berdua.';
+  }
+  const bars = quizData.map((_,i) =>
+    '<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>').join('');
+  document.getElementById('quizContainer').innerHTML =
+    '<div class="insight-score-display">'+
+    '<span class="insight-score-num">'+qScore+'</span><span class="insight-score-max"> / '+quizData.length+'</span>'+
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div></div>'+
+    '<div class="insight-meter">'+bars+'</div>'+
+    '<div class="insight-block" style="background:var(--rose-light)">'+
+    '<div class="insight-block-label" style="color:var(--rose)">'+title+'</div>'+
+    '<div class="insight-block-text" style="color:#72243E">'+interp+'</div></div>'+
+    '<div class="insight-block" style="background:var(--teal-light)">'+
+    '<div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div>'+
+    '<div class="insight-block-text" style="color:#085041">'+strength+'</div></div>'+
+    '<div class="insight-block" style="background:var(--amber-light)">'+
+    '<div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div>'+
+    '<div class="insight-block-text" style="color:#633806">'+area+'</div></div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+    '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+    '<button class="btn btn-purple" onclick="goTo(13)">Lanjutkan ke Refleksi →</button>'+
+    '</div>';
+}
+renderQuiz();
+
+/* ─── REFLECTION ──────────────────────────────────────────────── */
+function setRefl(btn) {
+  const pair = btn.closest('.refl-btns');
+  pair.querySelectorAll('.refl-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+/* ─── ACTION PLAN ─────────────────────────────────────────────── */
+function toggleAction(el) {
+  el.classList.toggle('checked');
+  const all = document.querySelectorAll('#s13 .action-item');
+  const done = document.querySelectorAll('#s13 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent = done + ' dari ' + all.length + ' selesai';
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

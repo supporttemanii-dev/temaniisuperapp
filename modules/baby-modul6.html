@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stimulasi Dini & Bonding Orang Tua-Bayi — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+  --warm:#F97316;--warm-light:#FFF0E6;
+  --sky:#0284C7;--sky-light:#E0F2FE;
+  --green:#16A34A;--green-light:#DCFCE7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--p),var(--pink));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+.chip-warm{background:var(--warm-light);color:#C2410C}
+.chip-sky{background:var(--sky-light);color:#0369A1}
+.chip-green{background:var(--green-light);color:#15803D}
+
+/* LAYOUT */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTON */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK — rose-to-purple-to-sky (unik modul ini) */
+.hook-hero{background:linear-gradient(145deg,var(--rose) 0%,var(--p) 50%,#0EA5E9 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-hero::after{content:'';position:absolute;left:-16px;bottom:-32px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:21px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:var(--p);border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--purple-light);color:var(--p);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--p);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--purple-light);font-size:13px;font-weight:500;color:#534AB7;line-height:1.5;border-top:.5px solid rgba(91,43,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--p)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(91,43,224,.2);transition:all .2s}
+.card-dot.active{background:var(--p);width:16px;border-radius:3px}
+
+/* INDERA TIMELINE — S4 (unik: timeline vertikal dengan ikon indera) */
+.sense-timeline{display:flex;flex-direction:column;gap:0}
+.sense-step{display:flex;gap:14px;cursor:pointer}
+.sense-left{display:flex;flex-direction:column;align-items:center;min-width:46px}
+.sense-circle{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;transition:all .3s;border:1.5px solid rgba(212,83,126,.25);background:var(--rose-light)}
+.sense-circle.act{box-shadow:0 0 0 4px rgba(212,83,126,.15);border-color:var(--rose)}
+.sense-vline{flex:1;width:1.5px;background:rgba(212,83,126,.15);margin:4px 0;min-height:14px}
+.sense-content{padding-bottom:18px;flex:1}
+.sense-label{font-size:11px;color:var(--rose);font-weight:600;margin-bottom:2px;text-transform:uppercase;letter-spacing:.5px}
+.sense-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.sense-desc{font-size:13px;color:var(--muted);line-height:1.65;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.sense-desc.open{max-height:220px}
+.sense-tip{font-size:12px;padding:8px 10px;border-radius:8px;margin-top:7px;background:var(--rose-light);color:#72243E;line-height:1.5;font-weight:500}
+
+/* FACTOR GRID */
+.factor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.factor-card{border-radius:14px;padding:14px;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.factor-card.open{border-color:var(--p);box-shadow:0 0 0 3px rgba(91,43,224,.08)}
+.factor-icon-wrap{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;background:rgba(255,255,255,.55)}
+.factor-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+.factor-impact{font-size:10px;font-weight:500;padding:2px 8px;border-radius:100px;display:inline-block}
+.factor-detail{font-size:11px;color:var(--muted);line-height:1.55;margin-top:8px;display:none}
+.factor-card.open .factor-detail{display:block}
+
+/* AKTIVITAS BONDING — S6 (accordion + kategori usia) */
+.usia-tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px}
+.usia-tab{padding:7px 16px;border-radius:100px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap;font-family:'Inter',sans-serif;transition:all .2s;flex-shrink:0}
+.usia-tab.active{background:var(--p);color:white;border-color:var(--p)}
+.usia-content{display:none}
+.usia-content.active{display:block;animation:fadeIn .2s ease}
+.aktiv-item{border:.5px solid rgba(91,43,224,.1);border-radius:12px;margin-bottom:8px;overflow:hidden;cursor:pointer;transition:all .2s}
+.aktiv-item.open{border-color:var(--rose)}
+.aktiv-header{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.aktiv-emoji{font-size:22px;min-width:30px;text-align:center}
+.aktiv-name{font-size:14px;font-weight:600;color:var(--text);flex:1}
+.aktiv-badge{font-size:10px;padding:2px 8px;border-radius:100px;font-weight:500;flex-shrink:0}
+.aktiv-chevron{color:var(--muted);font-size:14px;transition:transform .25s;margin-left:2px}
+.aktiv-item.open .aktiv-chevron{transform:rotate(180deg)}
+.aktiv-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.aktiv-item.open .aktiv-body{max-height:200px}
+.aktiv-body-inner{padding:0 14px 14px;border-top:.5px solid rgba(91,43,224,.08);padding-top:11px;font-size:13px;color:var(--muted);line-height:1.7}
+.aktiv-manfaat{background:var(--sky-light);border-radius:8px;padding:7px 10px;font-size:12px;color:#0369A1;margin-top:7px;font-weight:500}
+
+/* FLIP CARDS */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.flip-wrap{perspective:1000px;height:138px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;border-radius:14px}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front i{font-size:26px;margin-bottom:8px}
+.flip-front-title{font-size:12px;font-weight:600}
+.flip-hint{font-size:10px;margin-top:4px;opacity:.65}
+.flip-back-title{font-size:11px;font-weight:600;margin-bottom:5px}
+.flip-back-text{font-size:11px;line-height:1.5}
+
+/* DRAG & DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:44px}
+.dd-item{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:grab;border:.5px solid rgba(91,43,224,.2);background:var(--card);color:var(--text);user-select:none;transition:opacity .15s}
+.dd-item.placed{opacity:.3;pointer-events:none}
+.dd-zones{display:flex;flex-direction:column;gap:10px}
+.dd-zone{border:.5px dashed rgba(91,43,224,.3);border-radius:12px;padding:10px 14px;min-height:56px;display:flex;flex-direction:column;gap:6px;background:#F8F7FF;transition:background .2s}
+.dd-zone.drag-over{background:#EDE6FF;border-color:var(--p)}
+.dd-zone-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.dd-placed{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:var(--card);border:.5px solid rgba(91,43,224,.2);display:inline-block;margin:2px}
+.dd-placed.correct{background:var(--teal-light);border-color:var(--teal);color:#085041}
+.dd-placed.wrong{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+
+/* MYTH */
+.myth-card{border-radius:14px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.myth-statement{padding:15px 16px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5;border-bottom:.5px solid rgba(91,43,224,.08)}
+.myth-btns{display:flex}
+.myth-btn{flex:1;padding:13px;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F8F7FF;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.myth-btn:first-child{border-right:.5px solid rgba(91,43,224,.08)}
+.myth-btn:hover:not(:disabled){background:#EDE6FF;color:var(--p)}
+.myth-btn.correct{background:var(--teal-light) !important;color:#085041 !important;font-weight:600}
+.myth-btn.wrong{background:#FCEBEB !important;color:#791F1F !important;font-weight:600}
+.myth-btn:disabled{cursor:default}
+.myth-exp{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;line-height:1.7;color:var(--muted);transition:max-height .35s ease,padding .35s ease;border-top:0 solid rgba(91,43,224,.08)}
+.myth-exp.show{max-height:220px;padding:13px 16px;border-top-width:.5px}
+
+/* STORY */
+.story-card{border-radius:16px;overflow:hidden;margin-bottom:16px;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.story-header{padding:16px 18px 12px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-name{font-weight:600;font-size:15px;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted)}
+.story-section{padding:10px 18px;border-top:.5px solid rgba(91,43,224,.08)}
+.story-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:4px}
+.story-text{font-size:14px;color:var(--muted);line-height:1.65}
+.story-lesson{margin:0 18px 18px;background:var(--teal-light);border-radius:10px;padding:12px;font-size:13px;color:#085041;line-height:1.6}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border-radius:16px;padding:20px;border:.5px solid rgba(91,43,224,.1);margin-bottom:14px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:10px}
+.dt-opt{border:1.5px solid rgba(91,43,224,.18);border-radius:12px;padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);background:var(--card);text-align:left;transition:all .2s;font-family:'Inter',sans-serif;line-height:1.45;width:100%}
+.dt-opt:hover{border-color:var(--p);background:#F8F5FF}
+.dt-breadcrumb{font-size:11px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dt-crumb{padding:2px 8px;background:var(--purple-light);border-radius:100px;font-size:10px;color:#534AB7}
+.dt-result{border-radius:16px;padding:20px;margin-bottom:14px}
+.dt-result-icon{text-align:center;margin-bottom:10px}
+.dt-result-title{font-size:15px;font-weight:600;margin-bottom:7px}
+.dt-result-text{font-size:13px;line-height:1.65;color:var(--text)}
+
+/* QUIZ */
+.quiz-q-num{font-size:11px;color:var(--muted);margin-bottom:6px}
+.quiz-q-text{font-size:16px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(91,43,224,.15);font-size:14px;color:var(--text);cursor:pointer;background:var(--card);transition:all .2s;line-height:1.5;font-family:'Inter',sans-serif;text-align:left;width:100%}
+.quiz-opt:hover:not(:disabled){background:#F8F5FF;border-color:var(--p)}
+.quiz-opt.correct{background:var(--teal-light) !important;border-color:var(--teal) !important;color:#085041 !important;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB !important;border-color:#E24B4A !important;color:#791F1F !important;font-weight:500}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#F0EDFF;font-size:13px;color:#534AB7;line-height:1.7;display:none;border-left:3px solid var(--p)}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* REFLEKSI */
+.refl-item{padding:14px 0;border-bottom:.5px solid rgba(91,43,224,.08);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.refl-item:last-child{border-bottom:none}
+.refl-q{font-size:14px;line-height:1.65;color:var(--text);flex:1}
+.refl-btns{display:flex;gap:6px;flex-shrink:0}
+.refl-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
+.refl-btn:hover{background:#F8F5FF;border-color:var(--p);color:var(--p)}
+.refl-btn.ya.sel{background:var(--teal-light);border-color:var(--teal);color:#0F6E56}
+.refl-btn.belum.sel{background:var(--amber-light);border-color:#EF9F27;color:#633806}
+
+/* ACTION PLAN */
+.action-cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;color:var(--muted)}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08);cursor:pointer;transition:opacity .15s}
+.action-item:last-child{border-bottom:none}
+.action-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(91,43,224,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;color:white;font-size:12px;margin-top:1px}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal)}
+.action-text{font-size:14px;color:var(--text);line-height:1.6;transition:all .15s}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-counter{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* INSIGHT / QUIZ RESULT */
+.insight-meter{display:flex;gap:3px;margin:8px 0 16px}
+.insight-bar{flex:1;height:6px;border-radius:3px;background:rgba(91,43,224,.1)}
+.insight-bar.fill-low{background:#E24B4A}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-score-display{text-align:center;margin-bottom:18px}
+.insight-score-num{font-size:48px;font-weight:600;color:var(--p)}
+.insight-score-max{font-size:20px;color:var(--muted)}
+.insight-block{border-radius:12px;padding:14px;margin-bottom:10px}
+.insight-block-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.insight-block-text{font-size:14px;line-height:1.65}
+
+/* INFO NOTE */
+.info-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--amber-light);border-radius:12px;font-size:13px;color:#633806;line-height:1.6;margin-bottom:12px}
+.info-note i{font-size:16px;flex-shrink:0;margin-top:1px;color:var(--amber)}
+.info-ok{background:var(--teal-light);color:#085041}
+.info-ok i{color:var(--teal)}
+.info-sky{background:var(--sky-light);color:#0369A1}
+.info-sky i{color:var(--sky)}
+.info-rose{background:var(--rose-light);color:#72243E}
+.info-rose i{color:var(--rose)}
+
+/* COMPLETION */
+.completion-hero{text-align:center;padding:28px 16px 20px}
+.completion-badge{font-size:64px;display:block;margin-bottom:12px}
+.completion-title{font-size:22px;font-weight:600;color:var(--p);margin-bottom:6px}
+.completion-sub{font-size:14px;color:var(--muted);line-height:1.6}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{font-size:20px;min-width:28px;text-align:center;margin-top:1px}
+.summary-text{font-size:14px;color:var(--muted);line-height:1.65}
+.summary-text strong{color:var(--text);font-weight:500}
+.next-card{background:var(--purple-light);border-radius:14px;padding:16px 18px;margin-top:8px}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#534AB7;margin-bottom:6px}
+.next-title{font-size:16px;font-weight:500;color:#3C3489;margin-bottom:4px}
+.next-desc{font-size:13px;color:#534AB7;line-height:1.5}
+</style>
+
+  
+
+
+  
+</head>
+<body>
+<div class="module-wrap">
+
+<div class="nav-bar">
+  <span class="nav-logo">Temanii</span>
+  <span class="nav-title" id="navTitle">Stimulasi Dini &amp; Bonding</span>
+  <span class="nav-step" id="navStep">1 / 14</span>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- S1: HOOK -->
+<div class="screen active" id="s1">
+  <div style="padding:16px">
+    <div class="hook-hero">
+      <div class="hook-icon"><i class="ti ti-heart-handshake" style="color:white;font-size:30px" aria-hidden="true"></i></div>
+      <h1 class="hook-title">Stimulasi Dini &amp; Bonding Orang Tua–Bayi</h1>
+      <div class="hook-fact">Otak bayi berkembang <strong>lebih pesat di 3 tahun pertama</strong> dibanding sepanjang sisa hidupnya. Setiap sentuhan, tatapan, dan kata-kata yang kamu berikan membentuk arsitektur otak yang akan bertahan seumur hidup.</div>
+      <p class="hook-q">"Apakah stimulasi harus mahal dan rumit — atau ada cara sederhana yang justru paling efektif?"</p>
+      <div class="hook-stats">
+        <div class="hook-stat"><div class="hook-stat-num">14</div><div class="hook-stat-label">Slide</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">±20</div><div class="hook-stat-label">Menit</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">6</div><div class="hook-stat-label">Interaktif</div></div>
+      </div>
+      <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- S2: TUJUAN BELAJAR -->
+<div class="screen" id="s2">
+  <div class="ph">
+    <span class="chip chip-purple">Tujuan Belajar</span>
+    <h2 class="ph-title">Yang akan kamu pelajari</h2>
+    <p class="ph-sub">Selesaikan modul ini dan kamu bisa:</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Memahami apa itu bonding dan mengapa ikatan emosional sejak dini sangat menentukan tumbuh kembang bayi</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Mengenal perkembangan kelima indera bayi dan cara menstimulasi masing-masing secara tepat</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Mengetahui aktivitas stimulasi yang sesuai usia bayi dari lahir hingga 3 bulan pertama</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Memahami peran unik ayah dalam proses bonding dan dampaknya pada perkembangan bayi</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Mengenali tanda bayi merespons stimulasi dengan baik dan kapan perlu konsultasi ke dokter</div></div>
+    </div>
+    <div class="info-note info-ok">
+      <i class="ti ti-shield-check" aria-hidden="true"></i>
+      Stimulasi terbaik selalu mengikuti isyarat bayi. Jangan paksa bayi terstimulasi saat ia mengantuk, lapar, atau rewel — pilih momen saat bayi waspada dan tenang.
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-purple" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- S3: KARTU BELAJAR -->
+<div class="screen" id="s3">
+  <div class="ph">
+    <span class="chip chip-rose">Kartu Belajar</span>
+    <h2 class="ph-title">Fondasi Stimulasi &amp; Bonding</h2>
+    <p class="ph-sub">Ketuk panah untuk baca satu per satu.</p>
+  </div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-heart-handshake" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Apa itu Bonding?</div>
+          <div class="learn-card-body">Bonding adalah proses terbentuknya ikatan emosional yang kuat dan mendalam antara orang tua dan bayi. Ini bukan perasaan yang muncul seketika — bagi banyak orang tua, bonding tumbuh bertahap melalui interaksi berulang: menyusui, menggendong, berbicara, dan merespons tangisan bayi.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-heart" aria-hidden="true"></i><span>Bonding bukan hanya soal cinta — ia adalah proses biologis dan psikologis yang membentuk kepercayaan dasar bayi terhadap dunia. Bayi yang punya ikatan kuat cenderung tumbuh menjadi anak yang lebih percaya diri dan tangguh secara emosional.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Tidak perlu merasa bersalah jika bonding terasa lambat — ini normal. Yang penting: konsisten hadir dan responsif terhadap kebutuhan bayi.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-brain" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Otak Bayi: Arsitektur yang Dibangun dari Pengalaman</div>
+          <div class="learn-card-body">Bayi lahir dengan 100 miliar neuron — hampir sama dengan orang dewasa. Yang belum ada adalah koneksi antar neuron (sinapsis). Setiap pengalaman sensoris — sentuhan, suara, pandangan — membentuk koneksi baru. Di tahun pertama, otak membentuk hingga 1 juta koneksi baru per detik.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-activity" aria-hidden="true"></i><span>Bayangkan otak bayi sebagai kota baru dengan banyak penduduk tapi belum ada jalan. Stimulasi adalah pembangunan jalan raya — semakin kaya pengalaman, semakin padat dan efisien jaringan otak yang terbentuk.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Kamu tidak butuh mainan mahal — interaksi sehari-hari yang penuh perhatian adalah stimulasi terbaik yang ada.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-hand-stop" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Serve &amp; Return: Prinsip Inti Stimulasi</div>
+          <div class="learn-card-body">Serve &amp; Return adalah istilah ilmiah untuk interaksi timbal balik antara orang tua dan bayi. Bayi "serve" (melayani) dengan isyarat — senyum, ocehan, tatapan. Orang tua "return" (merespons) — membalas senyum, menjawab ocehan, menatap balik. Pertukaran ini, berulang ratusan kali sehari, adalah fondasi perkembangan bahasa, sosial, dan emosi.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-ball-tennis" aria-hidden="true"></i><span>Bayangkan bermain tenis dengan bayi — bayi lempar bola, kamu tangkap dan lempar balik. Setiap "rallie" yang berhasil membangun koneksi otak baru. Tidak merespons isyarat bayi seperti membiarkan bola jatuh tanpa ditangkap.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Kamu tidak harus selalu merespons sempurna — yang penting berusaha hadir dan merespons. Bahkan jika lambat, otak bayi tetap belajar.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E0F2FE"><i class="ti ti-eye" style="color:var(--sky);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Lima Indera Bayi Baru Lahir</div>
+          <div class="learn-card-body">Semua indera bayi sudah aktif saat lahir — tapi belum berkembang sepenuhnya. Pendengaran paling matang (sudah aktif sejak dalam kandungan). Penglihatan paling terbatas — bayi hanya fokus pada jarak 20–30 cm dan kontras tinggi. Penciuman sangat tajam — bayi mengenali bau ibu dalam jam pertama. Peraba aktif sejak trimester 2. Pengecap memilih rasa manis (ASI).</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-ear" aria-hidden="true"></i><span>Bayi sudah belajar mengenali suara ibu sejak dalam kandungan. Di luar rahim, ia akan memalingkan kepala ke arah suara ibu lebih cepat dari suara orang asing — bukti memori pendengaran janin yang luar biasa.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Stimulasi ideal menyentuh semua indera — bukan hanya visual. Suara, sentuhan, dan bau orang tua adalah stimulasi paling bermakna untuk bayi.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFF0E6"><i class="ti ti-user" style="color:var(--warm);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Peran Ayah: Beda tapi Sama Pentingnya</div>
+          <div class="learn-card-body">Riset menunjukkan ayah dan ibu menstimulasi bayi secara berbeda namun saling melengkapi. Ibu cenderung menenangkan dan merawat; ayah cenderung bermain lebih aktif dan eksploratif. Kedua gaya ini sama-sama dibutuhkan untuk perkembangan bayi yang seimbang. Bayi dengan ayah yang terlibat aktif cenderung memiliki perkembangan kognitif dan sosial yang lebih baik.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-users" aria-hidden="true"></i><span>Ayah yang rutin menggendong, bermain, dan berbicara dengan bayi bukan hanya membantu ibu — ia membangun koneksi neural unik di otak bayi yang tidak bisa digantikan oleh siapapun.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Tidak ada istilah "terlambat" untuk ayah memulai bonding. Mulai dari hal kecil: ganti popok, mandikan, atau sekadar berbicara — konsistensi yang penting.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-mood-smile" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Bahasa Cinta Bayi: Membaca Isyarat</div>
+          <div class="learn-card-body">Bayi berkomunikasi jauh sebelum bisa berbicara. Isyarat "mau distimulasi": mata terbuka lebar, menoleh ke arahmu, menggerakkan tangan dan kaki riang, mendekut atau bersuara. Isyarat "cukup, istirahat": memalingkan wajah, mengerutkan dahi, tangan di depan wajah, rewel, menangis.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-message-circle" aria-hidden="true"></i><span>Saat bayi memalingkan wajah saat kamu bermain, ia bukan menolakmu — ia sedang mengatur diri (self-regulation). Tunggu sebentar lalu coba lagi. Menghormati isyarat bayi justru mengajarkannya tentang batasan dan komunikasi dari usia dini.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Orang tua yang pandai membaca isyarat bayi adalah orang tua yang paling efektif — lebih penting dari mainan atau metode stimulasi apapun.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-chart-line" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Secure Attachment: Tujuan Utama Bonding</div>
+          <div class="learn-card-body">Secure attachment (kelekatan aman) adalah kondisi di mana bayi percaya bahwa orang tuanya akan selalu hadir saat dibutuhkan. Ini terbentuk bukan dari tidak pernah membuat bayi menunggu — tapi dari konsistensi merespons dan kembali setelah pergi. Bayi dengan secure attachment lebih berani menjelajah lingkungan karena tahu ada "home base" yang aman.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-anchor" aria-hidden="true"></i><span>Secure attachment bukan tentang menjadi orang tua yang sempurna — ini tentang jadi orang tua yang cukup baik (good enough parent). Riset menunjukkan bahwa "memperbaiki" momen gagal jauh lebih penting dari tidak pernah gagal.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Setiap kali kamu merespons tangisan bayi dengan penuh kasih sayang, kamu sedang membangun fondasi kepercayaan yang akan bertahan sepanjang hidupnya.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#DCFCE7"><i class="ti ti-music" style="color:var(--green);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Suara, Musik, dan Bahasa: Stimulasi Tanpa Biaya</div>
+          <div class="learn-card-body">Berbicara, bernyanyi, dan membaca kepada bayi — bahkan yang belum mengerti kata-kata — adalah stimulasi bahasa paling efektif yang ada. Bayi terpapar kata sejak lahir memiliki kosakata lebih kaya di usia 2 tahun. "Motherese" (bahasa ibu dengan nada tinggi dan lambat) terbukti paling efektif menarik perhatian dan menstimulasi perkembangan bahasa bayi.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-volume" aria-hidden="true"></i><span>Penelitian Hart &amp; Risley menemukan bahwa anak dari keluarga yang banyak bicara mendengar 30 juta kata lebih banyak di usia 3 tahun pertama — dan ini secara langsung memprediksi kemampuan bahasa dan akademis mereka di masa depan.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Ceritakan apa yang kamu lakukan sepanjang hari kepada bayimu — "sekarang kita mandi ya, air hangat dulu..." — ini sudah stimulasi bahasa yang luar biasa.</div>
+      </div></div>
+
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Kembali</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Lanjut →</button>
+  </div>
+  <div class="btn-row" style="margin-top:4px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(2)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(4)">Selesai, Lanjut →</button>
+  </div>
+</div>
+
+<!-- S4: INTERAKTIF 1 — INDERA TIMELINE -->
+<div class="screen" id="s4">
+  <div class="ph">
+    <span class="chip chip-rose">Interaktif</span>
+    <h2 class="ph-title">Dunia Indera Bayi Baru Lahir</h2>
+    <p class="ph-sub">Ketuk tiap indera untuk tahu cara kerjanya dan cara terbaik menstimulasi.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card" style="padding:14px 16px">
+      <div class="sense-timeline" id="senseTimeline"></div>
+    </div>
+    <div class="info-note info-rose">
+      <i class="ti ti-sparkles" aria-hidden="true"></i>
+      Kamu sendiri — suara, wajah, sentuhan, dan aroma tubuhmu — adalah alat stimulasi terlengkap dan termurah yang pernah ada.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(3)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(5)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- S5: INTERAKTIF 2 — FAKTOR PENGARUH BONDING -->
+<div class="screen" id="s5">
+  <div class="ph">
+    <span class="chip chip-sky">Faktor Bonding</span>
+    <h2 class="ph-title">Apa yang Memengaruhi Kualitas Bonding?</h2>
+    <p class="ph-sub">Ketuk kartu untuk memahami setiap faktor.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="factor-grid" id="factorGrid"></div>
+    <div class="info-note" style="margin-top:4px">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      Bonding yang kurang ideal di awal bisa diperbaiki. Yang paling penting adalah kualitas interaksi yang konsisten — bukan kuantitas waktu semata.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(4)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(6)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- S6: INTERAKTIF 3 — AKTIVITAS STIMULASI PER USIA -->
+<div class="screen" id="s6">
+  <div class="ph">
+    <span class="chip chip-green">Aktivitas Stimulasi</span>
+    <h2 class="ph-title">Stimulasi Sesuai Usia Bayi</h2>
+    <p class="ph-sub">Pilih rentang usia — ketuk aktivitas untuk detail dan manfaatnya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="usia-tabs">
+      <button class="usia-tab active" onclick="showUsia(0,this)">0–4 Minggu</button>
+      <button class="usia-tab" onclick="showUsia(1,this)">1–2 Bulan</button>
+      <button class="usia-tab" onclick="showUsia(2,this)">2–3 Bulan</button>
+    </div>
+    <div id="usiaContent"></div>
+    <div class="info-note info-ok" style="margin-top:4px">
+      <i class="ti ti-check" aria-hidden="true"></i>
+      Semua aktivitas ini gratis dan bisa dilakukan kapan saja dalam rutinitas harian — saat mandi, ganti popok, atau sebelum tidur.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(5)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(7)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- S7: FLIP CARDS — ISYARAT BAYI -->
+<div class="screen" id="s7">
+  <div class="ph">
+    <span class="chip chip-sky">Flip Cards</span>
+    <h2 class="ph-title">Isyarat Bayi &amp; Artinya</h2>
+    <p class="ph-sub">Ketuk kartu untuk membalik dan pahami apa yang bayi komunikasikan.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="flip-grid" id="flipGrid"></div>
+    <div class="info-note info-sky">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      Semakin sering kamu mengamati dan merespons isyarat bayi, semakin mudah kamu "membaca" bayimu. Ini keterampilan yang diasah, bukan bakat lahir.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(6)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(8)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- S8: DRAG & DROP -->
+<div class="screen" id="s8">
+  <div class="ph">
+    <span class="chip chip-purple">Latihan Interaktif</span>
+    <h2 class="ph-title">Stimulasi atau Bukan?</h2>
+    <p class="ph-sub">Seret tiap aktivitas ke kategori yang tepat untuk bayi baru lahir.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Manakah yang termasuk stimulasi positif untuk bayi 0–3 bulan?</div>
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-stimulasi"
+        ondragover="ddAllowDrop(event,'stimulasi')"
+        ondragleave="ddLeaveDrop('stimulasi')"
+        ondrop="ddDrop(event,'stimulasi')">
+        <div class="dd-zone-label"><i class="ti ti-circle-check" style="color:var(--teal)" aria-hidden="true"></i>Stimulasi positif &amp; dianjurkan</div>
+      </div>
+      <div class="dd-zone" id="zone-hindari"
+        ondragover="ddAllowDrop(event,'hindari')"
+        ondragleave="ddLeaveDrop('hindari')"
+        ondrop="ddDrop(event,'hindari')">
+        <div class="dd-zone-label"><i class="ti ti-circle-x" style="color:#E24B4A" aria-hidden="true"></i>Sebaiknya dihindari / belum waktunya</div>
+      </div>
+    </div>
+    <div id="ddResult"></div>
+    <div style="margin-top:12px">
+      <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(7)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(9)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- S9: MITOS VS FAKTA -->
+<div class="screen" id="s9">
+  <div class="ph">
+    <span class="chip chip-pink">Mitos vs Fakta</span>
+    <h2 class="ph-title">Luruskan Miskonsepsi Stimulasi &amp; Bonding</h2>
+    <p class="ph-sub">Untuk setiap pernyataan, pilih: Mitos atau Fakta?</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="mythList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(8)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(10)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- S10: PERKEMBANGAN MILESTONE PER BULAN -->
+<div class="screen" id="s10">
+  <div class="ph">
+    <span class="chip chip-teal">Milestone</span>
+    <h2 class="ph-title">Perkembangan Bayi 0–3 Bulan</h2>
+    <p class="ph-sub">Pilih bulan untuk melihat pencapaian yang diharapkan dan cara mendukungnya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="usia-tabs">
+      <button class="usia-tab active" onclick="showMilestone(0,this)">Bulan 1</button>
+      <button class="usia-tab" onclick="showMilestone(1,this)">Bulan 2</button>
+      <button class="usia-tab" onclick="showMilestone(2,this)">Bulan 3</button>
+    </div>
+    <div id="milestoneContent"></div>
+    <div class="info-note" style="margin-top:4px">
+      <i class="ti ti-alert-circle" aria-hidden="true"></i>
+      Milestone adalah panduan umum, bukan patokan kaku. Setiap bayi berkembang dengan ritmenya sendiri. Konsultasikan ke dokter jika ada kekhawatiran.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(9)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(11)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- S11: STUDI KASUS -->
+<div class="screen" id="s11">
+  <div class="ph">
+    <span class="chip chip-rose">Studi Kasus</span>
+    <h2 class="ph-title">Belajar dari Pengalaman Nyata</h2>
+    <p class="ph-sub">Dua kisah tentang bonding yang berbeda jalannya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#FFE6F2"><i class="ti ti-heart" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Dewi &amp; Bayi Arkan</div><div class="story-age">Ibu baru, melahirkan normal</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Dewi merasa bersalah karena tidak langsung jatuh cinta pada Arkan saat pertama kali melihatnya. Ia mengira bonding harus terjadi seperti di film — langsung, intens, dan penuh air mata bahagia. Yang Dewi rasakan justru campuran antara kelelahan, kebingungan, dan sedikit ketakutan.</div></div>
+      <div class="story-section"><div class="story-label">Proses</div><div class="story-text">Perlahan, melalui momen-momen kecil — Arkan pertama kali menatap matanya saat menyusu, pertama kali menggenggam jarinya, pertama kali tersenyum — bonding Dewi tumbuh kuat. Tiga bulan kemudian, ia tidak bisa membayangkan hidupnya tanpa Arkan.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Bonding tidak selalu datang dalam satu momen dramatis. Ia tumbuh perlahan, dirajut dari ribuan interaksi kecil yang konsisten. Jika belum merasakannya segera, kamu tidak sendirian — dan ini bukan tanda kamu orang tua yang buruk.</div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#EDE6FF"><i class="ti ti-user" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Budi — Ayah yang Belajar Bonding</div><div class="story-age">Ayah pertama kali, anak 6 minggu</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Tantangan</div><div class="story-text">Budi merasa canggung dan tidak tahu harus apa dengan bayinya yang masih sangat kecil. Ia takut salah gendong, takut membangunkan saat tidur, dan merasa istri jauh lebih "ahli". Akhirnya ia sering menghindari interaksi langsung dengan bayi.</div></div>
+      <div class="story-section"><div class="story-label">Perubahan</div><div class="story-text">Setelah membaca tentang stimulasi, Budi mulai mengambil tanggung jawab kecil: memandikan bayi setiap malam, bernyanyi saat ganti popok, dan berbaring di lantai saat tummy time. Dalam 3 minggu, bayinya mulai bereaksi berbeda saat mendengar suara Budi — dan Budi tidak bisa berhenti tersenyum.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Keterlibatan ayah tidak perlu sempurna sejak awal. Mulai dari satu rutinitas kecil yang konsisten — lama-lama bayimu akan "kenal" kamu, dan bonding itu akan terasa nyata.</div>
+    </div>
+
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(10)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(12)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- S12: DECISION TREE -->
+<div class="screen" id="s12">
+  <div class="ph">
+    <span class="chip chip-rose">Panduan</span>
+    <h2 class="ph-title">Kapan Perlu Konsultasi ke Dokter?</h2>
+    <p class="ph-sub">Ikuti panduan untuk mengevaluasi respons stimulasi bayimu.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="dtArea"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(11)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(13)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- S13: KUIS -->
+<div class="screen" id="s13">
+  <div class="ph">
+    <span class="chip chip-purple">Uji Pemahaman</span>
+    <h2 class="ph-title">Kuis: 10 Soal</h2>
+    <p class="ph-sub">Jawab setiap soal — ada penjelasan setelah menjawab.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<!-- S14: REFLEKSI & ACTION PLAN -->
+<div class="screen" id="s14">
+  <div class="ph">
+    <span class="chip chip-teal">Refleksi</span>
+    <h2 class="ph-title">Cek Kesiapanmu</h2>
+    <p class="ph-sub">Jujurlah dengan dirimu — stimulasi terbaik dimulai dari kesadaran.</p>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="refl-item">
+        <div class="refl-q">Saya memahami bahwa interaksi sehari-hari (bicara, tatap mata, sentuh) adalah stimulasi terbaik bayi.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya (atau pasangan saya) sudah mengenal isyarat bayi — kapan ia mau distimulasi dan kapan perlu istirahat.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Kami sudah merencanakan bagaimana ayah bisa terlibat aktif dalam stimulasi dan bonding setiap harinya.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya tahu tanda perkembangan yang perlu dipantau dan kapan harus berkonsultasi ke dokter.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px">Action plan — centang yang akan kamu lakukan</div>
+    <div class="action-counter" id="actionCounter">0 dari 9 selesai</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="action-cat">Stimulasi sensoris harian</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Ajak bayi bicara atau bernyanyi minimal 10 menit setiap hari, sambil menatap matanya</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Lakukan tummy time 2–3 kali sehari, mulai dari 1–2 menit sejak lahir</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Ceritakan aktivitas harianmu kepada bayi — "sekarang kita mandikan kamu ya..." — sebagai stimulasi bahasa</div>
+      </div>
+      <div class="action-cat">Peran aktif ayah</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Ayah mengambil satu rutinitas harian dengan bayi — misal memandikan atau mengganti popok malam</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Ayah melakukan skin-to-skin minimal 20 menit per hari di minggu pertama</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Belajar bersama pasangan cara membaca isyarat bayi — lapar, mengantuk, mau bermain, kelelahan</div>
+      </div>
+      <div class="action-cat">Pemantauan & dukungan</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Catat milestone bayi di buku atau aplikasi — sebagai referensi dan pengingat kontrol rutin</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Batasi screen time di sekitar bayi — utamakan interaksi face-to-face sebagai stimulasi utama</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Jadwalkan kontrol tumbuh kembang rutin ke dokter anak sesuai jadwal yang direkomendasikan</div>
+      </div>
+    </div>
+
+    <div class="completion-hero" style="padding:20px 0 8px">
+      <span class="completion-badge">💛</span>
+      <div class="completion-title">Modul Selesai!</div>
+      <div class="completion-sub">Kamu telah menyelesaikan modul Stimulasi Dini &amp; Bonding. Pengetahuan ini akan mengubah cara kamu melihat setiap momen kecil bersama bayimu — semuanya bermakna.</div>
+    </div>
+
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-heart-handshake" style="color:var(--rose)" aria-hidden="true"></i></div><div class="summary-text"><strong>Bonding tumbuh perlahan</strong> dari ribuan interaksi kecil — bukan dari satu momen ajaib. Konsistensi lebih penting dari intensitas.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-brain" style="color:var(--p)" aria-hidden="true"></i></div><div class="summary-text"><strong>Serve &amp; Return</strong> — merespons isyarat bayi — adalah stimulasi otak paling efektif yang ada, dan gratis.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-eye" style="color:var(--sky)" aria-hidden="true"></i></div><div class="summary-text"><strong>Semua indera bayi aktif</strong> sejak lahir. Suara, sentuhan, dan wajahmu adalah alat stimulasi terlengkap.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-user" style="color:var(--warm)" aria-hidden="true"></i></div><div class="summary-text"><strong>Peran ayah unik dan tak tergantikan</strong> — gaya bermain aktif ayah melengkapi gaya merawat ibu untuk perkembangan bayi yang seimbang.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-chart-line" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>Tummy time, bicara, tatap mata, bernyanyi</strong> — aktivitas gratis ini jauh lebih berharga dari mainan stimulasi manapun.</div></div>
+    </div>
+
+    <div class="next-card">
+      <div class="next-label">Modul Berikutnya</div>
+      <div class="next-title">Kesehatan Mental Orang Tua Baru</div>
+      <div class="next-desc">Pelajari tentang baby blues, depresi pasca melahirkan, dan cara menjaga kesehatan mental orang tua agar bisa hadir sepenuhnya untuk bayimu.</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-purple" onclick="restartModule()">Ulangi dari Awal</button></div>
+  </div>
+</div>
+
+</div><!-- /module-wrap -->
+
+<script>
+/* ─── NAVIGATION ─────────────────────────────────────────── */
+const TOTAL = 14;
+const TITLES = {
+  1:'Stimulasi Dini & Bonding', 2:'Tujuan Belajar', 3:'Kartu Belajar',
+  4:'Dunia Indera Bayi', 5:'Faktor Bonding', 6:'Aktivitas Stimulasi',
+  7:'Isyarat Bayi', 8:'Drag & Drop', 9:'Mitos vs Fakta',
+  10:'Milestone 0–3 Bulan', 11:'Studi Kasus', 12:'Kapan ke Dokter?',
+  13:'Kuis', 14:'Refleksi & Rencana'
+};
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent = TITLES[n] || '';
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progressFill').style.width = Math.round((n/TOTAL)*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===13) renderQuiz();
+}
+function restartModule() {
+  qCurr=0; qScore=0; qAnswered=false;
+  dtCurrent=dtRoot; dtPath=[];
+  goTo(1);
+}
+
+/* ─── CAROUSEL ───────────────────────────────────────────── */
+let cardIdx=0;
+const TOTAL_CARDS=8;
+(function initDots(){
+  const wrap=document.getElementById('cardDots');
+  for(let i=0;i<TOTAL_CARDS;i++){
+    const d=document.createElement('div');
+    d.className='card-dot'+(i===0?' active':'');
+    wrap.appendChild(d);
+  }
+})();
+function moveCard(dir){
+  cardIdx=Math.max(0,Math.min(TOTAL_CARDS-1,cardIdx+dir));
+  document.getElementById('cardsTrack').style.transform='translateX(-'+(cardIdx*100)+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i)=>d.classList.toggle('active',i===cardIdx));
+  document.getElementById('cardPrev').disabled=cardIdx===0;
+  document.getElementById('cardNext').disabled=cardIdx===TOTAL_CARDS-1;
+}
+
+/* ─── SENSE TIMELINE (S4) ───────────────────────────────── */
+const senses=[
+  {emoji:'👁️',label:'Penglihatan',title:'Paling terbatas — tapi paling cepat berkembang',
+   desc:'Bayi baru lahir hanya fokus pada jarak 20–30 cm — tepat sejauh wajah ibu saat menyusu. Ia hanya melihat kontras tinggi (hitam-putih) di minggu pertama. Pada bulan ke-2, mulai bisa mengikuti objek bergerak. Bulan ke-3, sudah bisa melihat warna.',
+   tip:'Cara stimulasi: tatap mata bayi saat menyusu, dekatkan wajahmu, buat ekspresi berbeda. Ini lebih efektif dari mainan gantung manapun.'},
+  {emoji:'👂',label:'Pendengaran',title:'Paling matang — aktif sejak dalam kandungan',
+   desc:'Bayi sudah mendengar suara sejak usia 24 minggu kehamilan. Ia mengenali suara ibu, ayah, dan lagu yang sering diputar saat hamil. Bayi baru lahir merespons suara keras dengan refleks moro dan akan menoleh ke arah suara yang dikenal.',
+   tip:'Cara stimulasi: bicara dengan nada "motherese" (pelan, tinggi, melodis), nyanyikan lagu, bacakan buku. Variasi suara lebih baik dari musik latar terus-menerus.'},
+  {emoji:'👃',label:'Penciuman',title:'Sangat tajam — "GPS" menuju ibu',
+   desc:'Bayi mengenali bau ASI dan bau tubuh ibu dalam jam pertama kehidupan. Aroma yang familiar membuat bayi lebih tenang dan mudah menyusu. Dalam studi, bayi konsisten memilih handuk yang dipakai ibu dibanding orang asing.',
+   tip:'Cara stimulasi: letakkan baju bekasmu di dekat bayi saat tidur (bukan di dalam ranjang), gendong skin-to-skin agar bayi terbiasa aromamu. Hindari parfum kuat saat menyusui.'},
+  {emoji:'🤲',label:'Peraba',title:'Aktif sejak trimester 2 — paling menenangkan',
+   desc:'Sentuhan adalah bahasa pertama yang dipahami bayi. Skin-to-skin menstabilkan detak jantung, pernapasan, dan suhu. Pijat bayi yang lembut merangsang sistem saraf, meningkatkan berat badan, dan memperkuat ikatan emosional.',
+   tip:'Cara stimulasi: skin-to-skin setiap hari, pijat bayi dengan minyak kelapa atau baby oil setelah mandi, variasikan tekstur sentuhan — lembut, ringan, gerak memutar.'},
+  {emoji:'👅',label:'Pengecap',title:'Sudah terbentuk — memilih rasa manis',
+   desc:'Bayi sudah bisa membedakan rasa manis, asam, pahit, dan asin sejak lahir. Ia secara alami memilih rasa manis (ASI) dan menolak rasa pahit. Kemampuan ini adalah hasil evolusi — manis berarti aman (ASI), pahit berarti berbahaya.',
+   tip:'Cara stimulasi: menyusu langsung adalah stimulasi rasa terbaik. Variasi makanan ibu menyusui juga memengaruhi rasa ASI, secara tidak langsung "memperkenalkan" berbagai rasa sejak dini.'}
+];
+(function buildSense(){
+  document.getElementById('senseTimeline').innerHTML=senses.map((s,i)=>
+    '<div class="sense-step" onclick="toggleSense('+i+')">' +
+    '<div class="sense-left">' +
+    '<div class="sense-circle" id="sc'+i+'" style="font-size:22px">'+s.emoji+'</div>' +
+    (i<senses.length-1?'<div class="sense-vline"></div>':'')+
+    '</div>' +
+    '<div class="sense-content">' +
+    '<div class="sense-label">'+s.label+'</div>' +
+    '<div class="sense-title">'+s.title+'</div>' +
+    '<div class="sense-desc" id="sd'+i+'">'+s.desc+
+    '<div class="sense-tip"><i class="ti ti-sparkles" style="font-size:12px;margin-right:4px" aria-hidden="true"></i>'+s.tip+'</div>' +
+    '</div>' +
+    '</div></div>'
+  ).join('');
+})();
+function toggleSense(idx){
+  for(let i=0;i<senses.length;i++){
+    const isOpen=i===idx&&!document.getElementById('sd'+i).classList.contains('open');
+    document.getElementById('sc'+i).classList.toggle('act',isOpen);
+    document.getElementById('sd'+i).classList.toggle('open',isOpen);
+  }
+}
+
+/* ─── FACTOR GRID (S5) ──────────────────────────────────── */
+const factorsFixed=[
+  {icon:'ti-heart',bg:'#FFE6F2',ic:'#72243E',name:'Kesehatan Mental Ibu',tag:'Dampak besar',tc:'#791F1F',tb:'#FCEBEB',detail:'Depresi pasca melahirkan yang tidak ditangani secara langsung memengaruhi kualitas interaksi ibu-bayi. Ibu yang mendapat dukungan psikologis bonding-nya jauh lebih baik.'},
+  {icon:'ti-users',bg:'#EDE6FF',ic:'#5B2BE0',name:'Dukungan Pasangan',tag:'Dampak besar',tc:'#791F1F',tb:'#FCEBEB',detail:'Pasangan yang suportif memberi ibu ruang dan energi untuk fokus pada bayi. Ayah yang aktif terlibat sejak awal membangun bonding parallel — bukan menunggu giliran.'},
+  {icon:'ti-skin',bg:'#E1F5EE',ic:'#085041',name:'Skin-to-Skin Contact',tag:'Sangat penting',tc:'#3C3489',tb:'#EDE6FF',detail:'Kontak kulit langsung melepaskan oksitosin pada ibu, menurunkan kortisol (hormon stres) pada bayi, dan menstabilkan semua sistem fisiologis. Ini "lem biologis" bonding yang paling kuat.'},
+  {icon:'ti-clock',bg:'#FFF0E6',ic:'#C2410C',name:'Kualitas Waktu Bersama',tag:'Sangat penting',tc:'#3C3489',tb:'#EDE6FF',detail:'Bukan durasi yang penting — tapi kualitas kehadiran. 15 menit interaksi penuh perhatian lebih berharga dari 2 jam bersama tapi sibuk dengan ponsel.'},
+  {icon:'ti-heart-rate-monitor',bg:'#E0F2FE',ic:'#0369A1',name:'Riwayat Pengasuhan Ortu',tag:'Penting',tc:'#085041',tb:'#E1F5EE',detail:'Cara orang tua dulu diasuh memengaruhi cara mereka mengasuh. Orang tua yang punya luka pengasuhan perlu kesadaran ekstra — tapi attachment bisa dipelajari dan diubah.'},
+  {icon:'ti-baby-carriage',bg:'#DCFCE7',ic:'#15803D',name:'Kondisi Bayi',tag:'Penting',tc:'#085041',tb:'#E1F5EE',detail:'Bayi prematur, bayi dengan kebutuhan medis khusus, atau bayi dengan temperamen sulit bisa memperlambat bonding. Ini normal — dan dengan dukungan yang tepat, bonding bisa tetap kuat.'},
+  {icon:'ti-device-mobile',bg:'#FAEEDA',ic:'#BA7517',name:'Gangguan Eksternal',tag:'Perlu diwaspadai',tc:'#633806',tb:'#FAEEDA',detail:'Ponsel, televisi, dan notifikasi terus-menerus mengganggu interaksi serve-return yang dibutuhkan bayi. Selama bermain dengan bayi, letakkan ponsel.'},
+  {icon:'ti-moon',bg:'#F0EDFF',ic:'#534AB7',name:'Kelelahan & Kurang Tidur',tag:'Perlu diwaspadai',tc:'#633806',tb:'#FAEEDA',detail:'Kelelahan ekstrem mempersulit orang tua hadir secara emosional. Tidur bergantian, terima bantuan, dan prioritaskan istirahat — ini bukan egois, ini kebutuhan dasar untuk bisa bonding.'}
+];
+(function buildFactors(){
+  document.getElementById('factorGrid').innerHTML=factorsFixed.map(f=>
+    '<div class="factor-card" style="background:'+f.bg+'" onclick="toggleFactor(this)">'+
+    '<div class="factor-icon-wrap"><i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:19px" aria-hidden="true"></i></div>'+
+    '<div class="factor-name">'+f.name+'</div>'+
+    '<span class="factor-impact" style="background:'+f.tb+';color:'+f.tc+'">'+f.tag+'</span>'+
+    '<div class="factor-detail">'+f.detail+'</div>'+
+    '</div>').join('');
+})();
+function toggleFactor(el){el.classList.toggle('open');}
+
+/* ─── AKTIVITAS STIMULASI PER USIA (S6) ─────────────────── */
+const usiaData=[
+  {
+    tab:'0–4 Minggu',
+    items:[
+      {emoji:'👀',name:'Tatap Mata saat Menyusu',badge:'Kontak Sosial',bc:'#FFE6F2',btc:'#72243E',
+       desc:'Saat menyusu, tatap mata bayimu selama 5–10 detik, lalu senyum perlahan. Bayi akan mencoba memfokuskan pandangannya ke wajahmu. Ini interaksi sosial pertamanya.',
+       manfaat:'Membangun koneksi visual-sosial, merangsang area otak sosial, memperkuat bonding ibu-bayi.'},
+      {emoji:'🗣️',name:'Bicara dengan Motherese',badge:'Bahasa',bc:'#E0F2FE',btc:'#0369A1',
+       desc:'Bicara kepada bayi dengan nada tinggi, lambat, dan melodis — secara alami ini disebut "motherese". Ceritakan apa yang sedang kamu lakukan: "Sekarang mama pakaikan bajumu ya, bajunya biru ya..."',
+       manfaat:'Merangsang perkembangan bahasa, bayi belajar ritme dan pola bahasa sejak hari pertama.'},
+      {emoji:'🤲',name:'Skin-to-Skin Harian',badge:'Sentuhan',bc:'#E1F5EE',btc:'#085041',
+       desc:'Letakkan bayi telanjang di dadamu (ibu atau ayah) selama minimal 20–30 menit sehari. Tidak harus saat menyusu — bisa kapan saja saat bayi tenang dan waspada.',
+       manfaat:'Menstabilkan detak jantung dan napas, regulasi suhu, melepaskan oksitosin, memperkuat bonding.'},
+      {emoji:'🎵',name:'Nyanyikan Lagu',badge:'Pendengaran',bc:'#DCFCE7',btc:'#15803D',
+       desc:'Nyanyikan lagu apapun yang kamu sukai — tidak harus lagu anak-anak. Bayi merespons variasi nada dan ritme. Suaramu yang konsisten adalah hal yang paling menenangkan baginya.',
+       manfaat:'Stimulasi pendengaran, perkembangan bahasa, regulasi emosi bayi, penguatan memori auditif.'}
+    ]
+  },
+  {
+    tab:'1–2 Bulan',
+    items:[
+      {emoji:'😊',name:'Senyum Balas Senyum',badge:'Sosial-Emosi',bc:'#FFE6F2',btc:'#72243E',
+       desc:'Di sekitar minggu ke-6, bayi mulai senyum responsif (bukan refleks). Saat bayi senyum, balas dengan senyum besar dan kata-kata positif. Tunggu responnya — ini serve & return pertama yang nyata.',
+       manfaat:'Membangun sirkuit sosial di otak, belajar sebab-akibat, fondasi kecerdasan emosional.'},
+      {emoji:'🔄',name:'Tummy Time',badge:'Motorik',bc:'#EDE6FF',btc:'#5B2BE0',
+       desc:'Letakkan bayi tengkurap di permukaan datar saat terjaga, 2–3 kali sehari, mulai dari 1–2 menit. Berlututlah di depannya agar ada objek menarik untuk dilihat. Tingkatkan durasi bertahap.',
+       manfaat:'Menguatkan otot leher, bahu, dan punggung. Mencegah plagiocephaly (kepala datar). Fondasi merangkak.'},
+      {emoji:'🖐️',name:'Pijat Bayi Ringan',badge:'Sentuhan',bc:'#E1F5EE',btc:'#085041',
+       desc:'Setelah mandi, pijat bayi dengan minyak kelapa atau baby oil. Mulai dari kaki — gerakan memutar, lalu naik ke perut (searah jarum jam), punggung, dan lengan. Perhatikan bayi merespons positif.',
+       manfaat:'Stimulasi sistem saraf, meningkatkan berat badan, mengurangi kolik, memperdalam bonding.'},
+      {emoji:'🌀',name:'Ikuti Objek Bergerak',badge:'Visual',bc:'#FFF0E6',btc:'#C2410C',
+       desc:'Pegang mainan kontras tinggi atau wajahmu di jarak 20–30 cm, lalu gerakkan perlahan ke kiri dan kanan. Lihat apakah mata bayi mengikuti. Di bulan ke-2 kemampuan tracking mulai berkembang.',
+       manfaat:'Melatih otot mata, koordinasi visual, stimulasi korteks visual otak.'}
+    ]
+  },
+  {
+    tab:'2–3 Bulan',
+    items:[
+      {emoji:'🗣️',name:'Balas Ocehan Bayi',badge:'Bahasa',bc:'#E0F2FE',btc:'#0369A1',
+       desc:'Saat bayi mendekut atau bersuara, tunggu selesai lalu balas dengan suara serupa atau kata-kata. Ini "percakapan" pertamanya. Beri giliran — jangan langsung memotong suara bayi.',
+       manfaat:'Membangun pola percakapan, stimulasi bahasa ekspresif, belajar turn-taking yang jadi fondasi komunikasi.'},
+      {emoji:'🪞',name:'Eksplorasi Cermin',badge:'Kesadaran Diri',bc:'#FFE6F2',btc:'#72243E',
+       desc:'Pegang bayi di depan cermin besar. Bayi belum mengenali dirinya, tapi sangat tertarik pada "bayi" di cermin. Buat ekspresi berbeda bersama — ini sangat menstimulasi area otak sosial.',
+       manfaat:'Stimulasi visual, pengenalan wajah, cikal bakal kesadaran diri yang berkembang di usia 18 bulan.'},
+      {emoji:'🌈',name:'Eksplorasi Tekstur & Warna',badge:'Sensoris',bc:'#DCFCE7',btc:'#15803D',
+       desc:'Perkenalkan tekstur berbeda: kain lembut, bola berbulu, plastik, kayu halus. Letakkan di telapak tangan bayi. Perkenalkan juga objek berwarna cerah untuk merangsang perkembangan penglihatan warna.',
+       manfaat:'Stimulasi taktil dan visual, koneksi sensoris-motoris, fondasi eksplorasi yang akan diperluas saat merangkak.'},
+      {emoji:'🦶',name:'Tendang & Capai Benda',badge:'Motorik',bc:'#EDE6FF',btc:'#5B2BE0',
+       desc:'Gantung mainan di atas bayi saat berbaring (gym mat). Biarkan bayi mencoba menendang atau meraih. Di bulan ke-3, koordinasi tangan mulai berkembang — bayi mulai sengaja menggerakkan tangan ke arah objek.',
+       manfaat:'Koordinasi mata-tangan, pemahaman sebab-akibat, motorik halus dan kasar, stimulasi visual-spasial.'}
+    ]
+  }
+];
+let currentUsia=0;
+function buildUsiaContent(idx){
+  const u=usiaData[idx];
+  document.getElementById('usiaContent').innerHTML=u.items.map((it,i)=>
+    '<div class="aktiv-item" id="av'+idx+'_'+i+'" onclick="toggleAktiv('+idx+','+i+')">'+
+    '<div class="aktiv-header">'+
+    '<div class="aktiv-emoji">'+it.emoji+'</div>'+
+    '<div class="aktiv-name">'+it.name+'</div>'+
+    '<span class="aktiv-badge" style="background:'+it.bc+';color:'+it.btc+'">'+it.badge+'</span>'+
+    '<i class="ti ti-chevron-down aktiv-chevron" aria-hidden="true"></i>'+
+    '</div>'+
+    '<div class="aktiv-body">'+
+    '<div class="aktiv-body-inner">'+it.desc+
+    '<div class="aktiv-manfaat"><i class="ti ti-sparkles" style="font-size:12px;margin-right:4px" aria-hidden="true"></i><strong>Manfaat:</strong> '+it.manfaat+'</div>'+
+    '</div></div></div>'
+  ).join('');
+}
+function showUsia(idx,btn){
+  currentUsia=idx;
+  document.querySelectorAll('.usia-tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  buildUsiaContent(idx);
+}
+function toggleAktiv(usia,idx){
+  const el=document.getElementById('av'+usia+'_'+idx);
+  const wasOpen=el.classList.contains('open');
+  document.querySelectorAll('.aktiv-item').forEach(a=>a.classList.remove('open'));
+  if(!wasOpen) el.classList.add('open');
+}
+buildUsiaContent(0);
+
+/* ─── MILESTONE (S10) ───────────────────────────────────── */
+const milestoneData=[
+  {
+    items:[
+      {badge:'0–1 Jam',text:'Alert quiet — paling responsif terhadap wajah dan suara ibu.',sub:'Dukung: skin-to-skin, bicara pelan, tatap mata.'},
+      {badge:'Minggu 1',text:'Refleks primitif aktif: rooting, sucking, moro, grasp, stepping.',sub:'Dukung: biarkan bayi mengeksplorasi refleks alaminya — jangan dihalangi.'},
+      {badge:'Minggu 2–3',text:'Mulai fokus pada wajah di jarak 20–30 cm. Menenangkan diri dengan mengisap.',sub:'Dukung: kontak muka selama menyusu, ekspresikan wajah berbeda.'},
+      {badge:'Minggu 4',text:'Merespons suara dengan memalingkan kepala. Tangan mulai relaksasi (tidak selalu menggenggam).',sub:'Dukung: variasikan suara — berbisik, berbicara, bernyanyi dari arah berbeda.'}
+    ]
+  },
+  {
+    items:[
+      {badge:'Bulan 2',text:'Senyum sosial pertama — responsif terhadap wajah familiar.',sub:'Dukung: balas senyum dengan antusias, jaga kontak mata 5–10 detik.'},
+      {badge:'Bulan 2',text:'Mengikuti objek bergerak dengan mata (visual tracking).',sub:'Dukung: gerakkan mainan kontras tinggi perlahan di depan wajah bayi.'},
+      {badge:'Bulan 2',text:'Mulai bersuara selain menangis: mendekut (cooing).',sub:'Dukung: balas ocehan bayi, beri giliran bicara — serve & return!'},
+      {badge:'Bulan 2',text:'Tummy time: mulai bisa angkat kepala sebentar (beberapa detik).',sub:'Dukung: tummy time 2–3x sehari, berlututlah di depannya sebagai motivasi.'}
+    ]
+  },
+  {
+    items:[
+      {badge:'Bulan 3',text:'Tertawa terbahak pertama! Merespons dengan suara "ah-goo" atau "ooh".',sub:'Dukung: bicara animasi, buat suara lucu, beri reaksi besar atas suaranya.'},
+      {badge:'Bulan 3',text:'Tummy time: mampu menopang kepala 45–90 derajat lebih lama.',sub:'Dukung: tingkatkan durasi tummy time, letakkan cermin di depannya.'},
+      {badge:'Bulan 3',text:'Mulai meraih objek yang didekatkan — koordinasi tangan-mata awal.',sub:'Dukung: gantung mainan berwarna cerah di gym mat, beri kesempatan meraba.'},
+      {badge:'Bulan 3',text:'Mengenali wajah familiar — terlihat lebih tenang dengan orang tua vs orang asing.',sub:'Dukung: rutinkan interaksi sehari-hari agar wajah dan suaramu semakin familiar.'}
+    ]
+  }
+];
+let currentMilestone=0;
+function buildMilestone(idx){
+  const m=milestoneData[idx];
+  document.getElementById('milestoneContent').innerHTML=
+    '<div class="card" style="padding:14px 16px">'+
+    m.items.map(it=>
+      '<div class="hour-item" style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:.5px solid rgba(91,43,224,.07)">'+
+      '<span style="min-width:54px;font-size:11px;font-weight:600;color:var(--p);background:var(--purple-light);border-radius:6px;padding:3px 6px;text-align:center;flex-shrink:0;margin-top:1px">'+it.badge+'</span>'+
+      '<div><div style="font-size:13px;color:var(--text);line-height:1.6;font-weight:500">'+it.text+'</div>'+
+      '<div style="font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5">'+it.sub+'</div></div>'+
+      '</div>'
+    ).join('')+
+    '</div>';
+}
+function showMilestone(idx,btn){
+  currentMilestone=idx;
+  document.querySelectorAll('.usia-tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  buildMilestone(idx);
+}
+buildMilestone(0);
+
+/* ─── FLIP CARDS (S7) ───────────────────────────────────── */
+const flips=[
+  {icon:'ti-eye',fg:'#FFE6F2',bg:'#FFC8DC',ic:'#72243E',title:'Mata Terbuka Lebar',bTitle:'Artinya: Siap bermain!',bText:'Bayi dalam kondisi "alert quiet" — waktunya stimulasi visual, tatap mata, dan eksplorasi wajah orang tua.'},
+  {icon:'ti-rotate',fg:'#E0F2FE',bg:'#B8E4FC',ic:'#0369A1',title:'Memalingkan Wajah',bTitle:'Artinya: Perlu istirahat',bText:'Bukan menolakmu! Bayi sedang mengatur diri (self-regulation). Tunggu 30–60 detik lalu coba lagi dengan lebih pelan.'},
+  {icon:'ti-hand',fg:'#E1F5EE',bg:'#C8EDE0',ic:'#085041',title:'Tangan di Muka',bTitle:'Artinya: Terlalu banyak stimulasi',bText:'Bayi mencoba melindungi diri dari stimulus berlebih. Kurangi intensitas — redupkan cahaya, perkecil suara, sentuh lebih pelan.'},
+  {icon:'ti-mood-smile',fg:'#DCFCE7',bg:'#B8F5C8',ic:'#15803D',title:'Senyum & Dekutan',bTitle:'Artinya: Bahagia & engaged',bText:'Bayi sedang paling siap belajar! Ini momen terbaik untuk serve & return — balas ocehannya, tatap matanya, beri reaksi.'},
+  {icon:'ti-zzz',fg:'#EDE6FF',bg:'#D0C8FF',ic:'#5B2BE0',title:'Mengucek Mata & Rewel',bTitle:'Artinya: Mengantuk',bText:'Ini bukan tanda lapar. Bayi lelah dan butuh tidur. Ciptakan lingkungan tenang, redupkan cahaya, gendong dengan gerakan ritmis.'},
+  {icon:'ti-baby',fg:'#FFF0E6',bg:'#FFD6B0',ic:'#C2410C',title:'Isap Tangan Sendiri',bTitle:'Artinya: Mungkin lapar',bText:'Bayi mengisap tangan adalah isyarat lapar dini — lebih awal dari menangis. Respons cepat membuat bayi belajar bahwa isyaratnya didengar.'}
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML=flips.map(f=>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.fg+'">'+
+    '<i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:26px" aria-hidden="true"></i>'+
+    '<div class="flip-front-title" style="color:'+f.ic+'">'+f.title+'</div>'+
+    '<div class="flip-hint">Ketuk untuk arti</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.bg+'">'+
+    '<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'+
+    '<div class="flip-back-text" style="color:var(--text)">'+f.bText+'</div>'+
+    '</div></div></div>'
+  ).join('');
+})();
+
+/* ─── DRAG & DROP (S8) ──────────────────────────────────── */
+const ddData=[
+  {label:'Tatap mata saat menyusu',answer:'stimulasi'},
+  {label:'Flash card intensif tiap hari',answer:'hindari'},
+  {label:'Bicara saat ganti popok',answer:'stimulasi'},
+  {label:'Layar TV sebagai teman tidur',answer:'hindari'},
+  {label:'Pijat lembut setelah mandi',answer:'stimulasi'},
+  {label:'Musik keras terus-menerus',answer:'hindari'},
+  {label:'Tummy time 2–3 menit',answer:'stimulasi'},
+  {label:'Memaksa bayi duduk di bulan 1',answer:'hindari'}
+];
+let ddDragSrc=null;
+function buildDD(){
+  ['stimulasi','hindari'].forEach(z=>{
+    const zone=document.getElementById('zone-'+z);
+    const label=zone.querySelector('.dd-zone-label');
+    zone.innerHTML='';
+    zone.appendChild(label);
+    zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult').innerHTML='';
+  document.getElementById('ddItems').innerHTML=ddData.map((d,i)=>
+    '<div class="dd-item" draggable="true" id="ddi'+i+'" data-answer="'+d.answer+'"'+
+    ' ondragstart="ddDragSrc=this" ondragend="ddDragSrc=null">'+d.label+'</div>'
+  ).join('');
+}
+function ddAllowDrop(e,zone){e.preventDefault();document.getElementById('zone-'+zone).classList.add('drag-over');}
+function ddLeaveDrop(zone){document.getElementById('zone-'+zone).classList.remove('drag-over');}
+function ddDrop(e,zone){
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+  if(!ddDragSrc) return;
+  const correct=ddDragSrc.dataset.answer===zone;
+  const placed=document.createElement('div');
+  placed.className='dd-placed '+(correct?'correct':'wrong');
+  placed.textContent=ddDragSrc.textContent;
+  placed.title='Klik untuk hapus dan coba lagi';
+  const srcEl=ddDragSrc;
+  placed.onclick=function(){placed.remove();srcEl.classList.remove('placed');ddDragSrc=null;document.getElementById('ddResult').innerHTML='';};
+  document.getElementById('zone-'+zone).appendChild(placed);
+  ddDragSrc.classList.add('placed');
+  ddDragSrc=null;
+  ddCheckAll();
+}
+function ddCheckAll(){
+  const all=document.querySelectorAll('#ddItems .dd-item');
+  if(!Array.from(all).every(el=>el.classList.contains('placed'))) return;
+  const correct=document.querySelectorAll('.dd-placed.correct').length;
+  document.getElementById('ddResult').innerHTML=
+    '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+(correct===8?'var(--teal-light)':'var(--amber-light)')+';color:'+(correct===8?'#085041':'#633806')+'">'+
+    (correct===8?'✓ Sempurna! Semua benar!':correct+' dari 8 benar. Klik item untuk coba lagi.')+
+    '</div>';
+}
+function resetDD(){buildDD();}
+buildDD();
+
+/* ─── MYTH (S9) ─────────────────────────────────────────── */
+const myths=[
+  {stmt:'Menggendong bayi terlalu sering akan membuatnya manja dan ketergantungan.',correct:'mitos',
+   exp:'Riset menunjukkan sebaliknya: bayi yang sering digendong dan direspons kebutuhannya dengan cepat tumbuh menjadi anak yang lebih mandiri dan percaya diri. Ketergantungan sehat di bayi adalah fondasi kemandirian di masa depan — bukan hambatannya.'},
+  {stmt:'Stimulasi otak terbaik adalah mainan edukatif dan program belajar terstruktur.',correct:'mitos',
+   exp:'Stimulasi terbaik bayi adalah interaksi alami dengan orang tua: bicara, tatap mata, bernyanyi, dan bermain bebas. Mainan mahal dan program terstruktur tidak terbukti lebih efektif dibanding kualitas interaksi sehari-hari yang penuh perhatian.'},
+  {stmt:'Bayi yang belum bisa bicara belum bisa distimulasi secara bahasa.',correct:'mitos',
+   exp:'Perkembangan bahasa dimulai jauh sebelum bayi bisa bicara. Bayi belajar ritme, pola, dan makna bahasa dari percakapan yang didengarnya sejak lahir. Bicara, membaca, dan bernyanyi kepada bayi sejak hari pertama sangat penting.'},
+  {stmt:'Ayah bisa mulai bonding nanti saat bayi sudah lebih besar dan lebih responsif.',correct:'mitos',
+   exp:'Tidak ada waktu "terlambat" untuk memulai, tapi semakin awal semakin baik. Bonding ayah-bayi yang dimulai sejak lahir — lewat skin-to-skin, ganti popok, atau sekadar berbicara — membangun fondasi kepercayaan yang unik dan tak tergantikan.'},
+  {stmt:'Bayi yang sering menangis dan sulit ditenangkan mungkin memiliki masalah perkembangan.',correct:'mitos',
+   exp:'Menangis adalah satu-satunya cara komunikasi bayi baru lahir — dan beberapa bayi memang lebih "vokal" dari yang lain. Menangis banyak di 3 bulan pertama (termasuk kolik) umumnya normal dan tidak menunjukkan masalah perkembangan. Yang perlu diperhatikan adalah bayi yang TIDAK bereaksi terhadap stimulasi sama sekali.'}
+];
+(function buildMyths(){
+  document.getElementById('mythList').innerHTML=myths.map((m,i)=>
+    '<div class="myth-card" id="mc'+i+'">'+
+    '<div class="myth-statement">'+m.stmt+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'+
+    '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth(i,chosen){
+  const correct=myths[i].correct;
+  const bM=document.getElementById('mb'+i+'_mitos');
+  const bF=document.getElementById('mb'+i+'_fakta');
+  bM.disabled=true; bF.disabled=true;
+  if(chosen==='mitos') bM.classList.add(chosen===correct?'correct':'wrong');
+  else bF.classList.add(chosen===correct?'correct':'wrong');
+  if(correct==='mitos') bM.classList.add('correct');
+  else bF.classList.add('correct');
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ─── DECISION TREE (S12) ───────────────────────────────── */
+const dtRoot={
+  q:'Apa yang kamu khawatirkan tentang respons atau perkembangan bayimu?',
+  opts:[
+    {label:'Bayi tidak merespons suara atau nama',next:{
+      q:'Berapa usia bayi saat ini?',
+      opts:[
+        {label:'Di bawah 1 bulan',next:{result:true,icon:'ti-clock',bg:'#E1F5EE',tc:'#085041',title:'Masih terlalu dini untuk dikhawatirkan',text:'Di bawah 1 bulan, respons bayi terhadap suara memang masih terbatas dan tidak konsisten. Yang normal: refleks moro (kaget) saat ada suara keras, menenang saat mendengar suara ibu. Pantau terus dan konsultasi di kontrol rutin bulan ke-1.'}},
+        {label:'2–3 bulan dan tidak merespons suara keras',next:{result:true,icon:'ti-stethoscope',bg:'#FCEBEB',tc:'#791F1F',title:'Segera konsultasi ke dokter anak',text:'Pada usia 2–3 bulan, bayi seharusnya sudah merespons suara keras (kaget/menoleh) dan menenang saat mendengar suara familiar. Jika tidak ada respons sama sekali, segera konsultasi ke dokter anak untuk evaluasi pendengaran.'}}
+      ]
+    }},
+    {label:'Bayi tidak melakukan kontak mata sama sekali',next:{
+      q:'Usia bayi saat ini:',
+      opts:[
+        {label:'Di bawah 6 minggu',next:{result:true,icon:'ti-heart',bg:'#E1F5EE',tc:'#085041',title:'Masih dalam batas normal',text:'Kontak mata yang konsisten biasanya mulai berkembang di usia 6–8 minggu. Sebelum itu, bayi masih belajar memfokuskan penglihatannya. Terus stimulasi dengan mendekatkan wajah dan berbicara dengan nada menarik.'}},
+        {label:'Di atas 2 bulan, tidak ada kontak mata sama sekali',next:{result:true,icon:'ti-stethoscope',bg:'#FCEBEB',tc:'#791F1F',title:'Konsultasi ke dokter anak',text:'Di atas 2 bulan, bayi seharusnya mulai membuat kontak mata dan tersenyum responsif. Absennya kontak mata sama sekali perlu evaluasi medis untuk menyingkirkan masalah penglihatan atau kondisi perkembangan lain.'}}
+      ]
+    }},
+    {label:'Saya merasa tidak terbonding dengan bayi',next:{
+      q:'Sudah berapa lama perasaan ini berlangsung?',
+      opts:[
+        {label:'Kurang dari 2 minggu',next:{result:true,icon:'ti-heart',bg:'#EDE6FF',tc:'#3C3489',title:'Ini sangat normal — bersabarlah',text:'Banyak orang tua tidak merasakan bonding yang kuat di minggu-minggu pertama. Tubuh dan pikiran baru saja melalui pengalaman besar. Fokus pada interaksi kecil yang konsisten — lama-lama bonding itu akan tumbuh sendiri.'}},
+        {label:'Lebih dari 2 minggu, disertai sedih atau tidak bersemangat',next:{result:true,icon:'ti-heart-handshake',bg:'#FAEEDA',tc:'#633806',title:'Pertimbangkan dukungan profesional',text:'Kesulitan bonding yang berlangsung lama dan disertai gejala lain (sedih berkepanjangan, tidak bersemangat, merasa tidak layak jadi orang tua) bisa menjadi tanda baby blues berkepanjangan atau depresi pasca melahirkan. Konsultasi ke dokter atau psikolog — ini kondisi medis yang bisa ditangani, bukan kelemahan.'}}
+      ]
+    }},
+    {label:'Bayi tidak senyum di usia 2–3 bulan',next:{
+      q:'Apakah bayi bereaksi terhadap wajah dan suara (walau tidak senyum)?',
+      opts:[
+        {label:'Ya, masih merespons dengan cara lain',next:{result:true,icon:'ti-clock',bg:'#E1F5EE',tc:'#085041',title:'Pantau — mungkin sedikit lebih lama',text:'Senyum sosial pertama muncul di rentang 6–12 minggu dan bervariasi antar bayi. Jika bayi masih merespons dengan cara lain (berhenti menangis saat digendong, menoleh ke suaramu), kemungkinan perkembangan masih berjalan baik. Kontrol ke dokter anak di jadwal rutin.'}},
+        {label:'Tidak, bayi tidak merespons apapun',next:{result:true,icon:'ti-stethoscope',bg:'#FCEBEB',tc:'#791F1F',title:'Segera konsultasi ke dokter anak',text:'Bayi yang tidak merespons suara, wajah, atau sentuhan sama sekali perlu evaluasi segera. Ini bisa menunjukkan masalah pendengaran, penglihatan, atau perkembangan yang perlu dideteksi sedini mungkin untuk penanganan optimal.'}}
+      ]
+    }}
+  ]
+};
+let dtCurrent=dtRoot,dtPath=[];
+function renderDT(){
+  const a=document.getElementById('dtArea');
+  if(dtCurrent.result){
+    a.innerHTML=
+      (dtPath.length?'<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>':'')+
+      '<div class="dt-result" style="background:'+dtCurrent.bg+'">'+
+      '<div class="dt-result-icon"><i class="ti '+dtCurrent.icon+'" style="color:'+dtCurrent.tc+';font-size:36px" aria-hidden="true"></i></div>'+
+      '<div class="dt-result-title" style="color:'+dtCurrent.tc+'">'+dtCurrent.title+'</div>'+
+      '<div class="dt-result-text">'+dtCurrent.text+'</div>'+
+      '</div>'+
+      '<div class="info-note info-ok" style="margin-top:12px"><i class="ti ti-phone" aria-hidden="true"></i>Jika ragu, selalu lebih baik konsultasi ke dokter anak. Tidak ada pertanyaan yang terlalu kecil tentang tumbuh kembang bayimu.</div>'+
+      '<button class="btn btn-outline" style="margin-top:10px" onclick="dtCurrent=dtRoot;dtPath=[];renderDT()">Cek kondisi lain</button>';
+    return;
+  }
+  a.innerHTML=
+    (dtPath.length?'<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>':'')+
+    '<div class="dt-card"><div class="dt-q">'+dtCurrent.q+'</div>'+
+    '<div class="dt-opts">'+dtCurrent.opts.map((o,i)=>'<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>').join('')+'</div></div>';
+}
+function chooseDT(i){dtPath.push(dtCurrent.opts[i].label);dtCurrent=dtCurrent.opts[i].next;renderDT();}
+renderDT();
+
+/* ─── QUIZ (S13) ────────────────────────────────────────── */
+const quizData=[
+  {q:'Prinsip "Serve & Return" dalam stimulasi bayi berarti:',
+   opts:['Melempar mainan dan mengambilnya kembali','Bayi memberi isyarat dan orang tua merespons secara konsisten','Orang tua memimpin permainan dan bayi mengikuti','Program stimulasi terstruktur yang diulang setiap hari'],
+   ans:1,exp:'Serve & Return adalah interaksi timbal balik: bayi "serve" (memberi isyarat — senyum, suara, tatapan) dan orang tua "return" (merespons). Pertukaran berulang ini membangun koneksi otak dan fondasi komunikasi.'},
+  {q:'Pada jarak berapa centimeter bayi baru lahir paling jelas melihat objek?',
+   opts:['5–10 cm','20–30 cm','50–60 cm','Lebih dari 1 meter'],
+   ans:1,exp:'Penglihatan bayi baru lahir fokus pada jarak 20–30 cm — tepat sejauh wajah ibu saat menyusu. Ini bukan kebetulan evolusi: alam memastikan bayi bisa melihat wajah orang yang memberinya makan.'},
+  {q:'Saat bayi memalingkan wajah saat diajak bermain, apa artinya?',
+   opts:['Bayi tidak menyukaimu','Bayi mengantuk dan perlu tidur','Bayi butuh jeda untuk mengatur diri (self-regulation)','Bayi lapar dan ingin menyusu'],
+   ans:2,exp:'Memalingkan wajah adalah isyarat "perlu istirahat dari stimulasi" — bukan penolakan. Bayi sedang melakukan self-regulation. Tunggu 30–60 detik, lalu coba lagi dengan lebih pelan dan lembut.'},
+  {q:'Indera mana yang paling matang saat bayi lahir karena sudah aktif sejak dalam kandungan?',
+   opts:['Penglihatan','Pengecap','Pendengaran','Penciuman'],
+   ans:2,exp:'Pendengaran sudah aktif sejak usia kehamilan 24 minggu. Bayi sudah "berlatih" mendengar selama 4 bulan sebelum lahir — itulah mengapa ia mengenali suara ibu dan lagu yang sering didengar saat hamil.'},
+  {q:'Apa manfaat utama "tummy time" untuk bayi?',
+   opts:['Membuat bayi lebih cepat tidur','Menguatkan otot leher, bahu, punggung, dan mencegah kepala datar','Merangsang perkembangan bahasa bayi','Membantu bayi mengenali wajah orang tua'],
+   ans:1,exp:'Tummy time menguatkan otot-otot yang dibutuhkan bayi untuk mengangkat kepala, merangkak, dan akhirnya berjalan. Juga mencegah plagiocephaly (kepala datar akibat terlalu lama terlentang).'},
+  {q:'Kapan "senyum sosial" pertama (bukan refleks) biasanya muncul pada bayi?',
+   opts:['Minggu pertama','Minggu ke-2 hingga ke-4','Minggu ke-6 hingga ke-8','Bulan ke-4 hingga ke-5'],
+   ans:2,exp:'Senyum sosial (responsif terhadap wajah dan interaksi) biasanya muncul di usia 6–8 minggu. Sebelumnya, bayi mungkin senyum refleks saat tidur — tapi bukan sebagai respons sosial yang disengaja.'},
+  {q:'Penelitian Hart & Risley tentang perkembangan bahasa menemukan bahwa:',
+   opts:['Program bahasa terstruktur paling efektif','Bayi yang terpapar musik klasik memiliki IQ lebih tinggi','Anak yang mendengar lebih banyak kata memiliki kosakata lebih kaya di usia 2 tahun','Jenis kelamin bayi memengaruhi kecepatan perkembangan bahasa'],
+   ans:2,exp:'Hart & Risley menemukan bahwa kuantitas dan kualitas kata yang didengar bayi di 3 tahun pertama secara langsung memprediksi kemampuan bahasa dan akademis mereka. Berbicara kepada bayimu sepanjang hari adalah investasi terbaik.'},
+  {q:'Secure attachment (kelekatan aman) terbentuk dari:',
+   opts:['Tidak pernah membiarkan bayi menangis','Konsistensi orang tua dalam merespons dan kembali saat dibutuhkan','Memberikan mainan dan stimulasi terbaik','Selalu berada di sisi bayi 24 jam penuh'],
+   ans:1,exp:'Secure attachment bukan tentang orang tua yang sempurna — tapi orang tua yang cukup baik dan konsisten. Bayi perlu tahu bahwa kebutuhannya akan direspons dan orang tua akan selalu kembali — inilah fondasi kepercayaan.'},
+  {q:'Mengapa penting membedakan "motherese" dari cara bicara biasa saat berbicara dengan bayi?',
+   opts:['Agar bayi tidak bingung dengan kata-kata sulit','Karena bayi lebih merespons nada tinggi, lambat, dan melodis yang alami dalam motherese','Karena bahasa resmi lebih mudah dipahami bayi','Bayi tidak bisa membedakan keduanya'],
+   ans:1,exp:'"Motherese" (nada tinggi, lambat, melodis, dengan pengulangan) secara alami lebih menarik perhatian bayi dan merangsang area bahasa di otak lebih efektif dari cara bicara biasa. Ini instinktif — hampir semua orang tua melakukannya secara otomatis.'},
+  {q:'Mana pernyataan yang BENAR tentang bonding orang tua-bayi?',
+   opts:['Bonding harus terasa kuat sejak pertama kali melihat bayi','Ayah tidak bisa bonding sama kuatnya dengan ibu karena tidak menyusui','Bonding bisa tumbuh bertahap melalui interaksi berulang yang konsisten','Bonding yang lemah di awal tidak bisa diperbaiki'],
+   ans:2,exp:'Bonding adalah proses — bukan peristiwa sekali jadi. Bagi banyak orang tua (termasuk ibu), bonding tumbuh bertahap melalui ribuan interaksi kecil: menyusui, menggendong, merespons tangisan. Tidak merasakan langsung adalah normal dan tidak berarti kamu orang tua yang buruk.'}
+];
+let qCurr=0,qScore=0,qAnswered=false;
+function renderQuiz(){
+  const container=document.getElementById('quizContainer');
+  if(!container) return;
+  if(qCurr>=quizData.length){showQuizResult();return;}
+  const q=quizData[qCurr];
+  container.innerHTML=
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+
+    q.opts.map((o,i)=>'<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+
+    '</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+    (qCurr<quizData.length-1
+      ?'<button class="btn btn-purple" onclick="nextQuiz()">Soal Berikutnya →</button>'
+      :'<button class="btn btn-purple" onclick="showQuizResult()">Lihat Hasil →</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+function answerQuiz(chosen){
+  if(qAnswered) return;
+  qAnswered=true;
+  const q=quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((btn,idx)=>{
+    btn.disabled=true;
+    if(idx===q.ans) btn.classList.add('correct');
+    else if(idx===chosen) btn.classList.add('wrong');
+  });
+  if(chosen===q.ans) qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display='block';
+}
+function nextQuiz(){qCurr++;qAnswered=false;renderQuiz();}
+function showQuizResult(){
+  const pct=Math.round((qScore/quizData.length)*100);
+  let level,title,interp,strength,area;
+  if(pct<50){
+    level='low';title='Terus Belajar — Kamu di Jalan yang Benar!';
+    interp='Masih banyak yang bisa dipelajari. Coba baca ulang kartu belajar dan ulangi kuis ini.';
+    strength='Kamu sudah mulai peduli dengan stimulasi bayimu — itu langkah paling penting!';
+    area='Fokus ulang pada: prinsip serve & return, cara membaca isyarat bayi, dan aktivitas stimulasi sesuai usia.';
+  } else if(pct<80){
+    level='mid';title='Sudah Paham, Tinggal Dipraktikkan!';
+    interp='Pemahaman dasarmu cukup solid. Beberapa konsep detail masih bisa diperdalam.';
+    strength='Kamu memahami konsep utama bonding dan stimulasi — dan mengerti bahwa kualitas interaksi lebih penting dari mainan.';
+    area='Perkuat pemahaman tentang milestone perkembangan dan kapan perlu konsultasi ke dokter.';
+  } else {
+    level='high';title='Luar Biasa! Kamu Orang Tua yang Siap!';
+    interp='Pengetahuanmu tentang stimulasi dan bonding sangat komprehensif. Bayimu beruntung!';
+    strength='Kamu memahami fondasi ilmiah bonding, serve & return, dan pentingnya membaca isyarat bayi.';
+    area='Lanjutkan ke modul berikutnya untuk melengkapi bekalmu sebagai orang tua baru.';
+  }
+  const bars=quizData.map((_,i)=>'<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>').join('');
+  document.getElementById('quizContainer').innerHTML=
+    '<div class="insight-score-display">'+
+    '<span class="insight-score-num">'+qScore+'</span>'+
+    '<span class="insight-score-max"> / '+quizData.length+'</span>'+
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div>'+
+    '</div>'+
+    '<div class="insight-meter">'+bars+'</div>'+
+    '<div class="insight-block" style="background:#F8F7FF;border:.5px solid rgba(91,43,224,.1)">'+
+    '<div class="insight-block-label" style="color:var(--p)">'+title+'</div>'+
+    '<div class="insight-block-text" style="color:var(--muted)">'+interp+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--teal-light)">'+
+    '<div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div>'+
+    '<div class="insight-block-text" style="color:#085041">'+strength+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--amber-light)">'+
+    '<div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div>'+
+    '<div class="insight-block-text" style="color:#633806">'+area+'</div>'+
+    '</div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+    '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+    '<button class="btn btn-purple" onclick="goTo(14)">Lanjutkan ke Refleksi →</button>'+
+    '</div>';
+}
+
+/* ─── REFLEKSI ───────────────────────────────────────────── */
+function setRefl(btn){
+  const pair=btn.closest('.refl-btns');
+  pair.querySelectorAll('.refl-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+/* ─── ACTION PLAN ────────────────────────────────────────── */
+function toggleAction(el){
+  el.classList.toggle('checked');
+  const all=document.querySelectorAll('#s14 .action-item');
+  const done=document.querySelectorAll('#s14 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent=done+' dari '+all.length+' selesai';
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

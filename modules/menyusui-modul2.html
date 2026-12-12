@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inisiasi Menyusu Dini & Hari-Hari Pertama — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+  --warm:#F97316;--warm-light:#FFF0E6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--p),var(--pink));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+.chip-warm{background:var(--warm-light);color:#C2410C}
+
+/* LAYOUT */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTON */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-warm{background:linear-gradient(135deg,var(--warm),#FB923C);color:white}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK — warm amber-to-rose gradient (unik untuk modul ini) */
+.hook-hero{background:linear-gradient(145deg,#C2410C 0%,var(--warm) 45%,var(--rose) 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-hero::after{content:'';position:absolute;left:-16px;bottom:-32px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:21px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:#C2410C;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--purple-light);color:var(--p);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--p);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--purple-light);font-size:13px;font-weight:500;color:#534AB7;line-height:1.5;border-top:.5px solid rgba(91,43,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--p)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(91,43,224,.2);transition:all .2s}
+.card-dot.active{background:var(--p);width:16px;border-radius:3px}
+
+/* IMD TIMELINE (S4) */
+.imd-timeline{display:flex;flex-direction:column;gap:0}
+.imd-step{display:flex;gap:14px;cursor:pointer}
+.imd-left{display:flex;flex-direction:column;align-items:center;min-width:42px}
+.imd-circle{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0;transition:all .3s;border:1.5px solid rgba(247,113,22,.25);background:#FFF0E6;color:var(--warm)}
+.imd-circle.act{background:var(--warm);color:white;border-color:var(--warm);box-shadow:0 0 0 4px rgba(249,115,22,.15)}
+.imd-vline{flex:1;width:1.5px;background:rgba(249,115,22,.15);margin:4px 0;min-height:16px}
+.imd-content{padding-bottom:18px;flex:1}
+.imd-min{font-size:11px;color:var(--warm);font-weight:600;margin-bottom:2px;text-transform:uppercase;letter-spacing:.5px}
+.imd-event{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.imd-desc{font-size:13px;color:var(--muted);line-height:1.65;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.imd-desc.open{max-height:200px}
+.imd-why{font-size:12px;padding:8px 10px;border-radius:8px;margin-top:6px;background:var(--warm-light);color:#C2410C;line-height:1.5;font-weight:500}
+
+/* FAKTOR GRID */
+.factor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.factor-card{border-radius:14px;padding:14px;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.factor-card.open{border-color:var(--p);box-shadow:0 0 0 3px rgba(91,43,224,.08)}
+.factor-icon-wrap{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;background:rgba(255,255,255,.55)}
+.factor-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+.factor-impact{font-size:10px;font-weight:500;padding:2px 8px;border-radius:100px;display:inline-block}
+.factor-detail{font-size:11px;color:var(--muted);line-height:1.55;margin-top:8px;display:none}
+.factor-card.open .factor-detail{display:block}
+
+/* POSISI MENYUSU — S6 unik */
+.posisi-grid{display:flex;flex-direction:column;gap:10px}
+.posisi-card{border-radius:14px;border:.5px solid rgba(91,43,224,.12);background:var(--card);overflow:hidden;cursor:pointer;transition:all .2s}
+.posisi-card.open{border-color:var(--warm);box-shadow:0 0 0 3px rgba(249,115,22,.1)}
+.posisi-header{display:flex;align-items:center;gap:12px;padding:13px 14px}
+.posisi-badge{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px}
+.posisi-name{font-size:14px;font-weight:600;color:var(--text)}
+.posisi-tag{font-size:11px;color:var(--muted);margin-top:1px}
+.posisi-chevron{margin-left:auto;color:var(--muted);font-size:16px;transition:transform .25s}
+.posisi-card.open .posisi-chevron{transform:rotate(180deg)}
+.posisi-detail{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.posisi-card.open .posisi-detail{max-height:300px}
+.posisi-detail-inner{padding:0 14px 14px;font-size:13px;color:var(--muted);line-height:1.7;border-top:.5px solid rgba(91,43,224,.08);padding-top:12px}
+.posisi-tip{background:var(--teal-light);border-radius:8px;padding:8px 10px;font-size:12px;color:#085041;margin-top:8px;font-weight:500}
+
+/* FLIP CARDS */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.flip-wrap{perspective:1000px;height:138px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;border-radius:14px}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front i{font-size:26px;margin-bottom:8px}
+.flip-front-title{font-size:12px;font-weight:600}
+.flip-hint{font-size:10px;margin-top:4px;opacity:.65}
+.flip-back-title{font-size:11px;font-weight:600;margin-bottom:5px}
+.flip-back-text{font-size:11px;line-height:1.5}
+
+/* DRAG & DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:44px}
+.dd-item{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:grab;border:.5px solid rgba(91,43,224,.2);background:var(--card);color:var(--text);user-select:none;transition:opacity .15s}
+.dd-item.placed{opacity:.3;pointer-events:none}
+.dd-zones{display:flex;flex-direction:column;gap:10px}
+.dd-zone{border:.5px dashed rgba(91,43,224,.3);border-radius:12px;padding:10px 14px;min-height:56px;display:flex;flex-direction:column;gap:6px;background:#F8F7FF;transition:background .2s}
+.dd-zone.drag-over{background:#EDE6FF;border-color:var(--p)}
+.dd-zone-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.dd-placed{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:var(--card);border:.5px solid rgba(91,43,224,.2);display:inline-block;margin:2px}
+.dd-placed.correct{background:var(--teal-light);border-color:var(--teal);color:#085041}
+.dd-placed.wrong{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+
+/* MYTH */
+.myth-card{border-radius:14px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.myth-statement{padding:15px 16px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5;border-bottom:.5px solid rgba(91,43,224,.08)}
+.myth-btns{display:flex}
+.myth-btn{flex:1;padding:13px;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F8F7FF;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.myth-btn:first-child{border-right:.5px solid rgba(91,43,224,.08)}
+.myth-btn:hover:not(:disabled){background:#EDE6FF;color:var(--p)}
+.myth-btn.correct{background:var(--teal-light) !important;color:#085041 !important;font-weight:600}
+.myth-btn.wrong{background:#FCEBEB !important;color:#791F1F !important;font-weight:600}
+.myth-btn:disabled{cursor:default}
+.myth-exp{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;line-height:1.7;color:var(--muted);transition:max-height .35s ease,padding .35s ease;border-top:0 solid rgba(91,43,224,.08)}
+.myth-exp.show{max-height:220px;padding:13px 16px;border-top-width:.5px}
+
+/* STORY */
+.story-card{border-radius:16px;overflow:hidden;margin-bottom:16px;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.story-header{padding:16px 18px 12px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-name{font-weight:600;font-size:15px;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted)}
+.story-section{padding:10px 18px;border-top:.5px solid rgba(91,43,224,.08)}
+.story-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:4px}
+.story-text{font-size:14px;color:var(--muted);line-height:1.65}
+.story-lesson{margin:0 18px 18px;background:var(--teal-light);border-radius:10px;padding:12px;font-size:13px;color:#085041;line-height:1.6}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border-radius:16px;padding:20px;border:.5px solid rgba(91,43,224,.1);margin-bottom:14px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:10px}
+.dt-opt{border:1.5px solid rgba(91,43,224,.18);border-radius:12px;padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);background:var(--card);text-align:left;transition:all .2s;font-family:'Inter',sans-serif;line-height:1.45;width:100%}
+.dt-opt:hover{border-color:var(--p);background:#F8F5FF}
+.dt-breadcrumb{font-size:11px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dt-crumb{padding:2px 8px;background:var(--purple-light);border-radius:100px;font-size:10px;color:#534AB7}
+.dt-result{border-radius:16px;padding:20px;margin-bottom:14px}
+.dt-result-icon{text-align:center;margin-bottom:10px}
+.dt-result-title{font-size:15px;font-weight:600;margin-bottom:7px}
+.dt-result-text{font-size:13px;line-height:1.65;color:var(--text)}
+
+/* QUIZ */
+.quiz-q-num{font-size:11px;color:var(--muted);margin-bottom:6px}
+.quiz-q-text{font-size:16px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(91,43,224,.15);font-size:14px;color:var(--text);cursor:pointer;background:var(--card);transition:all .2s;line-height:1.5;font-family:'Inter',sans-serif;text-align:left;width:100%}
+.quiz-opt:hover:not(:disabled){background:#F8F5FF;border-color:var(--p)}
+.quiz-opt.correct{background:var(--teal-light) !important;border-color:var(--teal) !important;color:#085041 !important;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB !important;border-color:#E24B4A !important;color:#791F1F !important;font-weight:500}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#F0EDFF;font-size:13px;color:#534AB7;line-height:1.7;display:none;border-left:3px solid var(--p)}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* REFLEKSI */
+.refl-item{padding:14px 0;border-bottom:.5px solid rgba(91,43,224,.08);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.refl-item:last-child{border-bottom:none}
+.refl-q{font-size:14px;line-height:1.65;color:var(--text);flex:1}
+.refl-btns{display:flex;gap:6px;flex-shrink:0}
+.refl-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
+.refl-btn:hover{background:#F8F5FF;border-color:var(--p);color:var(--p)}
+.refl-btn.ya.sel{background:var(--teal-light);border-color:var(--teal);color:#0F6E56}
+.refl-btn.belum.sel{background:var(--amber-light);border-color:#EF9F27;color:#633806}
+
+/* ACTION PLAN */
+.action-cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;color:var(--muted)}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08);cursor:pointer;transition:opacity .15s}
+.action-item:last-child{border-bottom:none}
+.action-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(91,43,224,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;color:white;font-size:12px;margin-top:1px}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal)}
+.action-text{font-size:14px;color:var(--text);line-height:1.6;transition:all .15s}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-counter{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* INSIGHT / QUIZ RESULT */
+.insight-meter{display:flex;gap:3px;margin:8px 0 16px}
+.insight-bar{flex:1;height:6px;border-radius:3px;background:rgba(91,43,224,.1)}
+.insight-bar.fill-low{background:#E24B4A}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-score-display{text-align:center;margin-bottom:18px}
+.insight-score-num{font-size:48px;font-weight:600;color:var(--p)}
+.insight-score-max{font-size:20px;color:var(--muted)}
+.insight-block{border-radius:12px;padding:14px;margin-bottom:10px}
+.insight-block-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.insight-block-text{font-size:14px;line-height:1.65}
+
+/* INFO NOTE */
+.info-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--amber-light);border-radius:12px;font-size:13px;color:#633806;line-height:1.6;margin-bottom:12px}
+.info-note i{font-size:16px;flex-shrink:0;margin-top:1px;color:var(--amber)}
+.info-ok{background:var(--teal-light);color:#085041}
+.info-ok i{color:var(--teal)}
+.info-warm{background:var(--warm-light);color:#C2410C}
+.info-warm i{color:var(--warm)}
+
+/* COMPLETION */
+.completion-hero{text-align:center;padding:28px 16px 20px}
+.completion-badge{font-size:64px;display:block;margin-bottom:12px}
+.completion-title{font-size:22px;font-weight:600;color:var(--p);margin-bottom:6px}
+.completion-sub{font-size:14px;color:var(--muted);line-height:1.6}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{font-size:20px;min-width:28px;text-align:center;margin-top:1px}
+.summary-text{font-size:14px;color:var(--muted);line-height:1.65}
+.summary-text strong{color:var(--text);font-weight:500}
+.next-card{background:var(--purple-light);border-radius:14px;padding:16px 18px;margin-top:8px}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#534AB7;margin-bottom:6px}
+.next-title{font-size:16px;font-weight:500;color:#3C3489;margin-bottom:4px}
+.next-desc{font-size:13px;color:#534AB7;line-height:1.5}
+
+/* TIMELINE HARI PERTAMA — S10 */
+.day-tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px}
+.day-tab{padding:7px 16px;border-radius:100px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap;font-family:'Inter',sans-serif;transition:all .2s;flex-shrink:0}
+.day-tab.active{background:var(--p);color:white;border-color:var(--p)}
+.day-content{display:none}
+.day-content.active{display:block;animation:fadeIn .2s ease}
+.hour-item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:.5px solid rgba(91,43,224,.07)}
+.hour-item:last-child{border-bottom:none}
+.hour-badge{min-width:48px;font-size:11px;font-weight:600;color:var(--p);background:var(--purple-light);border-radius:6px;padding:3px 6px;text-align:center;flex-shrink:0;margin-top:1px}
+.hour-text{font-size:13px;color:var(--text);line-height:1.6}
+.hour-sub{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
+</style>
+
+  
+
+
+
+  
+</head>
+<body>
+<div class="module-wrap">
+
+<div class="nav-bar">
+  <span class="nav-logo">Temanii</span>
+  <span class="nav-title" id="navTitle">IMD &amp; Hari-Hari Pertama</span>
+  <span class="nav-step" id="navStep">1 / 14</span>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S1: HOOK
+══════════════════════════════════════════════════════════════ -->
+<div class="screen active" id="s1">
+  <div style="padding:16px">
+    <div class="hook-hero">
+      <div class="hook-icon"><i class="ti ti-baby" style="color:white;font-size:30px" aria-hidden="true"></i></div>
+      <h1 class="hook-title">Inisiasi Menyusu Dini &amp; Hari-Hari Pertama Bersama Bayi</h1>
+      <div class="hook-fact">Dalam <strong>1 jam pertama setelah lahir</strong>, bayi memiliki naluri alami menemukan payudara sendiri. Momen ini memengaruhi keberhasilan menyusui hingga berbulan-bulan ke depan.</div>
+      <p class="hook-q">"Sudahkah kamu tahu apa yang terjadi di satu jam pertama paling berharga itu?"</p>
+      <div class="hook-stats">
+        <div class="hook-stat"><div class="hook-stat-num">14</div><div class="hook-stat-label">Slide</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">±20</div><div class="hook-stat-label">Menit</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">6</div><div class="hook-stat-label">Interaktif</div></div>
+      </div>
+      <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S2: TUJUAN BELAJAR
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s2">
+  <div class="ph">
+    <span class="chip chip-purple">Tujuan Belajar</span>
+    <h2 class="ph-title">Yang akan kamu pelajari</h2>
+    <p class="ph-sub">Selesaikan modul ini dan kamu bisa:</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Memahami apa itu IMD dan mengapa satu jam pertama sangat krusial</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Mengenali manfaat IMD untuk bayi, ibu, dan proses menyusui jangka panjang</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Mengetahui langkah-langkah IMD dan cara mempersiapkannya sejak kehamilan</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Mengenal tanda bayi lapar, posisi menyusu yang benar, dan cara mengatasi tantangan awal</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Memahami apa yang normal terjadi pada bayi di 72 jam pertama kehidupannya</div></div>
+    </div>
+    <div class="info-note info-ok">
+      <i class="ti ti-shield-check" aria-hidden="true"></i>
+      Informasi ini bersifat edukatif. Untuk kondisi medis spesifik pada ibu dan bayi, selalu konsultasikan dengan bidan, dokter, atau konselor laktasi.
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-purple" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S3: KARTU BELAJAR
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s3">
+  <div class="ph">
+    <span class="chip chip-warm">Kartu Belajar</span>
+    <h2 class="ph-title">Konsep Utama IMD</h2>
+    <p class="ph-sub">Ketuk panah untuk baca satu per satu.</p>
+  </div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFF0E6"><i class="ti ti-baby" style="color:var(--warm);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Apa itu IMD?</div>
+          <div class="learn-card-body">Inisiasi Menyusu Dini (IMD) adalah proses meletakkan bayi baru lahir di dada ibu segera setelah lahir dan membiarkan bayi mencari puting sendiri. Proses ini berlangsung minimal 1 jam tanpa gangguan — bayi tidak dibersihkan dulu, tidak diukur dulu, tidak dipisahkan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-heart" aria-hidden="true"></i><span>IMD bukan sekadar menyusu — ini adalah pertemuan pertama yang membentuk ikatan biologis terkuat antara ibu dan bayi.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>IMD = skin-to-skin contact + biarkan bayi menemukan puting sendiri. Sesederhana itu, sedalam itu dampaknya.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-drop" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Kolostrum: Emas Pertama Bayi</div>
+          <div class="learn-card-body">Kolostrum adalah ASI pertama yang diproduksi sejak kehamilan akhir dan berlimpah di hari 1–3. Warnanya kuning pekat, volumenya kecil (hanya 5–7 ml per sesi), tetapi sangat kaya antibodi, protein, dan faktor pertumbuhan yang tidak bisa digantikan formula apapun.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-shield" aria-hidden="true"></i><span>Kolostrum adalah vaksin pertama alami bayi — satu tetes kolostrum mengandung jutaan sel imun yang melindungi bayi dari infeksi di minggu pertama kehidupan.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Volume kecil kolostrum adalah NORMAL dan sudah sesuai ukuran lambung bayi baru lahir yang hanya sebesar kelereng.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-heart-handshake" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Manfaat IMD untuk Bayi</div>
+          <div class="learn-card-body">Bayi yang mengalami IMD mendapatkan kolostrum lebih cepat, memiliki suhu tubuh yang lebih stabil (skin-to-skin seperti inkubator alami), kadar gula darah lebih terjaga, risiko infeksi lebih rendah, dan menangis lebih sedikit karena merasa aman di dekat ibu.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-thermometer" aria-hidden="true"></i><span>Dada ibu adalah "inkubator ajaib" yang secara otomatis menyesuaikan suhunya untuk menghangatkan bayi. Satu dada bisa menjadi dua zona suhu berbeda jika ada kembar!</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>IMD memberikan perlindungan berlapis sejak menit pertama — imun, termal, emosional, dan nutrisi sekaligus.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-user-heart" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Manfaat IMD untuk Ibu</div>
+          <div class="learn-card-body">Saat bayi menyusu, hormon oksitosin dilepaskan — membantu rahim berkontraksi dan mengurangi perdarahan pasca melahirkan. IMD juga merangsang produksi prolaktin untuk ASI yang lebih lancar, memperkuat bonding, dan menurunkan risiko depresi pasca melahirkan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-activity" aria-hidden="true"></i><span>Oksitosin yang dilepaskan saat IMD disebut "hormon cinta" — ia bekerja dua arah: membantu rahim ibu pulih sekaligus mempererat ikatan emosional dengan bayi.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>IMD bukan hanya untuk bayi — ini adalah terapi alami untuk pemulihan fisik dan emosional ibu.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFF0E6"><i class="ti ti-clock" style="color:var(--warm);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Mengapa 1 Jam Pertama?</div>
+          <div class="learn-card-body">Bayi baru lahir berada dalam kondisi "alert quiet" — paling waspada dan responsif dalam 1–2 jam pertama setelah lahir, sebelum jatuh tertidur pulas. Ini adalah jendela waktu emas neurologis di mana refleks mengisap bayi paling kuat dan naluri mencari puting paling aktif.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-brain" aria-hidden="true"></i><span>Bayangkan jendela kecil yang terbuka hanya 1 jam di awal kehidupan — di sanalah otak bayi paling siap "merekam" pola menyusu yang akan menjadi memori ototnya seumur hidup.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Satu jam pertama adalah jendela emas yang tidak akan terulang — rencanakan agar tidak terlewat.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-refresh" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">IMD Setelah Operasi Sesar</div>
+          <div class="learn-card-body">IMD tetap bisa dilakukan setelah operasi sesar! Bayi diletakkan di dada ibu di ruang operasi atau sesegera mungkin setelah ibu stabil. Bila ibu belum bisa, ayah atau pendamping bisa melakukan skin-to-skin sebagai jembatan sampai ibu siap.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-heart" aria-hidden="true"></i><span>Sesar bukan halangan IMD. Komunitas tenaga kesehatan modern mendukung "gentle cesarean" yang memungkinkan bayi langsung ke dada ibu bahkan di ruang operasi.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Diskusikan rencana IMD dengan dokter dan bidan sebelum persalinan — termasuk skenario sesar.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-milk" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">ASI Eksklusif 6 Bulan</div>
+          <div class="learn-card-body">WHO dan Kemenkes merekomendasikan ASI eksklusif selama 6 bulan pertama — tanpa air putih, susu formula, atau makanan apapun. ASI mengandung lebih dari 200 komponen aktif yang berubah komposisinya sesuai usia dan kebutuhan bayi. Tidak ada yang bisa menandinginya.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-flask" aria-hidden="true"></i><span>ASI "mendengarkan" kebutuhan bayi — ketika bayi sakit, bakteri dari mulut bayi yang menyentuh puting memberi sinyal pada tubuh ibu untuk memproduksi antibodi spesifik dalam ASI!</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>ASI eksklusif adalah standar emas nutrisi bayi. IMD adalah gerbang menuju keberhasilan ASI eksklusif.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-users" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Peran Ayah dalam IMD</div>
+          <div class="learn-card-body">Ayah adalah penjaga proses IMD. Tugasnya: memastikan tidak ada yang memisahkan bayi dari ibu, menjaga suhu ruangan, mengomunikasikan rencana IMD ke tenaga medis, dan mendampingi ibu secara emosional. Jika ibu tidak bisa, ayah yang melakukan skin-to-skin.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-shield" aria-hidden="true"></i><span>Ayah yang paham IMD adalah "pagar pelindung" — ia bisa dengan tegas (tapi sopan) mengingatkan petugas medis bahwa bayi tidak boleh dipisahkan dari ibu dulu.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Ayah yang siap = IMD yang berhasil. Pelajari ini berdua, bukan hanya ibu saja.</div>
+      </div></div>
+
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Kembali</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Lanjut →</button>
+  </div>
+  <div class="btn-row" style="margin-top:4px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(2)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(4)">Selesai, Lanjut →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S4: INTERAKTIF 1 — TIMELINE IMD (menit per menit)
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s4">
+  <div class="ph">
+    <span class="chip chip-warm">Interaktif</span>
+    <h2 class="ph-title">Satu Jam Pertama: Menit per Menit</h2>
+    <p class="ph-sub">Ketuk tiap tahap untuk melihat apa yang terjadi dan mengapa penting.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card" style="padding:14px 16px">
+      <div class="imd-timeline" id="imdTimeline"></div>
+    </div>
+    <div class="info-note info-warm">
+      <i class="ti ti-alert-circle" aria-hidden="true"></i>
+      Urutan dan waktu ini adalah panduan umum. Kondisi medis ibu dan bayi selalu menjadi pertimbangan utama tenaga kesehatan.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(3)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(5)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S5: INTERAKTIF 2 — MANFAAT (FACTOR GRID)
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s5">
+  <div class="ph">
+    <span class="chip chip-teal">Manfaat IMD</span>
+    <h2 class="ph-title">Mengapa IMD Sangat Penting?</h2>
+    <p class="ph-sub">Ketuk kartu untuk melihat detail manfaat tiap aspek.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="factor-grid" id="factorGrid"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(4)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(6)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S6: INTERAKTIF 3 — POSISI MENYUSU
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s6">
+  <div class="ph">
+    <span class="chip chip-pink">Posisi Menyusu</span>
+    <h2 class="ph-title">Posisi &amp; Pelekatan yang Benar</h2>
+    <p class="ph-sub">Ketuk tiap posisi untuk detail dan tips praktisnya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="posisi-grid" id="posisiGrid"></div>
+    <div class="info-note info-ok" style="margin-top:12px">
+      <i class="ti ti-check" aria-hidden="true"></i>
+      Tanda pelekatan BENAR: mulut bayi terbuka lebar, areola lebih banyak masuk dari bawah, dagu menempel payudara, tidak terasa nyeri.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(5)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(7)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S7: FLIP CARDS — TANDA BAYI CUKUP ASI
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s7">
+  <div class="ph">
+    <span class="chip chip-teal">Flip Cards</span>
+    <h2 class="ph-title">Tanda Bayi Cukup ASI</h2>
+    <p class="ph-sub">Ketuk kartu untuk membalik dan lihat tanda serta penjelasannya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="flip-grid" id="flipGrid"></div>
+    <div class="info-note">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      Berat badan bayi biasanya turun 7–10% di hari pertama — ini normal. Berat badan seharusnya kembali ke berat lahir dalam 10–14 hari.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(6)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(8)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S8: DRAG & DROP
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s8">
+  <div class="ph">
+    <span class="chip chip-purple">Latihan Interaktif</span>
+    <h2 class="ph-title">Drag &amp; Drop: Normal atau Perlu Perhatian?</h2>
+    <p class="ph-sub">Seret tiap kondisi ke kategori yang tepat.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Kondisi bayi di hari-hari pertama:</div>
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-normal"
+        ondragover="ddAllowDrop(event,'normal')"
+        ondragleave="ddLeaveDrop('normal')"
+        ondrop="ddDrop(event,'normal')">
+        <div class="dd-zone-label"><i class="ti ti-circle-check" style="color:var(--teal)" aria-hidden="true"></i>Normal &amp; wajar</div>
+      </div>
+      <div class="dd-zone" id="zone-perhatian"
+        ondragover="ddAllowDrop(event,'perhatian')"
+        ondragleave="ddLeaveDrop('perhatian')"
+        ondrop="ddDrop(event,'perhatian')">
+        <div class="dd-zone-label"><i class="ti ti-alert-circle" style="color:#E24B4A" aria-hidden="true"></i>Perlu perhatian &amp; konsultasi</div>
+      </div>
+    </div>
+    <div id="ddResult"></div>
+    <div style="margin-top:12px">
+      <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(7)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(9)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S9: MITOS VS FAKTA
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s9">
+  <div class="ph">
+    <span class="chip chip-pink">Mitos vs Fakta</span>
+    <h2 class="ph-title">Luruskan Miskonsepsi IMD &amp; Menyusu</h2>
+    <p class="ph-sub">Untuk setiap pernyataan, pilih: Mitos atau Fakta?</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="mythList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(8)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(10)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S10: 72 JAM PERTAMA (DAY TABS)
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s10">
+  <div class="ph">
+    <span class="chip chip-teal">Timeline</span>
+    <h2 class="ph-title">72 Jam Pertama Bayi</h2>
+    <p class="ph-sub">Pilih hari untuk melihat apa yang normal terjadi pada bayi.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="day-tabs">
+      <button class="day-tab active" onclick="showDay(0,this)">Hari 1</button>
+      <button class="day-tab" onclick="showDay(1,this)">Hari 2</button>
+      <button class="day-tab" onclick="showDay(2,this)">Hari 3</button>
+    </div>
+    <div class="card" style="padding:14px 16px">
+      <div class="day-content active" id="day0">
+        <div class="hour-item">
+          <span class="hour-badge">0–1 jam</span>
+          <div><div class="hour-text">Fase alert quiet — bayi sangat waspada</div><div class="hour-sub">Waktu emas IMD. Bayi merangkak mencari puting. Refleks mengisap paling kuat.</div></div>
+        </div>
+        <div class="hour-item">
+          <span class="hour-badge">1–2 jam</span>
+          <div><div class="hour-text">Bayi mulai mengantuk</div><div class="hour-sub">Setelah IMD berhasil, bayi biasanya tidur pulas 2–4 jam. Ini normal setelah kerja keras lahir.</div></div>
+        </div>
+        <div class="hour-item">
+          <span class="hour-badge">Popok</span>
+          <div><div class="hour-text">Mekonium pertama (hitam, lengket)</div><div class="hour-sub">Tinja pertama bayi berwarna hitam kehijauan disebut mekonium. Normal dalam 24–48 jam pertama.</div></div>
+        </div>
+        <div class="hour-item">
+          <span class="hour-badge">Menyusu</span>
+          <div><div class="hour-text">8–12 kali dalam 24 jam</div><div class="hour-sub">Bayi menyusu sangat sering. Ini merangsang produksi ASI. Jangan dijadwal — ikuti tanda lapar bayi.</div></div>
+        </div>
+        <div class="hour-item">
+          <span class="hour-badge">Berat</span>
+          <div><div class="hour-text">Boleh turun 7–10% dari berat lahir</div><div class="hour-sub">Ini normal karena bayi mengeluarkan mekonium dan cairan ekstra. Bukan tanda kurang ASI.</div></div>
+        </div>
+      </div>
+      <div class="day-content" id="day1">
+        <div class="hour-item">
+          <span class="hour-badge">ASI</span>
+          <div><div class="hour-text">Kolostrum masih melimpah, transisi dimulai</div><div class="hour-sub">Produksi kolostrum meningkat, ASI transisi mulai terbentuk. Payudara mungkin terasa lebih penuh.</div></div>
+        </div>
+        <div class="hour-item">
+          <span class="hour-badge">Popok</span>
+          <div><div class="hour-text">Minimal 2–3 popok basah</div><div class="hour-sub">Tanda bayi mendapat cukup cairan. Warna urin mulai berubah dari gelap ke lebih terang.</div></div>
+        </div>
+        <div class="hour-item">
+          <span class="hour-badge">Tinja</span>
+          <div><div class="hour-text">Warna berubah ke cokelat kehijauan</div><div class="hour-sub">Mekonium berangsur habis, digantikan tinja transisi yang lebih lunak dan berwarna lebih terang.</div></div>
+        </div>
+        <div class="hour-item">
+          <span class="hour-badge">Tidur</span>
+          <div><div class="hour-text">16–20 jam sehari — sangat normal</div><div class="hour-sub">Bayi baru lahir tidur sangat banyak. Bangunkan untuk menyusu jika lebih dari 3–4 jam tidak bangun sendiri.</div></div>
+        </div>
+        <div class="hour-item">
+          <span class="hour-badge">Kulit</span>
+          <div><div class="hour-text">Vernix masih ada, mungkin mengelupas</div><div class="hour-sub">Vernix (lapisan putih saat lahir) diserap kulit bayi. Pengelupasan kulit ringan di hari 2–3 adalah normal.</div></div>
+        </div>
+      </div>
+      <div class="day-content" id="day2">
+        <div class="hour-item">
+          <span class="hour-badge">ASI</span>
+          <div><div class="hour-text">ASI "masuk" — payudara terasa penuh &amp; berat</div><div class="hour-sub">Banyak ibu mengalami engorgement (payudara sangat penuh). Solusi: sering menyusu, kompres hangat, pijat lembut.</div></div>
+        </div>
+        <div class="hour-item">
+          <span class="hour-badge">Popok</span>
+          <div><div class="hour-text">Minimal 6 popok basah per hari</div><div class="hour-sub">Ini patokan bayi cukup ASI. Urin sudah jernih atau kuning muda. Tinja mulai berwarna kuning keemasan.</div></div>
+        </div>
+        <div class="hour-item">
+          <span class="hour-badge">Kuning</span>
+          <div><div class="hour-text">Ikterus/kuning fisiologis mungkin muncul</div><div class="hour-sub">60–80% bayi mengalami kulit menguning di hari 2–4. Biasanya hilang sendiri dalam 2 minggu. Terus menyusu adalah penanganan utama.</div></div>
+        </div>
+        <div class="hour-item">
+          <span class="hour-badge">Berat</span>
+          <div><div class="hour-text">Mulai kembali naik atau stabil</div><div class="hour-sub">Dengan menyusu cukup sering, berat badan mulai stabil di hari 3–4 dan kembali ke berat lahir di hari 10–14.</div></div>
+        </div>
+        <div class="hour-item">
+          <span class="hour-badge">Tali pusar</span>
+          <div><div class="hour-text">Dirawat kering, tidak dibungkus</div><div class="hour-sub">Biarkan tali pusar terkena udara bebas. Tidak perlu alkohol atau betadin rutin. Lepas sendiri dalam 7–14 hari.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(9)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(11)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S11: STUDI KASUS
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s11">
+  <div class="ph">
+    <span class="chip chip-rose">Studi Kasus</span>
+    <h2 class="ph-title">Belajar dari Pengalaman Nyata</h2>
+    <p class="ph-sub">Dua kisah yang mencerminkan tantangan IMD yang sering terjadi.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#FFF0E6"><i class="ti ti-heart" style="color:var(--warm);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Rina &amp; Bayi Kirana</div><div class="story-age">Persalinan normal, RS Bersalin</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Tantangan</div><div class="story-text">Setelah Kirana lahir, petugas langsung membawa bayi untuk dibersihkan dan ditimbang. Rina tidak tahu bisa meminta bayi dikembalikan dulu. Kesempatan IMD terlewat.</div></div>
+      <div class="story-section"><div class="story-label">Dampak &amp; penyelesaian</div><div class="story-text">Hari berikutnya Kirana kesulitan latching. Rina lalu bekerja dengan konselor laktasi: skin-to-skin intensif, mencoba posisi berbeda, dan kesabaran selama 2 minggu. IMD yang terlewat bisa "dikejar" dengan konsistensi.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Sampaikan rencana IMD secara tertulis dalam birth plan. Suami/pendamping harus aktif berkomunikasi dengan tim medis saat ibu sedang dalam kondisi persalinan.</div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#EDE6FF"><i class="ti ti-user" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Aldi — Peran Ayah IMD</div><div class="story-age">Pendamping persalinan sesar</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Istri Aldi menjalani sesar darurat. Ibu masih dalam pemulihan anestesi saat bayi lahir sehat. Aldi sempat bingung — apa yang bisa dilakukan?</div></div>
+      <div class="story-section"><div class="story-label">Yang dilakukan</div><div class="story-text">Petugas menyarankan Aldi melakukan skin-to-skin dengan membuka baju dan menggendong bayi di dadanya selama ibu dipindahkan. Bayi tetap hangat dan tenang. 90 menit kemudian, ibu langsung melakukan IMD di ruang pemulihan.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Skin-to-skin oleh ayah adalah jembatan sempurna saat ibu belum siap. Bayi tetap mendapat kehangatan, ketenangan, dan stimulus hormon bonding yang penting.</div>
+    </div>
+
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(10)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(12)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S12: DECISION TREE — Kapan Harus Hubungi Nakes?
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s12">
+  <div class="ph">
+    <span class="chip chip-rose">Panduan</span>
+    <h2 class="ph-title">Kapan Harus Menghubungi Nakes?</h2>
+    <p class="ph-sub">Ikuti panduan untuk mengetahui apakah kondisi bayi perlu segera dikonsultasikan.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="dtArea"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(11)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(13)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S13: KUIS
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s13">
+  <div class="ph">
+    <span class="chip chip-purple">Uji Pemahaman</span>
+    <h2 class="ph-title">Kuis: 10 Soal</h2>
+    <p class="ph-sub">Jawab setiap soal — ada penjelasan setelah menjawab.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     S14: REFLEKSI & ACTION PLAN + SELESAI
+══════════════════════════════════════════════════════════════ -->
+<div class="screen" id="s14">
+  <div class="ph">
+    <span class="chip chip-teal">Refleksi</span>
+    <h2 class="ph-title">Cek Kesiapanmu</h2>
+    <p class="ph-sub">Jujurlah dengan dirimu — persiapan dimulai dari kesadaran.</p>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="refl-item">
+        <div class="refl-q">Saya sudah mengetahui dan merencanakan IMD untuk persalinan nanti.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Pasangan/pendamping saya juga mengetahui peran mereka dalam proses IMD.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya sudah tahu cara mengenali tanda bayi lapar dan pelekatan yang benar.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya tahu kondisi mana yang normal dan mana yang perlu segera konsultasi dokter.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px">Action plan — centang yang akan kamu lakukan</div>
+    <div class="action-counter" id="actionCounter">0 dari 9 selesai</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="action-cat">Persiapan sebelum persalinan</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Tulis rencana IMD dalam birth plan dan sampaikan ke dokter/bidan</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Belajar posisi menyusu dan tanda pelekatan benar bersama pasangan</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Diskusikan skenario IMD saat sesar dengan dokter kandungan</div>
+      </div>
+      <div class="action-cat">Saat dan setelah persalinan</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Minta bayi tidak dipisahkan selama minimal 1 jam pertama</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Pastikan kamar rawat mendukung rawat gabung (rooming-in)</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Pantau jumlah popok basah dan tinja setiap hari di hari-hari pertama</div>
+      </div>
+      <div class="action-cat">Dukungan menyusu jangka panjang</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Cari kontak konselor laktasi atau komunitas ibu menyusui di kotamu</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Hindari pemberian susu formula atau dot di minggu pertama tanpa indikasi medis</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Jadwalkan kunjungan laktasi dalam 2–3 hari setelah pulang dari RS</div>
+      </div>
+    </div>
+
+    <div class="completion-hero" style="padding:20px 0 8px">
+      <span class="completion-badge">🤱</span>
+      <div class="completion-title">Modul Selesai!</div>
+      <div class="completion-sub">Kamu telah menyelesaikan modul IMD &amp; Hari-Hari Pertama. Bekal pengetahuan ini adalah hadiah terbaik untuk si kecil bahkan sebelum ia lahir.</div>
+    </div>
+
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-clock" style="color:var(--warm)" aria-hidden="true"></i></div><div class="summary-text"><strong>Satu jam pertama</strong> adalah jendela emas IMD — rencanakan agar tidak terlewat.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-drop" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>Kolostrum</strong> adalah vaksin pertama alami — volume kecil adalah normal dan cukup.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-users" style="color:var(--p)" aria-hidden="true"></i></div><div class="summary-text"><strong>Peran ayah</strong> sangat krusial — dari pendampingan hingga skin-to-skin saat ibu belum bisa.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-heart" style="color:var(--rose)" aria-hidden="true"></i></div><div class="summary-text"><strong>6 popok basah</strong> di hari ketiga adalah tanda kecukupan ASI yang paling mudah dipantau.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-alert-circle" style="color:var(--amber)" aria-hidden="true"></i></div><div class="summary-text"><strong>Ikterus ringan</strong>, berat turun 7–10%, dan tidur panjang di hari pertama adalah hal yang normal.</div></div>
+    </div>
+
+    <div class="next-card">
+      <div class="next-label">Modul Berikutnya</div>
+      <div class="next-title">Nutrisi &amp; Gaya Hidup Ibu Menyusui</div>
+      <div class="next-desc">Pelajari kebutuhan nutrisi ibu selama menyusui, makanan yang mendukung produksi ASI, dan kebiasaan sehari-hari yang menjaga kesehatan ibu dan kualitas ASI.</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-purple" onclick="restartModule()">Ulangi dari Awal</button></div>
+  </div>
+</div>
+
+</div><!-- /module-wrap -->
+
+<script>
+/* ─── NAVIGATION ──────────────────────────────────────────────── */
+const TOTAL = 14;
+const TITLES = {
+  1:'IMD & Hari-Hari Pertama', 2:'Tujuan Belajar', 3:'Kartu Belajar',
+  4:'Timeline IMD', 5:'Manfaat IMD', 6:'Posisi Menyusu',
+  7:'Tanda Cukup ASI', 8:'Drag & Drop', 9:'Mitos vs Fakta',
+  10:'72 Jam Pertama', 11:'Studi Kasus', 12:'Kapan ke Nakes?',
+  13:'Kuis', 14:'Refleksi & Rencana'
+};
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent = TITLES[n] || '';
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progressFill').style.width = Math.round((n/TOTAL)*100) + '%';
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(n === 13) renderQuiz();
+}
+function restartModule() {
+  qCurr = 0; qScore = 0; qAnswered = false;
+  dtCurrent = dtRoot; dtPath = [];
+  goTo(1);
+}
+
+/* ─── CAROUSEL ────────────────────────────────────────────────── */
+let cardIdx = 0;
+const TOTAL_CARDS = 8;
+(function initDots(){
+  const wrap = document.getElementById('cardDots');
+  for(let i = 0; i < TOTAL_CARDS; i++){
+    const d = document.createElement('div');
+    d.className = 'card-dot' + (i===0?' active':'');
+    wrap.appendChild(d);
+  }
+})();
+function moveCard(dir) {
+  cardIdx = Math.max(0, Math.min(TOTAL_CARDS-1, cardIdx + dir));
+  document.getElementById('cardsTrack').style.transform = 'translateX(-'+(cardIdx*100)+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i) => d.classList.toggle('active', i===cardIdx));
+  document.getElementById('cardPrev').disabled = cardIdx === 0;
+  document.getElementById('cardNext').disabled = cardIdx === TOTAL_CARDS-1;
+}
+
+/* ─── IMD TIMELINE (S4) ───────────────────────────────────────── */
+const imdSteps = [
+  {min:'0 menit',event:'Bayi lahir — langsung ke dada ibu',
+   desc:'Bayi diletakkan tengkurap di dada ibu dalam kondisi basah (belum dilap). Kontak kulit langsung dimulai. Vernix tidak perlu dibersihkan — ia berfungsi sebagai pelembap dan antimikroba.',
+   why:'Suhu dada ibu otomatis menyesuaikan untuk menghangatkan bayi. Ini lebih efektif daripada inkubator untuk bayi sehat.'},
+  {min:'0–20 menit',event:'Fase istirahat & orientasi',
+   desc:'Bayi diam tapi waspada. Matanya terbuka, mulai mencium aroma ketuban yang mirip aroma kolostrum. Gerakan tangan dan kaki pelan. Jangan ganggu — ini adalah pemetaan awal.',
+   why:'Aroma yang sama antara ketuban dan kolostrum adalah "GPS" biologis yang memandu bayi menuju puting.'},
+  {min:'20–40 menit',event:'Bayi mulai bergerak aktif',
+   desc:'Bayi mulai menggerakkan kepala, membuka mulut, menjilati tangan. Gerakan merangkak ke arah payudara dimulai. Ibu cukup mendukung kepala bayi tanpa mengarahkan.',
+   why:'Refleks rooting dan stepping sudah aktif. Membiarkan bayi bergerak sendiri melatih koordinasi mengisap-menelan-bernapas.'},
+  {min:'40–60 menit',event:'Bayi menemukan & mulai menyusu',
+   desc:'Bayi berhasil melekat di puting dan mulai mengisap. Meski kolostrum hanya beberapa tetes, isapan bayi sangat kuat di fase ini. Sesi pertama mungkin singkat — tidak apa-apa.',
+   why:'Setiap isapan di fase ini mengirimkan sinyal ke otak ibu untuk memproduksi lebih banyak prolaktin. Pondasi suplai ASI dibangun di sini.'},
+  {min:'Setelah 1 jam',event:'Prosedur rutin bisa dilakukan',
+   desc:'Baru setelah 1 jam (atau lebih), bayi boleh ditimbang, diukur, diberi vitamin K, dan tetes mata. Jika semua kondisi normal, tidak ada yang mendesak sebelum IMD selesai.',
+   why:'Menunda prosedur rutin selama 1 jam tidak membahayakan bayi sehat. Justru memisahkan terlalu cepat yang berpotensi mengganggu proses alamiah ini.'}
+];
+(function buildIMD(){
+  document.getElementById('imdTimeline').innerHTML = imdSteps.map((s,i) =>
+    '<div class="imd-step" onclick="toggleIMD('+i+')" style="'+(i===imdSteps.length-1?'':'')+'">'+
+    '<div class="imd-left">'+
+    '<div class="imd-circle" id="imdc'+i+'">'+(i+1)+'</div>'+
+    (i < imdSteps.length-1 ? '<div class="imd-vline"></div>' : '')+
+    '</div>'+
+    '<div class="imd-content">'+
+    '<div class="imd-min">'+s.min+'</div>'+
+    '<div class="imd-event">'+s.event+'</div>'+
+    '<div class="imd-desc" id="imdd'+i+'">'+
+    s.desc+
+    '<div class="imd-why"><i class="ti ti-bulb" style="font-size:13px;margin-right:4px" aria-hidden="true"></i>'+s.why+'</div>'+
+    '</div>'+
+    '</div></div>'
+  ).join('');
+})();
+function toggleIMD(idx) {
+  for(let i = 0; i < imdSteps.length; i++){
+    const isOpen = i === idx && !document.getElementById('imdd'+i).classList.contains('open');
+    document.getElementById('imdc'+i).classList.toggle('act', isOpen);
+    document.getElementById('imdd'+i).classList.toggle('open', isOpen);
+  }
+}
+
+/* ─── FACTOR GRID (S5 — MANFAAT IMD) ─────────────────────────── */
+const factors = [
+  {icon:'ti-shield',bg:'#E1F5EE',ic:'#085041',name:'Imunitas Bayi',tag:'Sangat kritis',tc:'#791F1F',tb:'#FCEBEB',detail:'Kolostrum mengandung IgA sekretori, laktoferrin, dan leukosit — perlindungan berlapis terhadap infeksi saluran cerna dan pernapasan.'},
+  {icon:'ti-thermometer',bg:'#FFF0E6',ic:'#C2410C',name:'Regulasi Suhu',tag:'Sangat kritis',tc:'#791F1F',tb:'#FCEBEB',detail:'Dada ibu adalah "inkubator biologis" yang menyesuaikan suhu otomatis. Bayi tidak mengalami hipotermia selama skin-to-skin.'},
+  {icon:'ti-activity',bg:'#EDE6FF',ic:'#5B2BE0',name:'Stabilitas Glukosa',tag:'Penting',tc:'#3C3489',tb:'#EDE6FF',detail:'Menyusu dini mencegah hipoglikemia (gula darah rendah) yang berbahaya bagi otak bayi baru lahir.'},
+  {icon:'ti-heart',bg:'#FFE6F2',ic:'#72243E',name:'Bonding Ibu-Bayi',tag:'Penting',tc:'#3C3489',tb:'#EDE6FF',detail:'Oksitosin melonjak saat skin-to-skin — mempererat ikatan emosional dan menurunkan risiko depresi pasca melahirkan.'},
+  {icon:'ti-drop',bg:'#E1F5EE',ic:'#085041',name:'Produksi ASI',tag:'Penting',tc:'#3C3489',tb:'#EDE6FF',detail:'IMD merangsang produksi prolaktin. Semakin sering bayi menyusu di awal, semakin besar suplai ASI jangka panjang.'},
+  {icon:'ti-refresh',bg:'#FFF0E6',ic:'#C2410C',name:'Pemulihan Rahim',tag:'Penting',tc:'#3C3489',tb:'#EDE6FF',detail:'Isapan bayi merangsang oksitosin yang mengkontraksi rahim, mengurangi perdarahan dan mempercepat kembali ke ukuran normal.'},
+  {icon:'ti-brain',bg:'#EDE6FF',ic:'#5B2BE0',name:'Perkembangan Otak',tag:'Jangka panjang',tc:'#085041',tb:'#E1F5EE',detail:'Kontak fisik dan ASI mengandung DHA, ARA, dan faktor neurotropik yang mendukung perkembangan otak optimal.'},
+  {icon:'ti-moon',bg:'#F0EDFF',ic:'#3C3489',name:'Pola Tidur',tag:'Jangka panjang',tc:'#085041',tb:'#E1F5EE',detail:'Bayi yang mendapat IMD lebih mudah ditenangkan, menangis lebih sedikit, dan memiliki pola tidur lebih teratur.'}
+];
+(function buildFactors(){
+  document.getElementById('factorGrid').innerHTML = factors.map(f =>
+    '<div class="factor-card" style="background:'+f.bg+'" onclick="toggleFactor(this)">'+
+    '<div class="factor-icon-wrap"><i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:19px" aria-hidden="true"></i></div>'+
+    '<div class="factor-name">'+f.name+'</div>'+
+    '<span class="factor-impact" style="background:'+f.tb+';color:'+f.tc+'">'+f.tag+'</span>'+
+    '<div class="factor-detail">'+f.detail+'</div>'+
+    '</div>').join('');
+})();
+function toggleFactor(el) { el.classList.toggle('open'); }
+
+/* ─── POSISI MENYUSU (S6) ─────────────────────────────────────── */
+const posisiData = [
+  {emoji:'🤱',name:'Cradle Hold (Gendongan Klasik)',tag:'Paling umum · cocok untuk semua',
+   detail:'Kepala bayi di lekukan siku ibu, perut bayi menghadap perut ibu, tubuh bayi lurus seperti satu garis. Ini adalah posisi paling intuitif tapi perlu latihan agar kepala bayi tidak terlalu tinggi atau rendah.',
+   tip:'Pastikan kepala dan tubuh bayi selalu satu garis — tidak ditekuk. Gunakan bantal menyusui untuk mengurangi beban lengan.'},
+  {emoji:'🔄',name:'Cross-Cradle Hold (Silang)',tag:'Terbaik untuk bayi baru lahir',
+   detail:'Tangan yang berlawanan dari payudara yang menyusu memegang kepala bayi. Ini memberi kontrol lebih pada kepala bayi dan memudahkan pelekatan yang dalam. Sangat direkomendasikan di minggu pertama.',
+   tip:'Pegang kepala bayi di antara ibu jari dan jari-jari, bukan di tengkuk — ini memberi kontrol tanpa memaksa kepala.'},
+  {emoji:'🏈',name:'Football Hold (Posisi Rugby)',tag:'Ideal pasca sesar & payudara besar',
+   detail:'Bayi dipegang di bawah lengan seperti membawa bola rugby. Kaki bayi ke arah belakang ibu. Posisi ini menghindari tekanan pada luka sesar dan memberi pandangan langsung ke wajah bayi.',
+   tip:'Sangat membantu untuk payudara datar/terbalik karena ibu bisa melihat dan mengontrol pelekatan dengan lebih mudah.'},
+  {emoji:'🛌',name:'Side-Lying (Berbaring Miring)',tag:'Cocok untuk menyusu malam & pemulihan',
+   detail:'Ibu dan bayi berbaring miring berhadapan. Badan bayi lurus, mulut bayi sejajar dengan puting. Ideal untuk menyusu malam tanpa harus duduk, juga membantu ibu istirahat sambil menyusui.',
+   tip:'Pastikan tidak ada bantal/guling yang terlalu dekat dengan wajah bayi. Setelah menyusu, letakkan bayi kembali ke tempat tidurnya sendiri.'},
+  {emoji:'↘️',name:'Laid-Back (Biological Nurturing)',tag:'Paling alami untuk IMD',
+   detail:'Ibu bersandar dengan sudut 45°, bayi tengkurap di dada ibu dengan gravitasi membantu. Posisi ini mengaktifkan refleks primitif bayi dan paling efektif saat IMD. Tidak perlu kontrol banyak — biarkan tubuh bekerja alami.',
+   tip:'Ini adalah posisi default saat IMD. Gravitasi dan berat badan bayi sendiri membantu bayi melekat dalam. Ibu cukup rileks dan percaya naluri bayi.'}
+];
+(function buildPosisi(){
+  document.getElementById('posisiGrid').innerHTML = posisiData.map((p,i) =>
+    '<div class="posisi-card" id="pos'+i+'" onclick="togglePosisi('+i+')">'+
+    '<div class="posisi-header">'+
+    '<div class="posisi-badge">'+p.emoji+'</div>'+
+    '<div><div class="posisi-name">'+p.name+'</div><div class="posisi-tag">'+p.tag+'</div></div>'+
+    '<i class="ti ti-chevron-down posisi-chevron" aria-hidden="true"></i>'+
+    '</div>'+
+    '<div class="posisi-detail">'+
+    '<div class="posisi-detail-inner">'+p.detail+
+    '<div class="posisi-tip"><i class="ti ti-bulb" style="font-size:13px;margin-right:4px" aria-hidden="true"></i>'+p.tip+'</div>'+
+    '</div></div>'+
+    '</div>'
+  ).join('');
+})();
+function togglePosisi(idx) {
+  document.querySelectorAll('.posisi-card').forEach((c,i) => {
+    if(i === idx) c.classList.toggle('open');
+    else c.classList.remove('open');
+  });
+}
+
+/* ─── FLIP CARDS (S7 — TANDA CUKUP ASI) ──────────────────────── */
+const flips = [
+  {icon:'ti-droplet',fg:'#E1F5EE',bg:'#C8EDE0',ic:'#085041',title:'6 Popok Basah',bTitle:'Hari ke-3 dan seterusnya',bText:'Minimal 6 popok basah per hari adalah tanda paling reliabel. Urin jernih atau kuning muda, bukan gelap.'},
+  {icon:'ti-arrow-up',fg:'#FFF0E6',bg:'#FFE0C8',ic:'#C2410C',title:'Berat Badan Naik',bTitle:'Setelah hari ke-4',bText:'Bayi boleh turun 7–10% di hari 1–3, lalu harus naik. Kembali ke berat lahir di hari 10–14.'},
+  {icon:'ti-sun',fg:'#F0EDFF',bg:'#DDD8FF',ic:'#5B2BE0',title:'Aktif & Waspada',bTitle:'Di antara waktu menyusu',bText:'Bayi yang cukup ASI terlihat aktif dan puas di antara waktu menyusu. Tidak rewel terus-menerus.'},
+  {icon:'ti-repeat',fg:'#E1F5EE',bg:'#C8EDE0',ic:'#085041',title:'Tinja Kuning',bTitle:'Setelah hari ke-3',bText:'Tinja berubah dari hitam (mekonium) ke cokelat lalu kuning keemasan. Tanda ASI masuk dengan baik.'},
+  {icon:'ti-ear',fg:'#FFF0E6',bg:'#FFE0C8',ic:'#C2410C',title:'Suara Menelan',bTitle:'Saat menyusu',bText:'Terdengar suara "klik-klik" menelan atau lihat gerakan rahang dan tenggorokan bayi saat menyusu.'},
+  {icon:'ti-mood-smile',fg:'#FFE6F2',bg:'#FFCCE3',ic:'#72243E',title:'Lepas Sendiri',bTitle:'Akhir sesi menyusu',bText:'Setelah kenyang, bayi akan melepas puting sendiri dengan terlihat puas, rileks, dan sering tertidur.'}
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML = flips.map(f =>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.fg+'">'+
+    '<i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:26px" aria-hidden="true"></i>'+
+    '<div class="flip-front-title" style="color:'+f.ic+'">'+f.title+'</div>'+
+    '<div class="flip-hint">Ketuk untuk detail</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.bg+'">'+
+    '<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'+
+    '<div class="flip-back-text" style="color:var(--text)">'+f.bText+'</div>'+
+    '</div></div></div>').join('');
+})();
+
+/* ─── DRAG & DROP (S8) ────────────────────────────────────────── */
+const ddData = [
+  {label:'Kuning ringan hari 2–4',answer:'normal'},
+  {label:'Tidak BAB 5+ hari',answer:'perhatian'},
+  {label:'Tinja hitam hari 1',answer:'normal'},
+  {label:'Demam >38°C',answer:'perhatian'},
+  {label:'Tidur 16–20 jam/hari',answer:'normal'},
+  {label:'Kuning muncul < 24 jam',answer:'perhatian'},
+  {label:'Berat turun 8%',answer:'normal'},
+  {label:'Bayi sangat sulit dibangunkan',answer:'perhatian'}
+];
+let ddDragSrc = null;
+function buildDD() {
+  ['normal','perhatian'].forEach(z => {
+    const zone = document.getElementById('zone-'+z);
+    const label = zone.querySelector('.dd-zone-label');
+    zone.innerHTML = '';
+    zone.appendChild(label);
+    zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult').innerHTML = '';
+  document.getElementById('ddItems').innerHTML = ddData.map((d,i) =>
+    '<div class="dd-item" draggable="true" id="ddi'+i+'" data-answer="'+d.answer+'"'+
+    ' ondragstart="ddDragSrc=this" ondragend="ddDragSrc=null">'+d.label+'</div>'
+  ).join('');
+}
+function ddAllowDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.add('drag-over');
+}
+function ddLeaveDrop(zone) {
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+}
+function ddDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+  if(!ddDragSrc) return;
+  const correct = ddDragSrc.dataset.answer === zone;
+  const placed = document.createElement('div');
+  placed.className = 'dd-placed ' + (correct ? 'correct' : 'wrong');
+  placed.textContent = ddDragSrc.textContent;
+  placed.title = 'Klik untuk hapus dan coba lagi';
+  const srcEl = ddDragSrc;
+  placed.onclick = function() {
+    placed.remove(); srcEl.classList.remove('placed'); ddDragSrc = null;
+    document.getElementById('ddResult').innerHTML = '';
+  };
+  document.getElementById('zone-'+zone).appendChild(placed);
+  ddDragSrc.classList.add('placed');
+  ddDragSrc = null;
+  ddCheckAll();
+}
+function ddCheckAll() {
+  const all = document.querySelectorAll('#ddItems .dd-item');
+  if(!Array.from(all).every(el => el.classList.contains('placed'))) return;
+  const correct = document.querySelectorAll('.dd-placed.correct').length;
+  document.getElementById('ddResult').innerHTML =
+    '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+(correct===8?'var(--teal-light)':'var(--amber-light)')+';color:'+(correct===8?'#085041':'#633806')+'">'+
+    (correct===8 ? '✓ Sempurna! Semua benar!' : correct+' dari 8 benar. Klik item untuk coba lagi.')+
+    '</div>';
+}
+function resetDD() { buildDD(); }
+buildDD();
+
+/* ─── MYTH VS FACT (S9) ───────────────────────────────────────── */
+const myths = [
+  {stmt:'Kolostrum jumlahnya terlalu sedikit, bayi perlu tambahan susu formula di hari pertama.',correct:'mitos',exp:'Volume kolostrum 5–7 ml per sesi sudah tepat untuk lambung bayi baru lahir yang hanya sebesar kelereng (5–7 ml). Kolostrum sangat padat nutrisi — kualitas jauh lebih penting dari kuantitas.'},
+  {stmt:'IMD hanya bisa dilakukan pada persalinan normal, tidak bisa setelah operasi sesar.',correct:'mitos',exp:'IMD bisa dan sangat dianjurkan setelah sesar. Bayi diletakkan di dada ibu segera setelah ibu stabil. Jika ibu belum bisa, ayah melakukan skin-to-skin sebagai jembatan.'},
+  {stmt:'Menyusu terlalu sering bisa membuat payudara kosong dan ASI habis.',correct:'mitos',exp:'Prinsip ASI adalah supply-demand: semakin sering bayi menyusu, semakin banyak ASI diproduksi. Menyusu sesering mungkin justru MEMBANGUN suplai ASI, bukan menghabiskannya.'},
+  {stmt:'Bayi yang cukup ASI akan tidur nyenyak minimal 4–5 jam antara sesi menyusu.',correct:'mitos',exp:'Bayi normal menyusu setiap 1.5–3 jam. Lambung bayi kecil dan ASI mudah dicerna. Bangunkan bayi untuk menyusu jika lebih dari 3–4 jam tidak minta sendiri.'},
+  {stmt:'Skin-to-skin contact bisa membantu menstabilkan detak jantung dan napas bayi baru lahir.',correct:'fakta',exp:'Benar! Penelitian menunjukkan skin-to-skin menstabilkan detak jantung, pernapasan, dan suhu bayi lebih efektif daripada inkubator untuk bayi sehat. Ini disebut "Kangaroo Mother Care".'}
+];
+(function buildMyths(){
+  document.getElementById('mythList').innerHTML = myths.map((m,i) =>
+    '<div class="myth-card" id="mc'+i+'">'+
+    '<div class="myth-statement">'+m.stmt+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'+
+    '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth(i, chosen) {
+  const correct = myths[i].correct;
+  const btnMitos = document.getElementById('mb'+i+'_mitos');
+  const btnFakta = document.getElementById('mb'+i+'_fakta');
+  btnMitos.disabled = true;
+  btnFakta.disabled = true;
+  if(chosen === 'mitos') btnMitos.classList.add(chosen === correct ? 'correct' : 'wrong');
+  else btnFakta.classList.add(chosen === correct ? 'correct' : 'wrong');
+  if(correct === 'mitos') btnMitos.classList.add('correct');
+  else btnFakta.classList.add('correct');
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ─── DAY TABS (S10) ──────────────────────────────────────────── */
+function showDay(idx, btn) {
+  document.querySelectorAll('.day-tab').forEach((t,i) => t.classList.toggle('active', i===idx));
+  document.querySelectorAll('.day-content').forEach((c,i) => c.classList.toggle('active', i===idx));
+}
+
+/* ─── DECISION TREE (S12) ────────────────────────────────────── */
+const dtRoot = {
+  q:'Apa kondisi yang kamu khawatirkan pada bayi?',
+  opts:[
+    {label:'Bayi kuning (kulit/mata menguning)', next:{
+      q:'Kapan kuning pertama kali terlihat?',
+      opts:[
+        {label:'Sebelum usia 24 jam', next:{result:true,icon:'ti-alert-circle',bg:'#FCEBEB',tc:'#791F1F',title:'Segera hubungi dokter',text:'Kuning yang muncul dalam 24 jam pertama (ikterus patologis) memerlukan evaluasi segera. Bisa jadi tanda ketidakcocokan golongan darah atau kondisi lain yang butuh penanganan cepat.'}},
+        {label:'Hari ke-2 sampai ke-4', next:{
+          q:'Apakah bayi masih aktif menyusu dan terlihat waspada?',
+          opts:[
+            {label:'Ya, masih aktif dan menyusu', next:{result:true,icon:'ti-heart',bg:'#E1F5EE',tc:'#085041',title:'Kemungkinan besar normal',text:'Ikterus fisiologis pada hari 2–4 adalah hal yang sangat umum (60–80% bayi). Terus menyusu sesering mungkin — ASI membantu membuang bilirubin. Pantau intensitas kuning dan konsultasi ke dokter di kontrol rutin.'}},
+            {label:'Tidak, bayi sangat lemas', next:{result:true,icon:'ti-alert-circle',bg:'#FCEBEB',tc:'#791F1F',title:'Hubungi dokter segera',text:'Bayi kuning disertai lemas dan sulit dibangunkan perlu evaluasi segera. Kadar bilirubin tinggi yang tidak ditangani bisa berbahaya bagi otak bayi.'}}
+          ]
+        }}
+      ]
+    }},
+    {label:'Masalah menyusu / produksi ASI', next:{
+      q:'Masalah yang dialami:',
+      opts:[
+        {label:'Puting lecet / nyeri saat menyusu', next:{result:true,icon:'ti-heart-handshake',bg:'#EDE6FF',tc:'#3C3489',title:'Konsultasi konselor laktasi',text:'Nyeri saat menyusu biasanya tanda pelekatan kurang dalam. Konselor laktasi dapat membantu memperbaiki posisi dan pelekatan. Ini sangat bisa diatasi dengan teknik yang tepat.'}},
+        {label:'ASI terasa sedikit / tidak keluar', next:{result:true,icon:'ti-drop',bg:'#FFF0E6',tc:'#C2410C',title:'Jangan panik — ini sering terjadi',text:'Di hari 1–2, kolostrum memang sedikit tapi sudah cukup. Sering menyusu (8–12x/hari) adalah cara terbaik membangun suplai. Jika bayi tidak mendapat cukup popok basah di hari ke-3, konsultasi ke bidan/dokter.'}}
+      ]
+    }},
+    {label:'Demam atau tanda infeksi', next:{
+      q:'Suhu tubuh bayi:',
+      opts:[
+        {label:'Di atas 38°C', next:{result:true,icon:'ti-alert-circle',bg:'#FCEBEB',tc:'#791F1F',title:'Segera ke fasilitas kesehatan',text:'Demam pada bayi baru lahir (< 3 bulan) selalu harus dievaluasi oleh dokter. Sistem imun bayi masih sangat terbatas dan infeksi bisa berkembang cepat.'}},
+        {label:'Normal (36.5–37.5°C) tapi bayi tidak mau menyusu', next:{result:true,icon:'ti-stethoscope',bg:'#FFF0E6',tc:'#C2410C',title:'Pantau dan konsultasi',text:'Bayi yang tiba-tiba menolak menyusu bisa jadi tanda tidak nyaman karena berbagai sebab. Jika berlanjut lebih dari satu sesi, konsultasi ke bidan atau dokter untuk memastikan tidak ada masalah.'}}
+      ]
+    }},
+    {label:'Tali pusar', next:{
+      q:'Kondisi tali pusar:',
+      opts:[
+        {label:'Berbau, bernanah, atau kulit sekitarnya merah', next:{result:true,icon:'ti-alert-circle',bg:'#FCEBEB',tc:'#791F1F',title:'Perlu pemeriksaan dokter',text:'Tanda infeksi tali pusar meliputi nanah, bau tidak sedap, dan kemerahan yang menyebar. Ini perlu penanganan medis segera untuk mencegah infeksi menyebar.'}},
+        {label:'Masih basah / belum lepas di hari ke-5', next:{result:true,icon:'ti-clock',bg:'#E1F5EE',tc:'#085041',title:'Normal — bersabarlah',text:'Tali pusar biasanya lepas dalam 7–21 hari. Yang penting: jaga tetap kering, tidak perlu alkohol rutin, biarkan terkena udara. Jangan ditarik meski sudah hampir lepas.'}}
+      ]
+    }}
+  ]
+};
+let dtCurrent = dtRoot, dtPath = [];
+function renderDT() {
+  const a = document.getElementById('dtArea');
+  if(dtCurrent.result) {
+    a.innerHTML =
+      (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '')+
+      '<div class="dt-result" style="background:'+dtCurrent.bg+'">'+
+      '<div class="dt-result-icon"><i class="ti '+dtCurrent.icon+'" style="color:'+dtCurrent.tc+';font-size:36px" aria-hidden="true"></i></div>'+
+      '<div class="dt-result-title" style="color:'+dtCurrent.tc+'">'+dtCurrent.title+'</div>'+
+      '<div class="dt-result-text">'+dtCurrent.text+'</div>'+
+      '</div>'+
+      '<div class="info-note info-ok" style="margin-top:12px"><i class="ti ti-phone" aria-hidden="true"></i>Jika ragu, selalu lebih aman untuk menghubungi tenaga kesehatan. Tidak ada pertanyaan yang terlalu kecil untuk ditanyakan.</div>'+
+      '<button class="btn btn-outline" style="margin-top:10px" onclick="dtCurrent=dtRoot;dtPath=[];renderDT()">Cek kondisi lain</button>';
+    return;
+  }
+  a.innerHTML =
+    (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '')+
+    '<div class="dt-card"><div class="dt-q">'+dtCurrent.q+'</div>'+
+    '<div class="dt-opts">'+dtCurrent.opts.map((o,i)=>'<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>').join('')+'</div></div>';
+}
+function chooseDT(i) {
+  dtPath.push(dtCurrent.opts[i].label);
+  dtCurrent = dtCurrent.opts[i].next;
+  renderDT();
+}
+renderDT();
+
+/* ─── QUIZ (S13) ──────────────────────────────────────────────── */
+const quizData = [
+  {q:'Berapa lama minimal IMD harus berlangsung menurut rekomendasi WHO?',
+   opts:['15 menit','30 menit','1 jam','2 jam'],ans:2,
+   exp:'IMD berlangsung minimal 1 jam atau hingga bayi selesai menyusu sendiri. Di 1 jam pertama inilah bayi paling responsif dan refleks mengisap paling kuat.'},
+  {q:'Kolostrum yang diproduksi di hari pertama memiliki volume sekitar:',
+   opts:['30–50 ml per sesi','15–20 ml per sesi','5–7 ml per sesi','1–2 ml per sesi'],ans:2,
+   exp:'Volume 5–7 ml per sesi sudah tepat untuk lambung bayi baru lahir yang ukurannya hanya sebesar kelereng. Kolostrum sangat padat nutrisi sehingga volume kecil sudah cukup.'},
+  {q:'Tanda pelekatan menyusu yang BENAR adalah:',
+   opts:['Hanya ujung puting yang masuk mulut bayi','Mulut bayi terbuka lebar, areola lebih banyak masuk dari bawah','Bayi menyusu dengan ritme cepat terus menerus','Ibu merasakan nyeri seperti tersengat'],ans:1,
+   exp:'Pelekatan benar: mulut terbuka lebar, areola (terutama bagian bawah) lebih banyak masuk, dagu menempel payudara, bibir mekar ke luar. Tidak terasa nyeri — hanya sedikit tidak nyaman di awal.'},
+  {q:'Bayi kuning (ikterus) yang perlu segera ditangani dokter adalah yang muncul:',
+   opts:['Pada hari ke-2 hingga ke-4','Sebelum usia 24 jam','Setelah hari ke-5','Bersamaan dengan tinja kuning'],ans:1,
+   exp:'Ikterus fisiologis (normal) muncul di hari 2–4 dan hilang sendiri. Ikterus patologis muncul sebelum 24 jam dan memerlukan evaluasi segera karena bisa menandakan kondisi yang berbahaya.'},
+  {q:'Berapa popok basah minimal per hari pada hari ke-3 yang menandakan bayi cukup ASI?',
+   opts:['2 popok','4 popok','6 popok','8 popok'],ans:2,
+   exp:'Minimal 6 popok basah per hari mulai hari ke-3 adalah patokan kecukupan ASI yang paling mudah dipantau. Urin harus jernih atau kuning muda, bukan gelap.'},
+  {q:'Apa fungsi utama oksitosin yang dilepaskan saat IMD untuk IBU?',
+   opts:['Meningkatkan produksi kolostrum','Membantu kontraksi rahim dan mengurangi perdarahan','Menstabilkan suhu tubuh ibu','Meningkatkan kadar glukosa darah ibu'],ans:1,
+   exp:'Oksitosin yang dilepaskan saat bayi menyusu membantu rahim berkontraksi kembali ke ukuran semula dan mengurangi perdarahan pasca melahirkan. Ini adalah mekanisme pemulihan alami yang sangat efektif.'},
+  {q:'Berat badan bayi baru lahir yang normal boleh turun berapa persen di hari pertama?',
+   opts:['Tidak boleh turun sama sekali','Maksimal 3–5%','7–10%','Sampai 15%'],ans:2,
+   exp:'Penurunan berat badan 7–10% di hari 1–3 adalah normal karena bayi mengeluarkan mekonium dan cairan ekstra. Berat badan harus kembali ke berat lahir paling lambat di hari ke-14.'},
+  {q:'Pada persalinan sesar, jika ibu belum bisa melakukan IMD, siapa yang sebaiknya melakukan skin-to-skin?',
+   opts:['Ditunggu sampai ibu pulih sendiri','Perawat di ruang bayi','Ayah/pendamping persalinan','Tidak perlu dilakukan'],ans:2,
+   exp:'Ayah atau pendamping persalinan bisa melakukan skin-to-skin sebagai "jembatan" saat ibu belum bisa. Bayi tetap mendapat kehangatan, ketenangan, dan stimulus bonding yang penting.'},
+  {q:'Kapan warna tinja bayi seharusnya berubah dari hitam (mekonium) ke kuning keemasan?',
+   opts:['Langsung di hari pertama','Dalam 24 jam pertama','Hari ke-3 hingga ke-5','Minggu pertama sampai kedua'],ans:2,
+   exp:'Mekonium (hitam) keluar di hari 1–2, berubah ke cokelat transisi di hari 2–3, dan menjadi kuning keemasan sekitar hari ke-3 hingga ke-5. Perubahan ini menandakan ASI masuk dengan baik.'},
+  {q:'Mana pernyataan yang BENAR tentang produksi ASI?',
+   opts:['Semakin jarang bayi menyusu, ASI makin banyak karena tersimpan','Produksi ASI mengikuti prinsip supply-demand — sering menyusu = lebih banyak ASI','ASI akan habis jika payudara kosong total','Ukuran payudara menentukan jumlah produksi ASI'],ans:1,
+   exp:'ASI diproduksi berdasarkan prinsip supply-demand. Semakin sering dan efektif bayi mengosongkan payudara, semakin banyak ASI yang diproduksi. Ukuran payudara tidak menentukan kapasitas produksi.'}
+];
+let qCurr = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if(!container) return;
+  if(qCurr >= quizData.length) { showQuizResult(); return; }
+  const q = quizData[qCurr];
+  container.innerHTML =
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+
+    q.opts.map((o,i)=>'<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+
+    '</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+    (qCurr < quizData.length-1
+      ? '<button class="btn btn-purple" onclick="nextQuiz()">Soal Berikutnya →</button>'
+      : '<button class="btn btn-purple" onclick="showQuizResult()">Lihat Hasil →</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+function answerQuiz(chosen) {
+  if(qAnswered) return;
+  qAnswered = true;
+  const q = quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((btn,idx) => {
+    btn.disabled = true;
+    if(idx === q.ans) btn.classList.add('correct');
+    else if(idx === chosen) btn.classList.add('wrong');
+  });
+  if(chosen === q.ans) qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display = 'block';
+}
+function nextQuiz() { qCurr++; qAnswered = false; renderQuiz(); }
+function showQuizResult() {
+  const pct = Math.round((qScore/quizData.length)*100);
+  let level, title, interp, strength, area;
+  if(pct < 50) {
+    level='low'; title='Terus Belajar, Kamu Bisa!';
+    interp='Masih banyak yang bisa dipelajari. Coba baca ulang kartu belajar dan ulangi kuis ini.';
+    strength='Kamu sudah mengambil langkah pertama yang paling penting — mencari tahu sebelum melahirkan.';
+    area='Fokus ulang pada: tahapan IMD, tanda kecukupan ASI, dan apa yang normal di 72 jam pertama.';
+  } else if(pct < 80) {
+    level='mid'; title='Sudah Paham, Tinggal Dipraktikkan!';
+    interp='Pemahaman dasarmu cukup baik. Beberapa detail teknis masih bisa diperdalam.';
+    strength='Kamu memahami konsep utama IMD dan pentingnya menyusu dini untuk bayi dan ibu.';
+    area='Perkuat pemahaman tentang pelekatan yang benar, tanda-tanda yang perlu konsultasi, dan peran ayah.';
+  } else {
+    level='high'; title='Luar Biasa! Kamu Siap!';
+    interp='Pengetahuanmu tentang IMD dan hari-hari pertama sangat solid. Bayi akan beruntung punya orang tua seperti kamu!';
+    strength='Kamu memahami semua aspek penting — dari ilmu kolostrum hingga tanda darurat yang perlu diwaspadai.';
+    area='Lanjutkan ke modul berikutnya: Nutrisi & Gaya Hidup Ibu Menyusui.';
+  }
+  const bars = quizData.map((_,i) =>
+    '<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>').join('');
+  document.getElementById('quizContainer').innerHTML =
+    '<div class="insight-score-display">'+
+    '<span class="insight-score-num">'+qScore+'</span>'+
+    '<span class="insight-score-max"> / '+quizData.length+'</span>'+
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div>'+
+    '</div>'+
+    '<div class="insight-meter">'+bars+'</div>'+
+    '<div class="insight-block" style="background:#F8F7FF;border:.5px solid rgba(91,43,224,.1)">'+
+    '<div class="insight-block-label" style="color:var(--p)">'+title+'</div>'+
+    '<div class="insight-block-text" style="color:var(--muted)">'+interp+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--teal-light)">'+
+    '<div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div>'+
+    '<div class="insight-block-text" style="color:#085041">'+strength+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--amber-light)">'+
+    '<div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div>'+
+    '<div class="insight-block-text" style="color:#633806">'+area+'</div>'+
+    '</div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+    '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+    '<button class="btn btn-purple" onclick="goTo(14)">Lanjutkan ke Refleksi →</button>'+
+    '</div>';
+}
+
+/* ─── REFLEKSI ────────────────────────────────────────────────── */
+function setRefl(btn) {
+  const pair = btn.closest('.refl-btns');
+  pair.querySelectorAll('.refl-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+/* ─── ACTION PLAN ─────────────────────────────────────────────── */
+function toggleAction(el) {
+  el.classList.toggle('checked');
+  const all = document.querySelectorAll('#s14 .action-item');
+  const done = document.querySelectorAll('#s14 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent = done + ' dari ' + all.length + ' selesai';
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

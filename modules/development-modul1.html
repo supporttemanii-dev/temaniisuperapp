@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transisi ASI Eksklusif ke MPASI — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+  --warm:#F97316;--warm-light:#FFF0E6;
+  --green:#16A34A;--green-light:#DCFCE7;
+  --lime:#65A30D;--lime-light:#F7FEE7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--p),var(--pink));transition:width .5s ease}
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+.chip-warm{background:var(--warm-light);color:#C2410C}
+.chip-green{background:var(--green-light);color:#15803D}
+.chip-lime{background:var(--lime-light);color:#4D7C0F}
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+.hook-hero{background:linear-gradient(145deg,#14532D 0%,var(--green) 45%,var(--teal) 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-hero::after{content:'';position:absolute;left:-16px;bottom:-32px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:21px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:#14532D;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--purple-light);color:var(--p);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--p);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--purple-light);font-size:13px;font-weight:500;color:#534AB7;line-height:1.5;border-top:.5px solid rgba(91,43,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--p)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(91,43,224,.2);transition:all .2s}
+.card-dot.active{background:var(--p);width:16px;border-radius:3px}
+.siap-timeline{display:flex;flex-direction:column;gap:0}
+.siap-step{display:flex;gap:14px;cursor:pointer}
+.siap-left{display:flex;flex-direction:column;align-items:center;min-width:42px}
+.siap-circle{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0;transition:all .3s;border:1.5px solid rgba(22,163,74,.25);background:var(--green-light);color:var(--green)}
+.siap-circle.act{background:var(--green);color:white;border-color:var(--green);box-shadow:0 0 0 4px rgba(22,163,74,.15)}
+.siap-vline{flex:1;width:1.5px;background:rgba(22,163,74,.15);margin:4px 0;min-height:16px}
+.siap-content{padding-bottom:18px;flex:1}
+.siap-label{font-size:11px;color:var(--green);font-weight:600;margin-bottom:2px;text-transform:uppercase;letter-spacing:.5px}
+.siap-event{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.siap-desc{font-size:13px;color:var(--muted);line-height:1.65;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.siap-desc.open{max-height:220px}
+.siap-note{font-size:12px;padding:8px 10px;border-radius:8px;margin-top:6px;background:var(--green-light);color:#15803D;line-height:1.5;font-weight:500}
+.factor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.factor-card{border-radius:14px;padding:14px;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.factor-card.open{border-color:var(--p);box-shadow:0 0 0 3px rgba(91,43,224,.08)}
+.factor-icon-wrap{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;background:rgba(255,255,255,.55)}
+.factor-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+.factor-impact{font-size:10px;font-weight:500;padding:2px 8px;border-radius:100px;display:inline-block}
+.factor-detail{font-size:11px;color:var(--muted);line-height:1.55;margin-top:8px;display:none}
+.factor-card.open .factor-detail{display:block}
+.tekstur-list{display:flex;flex-direction:column;gap:10px}
+.tekstur-card{border-radius:14px;border:.5px solid rgba(91,43,224,.12);background:var(--card);overflow:hidden;cursor:pointer;transition:all .2s}
+.tekstur-card.open{border-color:var(--green);box-shadow:0 0 0 3px rgba(22,163,74,.1)}
+.tekstur-header{display:flex;align-items:center;gap:12px;padding:13px 14px}
+.tekstur-badge{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:22px;background:var(--green-light)}
+.tekstur-info{flex:1}
+.tekstur-name{font-size:14px;font-weight:600;color:var(--text)}
+.tekstur-usia{font-size:11px;color:var(--green);font-weight:500;margin-top:1px}
+.tekstur-chevron{color:var(--muted);font-size:16px;transition:transform .25s;flex-shrink:0}
+.tekstur-card.open .tekstur-chevron{transform:rotate(180deg)}
+.tekstur-detail{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.tekstur-card.open .tekstur-detail{max-height:320px}
+.tekstur-detail-inner{padding:12px 14px 14px;border-top:.5px solid rgba(91,43,224,.08);font-size:13px;color:var(--muted);line-height:1.7}
+.tekstur-contoh{margin-top:8px;background:var(--lime-light);border-radius:8px;padding:8px 10px;font-size:12px;color:#4D7C0F;font-weight:500}
+.tekstur-tip{margin-top:6px;background:var(--teal-light);border-radius:8px;padding:8px 10px;font-size:12px;color:#0F6E56;font-weight:500}
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.flip-wrap{perspective:1000px;height:138px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;border-radius:14px}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front i{font-size:26px;margin-bottom:8px}
+.flip-front-title{font-size:12px;font-weight:600}
+.flip-hint{font-size:10px;margin-top:4px;opacity:.65}
+.flip-back-title{font-size:11px;font-weight:600;margin-bottom:5px}
+.flip-back-text{font-size:11px;line-height:1.5}
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:44px}
+.dd-item{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:grab;border:.5px solid rgba(91,43,224,.2);background:var(--card);color:var(--text);user-select:none;transition:opacity .15s}
+.dd-item.placed{opacity:.3;pointer-events:none}
+.dd-zones{display:flex;flex-direction:column;gap:10px}
+.dd-zone{border:.5px dashed rgba(91,43,224,.3);border-radius:12px;padding:10px 14px;min-height:56px;display:flex;flex-direction:column;gap:6px;background:#F8F7FF;transition:background .2s}
+.dd-zone.drag-over{background:#EDE6FF;border-color:var(--p)}
+.dd-zone-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.dd-placed{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:var(--card);border:.5px solid rgba(91,43,224,.2);display:inline-block;margin:2px}
+.dd-placed.correct{background:var(--teal-light);border-color:var(--teal);color:#085041}
+.dd-placed.wrong{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+.myth-card{border-radius:14px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.myth-statement{padding:15px 16px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5;border-bottom:.5px solid rgba(91,43,224,.08)}
+.myth-btns{display:flex}
+.myth-btn{flex:1;padding:13px;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F8F7FF;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.myth-btn:first-child{border-right:.5px solid rgba(91,43,224,.08)}
+.myth-btn:hover:not(:disabled){background:#EDE6FF;color:var(--p)}
+.myth-btn.correct{background:var(--teal-light)!important;color:#085041!important;font-weight:600}
+.myth-btn.wrong{background:#FCEBEB!important;color:#791F1F!important;font-weight:600}
+.myth-btn:disabled{cursor:default}
+.myth-exp{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;line-height:1.7;color:var(--muted);transition:max-height .35s ease,padding .35s ease;border-top:0 solid rgba(91,43,224,.08)}
+.myth-exp.show{max-height:220px;padding:13px 16px;border-top-width:.5px}
+.story-card{border-radius:16px;overflow:hidden;margin-bottom:16px;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.story-header{padding:16px 18px 12px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-name{font-weight:600;font-size:15px;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted)}
+.story-section{padding:10px 18px;border-top:.5px solid rgba(91,43,224,.08)}
+.story-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:4px}
+.story-text{font-size:14px;color:var(--muted);line-height:1.65}
+.story-lesson{margin:0 18px 18px;background:var(--teal-light);border-radius:10px;padding:12px;font-size:13px;color:#085041;line-height:1.6}
+.dt-card{background:var(--card);border-radius:16px;padding:20px;border:.5px solid rgba(91,43,224,.1);margin-bottom:14px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:10px}
+.dt-opt{border:1.5px solid rgba(91,43,224,.18);border-radius:12px;padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);background:var(--card);text-align:left;transition:all .2s;font-family:'Inter',sans-serif;line-height:1.45;width:100%}
+.dt-opt:hover{border-color:var(--p);background:#F8F5FF}
+.dt-breadcrumb{font-size:11px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dt-crumb{padding:2px 8px;background:var(--purple-light);border-radius:100px;font-size:10px;color:#534AB7}
+.dt-result{border-radius:16px;padding:20px;margin-bottom:14px}
+.dt-result-icon{text-align:center;margin-bottom:10px}
+.dt-result-title{font-size:15px;font-weight:600;margin-bottom:7px}
+.dt-result-text{font-size:13px;line-height:1.65;color:var(--text)}
+.quiz-q-num{font-size:11px;color:var(--muted);margin-bottom:6px}
+.quiz-q-text{font-size:16px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(91,43,224,.15);font-size:14px;color:var(--text);cursor:pointer;background:var(--card);transition:all .2s;line-height:1.5;font-family:'Inter',sans-serif;text-align:left;width:100%}
+.quiz-opt:hover:not(:disabled){background:#F8F5FF;border-color:var(--p)}
+.quiz-opt.correct{background:var(--teal-light)!important;border-color:var(--teal)!important;color:#085041!important;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB!important;border-color:#E24B4A!important;color:#791F1F!important;font-weight:500}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#F0EDFF;font-size:13px;color:#534AB7;line-height:1.7;display:none;border-left:3px solid var(--p)}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.refl-item{padding:14px 0;border-bottom:.5px solid rgba(91,43,224,.08);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.refl-item:last-child{border-bottom:none}
+.refl-q{font-size:14px;line-height:1.65;color:var(--text);flex:1}
+.refl-btns{display:flex;gap:6px;flex-shrink:0}
+.refl-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
+.refl-btn:hover{background:#F8F5FF;border-color:var(--p);color:var(--p)}
+.refl-btn.ya.sel{background:var(--teal-light);border-color:var(--teal);color:#0F6E56}
+.refl-btn.belum.sel{background:var(--amber-light);border-color:#EF9F27;color:#633806}
+.action-cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;color:var(--muted)}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08);cursor:pointer;transition:opacity .15s}
+.action-item:last-child{border-bottom:none}
+.action-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(91,43,224,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;color:white;font-size:12px;margin-top:1px}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal)}
+.action-text{font-size:14px;color:var(--text);line-height:1.6;transition:all .15s}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-counter{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+.insight-meter{display:flex;gap:3px;margin:8px 0 16px}
+.insight-bar{flex:1;height:6px;border-radius:3px;background:rgba(91,43,224,.1)}
+.insight-bar.fill-low{background:#E24B4A}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-score-display{text-align:center;margin-bottom:18px}
+.insight-score-num{font-size:48px;font-weight:600;color:var(--p)}
+.insight-score-max{font-size:20px;color:var(--muted)}
+.insight-block{border-radius:12px;padding:14px;margin-bottom:10px}
+.insight-block-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.insight-block-text{font-size:14px;line-height:1.65}
+.info-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--amber-light);border-radius:12px;font-size:13px;color:#633806;line-height:1.6;margin-bottom:12px}
+.info-note i{font-size:16px;flex-shrink:0;margin-top:1px;color:var(--amber)}
+.info-ok{background:var(--teal-light);color:#085041}
+.info-ok i{color:var(--teal)}
+.info-green{background:var(--green-light);color:#15803D}
+.info-green i{color:var(--green)}
+.phase-tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px}
+.phase-tab{padding:7px 16px;border-radius:100px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap;font-family:'Inter',sans-serif;transition:all .2s;flex-shrink:0}
+.phase-tab.active{background:var(--green);color:white;border-color:var(--green)}
+.phase-content{display:none}
+.phase-content.active{display:block;animation:fadeIn .2s ease}
+.food-item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:.5px solid rgba(91,43,224,.07)}
+.food-item:last-child{border-bottom:none}
+.food-emoji{font-size:22px;min-width:32px;text-align:center;flex-shrink:0;margin-top:1px}
+.food-text{font-size:13px;color:var(--text);line-height:1.6;font-weight:500}
+.food-sub{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5;font-weight:400}
+.completion-hero{text-align:center;padding:28px 16px 20px}
+.completion-badge{font-size:64px;display:block;margin-bottom:12px}
+.completion-title{font-size:22px;font-weight:600;color:var(--p);margin-bottom:6px}
+.completion-sub{font-size:14px;color:var(--muted);line-height:1.6}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{font-size:20px;min-width:28px;text-align:center;margin-top:1px}
+.summary-text{font-size:14px;color:var(--muted);line-height:1.65}
+.summary-text strong{color:var(--text);font-weight:500}
+.next-card{background:var(--purple-light);border-radius:14px;padding:16px 18px;margin-top:8px}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#534AB7;margin-bottom:6px}
+.next-title{font-size:16px;font-weight:500;color:#3C3489;margin-bottom:4px}
+.next-desc{font-size:13px;color:#534AB7;line-height:1.5}
+</style>
+
+  
+
+
+
+  
+</head>
+<body>
+<div class="module-wrap">
+<div class="nav-bar">
+  <span class="nav-logo">Temanii</span>
+  <span class="nav-title" id="navTitle">ASI ke MPASI</span>
+  <span class="nav-step" id="navStep">1 / 14</span>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<div class="screen active" id="s1">
+  <div style="padding:16px">
+    <div class="hook-hero">
+      <div class="hook-icon"><i class="ti ti-bowl-spoon" style="color:white;font-size:30px" aria-hidden="true"></i></div>
+      <h1 class="hook-title">Transisi dari ASI Eksklusif ke MPASI</h1>
+      <div class="hook-fact">Di usia <strong>6 bulan</strong>, ASI saja tidak lagi cukup memenuhi kebutuhan energi dan zat besi bayi — inilah saat MPASI harus dimulai. Bukan karena ASI berkurang, melainkan karena bayi tumbuh lebih pesat dari yang bisa ASI penuhi sendirian.</div>
+      <p class="hook-q">"Sudahkah kamu siap mengenalkan dunia rasa kepada bayimu dengan cara yang tepat?"</p>
+      <div class="hook-stats">
+        <div class="hook-stat"><div class="hook-stat-num">14</div><div class="hook-stat-label">Slide</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">±20</div><div class="hook-stat-label">Menit</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">6</div><div class="hook-stat-label">Interaktif</div></div>
+      </div>
+      <button class="hook-btn" onclick="goTo(2)">Mulai Belajar &#x2192;</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="s2">
+  <div class="ph"><span class="chip chip-purple">Tujuan Belajar</span><h2 class="ph-title">Yang akan kamu pelajari</h2><p class="ph-sub">Selesaikan modul ini dan kamu bisa:</p></div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Memahami mengapa MPASI dimulai tepat di usia 6 bulan dan apa yang terjadi jika terlalu dini atau terlambat</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Mengenali tanda-tanda kesiapan bayi untuk MPASI secara fisik maupun perkembangan</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Mengetahui prinsip MPASI bergizi seimbang — tekstur, frekuensi, dan porsi yang sesuai usia</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Memilih makanan pertama yang tepat dan makanan yang harus dihindari di tahun pertama</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Menghadapi tantangan umum seperti GTM, alergi, dan kekhawatiran seputar MPASI</div></div>
+    </div>
+    <div class="info-note info-ok"><i class="ti ti-shield-check" aria-hidden="true"></i>Informasi ini bersifat edukatif berdasarkan panduan WHO dan Kemenkes RI. Untuk kondisi medis spesifik bayi, selalu konsultasikan dengan dokter anak atau ahli gizi.</div>
+  </div>
+  <div class="btn-row"><button class="btn btn-purple" onclick="goTo(3)">Lanjutkan &#x2192;</button></div>
+</div>
+
+<div class="screen" id="s3">
+  <div class="ph"><span class="chip chip-green">Kartu Belajar</span><h2 class="ph-title">Konsep Utama MPASI</h2><p class="ph-sub">Ketuk panah untuk baca satu per satu.</p></div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--green-light)"><i class="ti ti-clock" style="color:var(--green);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Mengapa Tepat 6 Bulan?</div>
+          <div class="learn-card-body">Sebelum 6 bulan, sistem pencernaan bayi belum matang — usus masih "bocor" sehingga protein asing bisa masuk dan memicu alergi. Di usia 6 bulan, cadangan zat besi dari lahir mulai habis, dan ASI saja tidak cukup memenuhi kebutuhan energi yang meningkat pesat.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-brain" aria-hidden="true"></i><span>Angka "6 bulan" bukan angka sembarangan — ini adalah konsensus ilmiah global berdasarkan ribuan penelitian tentang kematangan sistem imun dan pencernaan bayi.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>MPASI sebelum 4 bulan meningkatkan risiko alergi, obesitas, dan gangguan pencernaan. Setelah 7 bulan berisiko defisiensi besi dan zinc yang memengaruhi otak.</div>
+      </div></div>
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--lime-light)"><i class="ti ti-heart" style="color:var(--lime);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">ASI Tetap Utama</div>
+          <div class="learn-card-body">MPASI tidak menggantikan ASI — keduanya berjalan berdampingan. WHO merekomendasikan ASI dilanjutkan hingga 2 tahun atau lebih, sambil MPASI ditambahkan. Di 6–8 bulan, ASI masih menyumbang 70–80% kebutuhan gizi bayi. MPASI adalah pelengkap, bukan pengganti.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-scale" aria-hidden="true"></i><span>Bayangkan ASI sebagai fondasi rumah yang kokoh, MPASI adalah dinding yang dibangun di atasnya. Tanpa fondasi kuat, dinding apapun tidak akan bertahan.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Urutan yang benar: ASI dulu sebelum atau sesudah MPASI, bukan mengganti jadwal menyusu dengan makan.</div>
+      </div></div>
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--teal-light)"><i class="ti ti-tools-kitchen-2" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Prinsip MPASI Bergizi</div>
+          <div class="learn-card-body">MPASI yang baik harus memenuhi 5 prinsip: Tepat waktu (6 bulan), Bergizi (makronutrien + mikronutrien), Aman (higienis, tanpa gula-garam berlebih), Responsif (sesuai isyarat lapar/kenyang bayi), dan Tekstur sesuai usia (dari puree ke finger food secara bertahap).</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-list-check" aria-hidden="true"></i><span>WHO menyebutnya "complementary feeding" — makanan pelengkap yang mengisi "celah gizi" yang tidak bisa dipenuhi ASI sendirian setelah 6 bulan.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Lima kata kunci: Tepat waktu, Bergizi, Aman, Responsif, Tekstur sesuai usia. Simpan ini!</div>
+      </div></div>
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--rose-light)"><i class="ti ti-flame" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Kebutuhan Zat Besi &amp; Zinc</div>
+          <div class="learn-card-body">Zat besi dan zinc adalah dua nutrisi paling kritis yang "celahnya" paling besar antara kebutuhan bayi dan kandungan ASI setelah 6 bulan. Defisiensi zat besi di masa ini bisa memengaruhi perkembangan otak secara permanen. Sumber terbaik: daging merah, hati ayam, kacang-kacangan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-brain" aria-hidden="true"></i><span>Zat besi bukan hanya untuk darah — ia adalah "bahan bangunan" myelin, lapisan pelindung saraf yang menentukan kecepatan sinyal otak bayi.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Prioritaskan sumber protein hewani di MPASI awal — ini bukan soal selera, ini soal perkembangan otak.</div>
+      </div></div>
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--purple-light)"><i class="ti ti-adjustments" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Pendekatan: BLW vs Puree</div>
+          <div class="learn-card-body">Ada dua pendekatan utama: Puree (makanan dihaluskan, disuapkan) dan BLW — Baby-Led Weaning (finger food, bayi makan sendiri). Keduanya valid dan bisa dikombinasikan. BLW melatih motorik dan eksplorasi tekstur. Puree memudahkan kontrol gizi awal.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-hand" aria-hidden="true"></i><span>BLW bukan berarti bebas tanpa pengawasan — sebaliknya, butuh pengawasan lebih ketat karena bayi memegang dan memasukkan makanan sendiri ke mulut.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Tidak ada metode yang "lebih baik" secara mutlak. Yang terbaik adalah yang konsisten dilakukan dengan benar dan aman.</div>
+      </div></div>
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-alert-triangle" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Alergi &amp; Pengenalan Bertahap</div>
+          <div class="learn-card-body">Makanan alergen utama (telur, kacang, ikan, susu sapi, gandum) justru harus dikenalkan lebih awal — bukan dihindari. Penelitian terkini membuktikan penundaan pengenalan alergen meningkatkan risiko alergi. Kenalkan satu per satu dengan jeda 3 hari untuk mengamati reaksi.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-flask" aria-hidden="true"></i><span>Studi LEAP membuktikan: bayi berisiko tinggi yang dikenalkan kacang tanah sejak dini justru 80% lebih kecil kemungkinan alergi kacang dibanding yang menghindarinya!</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Kenalkan alergen potensial lebih awal, bukan ditunda. Tapi selalu satu per satu, amati 3 hari sebelum lanjut ke makanan baru.</div>
+      </div></div>
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--warm-light)"><i class="ti ti-ban" style="color:var(--warm);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Yang Harus Dihindari</div>
+          <div class="learn-card-body">Hindari: Madu (risiko botulisme), Garam tambahan (ginjal belum matang), Gula tambahan (membangun preferensi manis berlebih), Susu sapi sebagai minuman utama, Makanan keras bulat (risiko tersedak: anggur utuh, kacang utuh), Ikan tinggi merkuri.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-shield-x" aria-hidden="true"></i><span>Madu mengandung spora Clostridium botulinum — tidak berbahaya bagi dewasa tapi bisa menghasilkan racun mematikan di usus bayi yang masih berkembang.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>6 pantangan: Madu, Garam berlebih, Gula berlebih, Susu sapi sebagai minuman, Makanan keras bulat, Ikan tinggi merkuri.</div>
+      </div></div>
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--teal-light)"><i class="ti ti-mood-smile" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Makan Responsif</div>
+          <div class="learn-card-body">Makan responsif artinya orang tua membaca dan merespons isyarat lapar/kenyang bayi, bukan memaksa habis atau menuruti jumlah tertentu. Ini membangun hubungan sehat dengan makanan, mencegah makan berlebih/kurang, dan mengembangkan regulasi nafsu makan yang sehat seumur hidup.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-heart-handshake" aria-hidden="true"></i><span>Memaksa bayi menghabiskan makanan mengajarkan mereka mengabaikan sinyal kenyang internal — kebiasaan ini bisa berlanjut hingga dewasa dan berkontribusi pada obesitas.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Tugas orang tua: menyediakan MPASI bergizi di waktu yang tepat. Tugas bayi: memutuskan seberapa banyak yang dimakan. Hormati batas itu.</div>
+      </div></div>
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>&#x2190; Kembali</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Lanjut &#x2192;</button>
+  </div>
+  <div class="btn-row" style="margin-top:4px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(2)">&#x2190; Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(4)">Selesai, Lanjut &#x2192;</button>
+  </div>
+</div>
+
+<div class="screen" id="s4">
+  <div class="ph"><span class="chip chip-green">Interaktif</span><h2 class="ph-title">Tanda Bayi Siap MPASI</h2><p class="ph-sub">Ketuk tiap tanda untuk melihat detail dan cara mengeceknya.</p></div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="info-note info-green" style="margin-bottom:14px"><i class="ti ti-info-circle" aria-hidden="true"></i>Semua tanda di bawah harus muncul bersamaan — bukan hanya satu atau dua. Usia minimal tetap 6 bulan.</div>
+    <div class="card" style="padding:14px 16px"><div class="siap-timeline" id="siapTimeline"></div></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(3)">&#x2190; Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(5)">Lanjutkan &#x2192;</button>
+  </div>
+</div>
+
+<div class="screen" id="s5">
+  <div class="ph"><span class="chip chip-teal">Manfaat MPASI</span><h2 class="ph-title">Dampak MPASI yang Tepat &amp; Bergizi</h2><p class="ph-sub">Ketuk tiap kartu untuk detail manfaat jangka pendek dan panjang.</p></div>
+  <div class="px" style="margin-bottom:16px"><div class="factor-grid" id="factorGrid"></div></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(4)">&#x2190; Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(6)">Lanjutkan &#x2192;</button>
+  </div>
+</div>
+
+<div class="screen" id="s6">
+  <div class="ph"><span class="chip chip-lime">Panduan Tekstur</span><h2 class="ph-title">Tekstur MPASI Sesuai Usia</h2><p class="ph-sub">Ketuk tiap fase untuk panduan tekstur, porsi, dan contoh makanan.</p></div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="tekstur-list" id="teksturList"></div>
+    <div class="info-note" style="margin-top:12px"><i class="ti ti-alert-circle" aria-hidden="true"></i>Transisi tekstur dilakukan bertahap sesuai kemampuan oromotor bayi, bukan hanya berdasarkan usia. Amati respons bayi dan sesuaikan.</div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(5)">&#x2190; Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(7)">Lanjutkan &#x2192;</button>
+  </div>
+</div>
+
+<div class="screen" id="s7">
+  <div class="ph"><span class="chip chip-teal">Flip Cards</span><h2 class="ph-title">Pilihan Makanan Pertama Bayi</h2><p class="ph-sub">Ketuk kartu untuk membalik dan lihat mengapa makanan itu direkomendasikan.</p></div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="flip-grid" id="flipGrid"></div>
+    <div class="info-note info-ok"><i class="ti ti-check" aria-hidden="true"></i>Tidak ada satu makanan "paling pertama" yang wajib. Yang penting mengandung zat besi, dimasak baik, dan dikenalkan satu per satu dengan jeda 3 hari.</div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(6)">&#x2190; Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(8)">Lanjutkan &#x2192;</button>
+  </div>
+</div>
+
+<div class="screen" id="s8">
+  <div class="ph"><span class="chip chip-purple">Latihan Interaktif</span><h2 class="ph-title">Drag &amp; Drop: Boleh atau Hindari?</h2><p class="ph-sub">Seret tiap makanan ke kategori yang tepat untuk bayi usia 6–12 bulan.</p></div>
+  <div class="px" style="margin-bottom:16px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Makanan yang perlu diklasifikasikan:</div>
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-boleh" ondragover="ddAllowDrop(event,'boleh')" ondragleave="ddLeaveDrop('boleh')" ondrop="ddDrop(event,'boleh')">
+        <div class="dd-zone-label"><i class="ti ti-circle-check" style="color:var(--teal)" aria-hidden="true"></i>Boleh diberikan</div>
+      </div>
+      <div class="dd-zone" id="zone-hindari" ondragover="ddAllowDrop(event,'hindari')" ondragleave="ddLeaveDrop('hindari')" ondrop="ddDrop(event,'hindari')">
+        <div class="dd-zone-label"><i class="ti ti-circle-x" style="color:#E24B4A" aria-hidden="true"></i>Hindari di tahun pertama</div>
+      </div>
+    </div>
+    <div id="ddResult"></div>
+    <div style="margin-top:12px"><button class="btn btn-outline btn-sm" onclick="resetDD()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(7)">&#x2190; Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(9)">Lanjutkan &#x2192;</button>
+  </div>
+</div>
+
+<div class="screen" id="s9">
+  <div class="ph"><span class="chip chip-pink">Mitos vs Fakta</span><h2 class="ph-title">Luruskan Miskonsepsi MPASI</h2><p class="ph-sub">Untuk setiap pernyataan, pilih: Mitos atau Fakta?</p></div>
+  <div class="px" style="margin-bottom:16px" id="mythList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(8)">&#x2190; Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(10)">Lanjutkan &#x2192;</button>
+  </div>
+</div>
+
+<div class="screen" id="s10">
+  <div class="ph"><span class="chip chip-green">Panduan Menu</span><h2 class="ph-title">Jadwal &amp; Menu Per Fase Usia</h2><p class="ph-sub">Pilih fase usia untuk panduan frekuensi, porsi, dan contoh menu.</p></div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="phase-tabs">
+      <button class="phase-tab active" onclick="showPhase(0,this)">6–8 bulan</button>
+      <button class="phase-tab" onclick="showPhase(1,this)">9–11 bulan</button>
+      <button class="phase-tab" onclick="showPhase(2,this)">12+ bulan</button>
+    </div>
+    <div class="card" style="padding:14px 16px">
+      <div class="phase-content active" id="phase0">
+        <div style="font-size:12px;font-weight:600;color:var(--green);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">Fase Pengenalan</div>
+        <div class="food-item"><span class="food-emoji">&#x1F963;</span><div><div class="food-text">Frekuensi: 2–3 kali makan utama</div><div class="food-sub">Dimulai 1x/hari, tingkatkan bertahap. Tambah 1–2 snack setelah bayi terbiasa.</div></div></div>
+        <div class="food-item"><span class="food-emoji">&#x1F4CF;</span><div><div class="food-text">Porsi: mulai 2–3 sendok makan</div><div class="food-sub">Tingkatkan perlahan hingga setengah mangkok kecil (125 ml) per makan. Jangan dipaksa.</div></div></div>
+        <div class="food-item"><span class="food-emoji">&#x1F969;</span><div><div class="food-text">Tekstur: puree halus (lembut seperti yogurt)</div><div class="food-sub">Haluskan sempurna tanpa gumpalan. Tambahkan ASI atau air kaldu agar cukup encer.</div></div></div>
+        <div class="food-item"><span class="food-emoji">&#x1F360;</span><div><div class="food-text">Contoh menu awal: bubur beras merah + hati ayam</div><div class="food-sub">Atau: pure labu + daging sapi cincang halus, pure ubi ungu + tempe halus.</div></div></div>
+        <div class="food-item"><span class="food-emoji">&#x1F95B;</span><div><div class="food-text">ASI: tetap utama, 4–6x menyusu per hari</div><div class="food-sub">Beri MPASI 1 jam setelah menyusu agar bayi tidak terlalu kenyang dan mau eksplorasi rasa.</div></div></div>
+      </div>
+      <div class="phase-content" id="phase1">
+        <div style="font-size:12px;font-weight:600;color:var(--green);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">Fase Peningkatan</div>
+        <div class="food-item"><span class="food-emoji">&#x1F963;</span><div><div class="food-text">Frekuensi: 3–4 kali makan + 1–2 snack</div><div class="food-sub">Mulai beri jadwal makan lebih teratur — pagi, siang, sore, plus snack di antara.</div></div></div>
+        <div class="food-item"><span class="food-emoji">&#x1F4CF;</span><div><div class="food-text">Porsi: 1/2 – 3/4 mangkok kecil (125–175 ml)</div><div class="food-sub">Variasi jenis makanan semakin banyak. Libatkan berbagai kelompok gizi di tiap makan.</div></div></div>
+        <div class="food-item"><span class="food-emoji">&#x1F954;</span><div><div class="food-text">Tekstur: minced atau chopped (cincang kasar)</div><div class="food-sub">Ada gumpalan kecil yang bisa dilumatkan gusi. Mulai perkenalkan finger food lunak.</div></div></div>
+        <div class="food-item"><span class="food-emoji">&#x1F373;</span><div><div class="food-text">Contoh menu: nasi lembek + telur orak-arik + brokoli</div><div class="food-sub">Atau: bubur havermut + pisang + susu, kentang kukus + ikan salmon + bayam.</div></div></div>
+        <div class="food-item"><span class="food-emoji">&#x1F95B;</span><div><div class="food-text">ASI: 3–5x menyusu per hari</div><div class="food-sub">MPASI mulai lebih dominan secara volume, tapi ASI tetap penting untuk imunitas dan nutrisi.</div></div></div>
+      </div>
+      <div class="phase-content" id="phase2">
+        <div style="font-size:12px;font-weight:600;color:var(--green);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">Fase Transisi ke Makanan Keluarga</div>
+        <div class="food-item"><span class="food-emoji">&#x1F963;</span><div><div class="food-text">Frekuensi: 3–4 makan utama + 2 snack bergizi</div><div class="food-sub">Mulai ikut ritme makan keluarga. Sarapan, makan siang, makan malam, plus 2 snack.</div></div></div>
+        <div class="food-item"><span class="food-emoji">&#x1F4CF;</span><div><div class="food-text">Porsi: 3/4 – 1 mangkok penuh (175–250 ml)</div><div class="food-sub">Bayi mulai bisa makan porsi lebih besar. Tetap amati tanda kenyang — jangan dipaksa.</div></div></div>
+        <div class="food-item"><span class="food-emoji">&#x1F37D;</span><div><div class="food-text">Tekstur: makanan keluarga yang dimodifikasi</div><div class="food-sub">Sama dengan makanan keluarga tapi tanpa garam/gula berlebih, dipotong kecil aman.</div></div></div>
+        <div class="food-item"><span class="food-emoji">&#x1F35B;</span><div><div class="food-text">Contoh menu: nasi + ayam suwir + tumis kangkung</div><div class="food-sub">Atau: roti gandum + selai kacang + potongan buah, sup sayur + ikan + kentang kukus.</div></div></div>
+        <div class="food-item"><span class="food-emoji">&#x1F95B;</span><div><div class="food-text">ASI: lanjutkan sesuai kebutuhan dan keinginan</div><div class="food-sub">WHO rekomendasikan ASI hingga 2 tahun atau lebih. Di fase ini MPASI dominan, ASI sebagai suplemen.</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(9)">&#x2190; Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(11)">Lanjutkan &#x2192;</button>
+  </div>
+</div>
+
+<div class="screen" id="s11">
+  <div class="ph"><span class="chip chip-rose">Studi Kasus</span><h2 class="ph-title">Belajar dari Pengalaman Nyata</h2><p class="ph-sub">Dua tantangan MPASI yang sering dihadapi orang tua.</p></div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:var(--green-light)"><i class="ti ti-bowl-spoon" style="color:var(--green);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Bayi Sari — Kasus GTM</div><div class="story-age">Bayi 8 bulan, mulai MPASI usia 6 bulan</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Di minggu ke-8 MPASI, Sari tiba-tiba menolak semua makanan yang sebelumnya disukai. Mulutnya ditutup rapat, kepalanya dipalingkan. Ibunya panik dan mulai memaksa — yang justru membuat Sari semakin menolak.</div></div>
+      <div class="story-section"><div class="story-label">Yang sebenarnya terjadi</div><div class="story-text">Fase GTM adalah NORMAL. Bayi sedang mengalami neophobia — ketakutan alami terhadap makanan baru atau fase eksplorasi. Memaksa justru menciptakan asosiasi negatif dengan makan. Solusi: turunkan ekspektasi, jadikan makan waktu yang menyenangkan, beri finger food untuk eksplorasi mandiri.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> GTM bukan kegagalan orang tua dan bukan tanda bayi tidak lapar. Tetap tawarkan variasi dengan santai. Jika berlanjut lebih dari 2 minggu disertai penurunan berat badan, konsultasi ke dokter anak.</div>
+    </div>
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:var(--rose-light)"><i class="ti ti-alert-circle" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Bayi Rama — Reaksi Alergi</div><div class="story-age">Bayi 7 bulan, pengenalan telur</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Setelah diberi kuning telur pertama kali, Rama mengalami ruam merah di sekitar mulut dalam 30 menit. Orang tuanya sudah menyiapkan diri karena ada riwayat alergi di keluarga dan mengenalkan telur satu per satu.</div></div>
+      <div class="story-section"><div class="story-label">Respons yang tepat</div><div class="story-text">Karena hanya reaksi ringan (ruam terbatas) tanpa sesak atau bengkak di wajah, orang tua tetap tenang, catat reaksi, dan konsultasi ke dokter anak keesokan harinya. Dokter menyarankan jeda 1 bulan sebelum coba lagi dengan jumlah sangat kecil di bawah pengawasan medis.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Kenali perbedaan reaksi alergi ringan (ruam lokal) vs berat/anafilaksis (sesak, bengkak lidah atau bibir, pucat, lemas). Reaksi berat butuh penanganan darurat segera. Selalu kenalkan alergen potensial pertama kali di pagi hari agar ada waktu memantau reaksi.</div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(10)">&#x2190; Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(12)">Lanjutkan &#x2192;</button>
+  </div>
+</div>
+
+<div class="screen" id="s12">
+  <div class="ph"><span class="chip chip-rose">Panduan</span><h2 class="ph-title">Panduan Situasi MPASI</h2><p class="ph-sub">Ikuti panduan untuk mengetahui langkah terbaik sesuai situasimu.</p></div>
+  <div class="px" style="margin-bottom:16px" id="dtArea"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(11)">&#x2190; Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(13)">Lanjutkan &#x2192;</button>
+  </div>
+</div>
+
+<div class="screen" id="s13">
+  <div class="ph"><span class="chip chip-purple">Uji Pemahaman</span><h2 class="ph-title">Kuis: 10 Soal</h2><p class="ph-sub">Jawab setiap soal — ada penjelasan setelah menjawab.</p></div>
+  <div class="px" style="margin-bottom:16px"><div id="quizContainer"></div></div>
+</div>
+
+<div class="screen" id="s14">
+  <div class="ph"><span class="chip chip-teal">Refleksi</span><h2 class="ph-title">Cek Kesiapanmu</h2><p class="ph-sub">Jujurlah dengan dirimu — persiapan terbaik dimulai dari kesadaran.</p></div>
+  <div class="px">
+    <div class="card">
+      <div class="refl-item"><div class="refl-q">Saya tahu tanda-tanda kesiapan bayi untuk MPASI dan tidak akan memulai sebelum semua tanda muncul.</div><div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Sudah</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div></div>
+      <div class="refl-item"><div class="refl-q">Saya memahami bahwa MPASI melengkapi ASI, bukan menggantikannya, dan akan melanjutkan menyusu.</div><div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Sudah</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div></div>
+      <div class="refl-item"><div class="refl-q">Saya tahu makanan apa yang harus dihindari di tahun pertama (madu, garam, gula berlebih, dll.).</div><div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Sudah</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div></div>
+      <div class="refl-item"><div class="refl-q">Saya siap menghadapi GTM dengan sabar dan tidak akan memaksa bayi menghabiskan makanan.</div><div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Sudah</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div></div>
+    </div>
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px">Action plan — centang yang akan kamu lakukan</div>
+    <div class="action-counter" id="actionCounter">0 dari 9 selesai</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="action-cat">Persiapan sebelum mulai MPASI</div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Konsultasi ke dokter anak sebelum memulai MPASI untuk konfirmasi kesiapan bayi</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Siapkan peralatan makan bayi: high chair, mangkok, sendok bayi, dan bib</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Buat daftar makanan pertama yang akan dikenalkan dan rencana jeda 3 hari per makanan baru</div></div>
+      <div class="action-cat">Saat memulai MPASI</div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Mulai dengan 1 bahan makanan tunggal, amati reaksi alergi selama 3 hari sebelum lanjut</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Kenalkan alergen potensial (telur, kacang, ikan) lebih awal — jangan tunda tanpa alasan medis</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Catat harian MPASI: menu, porsi yang dimakan, dan respons bayi</div></div>
+      <div class="action-cat">Membangun kebiasaan makan sehat</div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Jadikan waktu makan menyenangkan — makan bersama keluarga, hindari gadget saat makan</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Tawarkan variasi sayuran dan protein secara konsisten meski bayi sempat menolak</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Pantau kurva pertumbuhan bayi setiap bulan di posyandu atau klinik tumbuh kembang</div></div>
+    </div>
+    <div class="completion-hero" style="padding:20px 0 8px">
+      <span class="completion-badge">&#x1F966;</span>
+      <div class="completion-title">Modul Selesai!</div>
+      <div class="completion-sub">Kamu telah menyelesaikan modul Transisi ASI ke MPASI. Pengetahuan ini adalah bekal nyata untuk memastikan tumbuh kembang bayi yang optimal di masa keemasannya.</div>
+    </div>
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-clock" style="color:var(--green)" aria-hidden="true"></i></div><div class="summary-text"><strong>Tepat 6 bulan</strong> adalah waktu ideal MPASI — bukan lebih awal, bukan terlambat.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-drop" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>ASI tetap utama</strong> hingga 2 tahun — MPASI adalah pelengkap, bukan pengganti.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-flame" style="color:var(--rose)" aria-hidden="true"></i></div><div class="summary-text"><strong>Zat besi dari hewani</strong> adalah prioritas utama MPASI awal untuk perkembangan otak.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-mood-smile" style="color:var(--p)" aria-hidden="true"></i></div><div class="summary-text"><strong>GTM adalah normal</strong> — jangan paksa, jadikan makan pengalaman menyenangkan.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-ban" style="color:var(--amber)" aria-hidden="true"></i></div><div class="summary-text"><strong>Hindari madu, garam berlebih, dan gula</strong> di seluruh tahun pertama kehidupan bayi.</div></div>
+    </div>
+    <div class="next-card">
+      <div class="next-label">Modul Berikutnya</div>
+      <div class="next-title">Tumbuh Kembang Bayi 0–12 Bulan</div>
+      <div class="next-desc">Pelajari tonggak perkembangan motorik, kognitif, dan sosial bayi di setiap bulan kehidupannya, serta cara menstimulasi tumbuh kembang optimal.</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-purple" onclick="restartModule()">Ulangi dari Awal</button></div>
+  </div>
+</div>
+</div>
+<script>
+/* ─── STATE ─────────────────────────────────────────────────── */
+const TOTAL=14;
+const CARDS=8;
+let cardIdx=0;
+let qCurr=0,qScore=0,qAnswered=false;
+let dtCurrent=null,dtPath=[];
+
+/* ─── DATA ──────────────────────────────────────────────────── */
+const siapSteps=[
+  {num:1,label:"Tanda Fisik 1",event:"Bisa duduk tegak dengan bantuan minimal",
+   desc:"Bayi harus bisa mempertahankan posisi duduk dengan kepala tegak tanpa banyak bantuan. Ini penting untuk keamanan menelan — postur tegak mencegah risiko tersedak.",
+   note:"Cek: dudukkan bayi di kursi makan dengan sandaran. Apakah kepala bisa tegak dan tidak jatuh ke samping?"},
+  {num:2,label:"Tanda Fisik 2",event:"Refleks ekstrusi sudah menghilang",
+   desc:"Refleks otomatis mendorong benda asing keluar dari mulut mulai melemah di sekitar usia 4–6 bulan. Jika bayi masih mendorong keluar semua yang masuk mulutnya, ia belum siap.",
+   note:"Cek: sentuh bibir bayi dengan sendok. Apakah ia menerimanya masuk atau langsung mendorongnya keluar?"},
+  {num:3,label:"Tanda Perkembangan",event:"Menunjukkan minat pada makanan orang dewasa",
+   desc:"Bayi yang siap MPASI menatap makanan dengan antusias, meraih piring orang lain, dan membuka mulut saat melihat orang makan. Ini sinyal biologis kesiapan yang kuat.",
+   note:"Cek: makan di depan bayi. Apakah ia menatap makananmu dengan antusias dan mencoba meraihnya?"},
+  {num:4,label:"Tanda Motorik",event:"Bisa membawa objek ke mulut dengan koordinasi",
+   desc:"Bayi perlu koordinasi tangan-mulut yang baik untuk MPASI. Kemampuan ini menandakan kontrol motorik yang sudah berkembang cukup untuk belajar makan.",
+   note:"Cek: berikan mainan yang aman. Apakah bayi bisa menggenggam dan membawanya ke mulut dengan cukup akurat?"},
+  {num:5,label:"Konfirmasi Usia",event:"Usia minimal 6 bulan (180 hari)",
+   desc:"Bahkan jika semua tanda di atas sudah muncul, jangan mulai MPASI sebelum 6 bulan. Sistem pencernaan dan imun membutuhkan waktu 6 bulan penuh untuk kematangan yang diperlukan.",
+   note:"Untuk bayi prematur: hitung dari tanggal perkiraan lahir (HPL), bukan tanggal lahir aktual. Konsultasikan dengan dokter anak."}
+];
+
+const factors=[
+  {icon:"ti-brain",bg:"#EDE6FF",ic:"#534AB7",name:"Otak & Kognitif",detail:"Zat besi dan zinc dari MPASI kritis untuk pembentukan myelin dan sinapsis otak. Defisiensi di usia 6–24 bulan bisa memengaruhi IQ dan kemampuan belajar secara permanen."},
+  {icon:"ti-arrow-up",bg:"#DCFCE7",ic:"#15803D",name:"Pertumbuhan Fisik",detail:"MPASI bergizi memenuhi kebutuhan energi dan protein yang meningkat pesat. Tanpa MPASI, bayi berisiko stunting — pendek permanen akibat malnutrisi kronis."},
+  {icon:"ti-shield",bg:"#E1F5EE",ic:"#0F6E56",name:"Sistem Imun",detail:"Vitamin A, C, zinc dari MPASI memperkuat sistem imun. MPASI juga memapar sistem imun pada beragam protein, melatihnya mengurangi risiko alergi di kemudian hari."},
+  {icon:"ti-tooth",bg:"#FAEEDA",ic:"#BA7517",name:"Gigi & Motorik Oral",detail:"Mengunyah MPASI bertekstur melatih otot rahang, koordinasi lidah, dan perkembangan gigi. Ini juga mempersiapkan kemampuan bicara yang bergantung pada otot oral yang sama."},
+  {icon:"ti-mood-smile",bg:"#FFE6F2",ic:"#72243E",name:"Eksplorasi Sensoris",detail:"Makan adalah pengalaman multisensoris — bayi belajar tekstur, rasa, aroma, warna. Variasi MPASI membangun memori sensoris yang membentuk preferensi makanan sehat seumur hidup."},
+  {icon:"ti-users",bg:"#F0EDFF",ic:"#3C3489",name:"Kebiasaan Makan Keluarga",detail:"MPASI adalah gerbang masuk ke pola makan keluarga. Bayi yang dikenalkan beragam sayuran dan protein sejak awal lebih mudah menerima makanan sehat saat besar."},
+  {icon:"ti-heart",bg:"#FBEAF0",ic:"#D4537E",name:"Ikatan Emosional",detail:"Waktu makan bersama membangun ikatan sosial-emosional. Makan responsif mengajarkan bayi bahwa kebutuhannya diperhatikan, membangun rasa aman dan kepercayaan diri."},
+  {icon:"ti-scale",bg:"#F7FEE7",ic:"#4D7C0F",name:"Regulasi Nafsu Makan",detail:"Makan responsif (tidak dipaksa habis) mengajarkan bayi mendengarkan sinyal lapar-kenyang internal. Ini adalah fondasi pencegahan obesitas dan gangguan makan di masa depan."}
+];
+
+const teksturData=[
+  {emoji:"🥣",name:"Puree Sangat Halus",usia:"6–7 bulan · Fase awal",
+   detail:"Tekstur seperti yogurt — tidak ada gumpalan sama sekali. Blender hingga benar-benar lembut, saring bila perlu. Encerkan dengan ASI atau air kaldu.",
+   contoh:"Pure labu kuning, pure hati ayam + beras merah, pure ubi + ASI.",
+   tip:"Jika sendok dimiringkan, puree mengalir lambat. Terlalu cair tidak bergizi, terlalu kental berisiko tersedak."},
+  {emoji:"🥔",name:"Puree dengan Gumpalan Kecil",usia:"7–8 bulan · Fase peningkatan",
+   detail:"Masih lembut tapi ada gumpalan kecil yang butuh kerja gusi. Ini melatih koordinasi oromotor bayi. Blender sebentar saja agar tidak terlalu halus.",
+   contoh:"Nasi tim saring kasar, pure kentang dengan wortel kecil, bubur havermut + irisan pisang.",
+   tip:"Perkenalkan bertahap — jangan langsung dari puree halus ke bertekstur kasar. Amati cara bayi melumat dan menelan."},
+  {emoji:"🍌",name:"Minced / Cincang Kasar",usia:"9–10 bulan · Finger food awal",
+   detail:"Makanan dicincang kecil atau dihancurkan dengan garpu. Bayi mulai bisa mengambil potongan kecil dan melumatnya sendiri. Saatnya mulai finger food lunak.",
+   contoh:"Nasi lembek, ayam suwir, pisang dadu, tahu dihancurkan, telur orak-arik.",
+   tip:"Ukuran aman finger food: sebesar buku jari bayi (sekitar 1 cm). Pastikan cukup lunak untuk dihancurkan tekanan jari saja."},
+  {emoji:"🍽️",name:"Chopped / Makanan Keluarga",usia:"11–12 bulan · Transisi",
+   detail:"Makanan dipotong kecil dari menu keluarga yang dimodifikasi — tanpa garam atau gula berlebih. Bayi mulai bisa makan dengan variasi lebih kaya.",
+   contoh:"Nasi + lauk dipotong kecil, roti gandum dipotong jari, pasta lunak, buah segar dadu.",
+   tip:"Pisahkan porsi bayi sebelum diberi garam atau penyedap. Cara praktis tanpa masak terpisah setiap saat."},
+  {emoji:"🥗",name:"Makanan Keluarga Penuh",usia:"12+ bulan · Bergabung keluarga",
+   detail:"Bayi bisa makan hampir semua yang dimakan keluarga dengan penyesuaian minimal — potong lebih kecil, hindari terlalu keras atau pedas.",
+   contoh:"Menu keluarga normal dipotong sesuai, finger food beragam, keju, buah, yogurt.",
+   tip:"Makan bersama keluarga di meja yang sama sangat dianjurkan — bayi belajar dari mengamati dan meniru cara makan orang tua."}
+];
+
+const flips=[
+  {icon:"ti-meat",fg:"#FCEBEB",bg:"#F5C6C6",ic:"#791F1F",front:"Hati Ayam",bTitle:"Zat besi heme terbaik",bText:"Sumber zat besi paling mudah diserap oleh bayi. Haluskan dengan beras merah. Berikan 2–3x seminggu."},
+  {icon:"ti-fish",fg:"#E1F5EE",bg:"#BBE8D8",ic:"#085041",front:"Ikan Salmon",bTitle:"DHA untuk otak",bText:"Kaya omega-3 DHA yang penting untuk perkembangan otak dan retina. Pilih ikan rendah merkuri."},
+  {icon:"ti-egg",fg:"#FFF0E6",bg:"#FFD8B8",ic:"#C2410C",front:"Kuning Telur",bTitle:"Bergizi lengkap",bText:"Kaya protein, zat besi, dan kolin penting untuk otak. Mulai dengan kuning telur matang penuh."},
+  {icon:"ti-plant",fg:"#DCFCE7",bg:"#BBF7D0",ic:"#15803D",front:"Brokoli",bTitle:"Sayuran super bayi",bText:"Kaya vitamin C, folat, dan serat. Kukus hingga sangat lunak lalu puree. Kenalkan sejak awal."},
+  {icon:"ti-tools-kitchen-2",fg:"#EEEDFE",bg:"#DDD8FF",ic:"#534AB7",front:"Tempe",bTitle:"Protein nabati lokal",bText:"Fermentasi meningkatkan bioavailabilitas zinc dan besi. Kukus hingga lunak, haluskan dengan kaldu."},
+  {icon:"ti-apple",fg:"#F7FEE7",bg:"#ECFCCB",ic:"#4D7C0F",front:"Labu Kuning",bTitle:"Manis alami & bergizi",bText:"Kaya vitamin A (beta-karoten), rasa manis alami disukai bayi. Kukus dan haluskan — sangat mudah."}
+];
+
+const ddData=[
+  {id:"ddi0",label:"Hati ayam kukus",answer:"boleh"},
+  {id:"ddi1",label:"Puree labu kuning",answer:"boleh"},
+  {id:"ddi2",label:"Kuning telur matang",answer:"boleh"},
+  {id:"ddi3",label:"Tempe kukus halus",answer:"boleh"},
+  {id:"ddi4",label:"Madu",answer:"hindari"},
+  {id:"ddi5",label:"Garam dapur",answer:"hindari"},
+  {id:"ddi6",label:"Anggur bulat utuh",answer:"hindari"},
+  {id:"ddi7",label:"Susu kental manis",answer:"hindari"}
+];
+
+const myths=[
+  {s:"MPASI harus dimulai sejak usia 4 bulan agar bayi tidak kelaparan dan tumbuh lebih cepat.",correct:"mitos",
+   exp:"WHO dan Kemenkes RI menetapkan MPASI dimulai di usia 6 bulan. Memulai di usia 4 bulan meningkatkan risiko alergi, infeksi saluran pencernaan, dan gangguan pertumbuhan jangka panjang."},
+  {s:"Makanan alergen seperti kacang dan telur sebaiknya ditunda hingga bayi berusia 1–2 tahun untuk mencegah alergi.",correct:"mitos",
+   exp:"Penundaan justru meningkatkan risiko alergi. Penelitian LEAP membuktikan pengenalan dini (6–12 bulan) justru membantu sistem imun beradaptasi dan mengurangi risiko alergi."},
+  {s:"Bayi yang sudah mulai MPASI tidak perlu menyusu lagi karena kebutuhan gizinya sudah terpenuhi dari makanan.",correct:"mitos",
+   exp:"ASI tetap menyumbang 70–80% gizi bayi di usia 6–8 bulan. WHO merekomendasikan ASI dilanjutkan hingga 2 tahun atau lebih bersamaan dengan MPASI."},
+  {s:"GTM (Gerakan Tutup Mulut) bisa terjadi pada bayi yang perkembangannya normal dan bukan tanda kegagalan orang tua.",correct:"fakta",
+   exp:"Benar! GTM adalah fase perkembangan normal yang hampir semua bayi alami. Pendekatan responsif dan sabar adalah kunci — jangan paksa dan jadikan makan pengalaman menyenangkan."},
+  {s:"Bayi sebaiknya makan di ruangan sunyi tanpa gangguan agar lebih fokus pada makanan.",correct:"mitos",
+   exp:"Justru sebaliknya — makan bersama keluarga di meja yang ramai adalah cara terbaik! Bayi belajar makan dengan meniru orang di sekitarnya dan interaksi sosial saat makan sangat penting."}
+];
+
+const dtRoot={
+  q:"Apa tantangan MPASI yang sedang kamu hadapi?",
+  opts:[
+    {label:"Bayi menolak makan (GTM)",next:{
+      q:"Sudah berapa lama bayi menolak makan?",
+      opts:[
+        {label:"Baru 1–3 hari ini",next:{result:true,icon:"ti-heart",bg:"#E1F5EE",tc:"#085041",title:"Normal — jangan panik",
+          text:"GTM 1–3 hari sangat umum terjadi. Coba variasikan tekstur, suhu, atau cara penyajian. Jadikan waktu makan menyenangkan tanpa tekanan. Tetap tawarkan dengan sabar."}},
+        {label:"Sudah lebih dari 2 minggu",next:{
+          q:"Apakah berat badan bayi tetap naik secara normal?",
+          opts:[
+            {label:"Ya, berat badan naik normal",next:{result:true,icon:"ti-mood-smile",bg:"#EDE6FF",tc:"#3C3489",title:"Pantau dan variasikan",
+              text:"Jika berat badan tetap baik, GTM berkepanjangan mungkin soal preferensi. Coba BLW, makan bersama keluarga, dan kurangi distraksi. Konsultasi ke dokter anak tetap disarankan."}},
+            {label:"Berat badan stagnan atau turun",next:{result:true,icon:"ti-alert-circle",bg:"#FCEBEB",tc:"#791F1F",title:"Segera konsultasi dokter anak",
+              text:"GTM lebih dari 2 minggu dengan penurunan atau stagnansi berat badan perlu evaluasi medis. Dokter akan memeriksa apakah ada masalah medis seperti refluks atau sensitivitas sensoris."}}
+          ]
+        }}
+      ]
+    }},
+    {label:"Reaksi alergi setelah makan",next:{
+      q:"Seperti apa reaksi yang terjadi?",
+      opts:[
+        {label:"Ruam atau gatal ringan di sekitar mulut",next:{result:true,icon:"ti-stethoscope",bg:"#FFF0E6",tc:"#C2410C",title:"Hentikan makanan tersebut & catat",
+          text:"Hentikan makanan yang dicurigai. Amati apakah ruam hilang dalam beberapa jam. Konsultasi ke dokter anak untuk panduan reintroduksi. Jangan beri antihistamin tanpa arahan dokter."}},
+        {label:"Sesak napas, bengkak wajah atau lidah",next:{result:true,icon:"ti-ambulance",bg:"#FCEBEB",tc:"#791F1F",title:"DARURAT — Hubungi 119 segera!",
+          text:"Ini adalah tanda anafilaksis yang mengancam jiwa. Hubungi 119 atau bawa segera ke IGD terdekat. Jangan tunggu — anafilaksis bisa berlangsung sangat cepat."}}
+      ]
+    }},
+    {label:"Bingung cara memulai MPASI",next:{
+      q:"Berapa usia bayi sekarang?",
+      opts:[
+        {label:"Belum 6 bulan",next:{result:true,icon:"ti-clock",bg:"#E1F5EE",tc:"#085041",title:"Tunggu dulu, masih waktunya ASI",
+          text:"Jangan mulai MPASI sebelum 6 bulan. Gunakan waktu ini untuk mempersiapkan diri: baca panduan MPASI, siapkan peralatan, diskusikan dengan dokter anak."}},
+        {label:"Tepat 6 bulan atau lebih",next:{result:true,icon:"ti-bowl-spoon",bg:"#DCFCE7",tc:"#15803D",title:"Saatnya mulai! Ini panduannya",
+          text:"Mulai dengan 1 bahan makanan tunggal kaya zat besi (hati ayam, daging, tempe). Tekstur puree halus, 1–2 sendok makan, 1x sehari. Amati 3 hari sebelum perkenalkan makanan baru."}}
+      ]
+    }},
+    {label:"Kekhawatiran tentang gizi bayi",next:{
+      q:"Kekhawatiran utamamu:",
+      opts:[
+        {label:"Takut bayi kurang zat besi",next:{result:true,icon:"ti-flame",bg:"#FBEAF0",tc:"#72243E",title:"Prioritaskan protein hewani",
+          text:"Sumber zat besi heme terbaik: hati ayam atau sapi, daging merah, ikan. Berikan 2–3x seminggu. Kombinasikan dengan vitamin C (sayuran) untuk meningkatkan penyerapan."}},
+        {label:"MPASI kurang bervariasi",next:{result:true,icon:"ti-palette",bg:"#EDE6FF",tc:"#3C3489",title:"Prinsip eat the rainbow",
+          text:"Targetkan variasi warna di piring bayi setiap hari — merah (tomat, wortel), hijau (brokoli, bayam), oranye (labu, ubi). Setiap warna mewakili kelompok nutrisi berbeda."}}
+      ]
+    }}
+  ]
+};
+
+const quizData=[
+  {q:"Mengapa MPASI direkomendasikan dimulai tepat di usia 6 bulan, tidak lebih awal?",
+   opts:["Karena ASI habis di usia 6 bulan","Karena sistem pencernaan dan cadangan zat besi bayi belum matang sebelum 6 bulan","Karena bayi belum punya gigi sebelumnya","Karena dokter perlu memeriksa terlebih dahulu"],
+   ans:1,exp:"Sebelum 6 bulan, usus bayi masih 'bocor' sehingga protein asing mudah masuk dan memicu alergi. Selain itu, cadangan zat besi dari lahir mulai habis di usia 6 bulan — celah gizi yang harus diisi MPASI."},
+  {q:"Apa peran ASI setelah MPASI dimulai?",
+   opts:["ASI dihentikan karena diganti MPASI","ASI tetap menjadi sumber gizi utama dan dilanjutkan hingga 2 tahun atau lebih","ASI hanya diberikan sebagai minuman pelengkap","ASI diganti susu formula setelah 6 bulan"],
+   ans:1,exp:"Di usia 6–8 bulan, ASI masih menyumbang 70–80% kebutuhan gizi bayi. WHO merekomendasikan ASI dilanjutkan hingga 2 tahun atau lebih. MPASI adalah pelengkap, bukan pengganti."},
+  {q:"Nutrisi paling kritis yang harus diprioritaskan dalam MPASI awal adalah:",
+   opts:["Vitamin C dari buah-buahan","Karbohidrat dari nasi dan kentang","Zat besi dan zinc dari sumber protein hewani","Lemak dari minyak sayur"],
+   ans:2,exp:"Zat besi dan zinc adalah nutrisi dengan celah terbesar antara kebutuhan bayi dan kandungan ASI setelah 6 bulan. Defisiensi zat besi bisa memengaruhi perkembangan otak secara permanen."},
+  {q:"Pendekatan yang TEPAT untuk mengenalkan alergen (telur, kacang, ikan) pada bayi:",
+   opts:["Tunda hingga usia 1–2 tahun","Berikan semua alergen sekaligus","Kenalkan lebih awal satu per satu dengan jeda 3 hari","Hindari selamanya jika ada riwayat alergi di keluarga"],
+   ans:2,exp:"Studi LEAP membuktikan pengenalan dini alergen justru mengurangi risiko alergi. Kenalkan satu per satu dengan jeda 3 hari untuk mengamati reaksi. Riwayat alergi keluarga bukan alasan menghindari."},
+  {q:"Tekstur MPASI yang tepat untuk bayi usia 9 bulan adalah:",
+   opts:["Puree sangat halus seperti yogurt","Minced atau finger food lunak","Makanan keluarga penuh tanpa modifikasi","Bubur susu cair saja"],
+   ans:1,exp:"Bayi 9 bulan sudah bisa melumat gumpalan kecil dengan gusinya. Minced atau finger food lunak melatih kemampuan oromotor dan kemandirian makan. Puree terlalu halus untuk usia ini."},
+  {q:"Makanan yang HARUS dihindari di seluruh tahun pertama kehidupan bayi:",
+   opts:["Brokoli dan sayuran hijau","Madu — karena risiko botulisme","Tempe dan tahu","Ikan salmon"],
+   ans:1,exp:"Madu mengandung spora Clostridium botulinum yang bisa menghasilkan toksin mematikan di usus bayi yang belum matang. Ini berlaku untuk semua jenis madu tanpa terkecuali."},
+  {q:"GTM (Gerakan Tutup Mulut) berlangsung 1–3 hari pada bayi yang berkembang normal. Ini berarti:",
+   opts:["Bayi mengalami masalah pencernaan serius","Fase normal adaptasi terhadap pengalaman dan rasa baru","Tanda bayi alergi makanan tersebut","Bayi perlu suplemen nafsu makan"],
+   ans:1,exp:"GTM singkat adalah respons normal bayi terhadap tekstur dan rasa baru. Paksaan justru menciptakan asosiasi negatif dengan makan yang kontraproduktif jangka panjang."},
+  {q:"Apa prinsip utama 'makan responsif' dalam MPASI?",
+   opts:["Orang tua menentukan kapan dan seberapa banyak bayi makan","Bayi dibiarkan makan tanpa pengawasan","Orang tua sediakan makanan bergizi, bayi yang putuskan seberapa banyak dimakan","Jadwal makan ketat setiap 3 jam sekali"],
+   ans:2,exp:"Makan responsif menghargai sinyal lapar-kenyang alami bayi. Orang tua menyediakan makanan bergizi dalam lingkungan positif; bayi memutuskan seberapa banyak dimakan. Ini mencegah obesitas jangka panjang."},
+  {q:"Mengapa anggur bulat utuh harus dihindari untuk bayi?",
+   opts:["Terlalu manis dan tinggi gula","Risiko tersedak karena ukurannya pas menyumbat saluran napas","Mengandung alergen tinggi","Sulit dicerna oleh pencernaan bayi"],
+   ans:1,exp:"Anggur bulat adalah salah satu penyebab tersedak paling umum pada bayi. Selalu belah menjadi 4 bagian memanjang sebelum diberikan ke bayi."},
+  {q:"Kapan waktu terbaik untuk mengenalkan alergen potensial pertama kali?",
+   opts:["Malam hari sebelum tidur","Pagi hari saat bayi segar, agar ada waktu mengamati reaksi sepanjang hari","Saat bayi sangat lapar agar mau mencoba","Sore hari saat seluruh keluarga ada di rumah"],
+   ans:1,exp:"Pagi hari memberi waktu 8–10 jam untuk memantau reaksi sebelum tidur malam. Reaksi alergi biasanya muncul dalam 30 menit hingga 2 jam — dengan memulai pagi, masih ada waktu ke dokter jika diperlukan."}
+];
+
+/* ─── NAVIGATION ───────────────────────────────────────────── */
+const TITLES={1:"Intro",2:"Tujuan Belajar",3:"Kartu Belajar",4:"Tanda Kesiapan",5:"Manfaat MPASI",6:"Panduan Tekstur",7:"Makanan Pertama",8:"Susun Makanan",9:"Mitos vs Fakta",10:"Jadwal & Menu",11:"Studi Kasus",12:"Panduan Situasi",13:"Kuis",14:"Refleksi & Aksi"};
+
+function goTo(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const scr=document.getElementById('s'+n);
+  if(!scr) return;
+  scr.classList.add('active');
+  document.getElementById('progressFill').style.width=((n/TOTAL)*100)+'%';
+  document.getElementById('navStep').textContent=n+' / '+TOTAL;
+  document.getElementById('navTitle').textContent=TITLES[n]||'';
+  if(n===13) renderQuiz();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function restartModule(){
+  cardIdx=0;qCurr=0;qScore=0;qAnswered=false;
+  dtCurrent=dtRoot;dtPath=[];
+  buildDD();
+  document.querySelectorAll('.myth-btn').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong');});
+  document.querySelectorAll('.myth-exp').forEach(e=>e.classList.remove('show'));
+  goTo(1);
+}
+
+/* ─── CAROUSEL ─────────────────────────────────────────────── */
+(function initDots(){
+  const wrap=document.getElementById('cardDots');
+  if(!wrap) return;
+  wrap.innerHTML='';
+  for(let i=0;i<CARDS;i++){
+    const d=document.createElement('div');
+    d.className='card-dot'+(i===0?' active':'');
+    wrap.appendChild(d);
+  }
+})();
+
+function moveCard(dir){
+  cardIdx=Math.max(0,Math.min(CARDS-1,cardIdx+dir));
+  const track=document.getElementById('cardsTrack');
+  if(track) track.style.transform='translateX(-'+cardIdx*100+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i)=>d.classList.toggle('active',i===cardIdx));
+  const prev=document.getElementById('cardPrev');
+  const next=document.getElementById('cardNext');
+  if(prev) prev.disabled=cardIdx===0;
+  if(next) next.disabled=cardIdx===CARDS-1;
+}
+
+/* ─── SIAP TIMELINE (S4) ────────────────────────────────────── */
+function buildSiap(){
+  const tl=document.getElementById('siapTimeline');
+  if(!tl) return;
+  tl.innerHTML='';
+  siapSteps.forEach(function(s,i){
+    const isLast=i===siapSteps.length-1;
+    const div=document.createElement('div');
+    div.className='siap-step';
+    div.onclick=function(){toggleSiap(i);};
+    div.innerHTML=
+      '<div class="siap-left">'+
+        '<div class="siap-circle" id="siapc'+i+'">'+s.num+'</div>'+
+        (isLast?'':'<div class="siap-vline"></div>')+
+      '</div>'+
+      '<div class="siap-content" style="padding-bottom:'+(isLast?'6':'18')+'px;flex:1">'+
+        '<div class="siap-label">'+s.label+'</div>'+
+        '<div class="siap-event">'+s.event+'</div>'+
+        '<div class="siap-desc" id="siapd'+i+'">'+s.desc+
+          '<div class="siap-note"><i class="ti ti-clipboard-check" style="font-size:13px;margin-right:4px"></i>'+s.note+'</div>'+
+        '</div>'+
+      '</div>';
+    tl.appendChild(div);
+  });
+}
+
+function toggleSiap(idx){
+  siapSteps.forEach(function(_,i){
+    const isTarget=i===idx;
+    const desc=document.getElementById('siapd'+i);
+    const circle=document.getElementById('siapc'+i);
+    const shouldOpen=isTarget&&desc&&!desc.classList.contains('open');
+    if(desc) desc.classList.toggle('open',shouldOpen);
+    if(circle) circle.classList.toggle('act',shouldOpen);
+  });
+}
+
+/* ─── FACTOR GRID (S5) ──────────────────────────────────────── */
+function buildFactors(){
+  const grid=document.getElementById('factorGrid');
+  if(!grid) return;
+  grid.innerHTML='';
+  factors.forEach(function(f,i){
+    const div=document.createElement('div');
+    div.className='factor-card';
+    div.style.background=f.bg;
+    div.setAttribute('onclick','toggleFactor(this)');
+    div.innerHTML=
+      '<div class="factor-icon-wrap"><i class="ti '+f.icon+'" style="font-size:19px;color:'+f.ic+'"></i></div>'+
+      '<div class="factor-name">'+f.name+'</div>'+
+      '<div class="factor-detail">'+f.detail+'</div>';
+    grid.appendChild(div);
+  });
+}
+
+function toggleFactor(el){el.classList.toggle('open');}
+
+/* ─── TEKSTUR ACCORDION (S6) ────────────────────────────────── */
+function buildTekstur(){
+  const list=document.getElementById('teksturList');
+  if(!list) return;
+  list.innerHTML='';
+  teksturData.forEach(function(t,i){
+    const div=document.createElement('div');
+    div.className='tekstur-card';
+    div.id='tktr'+i;
+    div.innerHTML=
+      '<div class="tekstur-header" onclick="toggleTekstur('+i+')">'+
+        '<div class="tekstur-badge">'+t.emoji+'</div>'+
+        '<div class="tekstur-info">'+
+          '<div class="tekstur-name">'+t.name+'</div>'+
+          '<div class="tekstur-usia">'+t.usia+'</div>'+
+        '</div>'+
+        '<i class="ti ti-chevron-down tekstur-chevron" id="tchev'+i+'"></i>'+
+      '</div>'+
+      '<div class="tekstur-detail" id="tdet'+i+'">'+
+        '<div class="tekstur-detail-inner">'+t.detail+
+          '<div class="tekstur-contoh"><i class="ti ti-bowl-spoon" style="font-size:12px;margin-right:4px"></i>Contoh: '+t.contoh+'</div>'+
+          '<div class="tekstur-tip"><i class="ti ti-bulb" style="font-size:12px;margin-right:4px"></i>'+t.tip+'</div>'+
+        '</div>'+
+      '</div>';
+    list.appendChild(div);
+  });
+}
+
+function toggleTekstur(idx){
+  teksturData.forEach(function(_,i){
+    const card=document.getElementById('tktr'+i);
+    const det=document.getElementById('tdet'+i);
+    const chev=document.getElementById('tchev'+i);
+    if(!card||!det||!chev) return;
+    const isTarget=i===idx;
+    const isCurrentlyOpen=card.classList.contains('open');
+    const shouldOpen=isTarget&&!isCurrentlyOpen;
+    card.classList.toggle('open',shouldOpen);
+    det.classList.toggle('open',shouldOpen);
+    chev.style.transform=shouldOpen?'rotate(180deg)':'';
+  });
+}
+
+/* ─── FLIP CARDS (S7) ─────────────────────────────────────── */
+function buildFlips(){
+  const grid=document.getElementById('flipGrid');
+  if(!grid) return;
+  grid.innerHTML='';
+  flips.forEach(function(f){
+    const wrap=document.createElement('div');
+    wrap.className='flip-wrap';
+    wrap.setAttribute('onclick','this.classList.toggle("flipped")');
+    wrap.innerHTML=
+      '<div class="flip-inner">'+
+        '<div class="flip-front" style="background:'+f.fg+'">'+
+          '<i class="ti '+f.icon+'" style="font-size:26px;color:'+f.ic+';margin-bottom:8px"></i>'+
+          '<div class="flip-front-title" style="color:'+f.ic+'">'+f.front+'</div>'+
+          '<div class="flip-hint">Ketuk untuk detail</div>'+
+        '</div>'+
+        '<div class="flip-back" style="background:'+f.bg+'">'+
+          '<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'+
+          '<div class="flip-back-text" style="color:var(--text)">'+f.bText+'</div>'+
+        '</div>'+
+      '</div>';
+    grid.appendChild(wrap);
+  });
+}
+
+/* ─── DRAG & DROP (S8) ─────────────────────────────────────── */
+function buildDD(){
+  const itemsEl=document.getElementById('ddItems');
+  const bolehEl=document.getElementById('zone-boleh');
+  const hindariEl=document.getElementById('zone-hindari');
+  const resultEl=document.getElementById('ddResult');
+  if(!itemsEl||!bolehEl||!hindariEl) return;
+  itemsEl.innerHTML='';
+  bolehEl.querySelectorAll('.dd-placed').forEach(function(e){e.remove();});
+  hindariEl.querySelectorAll('.dd-placed').forEach(function(e){e.remove();});
+  if(resultEl) resultEl.innerHTML='';
+  var shuffled=[...ddData].sort(function(){return Math.random()-.5;});
+  shuffled.forEach(function(d){
+    var el=document.createElement('div');
+    el.className='dd-item';el.id=d.id;el.draggable=true;
+    el.textContent=d.label;el.dataset.answer=d.answer;
+    el.addEventListener('dragstart',function(e){e.dataTransfer.setData('text',d.id);});
+    itemsEl.appendChild(el);
+  });
+}
+
+function ddAllowDrop(e,zone){e.preventDefault();var z=document.getElementById('zone-'+zone);if(z)z.classList.add('drag-over');}
+function ddLeaveDrop(zone){var z=document.getElementById('zone-'+zone);if(z)z.classList.remove('drag-over');}
+
+function ddDrop(e,zone){
+  e.preventDefault();
+  var zoneEl=document.getElementById('zone-'+zone);
+  if(zoneEl) zoneEl.classList.remove('drag-over');
+  var id=e.dataTransfer.getData('text');
+  var src=document.getElementById(id);
+  if(!src||src.classList.contains('placed')) return;
+  var correct=src.dataset.answer===zone;
+  var placed=document.createElement('div');
+  placed.className='dd-placed '+(correct?'correct':'wrong');
+  placed.textContent=src.textContent;
+  placed.title='Klik untuk hapus dan coba lagi';
+  var srcRef=src;
+  placed.onclick=function(){placed.remove();srcRef.classList.remove('placed');var r=document.getElementById('ddResult');if(r)r.innerHTML='';};
+  if(zoneEl) zoneEl.appendChild(placed);
+  src.classList.add('placed');
+  ddCheckAll();
+}
+
+function ddCheckAll(){
+  var all=document.querySelectorAll('#ddItems .dd-item');
+  if(![...all].every(function(el){return el.classList.contains('placed');})) return;
+  var correct=document.querySelectorAll('.dd-placed.correct').length;
+  var total=ddData.length;
+  var resultEl=document.getElementById('ddResult');
+  if(!resultEl) return;
+  resultEl.innerHTML=
+    '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+(correct===total?'var(--teal-light)':'var(--amber-light)')+';color:'+(correct===total?'#085041':'#633806')+'">'+
+    (correct===total?'Sempurna! Semua '+total+' jawaban benar! 🎉':correct+' dari '+total+' benar. Klik item untuk hapus dan coba lagi.')+
+    '</div>';
+}
+function resetDD(){buildDD();}
+
+/* ─── MYTHS (S9) ───────────────────────────────────────────── */
+function buildMyths(){
+  var wrap=document.getElementById('mythList');
+  if(!wrap) return;
+  wrap.innerHTML='';
+  myths.forEach(function(m,i){
+    var div=document.createElement('div');
+    div.className='myth-card';
+    div.innerHTML=
+      '<div class="myth-statement">'+m.s+'</div>'+
+      '<div class="myth-btns">'+
+        '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'+
+        '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'+
+      '</div>'+
+      '<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>';
+    wrap.appendChild(div);
+  });
+}
+
+function checkMyth(i,chosen){
+  var mb=document.getElementById('mb'+i+'_mitos');
+  var fb=document.getElementById('mb'+i+'_fakta');
+  if(!mb||mb.disabled) return;
+  mb.disabled=true;fb.disabled=true;
+  var correct=myths[i].correct;
+  if(chosen==='mitos') mb.classList.add(chosen===correct?'correct':'wrong');
+  else fb.classList.add(chosen===correct?'correct':'wrong');
+  if(correct==='mitos') mb.classList.add('correct');
+  else fb.classList.add('correct');
+  var exp=document.getElementById('mexp'+i);
+  if(exp) exp.classList.add('show');
+}
+
+/* ─── PHASE TABS (S10) ─────────────────────────────────────── */
+function showPhase(idx,btn){
+  document.querySelectorAll('.phase-tab').forEach(function(t,i){t.classList.toggle('active',i===idx);});
+  document.querySelectorAll('.phase-content').forEach(function(c,i){c.classList.toggle('active',i===idx);});
+}
+
+/* ─── DECISION TREE (S12) ──────────────────────────────────── */
+function renderDT(){
+  var wrap=document.getElementById('dtArea');
+  if(!wrap) return;
+  var node=dtCurrent;
+  if(node.result){
+    wrap.innerHTML=
+      (dtPath.length?'<div class="dt-breadcrumb">'+dtPath.map(function(p){return '<span class="dt-crumb">'+p+'</span>';}).join(' › ')+'</div>':'')+
+      '<div class="dt-result" style="background:'+node.bg+';border-radius:16px;padding:20px;margin-bottom:14px">'+
+        '<div style="text-align:center;margin-bottom:10px"><i class="ti '+node.icon+'" style="font-size:36px;color:'+node.tc+'"></i></div>'+
+        '<div style="font-size:15px;font-weight:600;color:'+node.tc+';margin-bottom:7px">'+node.title+'</div>'+
+        '<div style="font-size:13px;line-height:1.65;color:var(--text)">'+node.text+'</div>'+
+      '</div>'+
+      '<div class="info-note info-ok"><i class="ti ti-phone"></i>Untuk pertanyaan spesifik tentang kondisi bayimu, dokter anak atau ahli gizi adalah sumber terpercaya.</div>'+
+      '<button class="btn btn-outline" style="margin-top:10px" onclick="resetDT()">Cek situasi lain</button>';
+  } else {
+    wrap.innerHTML=
+      (dtPath.length?'<div class="dt-breadcrumb">'+dtPath.map(function(p){return '<span class="dt-crumb">'+p+'</span>';}).join(' › ')+'</div>':'')+
+      '<div class="dt-card"><div class="dt-q">'+node.q+'</div>'+
+        '<div class="dt-opts">'+node.opts.map(function(o,i){return '<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>';}).join('')+'</div>'+
+      '</div>';
+  }
+}
+function chooseDT(i){dtPath.push(dtCurrent.opts[i].label);dtCurrent=dtCurrent.opts[i].next;renderDT();}
+function resetDT(){dtCurrent=dtRoot;dtPath=[];renderDT();}
+
+/* ─── QUIZ (S13) ─────────────────────────────────────────── */
+function renderQuiz(){
+  var wrap=document.getElementById('quizContainer');
+  if(!wrap) return;
+  if(qCurr>=quizData.length){showQuizResult();return;}
+  qAnswered=false;
+  var q=quizData[qCurr];
+  wrap.innerHTML=
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+q.opts.map(function(o,i){return '<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>';}).join('')+'</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+      (qCurr<quizData.length-1?
+        '<button class="btn btn-purple" onclick="nextQuiz()">Soal Berikutnya &#x2192;</button>':
+        '<button class="btn btn-purple" onclick="showQuizResult()">Lihat Hasil &#x2192;</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+
+function answerQuiz(chosen){
+  if(qAnswered) return;
+  qAnswered=true;
+  var q=quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach(function(b,i){
+    b.disabled=true;
+    if(i===q.ans) b.classList.add('correct');
+    else if(i===chosen) b.classList.add('wrong');
+  });
+  if(chosen===q.ans) qScore++;
+  var exp=document.getElementById('qexp');
+  var nxt=document.getElementById('qnext');
+  if(exp) exp.classList.add('show');
+  if(nxt) nxt.style.display='block';
+}
+
+function nextQuiz(){qCurr++;qAnswered=false;renderQuiz();}
+
+function showQuizResult(){
+  var pct=Math.round((qScore/quizData.length)*100);
+  var level=pct<50?'low':pct<80?'mid':'high';
+  var title=pct<50?'Yuk Pelajari Lebih Dalam!':pct<80?'Pemahaman Baik, Tinggal Diperdalam!':'Siap Jadi Orang Tua MPASI Cerdas!';
+  var interp=pct<50?'Masih banyak yang bisa dipelajari. Baca ulang kartu belajar dan ulangi kuis ini.':pct<80?'Kamu memahami konsep utama. Beberapa detail penting masih bisa diperdalam.':'Pengetahuanmu tentang MPASI sangat solid. Bayi akan mendapat awal makan yang optimal!';
+  var strength=pct<50?'Kamu sudah mengambil langkah penting dengan belajar sebelum waktunya tiba.':pct<80?'Kamu memahami bahwa MPASI melengkapi ASI dan pentingnya zat besi di awal.':'Kamu memahami semua prinsip kunci: waktu tepat, prioritas gizi, keamanan makanan, dan makan responsif.';
+  var area=pct<50?'Fokus ulang pada: waktu tepat MPASI, prioritas zat besi, dan apa yang boleh/tidak boleh diberikan.':pct<80?'Perkuat pemahaman tentang pengenalan alergen, makan responsif, dan panduan tekstur per usia.':'Lanjutkan ke modul berikutnya: Tumbuh Kembang Bayi 0\u201312 Bulan.';
+  var bars=quizData.map(function(_,i){return '<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>';}).join('');
+  var wrap=document.getElementById('quizContainer');
+  if(!wrap) return;
+  wrap.innerHTML=
+    '<div style="text-align:center;margin-bottom:18px">'+
+      '<span style="font-size:48px;font-weight:600;color:var(--p)">'+qScore+'</span>'+
+      '<span style="font-size:20px;color:var(--muted)"> / '+quizData.length+'</span>'+
+      '<div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div>'+
+    '</div>'+
+    '<div style="display:flex;gap:3px;margin:8px 0 16px">'+bars+'</div>'+
+    '<div style="background:#F8F7FF;border:.5px solid rgba(91,43,224,.1);border-radius:12px;padding:14px;margin-bottom:10px">'+
+      '<div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--p);margin-bottom:5px">'+title+'</div>'+
+      '<div style="font-size:14px;line-height:1.65;color:var(--muted)">'+interp+'</div>'+
+    '</div>'+
+    '<div style="background:var(--teal-light);border-radius:12px;padding:14px;margin-bottom:10px">'+
+      '<div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#0F6E56;margin-bottom:5px">Kekuatanmu</div>'+
+      '<div style="font-size:14px;line-height:1.65;color:#085041">'+strength+'</div>'+
+    '</div>'+
+    '<div style="background:var(--amber-light);border-radius:12px;padding:14px;margin-bottom:16px">'+
+      '<div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--amber);margin-bottom:5px">Area peningkatan</div>'+
+      '<div style="font-size:14px;line-height:1.65;color:#633806">'+area+'</div>'+
+    '</div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px">'+
+      '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+      '<button class="btn btn-purple" onclick="goTo(14)">Lanjutkan ke Refleksi &#x2192;</button>'+
+    '</div>';
+}
+
+/* ─── REFLECTION & ACTION ───────────────────────────────────── */
+function setRefl(btn){
+  var pair=btn.closest('.refl-btns');
+  if(!pair) return;
+  pair.querySelectorAll('.refl-btn').forEach(function(b){b.classList.remove('sel');});
+  btn.classList.add('sel');
+}
+
+function toggleAction(el){
+  el.classList.toggle('checked');
+  var all=document.querySelectorAll('#s14 .action-item');
+  var done=[...all].filter(function(a){return a.classList.contains('checked');}).length;
+  var counter=document.getElementById('actionCounter');
+  if(counter) counter.textContent=done+' dari '+all.length+' selesai';
+}
+
+/* ─── INIT ──────────────────────────────────────────────────── */
+window.addEventListener('DOMContentLoaded',function(){
+  buildSiap();
+  buildFactors();
+  buildTekstur();
+  buildFlips();
+  buildDD();
+  buildMyths();
+  dtCurrent=dtRoot;
+  renderDT();
+  goTo(1);
+});
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

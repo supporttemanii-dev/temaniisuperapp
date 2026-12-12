@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutrisi & Kebiasaan Makan Toddler — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+  --warm:#F97316;--warm-light:#FFF0E6;
+  --green:#16A34A;--green-light:#DCFCE7;
+  --lime:#65A30D;--lime-light:#F7FEE7;
+  --sky:#0284C7;--sky-light:#E0F2FE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--p),var(--pink));transition:width .5s ease}
+
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+.chip-warm{background:var(--warm-light);color:#C2410C}
+.chip-green{background:var(--green-light);color:#166534}
+.chip-sky{background:var(--sky-light);color:#075985}
+
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-sky{background:linear-gradient(135deg,#0369A1,var(--sky));color:white}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK — sky-to-teal gradient */
+.hook-hero{background:linear-gradient(145deg,#0C4A6E 0%,var(--sky) 45%,var(--teal) 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-hero::after{content:'';position:absolute;left:-16px;bottom:-32px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:21px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:#0C4A6E;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--sky-light);color:var(--sky);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--p);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--sky-light);font-size:13px;font-weight:500;color:#075985;line-height:1.5;border-top:.5px solid rgba(91,43,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--sky)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(91,43,224,.2);transition:all .2s}
+.card-dot.active{background:var(--p);width:16px;border-radius:3px}
+
+/* FOOD TIMELINE (S4) — tahap makan per usia */
+.food-timeline{display:flex;flex-direction:column;gap:0}
+.food-step{display:flex;gap:14px;cursor:pointer}
+.food-left{display:flex;flex-direction:column;align-items:center;min-width:42px}
+.food-circle{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;transition:all .3s;border:1.5px solid rgba(2,132,199,.25);background:var(--sky-light);color:var(--sky)}
+.food-circle.act{background:var(--sky);color:white;border-color:var(--sky);box-shadow:0 0 0 4px rgba(2,132,199,.15)}
+.food-vline{flex:1;width:1.5px;background:rgba(2,132,199,.15);margin:4px 0;min-height:16px}
+.food-content{padding-bottom:18px;flex:1}
+.food-age{font-size:11px;color:var(--sky);font-weight:600;margin-bottom:2px;text-transform:uppercase;letter-spacing:.5px}
+.food-event{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.food-desc{font-size:13px;color:var(--muted);line-height:1.65;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.food-desc.open{max-height:220px}
+.food-tip{font-size:12px;padding:8px 10px;border-radius:8px;margin-top:6px;background:var(--sky-light);color:#075985;line-height:1.5;font-weight:500}
+
+/* FACTOR GRID */
+.factor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.factor-card{border-radius:14px;padding:14px;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.factor-card.open{border-color:rgba(91,43,224,.2)}
+.factor-icon-wrap{margin-bottom:8px}
+.factor-name{font-size:14px;font-weight:600;color:var(--text);margin-bottom:6px}
+.factor-impact{font-size:11px;font-weight:500;padding:3px 9px;border-radius:20px}
+.factor-detail{font-size:13px;color:var(--muted);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .35s ease;margin-top:0}
+.factor-card.open .factor-detail{max-height:120px;margin-top:8px}
+
+/* NUTRISI ACCORDION (S6) */
+.nutri-list{display:flex;flex-direction:column;gap:8px}
+.nutri-card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:14px;overflow:hidden;cursor:pointer}
+.nutri-header{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.nutri-badge{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.nutri-name{font-size:14px;font-weight:600;color:var(--text);flex:1}
+.nutri-tag{font-size:11px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.nutri-chevron{font-size:16px;color:var(--muted);transition:transform .3s;flex-shrink:0}
+.nutri-card.open .nutri-chevron{transform:rotate(180deg)}
+.nutri-detail{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.nutri-card.open .nutri-detail{max-height:300px}
+.nutri-detail-inner{padding:0 16px 14px;font-size:13px;color:var(--muted);line-height:1.7}
+.nutri-sources{margin-top:8px;font-size:12px;background:#F8F7FF;padding:8px 10px;border-radius:8px;line-height:1.6}
+.nutri-sources strong{color:var(--text);font-weight:600}
+.nutri-tip{font-size:12px;padding:8px 10px;border-radius:8px;margin-top:6px;line-height:1.5;font-weight:500}
+
+/* FLIP */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.flip-wrap{height:130px;perspective:800px;cursor:pointer}
+.flip-inner{width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;position:relative}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center}
+.flip-back{transform:rotateY(180deg);background:var(--purple-light)}
+.flip-back-text{font-size:12px;color:#534AB7;line-height:1.55;font-weight:500}
+
+/* DRAG & DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;padding:12px;background:#F8F7FF;border-radius:12px;margin-bottom:12px}
+.dd-item{background:white;border:.5px solid rgba(91,43,224,.2);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:500;cursor:grab;display:flex;align-items:center;gap:6px}
+.dd-item i{font-size:15px}
+.dd-item:active{cursor:grabbing;opacity:.7}
+.dd-zones{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dd-zone{min-height:100px;border-radius:12px;border:1.5px dashed rgba(91,43,224,.2);padding:10px;display:flex;flex-direction:column;gap:6px}
+.dd-zone-label{font-size:12px;font-weight:600;text-align:center;padding:4px 8px;border-radius:8px;margin-bottom:4px}
+.dd-placed{border-radius:8px;padding:6px 10px;font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px}
+.dd-placed.correct{background:var(--green-light);color:#166534}
+.dd-placed.wrong{background:#FEE2E2;color:#991B1B}
+
+/* MYTH */
+.myth-card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:14px;padding:16px;margin-bottom:10px}
+.myth-statement{font-size:15px;font-weight:600;color:var(--text);margin-bottom:12px;line-height:1.45}
+.myth-btns{display:flex;gap:8px}
+.myth-btn{flex:1;padding:10px;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;border:.5px solid rgba(91,43,224,.2);background:transparent;font-family:'Inter',sans-serif}
+.myth-exp{display:none;margin-top:10px;font-size:13px;color:var(--muted);line-height:1.65;padding-top:10px;border-top:.5px solid rgba(91,43,224,.08)}
+.myth-exp.show{display:block}
+.myth-exp-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+
+/* INFO TABS (S10) */
+.tab-bar{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px}
+.tab-btn{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;border:.5px solid rgba(91,43,224,.2);background:transparent;font-family:'Inter',sans-serif;white-space:nowrap}
+.tab-btn.active{background:var(--sky);color:white;border-color:var(--sky)}
+.tab-pane{display:none}.tab-pane.active{display:block}
+
+.food-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.food-item:last-child{border-bottom:none}
+.food-emoji{font-size:24px;width:36px;text-align:center;flex-shrink:0}
+.food-text{font-size:14px;font-weight:600;color:var(--text)}
+.food-sub{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
+
+/* INFO NOTES */
+.info-note{border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:13px;line-height:1.65;display:flex;gap:10px}
+.info-note i{font-size:16px;flex-shrink:0;margin-top:1px}
+.info-ok{background:var(--green-light);color:#166534}
+.info-red{background:#FEE2E2;color:#991B1B}
+.info-purple{background:var(--purple-light);color:#534AB7}
+.info-warm{background:var(--warm-light);color:#C2410C}
+.info-sky{background:var(--sky-light);color:#075985}
+.info-teal{background:var(--teal-light);color:#0F6E56}
+
+/* STORY */
+.story-card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.story-header{padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+.story-avatar{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.story-meta{flex:1}
+.story-name{font-size:15px;font-weight:600;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted);margin-top:2px}
+.story-section{padding:0 18px 14px;font-size:13px;color:var(--muted);line-height:1.7}
+.story-lesson{margin:10px 18px 16px;background:var(--sky-light);border-radius:10px;padding:12px 14px;font-size:13px;color:#075985;line-height:1.6}
+.story-lesson strong{font-weight:600;display:block;margin-bottom:4px}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:20px}
+.dt-breadcrumb{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px;min-height:24px}
+.dt-crumb{font-size:11px;background:var(--purple-light);color:#534AB7;padding:3px 9px;border-radius:20px}
+.dt-q{font-size:16px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:8px}
+.dt-opt{padding:13px 16px;border-radius:12px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:14px;font-weight:500;cursor:pointer;text-align:left;font-family:'Inter',sans-serif;color:var(--text)}
+.dt-opt:hover{background:var(--purple-light)}
+.dt-result{padding:16px;background:var(--sky-light);border-radius:12px;font-size:14px;color:#075985;line-height:1.65}
+.dt-result strong{font-weight:600;display:block;margin-bottom:6px}
+.dt-reset{margin-top:12px;font-size:13px;color:var(--p);cursor:pointer;text-align:center;padding:8px}
+
+/* QUIZ */
+.quiz-q-num{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:8px}
+.quiz-q-text{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.5}
+.quiz-options{display:flex;flex-direction:column;gap:8px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:14px;cursor:pointer;text-align:left;font-family:'Inter',sans-serif;color:var(--text)}
+.quiz-opt.correct{background:var(--green-light);border-color:var(--green);color:#166534;font-weight:600}
+.quiz-opt.wrong{background:#FEE2E2;border-color:#EF4444;color:#991B1B}
+.quiz-exp{display:none;margin-top:10px;font-size:13px;color:var(--muted);line-height:1.65;padding:12px;background:#F8F7FF;border-radius:10px;border-left:3px solid var(--sky)}
+.quiz-exp.show{display:block}
+.quiz-progress{height:4px;background:#EDE6FF;border-radius:2px;margin-bottom:16px}
+.quiz-progress-fill{height:4px;background:linear-gradient(90deg,var(--sky),var(--teal));border-radius:2px;transition:width .4s}
+
+/* REFLECTION */
+.refl-item{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:14px;padding:16px;margin-bottom:10px}
+.refl-q{font-size:14px;font-weight:600;color:var(--text);margin-bottom:12px;line-height:1.45}
+.refl-btns{display:flex;gap:8px}
+.refl-btn{flex:1;padding:10px;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;border:.5px solid rgba(91,43,224,.2);background:transparent;font-family:'Inter',sans-serif}
+.refl-btn.ya.sel{background:#DCFCE7;border-color:var(--green);color:#166534}
+.refl-btn.belum.sel{background:#FEE2E2;border-color:#EF4444;color:#991B1B}
+
+/* ACTION PLAN */
+.action-section-title{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:16px 0 8px}
+.action-item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:12px;margin-bottom:8px;cursor:pointer;transition:all .15s}
+.action-item.checked{background:var(--sky-light);border-color:var(--sky)}
+.action-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(91,43,224,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.action-item.checked .action-check{background:var(--sky);border-color:var(--sky)}
+.action-text{font-size:14px;color:var(--text);line-height:1.55;flex:1}
+.action-counter{font-size:13px;color:var(--muted);margin-bottom:12px}
+.action-counter span{font-weight:600;color:var(--sky)}
+
+/* COMPLETION */
+.completion-hero{background:linear-gradient(145deg,#0C4A6E,var(--sky),var(--teal));border-radius:20px;padding:28px 20px;margin:16px;text-align:center;color:white}
+.completion-icon{font-size:48px;margin-bottom:12px}
+.completion-title{font-size:22px;font-weight:600;margin-bottom:8px}
+.completion-sub{font-size:14px;opacity:.85;line-height:1.6}
+.summary-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.summary-text{font-size:14px;color:var(--text);line-height:1.5;flex:1}
+.next-card{background:linear-gradient(135deg,var(--purple-light),#F0EDFF);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:center;margin:0 16px}
+.next-icon{width:40px;height:40px;border-radius:12px;background:var(--p);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.next-text{font-size:14px;font-weight:600;color:var(--text)}
+.next-sub{font-size:12px;color:var(--muted);margin-top:3px}
+</style>
+</head>
+<body>
+<div class="module-wrap">
+
+<div class="progress-bar"><div class="progress-fill" id="progFill" style="width:7.14%"></div></div>
+<div class="nav-bar">
+  <span class="nav-logo">temanii</span>
+  <span class="nav-title" id="navTitle">Nutrisi Toddler</span>
+  <span class="nav-step" id="navStep">1 / 14</span>
+</div>
+
+<!-- S1: HOOK -->
+<div class="screen active" id="s1">
+  <div class="hook-hero">
+    <div class="hook-icon"><i class="ti ti-bowl-spoon" style="font-size:30px;color:white" aria-hidden="true"></i></div>
+    <div class="hook-title">Nutrisi & Kebiasaan Makan Toddler</div>
+    <div class="hook-fact">
+      <strong>Tahukah kamu?</strong> 90% perkembangan otak terjadi sebelum usia 5 tahun — dan makanan yang dimakan toddler setiap hari adalah bahan bakarnya. Namun 1 dari 3 toddler di Indonesia mengalami kekurangan gizi mikro tersembunyi (hidden hunger).
+    </div>
+    <div class="hook-stats">
+      <div class="hook-stat"><div class="hook-stat-num">1–3 thn</div><div class="hook-stat-label">Fase toddler kritis</div></div>
+      <div class="hook-stat"><div class="hook-stat-num">3–5×</div><div class="hook-stat-label">Porsi kecil per hari</div></div>
+      <div class="hook-stat"><div class="hook-stat-num">10–15×</div><div class="hook-stat-label">Paparan untuk terima rasa baru</div></div>
+    </div>
+    <div class="hook-q">"Anak saya susah makan — apakah itu normal, atau ada yang perlu saya ubah?"</div>
+    <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+  </div>
+</div>
+
+<!-- S2: TUJUAN BELAJAR -->
+<div class="screen" id="s2">
+  <div class="ph"><span class="chip chip-sky">Tujuan Belajar</span>
+    <div class="ph-title">Yang akan kamu pelajari</div>
+    <div class="ph-sub">6 area penting nutrisi dan kebiasaan makan toddler usia 1–3 tahun</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Memahami kebutuhan nutrisi spesifik toddler berdasarkan usia dan tahap tumbuh kembang</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Mengenali pola makan yang normal vs tanda bahaya yang perlu penanganan lebih lanjut</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Memilih makanan bergizi tinggi dan mengatur jadwal makan yang konsisten</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Menghadapi GTM (Gerakan Tutup Mulut) dan selective eating dengan strategi berbasis bukti</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Menerapkan prinsip Divisi of Responsibility dalam makan bersama keluarga</div></div>
+      <div class="obj-item"><div class="obj-num">6</div><div class="obj-text">Membangun hubungan positif antara toddler dan makanan untuk jangka panjang</div></div>
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(1)">← Kembali</button><button class="btn btn-sky" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- S3: KARTU BELAJAR -->
+<div class="screen" id="s3">
+  <div class="ph"><span class="chip chip-sky">Kartu Belajar</span>
+    <div class="ph-title">8 Konsep Dasar</div>
+    <div class="ph-sub">Geser kartu untuk mempelajari fondasi nutrisi toddler</div>
+  </div>
+  <div class="cards-carousel"><div class="cards-track" id="learnTrack"></div></div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Prev</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Next →</button>
+  </div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(2)">← Kembali</button><button class="btn btn-sky" onclick="goTo(4)">Lanjutkan →</button></div>
+</div>
+
+<!-- S4: TAHAPAN MAKAN PER USIA -->
+<div class="screen" id="s4">
+  <div class="ph"><span class="chip chip-sky">Interaktif</span>
+    <div class="ph-title">Perkembangan Makan per Usia</div>
+    <div class="ph-sub">Ketuk setiap tahap untuk melihat apa yang normal dan apa yang bisa diharapkan</div>
+  </div>
+  <div class="px"><div class="food-timeline" id="foodTimeline"></div></div>
+  <div class="btn-row mt-8"><button class="btn btn-outline" onclick="goTo(3)">← Kembali</button><button class="btn btn-sky" onclick="goTo(5)">Lanjutkan →</button></div>
+</div>
+
+<!-- S5: NUTRISI KRITIS (FACTOR GRID) -->
+<div class="screen" id="s5">
+  <div class="ph"><span class="chip chip-sky">Nutrisi Esensial</span>
+    <div class="ph-title">8 Nutrien Paling Kritis</div>
+    <div class="ph-sub">Ketuk kartu untuk melihat mengapa nutrien ini penting dan di mana mendapatkannya</div>
+  </div>
+  <div class="px"><div class="factor-grid" id="factorGrid"></div></div>
+  <div class="btn-row" style="margin-top:12px"><button class="btn btn-outline" onclick="goTo(4)">← Kembali</button><button class="btn btn-sky" onclick="goTo(6)">Lanjutkan →</button></div>
+</div>
+
+<!-- S6: KATEGORI MAKANAN ACCORDION -->
+<div class="screen" id="s6">
+  <div class="ph"><span class="chip chip-sky">Panduan Makan</span>
+    <div class="ph-title">Kelompok Makanan Toddler</div>
+    <div class="ph-sub">Ketuk setiap kelompok untuk melihat porsi harian dan contoh makanan</div>
+  </div>
+  <div class="px"><div class="nutri-list" id="nutriList"></div></div>
+  <div class="btn-row" style="margin-top:8px"><button class="btn btn-outline" onclick="goTo(5)">← Kembali</button><button class="btn btn-sky" onclick="goTo(7)">Lanjutkan →</button></div>
+</div>
+
+<!-- S7: FLIP CARDS -->
+<div class="screen" id="s7">
+  <div class="ph"><span class="chip chip-sky">Flip Cards</span>
+    <div class="ph-title">Makanan Super Toddler</div>
+    <div class="ph-sub">Ketuk kartu untuk melihat manfaat nutrisi tersembunyi di baliknya</div>
+  </div>
+  <div class="px"><div class="flip-grid" id="flipGrid"></div></div>
+  <div class="btn-row" style="margin-top:12px"><button class="btn btn-outline" onclick="goTo(6)">← Kembali</button><button class="btn btn-sky" onclick="goTo(8)">Lanjutkan →</button></div>
+</div>
+
+<!-- S8: DRAG & DROP -->
+<div class="screen" id="s8">
+  <div class="ph"><span class="chip chip-sky">Drag & Drop</span>
+    <div class="ph-title">Makanan Baik vs Batasi</div>
+    <div class="ph-sub">Seret setiap makanan ke kategori yang tepat untuk toddler</div>
+  </div>
+  <div class="px">
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-baik" ondrop="ddDrop(event)" ondragover="ddAllowDrop(event)" ondragleave="ddLeaveDrop(event)">
+        <div class="dd-zone-label" style="background:var(--green-light);color:#166534">✅ Utamakan</div>
+      </div>
+      <div class="dd-zone" id="zone-batasi" ondrop="ddDrop(event)" ondragover="ddAllowDrop(event)" ondragleave="ddLeaveDrop(event)">
+        <div class="dd-zone-label" style="background:#FEE2E2;color:#991B1B">⚠️ Batasi</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px">
+      <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset</button>
+      <button class="btn btn-sky btn-sm" onclick="checkDD()" style="flex:1">Cek Jawaban</button>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:8px"><button class="btn btn-outline" onclick="goTo(7)">← Kembali</button><button class="btn btn-sky" onclick="goTo(9)">Lanjutkan →</button></div>
+</div>
+
+<!-- S9: MITOS VS FAKTA -->
+<div class="screen" id="s9">
+  <div class="ph"><span class="chip chip-pink">Mitos vs Fakta</span>
+    <div class="ph-title">Mitos Seputar Makan Toddler</div>
+    <div class="ph-sub">Pilih Mitos atau Fakta untuk setiap pernyataan berikut</div>
+  </div>
+  <div class="px" id="mythContainer"></div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(8)">← Kembali</button><button class="btn btn-sky" onclick="goTo(10)">Lanjutkan →</button></div>
+</div>
+
+<!-- S10: INFO TABS — STRATEGI MAKAN -->
+<div class="screen" id="s10">
+  <div class="ph"><span class="chip chip-sky">Strategi</span>
+    <div class="ph-title">Menghadapi Tantangan Makan</div>
+    <div class="ph-sub">Pilih situasi yang paling relevan untukmu</div>
+  </div>
+  <div class="px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+      <button class="tab-btn" onclick="switchTab('t10','gtm',this)" style="padding:12px 10px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:4px;height:auto"><span style="font-size:20px">😣</span><span>GTM</span></button>
+      <button class="tab-btn" onclick="switchTab('t10','picky',this)" style="padding:12px 10px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:4px;height:auto"><span style="font-size:20px">🙅</span><span>Pilih-pilih</span></button>
+      <button class="tab-btn" onclick="switchTab('t10','jadwal',this)" style="padding:12px 10px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:4px;height:auto"><span style="font-size:20px">⏰</span><span>Jadwal Makan</span></button>
+      <button class="tab-btn" onclick="switchTab('t10','snack',this)" style="padding:12px 10px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:4px;height:auto"><span style="font-size:20px">🍎</span><span>Snack Sehat</span></button>
+    </div>
+    <div id="t10empty" style="text-align:center;padding:24px 16px;color:var(--muted);font-size:14px;background:var(--card);border-radius:14px;border:.5px solid rgba(91,43,224,.1)">
+      <div style="font-size:32px;margin-bottom:8px">👆</div>
+      Pilih salah satu situasi di atas untuk melihat panduan yang relevan
+    </div>
+    <div id="t10gtm" class="tab-pane">
+      <div class="info-note info-sky"><i class="ti ti-info-circle"></i><div><strong>GTM adalah normal hingga usia tertentu.</strong> Yang membedakan GTM fisiologis dan patologis adalah berat badan dan pertumbuhan.</div></div>
+      <div class="food-item"><div class="food-emoji">🧘</div><div><div class="food-text">Tetap tenang & jangan paksa</div><div class="food-sub">Memaksa makan meningkatkan asosiasi negatif. Angkat piring dengan netral setelah 20–30 menit.</div></div></div>
+      <div class="food-item"><div class="food-emoji">🍽️</div><div><div class="food-text">Sajikan bersama makanan "aman"</div><div class="food-sub">Selalu sertakan minimal 1 makanan yang disukai di setiap sajian baru.</div></div></div>
+      <div class="food-item"><div class="food-emoji">👀</div><div><div class="food-text">Biarkan eksplorasi tanpa tekanan</div><div class="food-sub">Toddler perlu mencium, menyentuh, menjilat sebelum mau memakan makanan baru.</div></div></div>
+      <div class="food-item"><div class="food-emoji">⏱️</div><div><div class="food-text">Jadwal makan konsisten</div><div class="food-sub">Makan utama 3x + snack 2x dengan jarak 2–3 jam mencegah grazing yang mengurangi nafsu makan.</div></div></div>
+    </div>
+    <div id="t10picky" class="tab-pane">
+      <div class="info-note info-purple"><i class="ti ti-bulb"></i><div>Selective eating adalah mekanisme perlindungan evolusioner. Toddler secara naluriah waspada terhadap makanan asing (food neophobia).</div></div>
+      <div class="food-item"><div class="food-emoji">🔁</div><div><div class="food-text">Paparan berulang tanpa paksaan</div><div class="food-sub">Riset menunjukkan dibutuhkan 10–15 kali paparan sebelum toddler menerima rasa/tekstur baru.</div></div></div>
+      <div class="food-item"><div class="food-emoji">👨‍👩‍👧</div><div><div class="food-text">Makan bersama keluarga</div><div class="food-sub">Toddler belajar makan dengan meniru. Jika orang tua makan sayur dengan senang, anak cenderung mencoba.</div></div></div>
+      <div class="food-item"><div class="food-emoji">🎨</div><div><div class="food-text">Variasikan penyajian</div><div class="food-sub">Brokoli dikukus vs dipanggang vs dijus bisa diterima berbeda. Bentuk, warna, tekstur = kunci.</div></div></div>
+    </div>
+    <div id="t10jadwal" class="tab-pane">
+      <div class="info-note info-teal"><i class="ti ti-clock"></i><div>Jadwal makan membantu sistem lapar-kenyang toddler bekerja optimal. Tanpa jadwal, toddler cenderung ngemil terus dan tidak lapar saat makan utama.</div></div>
+      <div class="food-item"><div class="food-emoji">🌅</div><div><div class="food-text">Sarapan 07.00–08.00</div><div class="food-sub">Paling penting — otak toddler butuh glukosa setelah puasa semalam.</div></div></div>
+      <div class="food-item"><div class="food-emoji">🍌</div><div><div class="food-text">Snack pagi 10.00</div><div class="food-sub">Buah atau protein kecil — hindari camilan manis yang menurunkan nafsu makan siang.</div></div></div>
+      <div class="food-item"><div class="food-emoji">🌞</div><div><div class="food-text">Makan siang 12.00–13.00</div><div class="food-sub">Waktu paling baik untuk mencoba makanan baru — energi toddler masih tinggi.</div></div></div>
+      <div class="food-item"><div class="food-emoji">🥕</div><div><div class="food-text">Snack sore 15.00–15.30</div><div class="food-sub">Jangan terlalu dekat makan malam agar nafsu makan tidak hilang.</div></div></div>
+      <div class="food-item"><div class="food-emoji">🌙</div><div><div class="food-text">Makan malam 18.00–18.30</div><div class="food-sub">Porsi lebih ringan, suasana tenang — hindari screen time selama makan.</div></div></div>
+    </div>
+    <div id="t10snack" class="tab-pane">
+      <div class="info-note info-green"><i class="ti ti-check"></i><div>Snack bukan pengisi waktu — ini adalah kesempatan menambah nutrisi yang mungkin kurang di makan utama.</div></div>
+      <div class="food-item"><div class="food-emoji">🧀</div><div><div class="food-text">Keju + biskuit gandum</div><div class="food-sub">Kalsium + karbohidrat kompleks — mengenyangkan tanpa gula spike.</div></div></div>
+      <div class="food-item"><div class="food-emoji">🥑</div><div><div class="food-text">Alpukat + roti</div><div class="food-sub">Lemak sehat untuk otak + serat. Toddler butuh lemak lebih banyak dari orang dewasa.</div></div></div>
+      <div class="food-item"><div class="food-emoji">🥚</div><div><div class="food-text">Telur rebus / omelet mini</div><div class="food-sub">Protein lengkap + choline untuk perkembangan otak. Mudah dibuat, mudah dimakan.</div></div></div>
+      <div class="food-item"><div class="food-emoji">🍇</div><div><div class="food-text">Buah potong (dibelah kecil)</div><div class="food-sub">Vitamin + serat alami. Anggur dan tomat ceri WAJIB dipotong kecil — risiko tersedak tinggi.</div></div></div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:8px"><button class="btn btn-outline" onclick="goTo(9)">← Kembali</button><button class="btn btn-sky" onclick="goTo(11)">Lanjutkan →</button></div>
+</div>
+
+<!-- S11: STUDI KASUS -->
+<div class="screen" id="s11">
+  <div class="ph"><span class="chip chip-teal">Studi Kasus</span>
+    <div class="ph-title">Belajar dari Pengalaman Nyata</div>
+    <div class="ph-sub">Dua skenario umum yang sering dihadapi orang tua toddler</div>
+  </div>
+  <div class="px">
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#FFF0E6">🧒</div>
+        <div class="story-meta">
+          <div class="story-name">Reza, 18 bulan</div>
+          <div class="story-age">Kasus: GTM ekstrem selama 3 minggu</div>
+        </div>
+      </div>
+      <div class="story-section">
+        Reza tiba-tiba menolak hampir semua makanan selain nasi putih dan pisang. Ibunya panik dan mulai membuatkan menu berbeda untuk Reza setiap makan, menemaninya main sambil makan agar terdistraksi, serta memberi banyak susu formula sebagai "ganti" nutrisi. Setelah konsultasi, diketahui bahwa Reza sedang tumbuh gigi + fase otonomi (terrible two dini) — keduanya adalah pemicu GTM yang sangat umum.
+      </div>
+      <div class="story-lesson">
+        <strong>💡 Pembelajaran Kunci</strong>
+        Membuat menu terpisah dan memberi susu berlebihan justru memperparah GTM. Strategi yang diubah: jadwal makan konsisten, sajikan bersama keluarga tanpa distraksi, kurangi susu ke 2 gelas/hari, dan bersabar 2–3 minggu.
+      </div>
+    </div>
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:var(--sky-light)">👧</div>
+        <div class="story-meta">
+          <div class="story-name">Nara, 2,5 tahun</div>
+          <div class="story-age">Kasus: Menolak semua sayur & buah</div>
+        </div>
+      </div>
+      <div class="story-section">
+        Nara hanya mau makan makanan berwarna putih/kuning — nasi, mie, kentang, pisang, keju. Semua sayur hijau dan merah langsung dilempar. Ayahnya mulai "menyembunyikan" bayam di smoothie dan wortel di nugget buatan sendiri. Awalnya berhasil, tapi Nara akhirnya curiga dan menolak semua makanan yang terlihat "berbeda".
+      </div>
+      <div class="story-lesson">
+        <strong>💡 Pembelajaran Kunci</strong>
+        Menyembunyikan makanan bukan solusi jangka panjang — membangun kepercayaan lebih penting. Pendekatan yang berhasil: sajikan sayur dalam bentuk berbeda (raw vs cooked), makan bersama dengan model positif, dan beri toddler pilihan kecil ("mau brokoli atau wortel?").
+      </div>
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(10)">← Kembali</button><button class="btn btn-sky" onclick="goTo(12)">Lanjutkan →</button></div>
+</div>
+
+<!-- S12: DECISION TREE -->
+<div class="screen" id="s12">
+  <div class="ph"><span class="chip chip-sky">Panduan Keputusan</span>
+    <div class="ph-title">Apa yang Harus Saya Lakukan?</div>
+    <div class="ph-sub">Ikuti alur pertanyaan untuk menemukan langkah tepat sesuai situasimu</div>
+  </div>
+  <div class="px">
+    <div class="dt-card">
+      <div class="dt-breadcrumb" id="dtBreadcrumb"></div>
+      <div class="dt-q" id="dtQuestion"></div>
+      <div class="dt-opts" id="dtOptions"></div>
+      <div class="dt-result" id="dtResult" style="display:none"></div>
+      <div class="dt-reset" id="dtReset" style="display:none" onclick="resetDT()">↩ Mulai ulang</div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:8px"><button class="btn btn-outline" onclick="goTo(11)">← Kembali</button><button class="btn btn-sky" onclick="goTo(13)">Lanjutkan →</button></div>
+</div>
+
+<!-- S13: KUIS -->
+<div class="screen" id="s13">
+  <div class="ph"><span class="chip chip-sky">Kuis</span>
+    <div class="ph-title">Uji Pemahamanmu</div>
+    <div class="ph-sub">10 soal tentang nutrisi dan kebiasaan makan toddler</div>
+  </div>
+  <div class="px">
+    <div class="quiz-progress"><div class="quiz-progress-fill" id="qProgFill" style="width:0%"></div></div>
+    <div class="card" id="quizCard">
+      <div class="quiz-q-num" id="qNum"></div>
+      <div class="quiz-q-text" id="qText"></div>
+      <div class="quiz-options" id="qOpts"></div>
+      <div class="quiz-exp" id="qExp"></div>
+    </div>
+    <div style="text-align:center;margin-top:8px">
+      <button class="btn btn-sky" id="qNext" onclick="nextQuiz()" style="display:none;max-width:200px;margin:0 auto">Soal Berikutnya →</button>
+    </div>
+    <div id="quizResult" style="display:none"></div>
+  </div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(12)">← Kembali</button></div>
+</div>
+
+<!-- S14: REFLEKSI & ACTION PLAN -->
+<div class="screen" id="s14">
+  <div class="completion-hero">
+    <div class="completion-icon">🎉</div>
+    <div class="completion-title">Modul Selesai!</div>
+    <div class="completion-sub">Kamu sudah memahami fondasi nutrisi toddler. Sekarang saatnya membuat rencana aksi nyata.</div>
+  </div>
+  <div class="ph"><span class="chip chip-sky">Refleksi Diri</span>
+    <div class="ph-title">Bagaimana kondisimu saat ini?</div>
+  </div>
+  <div class="px">
+    <div class="refl-item">
+      <div class="refl-q">Apakah kamu sudah memiliki jadwal makan yang konsisten untuk toddlermu?</div>
+      <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">✓ Sudah</button><button class="refl-btn belum" onclick="setRefl(this)">Belum / Perlu perbaikan</button></div>
+    </div>
+    <div class="refl-item">
+      <div class="refl-q">Apakah kamu sudah mengenal setidaknya 3 sumber zat besi untuk toddlermu?</div>
+      <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">✓ Sudah tahu</button><button class="refl-btn belum" onclick="setRefl(this)">Belum / Mau belajar lebih</button></div>
+    </div>
+    <div class="refl-item">
+      <div class="refl-q">Saat toddlermu GTM, apakah kamu cenderung memaksa atau tetap tenang?</div>
+      <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">✓ Bisa tetap tenang</button><button class="refl-btn belum" onclick="setRefl(this)">Sering panik / memaksa</button></div>
+    </div>
+  </div>
+
+  <div class="ph"><span class="chip chip-green">Action Plan</span>
+    <div class="ph-title">Langkah Nyata Minggu Ini</div>
+    <div class="ph-sub">Centang yang sudah atau akan kamu lakukan</div>
+  </div>
+  <div class="px">
+    <div class="action-counter">Sudah dipilih: <span id="actCount14">0</span> dari 9 langkah</div>
+    <div class="action-section-title">📅 Atur Jadwal & Rutinitas</div>
+    <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:13px;color:white"></i></div><div class="action-text">Buat jadwal makan 3x utama + 2x snack dengan waktu tetap setiap hari</div></div>
+    <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:13px;color:white"></i></div><div class="action-text">Makan bersama minimal 1x sehari tanpa gadget / screen</div></div>
+    <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:13px;color:white"></i></div><div class="action-text">Matikan TV / HP saat jam makan toddler</div></div>
+
+    <div class="action-section-title">🥦 Tingkatkan Nutrisi</div>
+    <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:13px;color:white"></i></div><div class="action-text">Tambahkan 1 sumber protein hewani di setiap makan utama (telur, ayam, ikan, hati)</div></div>
+    <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:13px;color:white"></i></div><div class="action-text">Tawarkan 1 sayuran baru setiap minggu tanpa memaksa — cukup di piring</div></div>
+    <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:13px;color:white"></i></div><div class="action-text">Kurangi camilan manis (biskuit manis, jus kemasan) dan ganti dengan buah/keju/telur</div></div>
+
+    <div class="action-section-title">💆 Pola Pikir & Respon</div>
+    <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:13px;color:white"></i></div><div class="action-text">Saat GTM, angkat piring dengan tenang setelah 20 menit — tidak marah, tidak bujuk berlebihan</div></div>
+    <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:13px;color:white"></i></div><div class="action-text">Beri toddler satu pilihan kecil saat makan: "mau minum air putih atau susu?"</div></div>
+    <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:13px;color:white"></i></div><div class="action-text">Pantau berat badan toddler setiap bulan — jika kurva normal, GTM bukan darurat</div></div>
+  </div>
+
+  <div class="ph"><span class="chip chip-teal">Ringkasan</span>
+    <div class="ph-title">Yang Sudah Kamu Pelajari</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon" style="background:var(--sky-light)"><i class="ti ti-timeline" style="color:var(--sky)"></i></div><div class="summary-text">Perkembangan makan toddler berjalan bertahap dan setiap fase ada cirinya</div></div>
+      <div class="summary-item"><div class="summary-icon" style="background:var(--green-light)"><i class="ti ti-apple" style="color:var(--green)"></i></div><div class="summary-text">Zat besi, zinc, kalsium, dan vitamin D adalah 4 nutrien paling rawan defisiensi</div></div>
+      <div class="summary-item"><div class="summary-icon" style="background:var(--purple-light)"><i class="ti ti-mood-smile" style="color:var(--p)"></i></div><div class="summary-text">GTM dan selective eating adalah normal — strategi, bukan paksaan, yang berhasil</div></div>
+      <div class="summary-item"><div class="summary-icon" style="background:var(--warm-light)"><i class="ti ti-users" style="color:var(--warm)"></i></div><div class="summary-text">Makan bersama dan Division of Responsibility membangun hubungan positif dengan makanan</div></div>
+    </div>
+  </div>
+
+  <div class="ph"><span class="chip chip-purple">Modul Berikutnya</span></div>
+  <div class="next-card">
+    <div class="next-icon"><i class="ti ti-run" style="color:white;font-size:20px"></i></div>
+    <div>
+      <div class="next-text">Tumbuh Kembang & Stimulasi Toddler</div>
+      <div class="next-sub">Perkembangan motorik, bahasa, dan kognitif 1–3 tahun</div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:16px">
+    <button class="btn btn-outline" onclick="goTo(13)">← Kembali</button>
+    <button class="btn btn-purple" onclick="restartModule()">Ulangi Modul</button>
+  </div>
+</div>
+
+</div><!-- end module-wrap -->
+
+<script>
+const TOTAL = 14;
+const screenTitles = ['','Intro','Tujuan Belajar','Kartu Belajar','Perkembangan Makan','Nutrisi Esensial','Kelompok Makanan','Makanan Super','Drag & Drop','Mitos vs Fakta','Strategi Makan','Studi Kasus','Keputusan','Kuis','Refleksi & Action'];
+
+let currentScreen = 1;
+function goTo(n) {
+  document.getElementById('s'+currentScreen).classList.remove('active');
+  document.getElementById('s'+n).classList.add('active');
+  currentScreen = n;
+  document.getElementById('navTitle').textContent = screenTitles[n] || 'Nutrisi Toddler';
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progFill').style.width = (n/TOTAL*100).toFixed(1)+'%';
+  window.scrollTo(0,0);
+  if(n===13) renderQuiz();
+}
+
+/* ─── CAROUSEL ─────────────────────────────────────── */
+const learnCards = [
+  {icon:'ti-brain',bg:'#EDE6FF',ic:'#5B2BE0',title:'Window of Opportunity',body:'Usia 1–3 tahun adalah periode kritis pembentukan preferensi rasa seumur hidup. Toddler yang terpapar variasi makanan luas di fase ini secara signifikan lebih mudah menerima makanan sehat saat dewasa.',illus:'Preferensi rasa terbentuk di sini dan sulit diubah setelahnya.',take:'Kenalkan variasi rasa, tekstur, dan warna seluas mungkin sekarang — bukan nanti.'},
+  {icon:'ti-scale',bg:'#E1F5EE',ic:'#0F6E56',title:'Division of Responsibility',body:'Konsep Ellyn Satter: Orang tua bertanggung jawab MENYEDIAKAN (apa, kapan, di mana makan). Toddler bertanggung jawab MEMUTUSKAN (apakah mau makan dan berapa banyak). Memahami batas ini mengurangi konflik makan secara drastis.',illus:'Orang tua yang "memaksa" mengambil alih tanggung jawab toddler dan merusak sinyal lapar-kenyang alaminya.',take:'Tugas kita: sajikan makanan bergizi. Bukan: pastikan toddler menghabiskan piring.'},
+  {icon:'ti-flame',bg:'#FFF0E6',ic:'#C2410C',title:'Kebutuhan Kalori Toddler',body:'Toddler 1–2 tahun butuh sekitar 1.000–1.200 kkal/hari. Usia 2–3 tahun: 1.200–1.400 kkal. Tapi pertumbuhan melambat drastis setelah tahun pertama — nafsu makan juga ikut turun. Ini normal, bukan GTM patologis.',illus:'Toddler punya "body wisdom" — mereka secara alami makan sesuai kebutuhan jika tidak terganggu paksaan.',take:'Jangan bandingkan porsi toddler dengan porsi bayi — mereka memang makan lebih sedikit dan itu wajar.'},
+  {icon:'ti-droplet',bg:'#E0F2FE',ic:'#075985',title:'Hidrasi Toddler',body:'Kebutuhan cairan: 1–1,5 liter per hari. Sumber terbaik: air putih dan susu. Jus buah — meski 100% alami — mengandung gula alami tinggi dan minim serat. Batasi jus tidak lebih dari 120 ml/hari.',illus:'Susu sapi penuh (full fat) direkomendasikan hingga usia 2 tahun karena toddler butuh lemak untuk perkembangan otak.',take:'Tawarkan air putih di antara waktu makan. Jadikan air sebagai minuman utama, bukan jus atau minuman manis.'},
+  {icon:'ti-meat',bg:'#FBEAF0',ic:'#72243E',title:'Protein & Zat Besi',body:'Zat besi adalah nutrien paling kritis yang sering defisien pada toddler. Penyebab: ASI diteruskan tanpa protein hewani, atau terlalu banyak susu (susu menghambat absorpsi besi). Protein hewani = sumber besi heme yang jauh lebih mudah diserap.',illus:'Ayam, ikan, hati, telur, dan daging merah adalah sumber besi terbaik. Konsumsi vitamin C bersamaan meningkatkan absorpsi.',take:'Minimal 1 sumber protein hewani di setiap makan utama. Hati ayam 2x seminggu = solusi praktis defisiensi besi.'},
+  {icon:'ti-plant',bg:'#DCFCE7',ic:'#166534',title:'Sayur & Buah: Cara Cerdas',body:'Toddler secara naluriah waspada terhadap makanan hijau dan pahit (food neophobia) — ini mekanisme perlindungan evolusioner. Mengekspos sayuran sejak awal MPASI dan MPASI lanjutan meningkatkan probabilitas penerimaan.',illus:'Sayuran yang dimasak dengan rasa familiar (sup, tumis dengan bawang) lebih mudah diterima daripada sayuran plain.',take:'Sajikan sayuran 8–10 kali tanpa ekspektasi. Cukup ada di piring. Paksaan = asosiasi negatif.'},
+  {icon:'ti-moon',bg:'#EDE6FF',ic:'#5B2BE0',title:'Tidur & Nafsu Makan',body:'Kurang tidur pada toddler meningkatkan kadar ghrelin (hormon lapar) dan menurunkan leptin (hormon kenyang) — paradoksnya, toddler yang kurang tidur justru lebih sering rewel soal makanan. Tidur 11–14 jam/hari adalah fondasi nafsu makan sehat.',illus:'Toddler yang overtired cenderung menginginkan makanan manis/simpel karena otak yang lelah mencari energi instan.',take:'Pastikan jadwal tidur konsisten — ini secara tidak langsung memperbaiki pola makan.'},
+  {icon:'ti-users',bg:'#FFE6F2',ic:'#72243E',title:'Pengaruh Lingkungan',body:'Toddler adalah peniru ulung. Makan bersama keluarga di meja yang sama, tanpa layar, dengan berbicara tentang makanan secara positif ("wortel ini renyah ya") terbukti meningkatkan variasi makan toddler secara signifikan.',illus:'Toddler yang melihat orang tua menikmati sayuran 3x lebih mungkin mencobanya dibanding toddler yang dipaksa makan sayuran.',take:'Jadikan meja makan tempat menyenangkan — bukan arena pertarungan. Atmosfer > menu.'}
+];
+
+(function buildCards(){
+  const track = document.getElementById('learnTrack');
+  const dots = document.getElementById('cardDots');
+  track.innerHTML = learnCards.map((c,i)=>`
+    <div class="learn-card">
+      <div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:${c.bg}"><i class="ti ${c.icon}" style="color:${c.ic};font-size:20px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">${c.title}</div>
+          <div class="learn-card-body">${c.body}</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>${c.illus}</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>${c.take}</span></div>
+      </div>
+    </div>`).join('');
+  dots.innerHTML = learnCards.map((_,i)=>`<div class="card-dot${i===0?' active':''}" id="dot${i}"></div>`).join('');
+})();
+
+let cardIdx = 0;
+function moveCard(dir){
+  cardIdx = Math.max(0, Math.min(learnCards.length-1, cardIdx+dir));
+  document.getElementById('learnTrack').style.transform = `translateX(-${cardIdx*100}%)`;
+  document.querySelectorAll('.card-dot').forEach((d,i)=>d.classList.toggle('active',i===cardIdx));
+  document.getElementById('cardPrev').disabled = cardIdx===0;
+  document.getElementById('cardNext').disabled = cardIdx===learnCards.length-1;
+}
+
+/* ─── FOOD TIMELINE (S4) ─────────────────────────── */
+const foodSteps = [
+  {age:'12–15 bulan',event:'Transisi ke makanan keluarga',
+   desc:'Mulai makan tekstur keluarga secara bertahap. Masih perlu potongan kecil dan lunak. Susu sapi penuh bisa mulai diberikan. Toddler mulai ingin makan sendiri dengan tangan — dukung ini!',
+   tip:'Berikan sendok dan biarkan berantakan — ini adalah latihan motorik halus dan kemandirian makan.'},
+  {age:'15–18 bulan',event:'Puncak food neophobia',
+   desc:'Banyak toddler tiba-tiba menolak makanan yang tadinya disukai. Ini adalah fase normal — bukan alergi baru, bukan GTM patologis. Otak toddler sedang sangat waspada terhadap hal asing.',
+   tip:'Jangan panik dan jangan buat menu terpisah. Tetap sajikan variasi yang sama — konsistensi adalah kunci.'},
+  {age:'18–24 bulan',event:'Mulai bisa diajak "bernegosiasi"',
+   desc:'Toddler sudah bisa memahami bahasa sederhana. Beri satu pilihan kecil: "mau brokoli dikukus atau ditumis?" Ini memberi rasa kontrol tanpa mengorbankan nutrisi.',
+   tip:'Pilihan harus selalu antara dua hal yang sehat — bukan "mau sayur atau nugget?" tapi "mau wortel atau bayam?"'},
+  {age:'2–2,5 tahun',event:'Fase "terrible two" dan meja makan',
+   desc:'Toddler menunjukkan otonomi kuat — termasuk soal makanan. GTM bisa memuncak di fase ini. Makan bersama keluarga menjadi semakin penting sebagai model perilaku makan.',
+   tip:'Libatkan toddler dalam persiapan makan (cuci sayur, aduk) — toddler yang terlibat lebih mau mencoba hasil "karyanya".'},
+  {age:'2,5–3 tahun',event:'Mulai stabil & menerima variasi',
+   desc:'Sebagian besar toddler mulai lebih mudah menerima variasi makanan jika strategi sebelumnya konsisten. Selective eating berkurang, porsi mulai lebih konsisten.',
+   tip:'Tahap ini adalah "panen" dari konsistensi yang ditanam sejak 12 bulan. Jangan menyerah di tengah jalan!'}
+];
+(function buildFoodTimeline(){
+  document.getElementById('foodTimeline').innerHTML = foodSteps.map((s,i)=>
+    `<div class="food-step" onclick="toggleFood(${i})">
+      <div class="food-left">
+        <div class="food-circle" id="fdc${i}">${i+1}</div>
+        ${i<foodSteps.length-1?'<div class="food-vline"></div>':''}
+      </div>
+      <div class="food-content">
+        <div class="food-age">${s.age}</div>
+        <div class="food-event">${s.event}</div>
+        <div class="food-desc" id="fdd${i}">${s.desc}<div class="food-tip"><i class="ti ti-bulb" style="font-size:13px;margin-right:4px"></i>${s.tip}</div></div>
+      </div>
+    </div>`).join('');
+})();
+function toggleFood(idx){
+  for(let i=0;i<foodSteps.length;i++){
+    const isOpen = i===idx && !document.getElementById('fdd'+i).classList.contains('open');
+    document.getElementById('fdc'+i).classList.toggle('act',isOpen);
+    document.getElementById('fdd'+i).classList.toggle('open',isOpen);
+  }
+}
+
+/* ─── FACTOR GRID (S5) ───────────────────────────── */
+const factors = [
+  {icon:'ti-droplet',bg:'#FCEBEB',ic:'#7F1D1D',name:'Zat Besi',tag:'Paling kritis',tc:'#7F1D1D',tb:'#FCEBEB',detail:'Defisiensi paling umum pada toddler. Butuh 7 mg/hari. Hati ayam, daging merah, ikan, dan telur adalah sumber terbaik. Perkuat dengan vitamin C.'},
+  {icon:'ti-bone',bg:'#E0F2FE',ic:'#075985',name:'Kalsium',tag:'Sangat penting',tc:'#075985',tb:'#E0F2FE',detail:'700 mg/hari untuk usia 1–3 tahun. Susu, keju, yogurt adalah sumber utama. Tofu dan sayuran hijau juga berkontribusi.'},
+  {icon:'ti-sun',bg:'#FFF9C4',ic:'#854D0E',name:'Vitamin D',tag:'Sering defisien',tc:'#7F1D1D',tb:'#FCEBEB',detail:'Kritis untuk absorpsi kalsium dan imunitas. Sumber: paparan sinar matahari pagi, ikan berlemak, kuning telur, susu fortifikasi.'},
+  {icon:'ti-dna',bg:'#DCFCE7',ic:'#166534',name:'Zinc',tag:'Penting',tc:'#166534',tb:'#DCFCE7',detail:'3 mg/hari. Penting untuk pertumbuhan, imunitas, dan nafsu makan. Daging, kacang-kacangan, biji-bijian, dan keju adalah sumbernya.'},
+  {icon:'ti-brain',bg:'#EDE6FF',ic:'#5B2BE0',name:'Omega-3 (DHA)',tag:'Kritis untuk otak',tc:'#3C3489',tb:'#EDE6FF',detail:'Mendukung perkembangan otak dan penglihatan. Ikan salmon, sarden, kembung, dan kuning telur adalah sumber terbaik.'},
+  {icon:'ti-apple',bg:'#F7FEE7',ic:'#3F6212',name:'Serat',tag:'Sering kurang',tc:'#3F6212',tb:'#F7FEE7',detail:'19 g/hari. Penting untuk kesehatan saluran cerna dan mikrobioma. Sumber: sayuran, buah dengan kulit, kacang-kacangan, biji-bijian.'},
+  {icon:'ti-egg',bg:'#FFF0E6',ic:'#C2410C',name:'Choline',tag:'Penting',tc:'#C2410C',tb:'#FFF0E6',detail:'Penting untuk perkembangan otak dan memori. Kuning telur adalah sumber terbaik dan paling mudah untuk toddler.'},
+  {icon:'ti-milk',bg:'#E0F2FE',ic:'#075985',name:'Vitamin A',tag:'Penting',tc:'#075985',tb:'#E0F2FE',detail:'Kritis untuk mata, imunitas, dan pertumbuhan. Hati, kuning telur, wortel, labu, dan sayuran oranye/kuning kaya vitamin A.'}
+];
+(function buildFactors(){
+  document.getElementById('factorGrid').innerHTML = factors.map(f=>
+    `<div class="factor-card" style="background:${f.bg}" onclick="toggleFactor(this)">
+      <div class="factor-icon-wrap"><i class="ti ${f.icon}" style="color:${f.ic};font-size:19px"></i></div>
+      <div class="factor-name">${f.name}</div>
+      <span class="factor-impact" style="background:${f.tb};color:${f.tc}">${f.tag}</span>
+      <div class="factor-detail">${f.detail}</div>
+    </div>`).join('');
+})();
+function toggleFactor(el){el.classList.toggle('open');}
+
+/* ─── NUTRISI ACCORDION (S6) ─────────────────────── */
+const nutriData = [
+  {emoji:'🍚',name:'Karbohidrat Kompleks',tag:'3–4 porsi/hari',tc:'#166534',tb:'#DCFCE7',
+   detail:'Nasi, roti gandum, kentang, ubi, dan oatmeal. Karbohidrat kompleks memberi energi stabil tanpa lonjakan gula darah.',
+   sources:'<strong>Porsi 1x:</strong> 3–4 sdm nasi, atau 1 iris roti, atau 3–4 sendok oatmeal',
+   tip:'Lebih pilih nasi merah, ubi, atau oatmeal daripada nasi putih dan roti putih untuk serat lebih tinggi.','tipbg':'var(--green-light)','tipc':'#166534'},
+  {emoji:'🍗',name:'Protein Hewani',tag:'2–3 porsi/hari',tc:'#7F1D1D',tb:'#FCEBEB',
+   detail:'Ayam, ikan, daging sapi, telur, dan hati adalah sumber protein lengkap dan besi heme. Prioritas utama untuk toddler.',
+   sources:'<strong>Porsi 1x:</strong> 1 butir telur, atau 2–3 sdm daging cacah, atau 1 potong ikan kecil',
+   tip:'Hati ayam 2x seminggu adalah "superfood" murah untuk mencegah anemia dan defisiensi vitamin A.','tipbg':'#FCEBEB','tipc':'#7F1D1D'},
+  {emoji:'🥦',name:'Sayuran',tag:'2–3 porsi/hari',tc:'#0F6E56',tb:'var(--teal-light)',
+   detail:'Targetkan aneka warna — hijau (bayam, brokoli), oranye (wortel, labu), merah (tomat), dan putih (kentang, lobak).',
+   sources:'<strong>Porsi 1x:</strong> 2–3 sdm sayuran masak, atau setengah cangkir sayuran mentah',
+   tip:'Sajikan dalam berbagai bentuk — dikukus, ditumis, dijadikan sup, atau diparut ke dalam makanan lain.','tipbg':'var(--teal-light)','tipc':'#0F6E56'},
+  {emoji:'🍎',name:'Buah-buahan',tag:'1–2 porsi/hari',tc:'#C2410C',tb:'var(--warm-light)',
+   detail:'Buah segar lebih baik dari jus. Hindari buah kering (tinggi gula, lengket di gigi). Anggur dan tomat ceri harus dipotong.',
+   sources:'<strong>Porsi 1x:</strong> 1 buah kecil (seperti stroberi), atau setengah pisang, atau 4–5 potongan mangga',
+   tip:'Buah adalah dessert alami terbaik. Sajikan setelah makan utama, bukan sebagai snack tunggal sebelum makan.','tipbg':'var(--warm-light)','tipc':'#C2410C'},
+  {emoji:'🥛',name:'Susu & Produk Susu',tag:'2 porsi/hari · max 480 ml',tc:'#075985',tb:'var(--sky-light)',
+   detail:'Susu penuh (full fat) untuk usia 1–2 tahun. Usia 2+ bisa beralih ke susu rendah lemak. Keju dan yogurt juga dihitung.',
+   sources:'<strong>Batas harian:</strong> Tidak lebih dari 480 ml susu cair — lebih dari ini menghambat absorpsi zat besi.',
+   tip:'Susu formula toddler tidak wajib — susu sapi penuh biasa sudah cukup jika makan bergizi seimbang.','tipbg':'var(--sky-light)','tipc':'#075985'},
+  {emoji:'🫘',name:'Protein Nabati',tag:'1–2 porsi/hari',tc:'#534AB7',tb:'var(--purple-light)',
+   detail:'Tahu, tempe, kacang merah, kacang lentil, dan edamame. Kombinasikan dengan biji-bijian untuk protein lengkap.',
+   sources:'<strong>Porsi 1x:</strong> 2–3 sdm tahu/tempe, atau 2–3 sdm kacang-kacangan rebus',
+   tip:'Tempe fermentasi mengandung probiotik alami dan mudah dicerna toddler. Sajikan dalam bentuk crispy atau tumis manis.','tipbg':'var(--purple-light)','tipc':'#534AB7'}
+];
+(function buildNutri(){
+  document.getElementById('nutriList').innerHTML = nutriData.map((n,i)=>
+    `<div class="nutri-card" id="nc${i}" onclick="toggleNutri(${i})">
+      <div class="nutri-header">
+        <div class="nutri-badge">${n.emoji}</div>
+        <div class="nutri-name">${n.name}</div>
+        <span class="nutri-tag" style="background:${n.tb};color:${n.tc}">${n.tag}</span>
+        <i class="ti ti-chevron-down nutri-chevron"></i>
+      </div>
+      <div class="nutri-detail">
+        <div class="nutri-detail-inner">
+          ${n.detail}
+          <div class="nutri-sources">${n.sources}</div>
+          <div class="nutri-tip" style="background:${n.tipbg};color:${n.tipc}"><i class="ti ti-bulb" style="font-size:13px;margin-right:4px"></i>${n.tip}</div>
+        </div>
+      </div>
+    </div>`).join('');
+})();
+function toggleNutri(idx){
+  document.querySelectorAll('.nutri-card').forEach((c,i)=>{
+    if(i===idx) c.classList.toggle('open');
+    else c.classList.remove('open');
+  });
+}
+
+/* ─── FLIP CARDS (S7) ───────────────────────────── */
+const flips = [
+  {emoji:'🥚',bg:'#FFF0E6',name:'Telur',back:'Protein lengkap + choline untuk otak, vitamin D, zat besi, dan vitamin A dalam satu paket. Makan 1 telur/hari optimal untuk toddler.'},
+  {emoji:'🫀',bg:'#FCEBEB',name:'Hati Ayam',back:'Sumber zat besi heme terkaya + vitamin A, B12, dan folat. 2x seminggu cukup untuk mencegah anemia defisiensi besi.'},
+  {emoji:'🐟',bg:'#E1F5EE',name:'Ikan Kembung',back:'DHA & EPA untuk otak, protein lengkap, dan selenium. Ikan lokal yang terjangkau dan rendah merkuri — pilihan cerdas.'},
+  {emoji:'🫛',bg:'#DCFCE7',name:'Edamame',back:'Protein nabati lengkap + zinc, serat, dan folat. Tekstur lembut dan rasa gurih alami — mudah diterima toddler.'},
+  {emoji:'🥑',bg:'#F7FEE7',name:'Alpukat',back:'Lemak sehat (MUFA) untuk perkembangan otak, vitamin K, folat, dan kalium. Kalori padat — sempurna untuk toddler yang makan sedikit.'},
+  {emoji:'🧀',bg:'#FFF9C4',name:'Keju',back:'Kalsium, protein, vitamin B12, dan lemak sehat dalam satu sajian kecil. Pilih keju rendah sodium seperti mozzarella atau ricotta.'}
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML = flips.map((f,i)=>
+    `<div class="flip-wrap" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front" style="background:${f.bg}">
+          <div style="font-size:36px;margin-bottom:8px">${f.emoji}</div>
+          <div style="font-size:13px;font-weight:600;color:var(--text)">${f.name}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px">Ketuk untuk info</div>
+        </div>
+        <div class="flip-back">
+          <div class="flip-back-text">${f.back}</div>
+        </div>
+      </div>
+    </div>`).join('');
+})();
+
+/* ─── DRAG & DROP (S8) ─────────────────────────── */
+const ddData = [
+  {id:'ddi0',label:'🥦 Brokoli kukus',ans:'baik',icon:'ti-plant'},
+  {id:'ddi1',label:'🍟 Kentang goreng',ans:'batasi',icon:'ti-flame'},
+  {id:'ddi2',label:'🥚 Telur rebus',ans:'baik',icon:'ti-egg'},
+  {id:'ddi3',label:'🧃 Jus kemasan',ans:'batasi',icon:'ti-bottle'},
+  {id:'ddi4',label:'🫀 Hati ayam',ans:'baik',icon:'ti-heart'},
+  {id:'ddi5',label:'🍪 Biskuit manis',ans:'batasi',icon:'ti-cookie'},
+  {id:'ddi6',label:'🐟 Ikan kukus',ans:'baik',icon:'ti-fish'},
+  {id:'ddi7',label:'🧂 Mie instan',ans:'batasi',icon:'ti-soup'}
+];
+function buildDD(){
+  document.getElementById('ddItems').innerHTML = ddData.map(d=>
+    `<div class="dd-item" id="${d.id}" draggable="true" ondragstart="ddStart(event,'${d.id}','${d.ans}')">
+      <i class="ti ${d.icon}"></i>${d.label}
+    </div>`).join('');
+  document.getElementById('zone-baik').querySelectorAll('.dd-placed').forEach(e=>e.remove());
+  document.getElementById('zone-batasi').querySelectorAll('.dd-placed').forEach(e=>e.remove());
+}
+buildDD();
+function ddStart(e,id,ans){e.dataTransfer.setData('id',id);e.dataTransfer.setData('ans',ans);}
+function ddAllowDrop(e){e.preventDefault();e.currentTarget.style.background='rgba(91,43,224,.05)';}
+function ddLeaveDrop(e){e.currentTarget.style.background='';}
+function ddDrop(e){
+  e.preventDefault();e.currentTarget.style.background='';
+  const id=e.dataTransfer.getData('id');
+  const ans=e.dataTransfer.getData('ans');
+  const orig=document.getElementById(id);
+  if(orig) orig.style.display='none';
+  const placed=document.createElement('div');
+  placed.className='dd-placed';
+  placed.textContent=orig?orig.textContent.trim():'';
+  placed.dataset.id=id;placed.dataset.ans=ans;
+  e.currentTarget.appendChild(placed);
+}
+function checkDD(){
+  document.querySelectorAll('.dd-placed').forEach(p=>{
+    const zone=p.closest('.dd-zone').id.replace('zone-','');
+    p.classList.add(zone===p.dataset.ans?'correct':'wrong');
+  });
+}
+function resetDD(){buildDD();}
+
+/* ─── MITOS VS FAKTA (S9) ───────────────────────── */
+const myths = [
+  {stmt:'Susu formula toddler lebih baik daripada susu sapi biasa karena lebih lengkap gizinya.',ans:'mitos',
+   exp:'Susu formula toddler tidak diperlukan jika anak makan bergizi seimbang. Susu sapi penuh sudah cukup dan lebih ekonomis. Formula toddler sering mengandung gula tambahan yang tidak perlu.'},
+  {stmt:'Toddler yang GTM berarti kurang gizi dan harus segera diberi suplemen vitamin.',ans:'mitos',
+   exp:'GTM belum tentu menyebabkan kekurangan gizi selama berat badan naik normal. Suplemen hanya direkomendasikan dokter berdasarkan pemeriksaan, bukan hanya karena susah makan.'},
+  {stmt:'Makanan pedas dan berbumbu tidak boleh diberikan ke toddler sama sekali.',ans:'mitos',
+   exp:'Toddler bisa dikenalkan bumbu rempah alami (bawang, jahe, kunyit) sejak dini. Hindari cabai dan garam berlebih. Bumbu justru membuat makanan lebih diterima karena lebih familiar dengan masakan keluarga.'},
+  {stmt:'Toddler yang makan sedikit pasti bermasalah dan perlu penanganan medis.',ans:'mitos',
+   exp:'Porsi makan toddler secara alami jauh lebih kecil dari bayi karena pertumbuhan melambat. Selama berat badan naik sesuai kurva pertumbuhan, tidak ada yang perlu dikhawatirkan.'},
+  {stmt:'Makan sambil menonton TV membuat toddler lebih mudah makan karena terdistraksi.',ans:'mitos',
+   exp:'Screen time saat makan memutus koneksi antara toddler dan sinyal lapar-kenyangnya. Jangka panjang, ini menyebabkan overeating dan makan tanpa kesadaran. Makan tanpa layar adalah salah satu kebiasaan terpenting.'}
+];
+(function buildMyths(){
+  document.getElementById('mythContainer').innerHTML = myths.map((m,i)=>
+    `<div class="myth-card">
+      <div class="myth-statement">${m.stmt}</div>
+      <div class="myth-btns">
+        <button class="myth-btn" id="mb${i}_mitos" onclick="checkMyth(${i},'mitos')">🔴 Mitos</button>
+        <button class="myth-btn" id="mb${i}_fakta" onclick="checkMyth(${i},'fakta')">✅ Fakta</button>
+      </div>
+      <div class="myth-exp" id="mexp${i}">
+        <div class="myth-exp-label" id="mexp${i}_label"></div>
+        ${m.exp}
+      </div>
+    </div>`).join('');
+})();
+function checkMyth(i,chosen){
+  const m=myths[i];
+  const correct=chosen===m.ans;
+  document.getElementById('mb'+i+'_mitos').disabled=true;
+  document.getElementById('mb'+i+'_fakta').disabled=true;
+  document.getElementById('mb'+i+'_mitos').style.background=m.ans==='mitos'?'#DCFCE7':'#FEE2E2';
+  document.getElementById('mb'+i+'_fakta').style.background=m.ans==='fakta'?'#DCFCE7':'#FEE2E2';
+  const expEl=document.getElementById('mexp'+i);
+  const labelEl=document.getElementById('mexp'+i+'_label');
+  labelEl.textContent=correct?'✓ Benar! '+m.ans.toUpperCase():'✗ Kurang tepat — ini '+m.ans.toUpperCase();
+  labelEl.style.color=correct?'#166534':'#991B1B';
+  expEl.classList.add('show');
+}
+
+/* ─── TAB SWITCHER (S10) ─────────────────────────── */
+function switchTab(screen,tab,btn){
+  document.querySelectorAll('#'+screen+' .tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('#'+screen+' .tab-pane').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(screen+tab).classList.add('active');
+  const empty=document.getElementById(screen+'empty');
+  if(empty) empty.style.display='none';
+}
+
+/* ─── DECISION TREE (S12) ────────────────────────── */
+const dtRoot = {
+  q:'Apa yang sedang kamu hadapi dengan makan toddlermu?',
+  opts:[
+    {label:'Toddler menolak hampir semua makanan (GTM)',next:{
+      q:'Sudah berapa lama GTM berlangsung?',
+      opts:[
+        {label:'Kurang dari 2 minggu',next:{q:'',result:'<strong>Kemungkinan GTM fisiologis normal.</strong> Cek apakah ada tumbuh gigi, sakit, atau perubahan rutinitas. Tetap sajikan makanan tanpa tekanan. Jika berat badan tetap naik normal, pantau dulu selama 2–4 minggu.',icon:'ti-clock'}},
+        {label:'Lebih dari 2 minggu',next:{
+          q:'Bagaimana kurva berat badan toddler?',
+          opts:[
+            {label:'Berat badan masih naik normal',next:{q:'',result:'<strong>Evaluasi pola makan dan rutinitas.</strong> Pastikan jadwal makan konsisten, tidak ada snacking berlebihan di antara waktu makan, dan kurangi susu ke max 480 ml/hari. Konsultasi dengan dokter atau ahli gizi untuk panduan lebih lanjut.',icon:'ti-chart-line'}},
+            {label:'Berat badan stagnan atau turun',next:{q:'',result:'<strong>Segera konsultasi ke dokter atau ahli gizi anak.</strong> GTM >2 minggu + berat badan tidak naik adalah indikasi yang perlu dievaluasi secara profesional. Jangan tunda.',icon:'ti-alert-circle'}}
+          ]
+        }}
+      ]
+    }},
+    {label:'Toddler pilih-pilih makanan (selective eating)',next:{
+      q:'Seberapa terbatas makanan yang mau dimakan?',
+      opts:[
+        {label:'Masih makan 10–15 jenis makanan',next:{q:'',result:'<strong>Ini tergolong selective eating normal.</strong> Fokus pada paparan tanpa tekanan, makan bersama keluarga, dan variasikan cara memasak. Butuh 10–15x paparan untuk toddler menerima makanan baru.',icon:'ti-check'}},
+        {label:'Hanya mau 5 jenis atau kurang',next:{q:'',result:'<strong>Pertimbangkan evaluasi dengan dokter atau terapis makan.</strong> Selective eating ekstrem bisa berkaitan dengan sensitivitas sensoris atau ARFID (Avoidant Restrictive Food Intake Disorder). Evaluasi profesional diperlukan.',icon:'ti-stethoscope'}}
+      ]
+    }},
+    {label:'Khawatir toddler kekurangan nutrisi tertentu',next:{
+      q:'Nutrisi mana yang paling kamu khawatirkan?',
+      opts:[
+        {label:'Zat besi (kulit pucat, lemas)',next:{q:'',result:'<strong>Prioritaskan protein hewani 2–3x sehari.</strong> Hati ayam 2x seminggu + daging/ikan/telur di sisa hari. Konsumsi bersama vitamin C. Jika ada gejala anemia, periksa kadar hemoglobin ke dokter.',icon:'ti-droplet'}},
+        {label:'Kalsium (tidak mau susu)',next:{q:'',result:'<strong>Keju, yogurt, tahu, dan sayuran hijau</strong> bisa menggantikan susu sebagai sumber kalsium. Anak yang tidak gemar susu bisa tetap tercukupi kalsiumnya dari sumber lain. Konsultasi dokter jika khawatir.',icon:'ti-bone'}},
+        {label:'Kurang variasi secara keseluruhan',next:{q:'',result:'<strong>Mulai dari "food exposure" sistematis.</strong> Sajikan 1 makanan baru per minggu tanpa ekspektasi — cukup ada di piring. Biarkan toddler menyentuh dan mencium. Jangan beri "reward" untuk makan karena ini bisa membalik motivasi internal.',icon:'ti-rainbow'}}
+      ]
+    }},
+    {label:'Toddler makan terlalu banyak / ngemil terus',next:{
+      q:'Bagaimana pola jadwal makan hariannya?',
+      opts:[
+        {label:'Tidak ada jadwal tetap, makan kapan mau',next:{q:'',result:'<strong>Terapkan jadwal makan segera.</strong> 3x makan utama + 2x snack dengan waktu tetap. Di luar jadwal, hanya air putih. Ini membantu sistem lapar-kenyang bekerja normal dan mencegah grazing.',icon:'ti-clock'}},
+        {label:'Ada jadwal tapi tetap minta makan terus',next:{q:'',result:'<strong>Evaluasi densitas kalori dan protein per sajian.</strong> Toddler yang kurang protein dan serat cenderung cepat lapar lagi. Tambahkan protein dan lemak sehat di setiap snack. Jika terus berlanjut, konsultasi dokter untuk memastikan tidak ada kondisi medis.',icon:'ti-search'}}
+      ]
+    }}
+  ]
+};
+let dtCurrent=dtRoot, dtPath=[];
+function renderDT(){
+  const bc=document.getElementById('dtBreadcrumb');
+  const qEl=document.getElementById('dtQuestion');
+  const optsEl=document.getElementById('dtOptions');
+  const resEl=document.getElementById('dtResult');
+  const rstEl=document.getElementById('dtReset');
+  bc.innerHTML=dtPath.map(p=>`<span class="dt-crumb">${p}</span>`).join('');
+  if(dtCurrent.result!==undefined){
+    qEl.textContent='';optsEl.innerHTML='';
+    resEl.style.display='block';
+    resEl.innerHTML=dtCurrent.result;
+    rstEl.style.display='block';
+  } else {
+    resEl.style.display='none';rstEl.style.display='none';
+    qEl.textContent=dtCurrent.q;
+    optsEl.innerHTML=dtCurrent.opts.map((o,i)=>
+      `<button class="dt-opt" onclick="chooseDT(${i})">${o.label}</button>`).join('');
+  }
+}
+function chooseDT(i){
+  dtPath.push(dtCurrent.opts[i].label.substring(0,30)+(dtCurrent.opts[i].label.length>30?'…':''));
+  dtCurrent=dtCurrent.opts[i].next;
+  renderDT();
+}
+function resetDT(){dtCurrent=dtRoot;dtPath=[];renderDT();}
+renderDT();
+
+/* ─── KUIS (S13) ─────────────────────────────────── */
+const quizData = [
+  {q:'Menurut konsep "Division of Responsibility" oleh Ellyn Satter, apa tanggung jawab orang tua dalam makan toddler?',opts:['Memastikan toddler menghabiskan semua makanan di piring','Memutuskan apakah toddler lapar atau kenyang','Menyediakan makanan bergizi — apa, kapan, dan di mana makan','Mengontrol jumlah kalori yang masuk'],ans:2,exp:'Orang tua bertanggung jawab MENYEDIAKAN (what, when, where). Toddler bertanggung jawab MEMUTUSKAN apakah mau makan dan berapa banyak. Melanggar pembagian ini menyebabkan konflik makan dan merusak sinyal lapar-kenyang alami.'},
+  {q:'Berapa batas maksimum susu yang direkomendasikan untuk toddler per hari?',opts:['240 ml (1 gelas)','480 ml (2 gelas)','720 ml (3 gelas)','Tidak ada batas — semakin banyak semakin baik'],ans:1,exp:'Lebih dari 480 ml susu per hari dapat menghambat absorpsi zat besi. Susu yang berlebihan juga membuat toddler kenyang sehingga tidak mau makan makanan padat yang bergizi.'},
+  {q:'Nutrien apa yang paling sering defisien pada toddler Indonesia?',opts:['Vitamin C','Karbohidrat','Zat besi dan zinc','Kalsium'],ans:2,exp:'Zat besi dan zinc adalah dua nutrien paling rawan defisiensi pada toddler. Penyebab utama: kurangnya protein hewani dan konsumsi susu berlebihan yang menghambat absorpsi besi.'},
+  {q:'Berapa kali rata-rata paparan makanan baru yang dibutuhkan toddler sebelum mau menerimanya?',opts:['1–2 kali','3–5 kali','10–15 kali','Lebih dari 20 kali'],ans:2,exp:'Riset menunjukkan toddler membutuhkan 10–15 kali paparan tanpa tekanan sebelum menerima rasa atau tekstur baru. Ini adalah food neophobia yang normal — bukan penolakan permanen.'},
+  {q:'Makanan mana yang HARUS dipotong kecil sebelum diberikan ke toddler karena risiko tersedak?',opts:['Pisang dan apel','Anggur dan tomat ceri','Kentang dan ubi','Nasi dan bubur'],ans:1,exp:'Anggur dan tomat ceri memiliki ukuran dan tekstur yang tepat untuk menyumbat saluran napas toddler. Selalu belah menjadi 4 bagian sebelum disajikan.'},
+  {q:'Mengapa screen time saat makan tidak direkomendasikan untuk toddler?',opts:['Tidak ada alasan ilmiah — hanya kebiasaan budaya','Layar merusak mata toddler saat makan','Distraksi memutus koneksi toddler dengan sinyal lapar-kenyangnya','Toddler jadi makan lebih cepat dari seharusnya'],ans:2,exp:'Screen time saat makan menyebabkan mindless eating — toddler tidak lagi merespons sinyal kenyang dari tubuh. Jangka panjang ini berkontribusi pada kebiasaan makan yang tidak sehat.'},
+  {q:'Apa yang sebaiknya dilakukan orang tua saat toddler menolak makan (GTM) di meja makan?',opts:['Tawarkan makanan alternatif yang lebih disukai toddler','Beri reward jika toddler mau makan','Angkat piring dengan tenang setelah 20–30 menit tanpa komentar','Paksa makan minimal 5 suapan'],ans:2,exp:'Memaksa makan atau menawarkan alternatif menciptakan kebiasaan negatif jangka panjang. Angkat piring dengan netral setelah 20–30 menit tanpa tekanan atau komentar — ini membangun kepercayaan toddler pada jadwal makan.'},
+  {q:'Mengapa hati ayam direkomendasikan 2x seminggu untuk toddler?',opts:['Harga murah dan mudah didapat','Mengandung zat besi heme, vitamin A, B12, dan folat dalam kadar tinggi','Teksturnya mudah dimakan toddler','Kandungan kalsiumnya sangat tinggi'],ans:1,exp:'Hati ayam adalah salah satu makanan paling padat nutrisi — terutama zat besi heme (mudah diserap), vitamin A retinol (bentuk aktif), vitamin B12, dan folat. Dua kali seminggu cukup dan tidak berlebihan.'},
+  {q:'Pada usia berapa food neophobia (ketakutan pada makanan baru) biasanya mencapai puncaknya?',opts:['6–9 bulan','12–15 bulan','15–18 bulan','2,5–3 tahun'],ans:2,exp:'Food neophobia biasanya mencapai puncak pada usia 15–18 bulan. Ini adalah mekanisme perlindungan evolusioner normal — bukan GTM patologis. Strategi terbaik adalah paparan berulang tanpa tekanan.'},
+  {q:'Apa prinsip terbaik saat memperkenalkan makanan baru yang ditolak toddler?',opts:['Campur diam-diam ke makanan yang disukai','Paksa makan minimal 3 suapan','Sajikan bersama makanan aman tanpa tekanan, berulang 10–15x','Hentikan dan tunggu hingga toddler lebih besar'],ans:2,exp:'Paparan berulang tanpa paksaan adalah pendekatan berbasis bukti terbaik. Sajikan makanan baru bersama makanan yang sudah diterima, tanpa ekspektasi, hingga 10–15x paparan. Toddler belajar melalui familiaritas, bukan paksaan.'}
+];
+let qCurr=0, qScore=0, qAnswered=false;
+function renderQuiz(){
+  qCurr=0;qScore=0;qAnswered=false;
+  document.getElementById('quizResult').style.display='none';
+  document.getElementById('quizCard').style.display='block';
+  document.getElementById('qNext').style.display='none';
+  showQ();
+}
+function showQ(){
+  if(qCurr>=quizData.length){showQuizResult();return;}
+  const q=quizData[qCurr];
+  qAnswered=false;
+  document.getElementById('qNum').textContent='Soal '+(qCurr+1)+' dari '+quizData.length;
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('qProgFill').style.width=((qCurr/quizData.length)*100)+'%';
+  document.getElementById('qOpts').innerHTML=q.opts.map((o,i)=>
+    `<button class="quiz-opt" id="qo${i}" onclick="answerQuiz(${i})">${o}</button>`).join('');
+  document.getElementById('qExp').className='quiz-exp';
+  document.getElementById('qExp').textContent='';
+  document.getElementById('qNext').style.display='none';
+}
+function answerQuiz(chosen){
+  if(qAnswered)return;
+  qAnswered=true;
+  const q=quizData[qCurr];
+  if(chosen===q.ans)qScore++;
+  document.querySelectorAll('.quiz-opt').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.ans)b.classList.add('correct');
+    else if(i===chosen)b.classList.add('wrong');
+  });
+  const expEl=document.getElementById('qExp');
+  expEl.textContent=q.exp;
+  expEl.classList.add('show');
+  document.getElementById('qNext').style.display='block';
+}
+function nextQuiz(){qCurr++;showQ();}
+function showQuizResult(){
+  document.getElementById('quizCard').style.display='none';
+  document.getElementById('qNext').style.display='none';
+  document.getElementById('qProgFill').style.width='100%';
+  const pct=Math.round(qScore/quizData.length*100);
+  const msg=pct>=80?'Luar biasa! Kamu memahami nutrisi toddler dengan sangat baik.':pct>=60?'Bagus! Beberapa konsep perlu diperkuat — coba baca ulang kartu belajar.':'Terus belajar! Ulangi modul ini untuk memperkuat pemahamanmu.';
+  document.getElementById('quizResult').style.display='block';
+  document.getElementById('quizResult').innerHTML=`
+    <div class="card" style="text-align:center">
+      <div style="font-size:48px;margin-bottom:12px">${pct>=80?'🏆':pct>=60?'⭐':'📚'}</div>
+      <div style="font-size:24px;font-weight:600;color:var(--text);margin-bottom:6px">${qScore} / ${quizData.length}</div>
+      <div style="font-size:15px;color:var(--muted);margin-bottom:16px">${msg}</div>
+      <button class="btn btn-sky" onclick="goTo(14)">Lihat Action Plan →</button>
+    </div>`;
+}
+
+/* ─── REFLECTION & ACTION ────────────────────────── */
+function setRefl(btn){
+  const btns=btn.closest('.refl-btns').querySelectorAll('.refl-btn');
+  btns.forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+function toggleAction(el){
+  el.classList.toggle('checked');
+  const all=document.querySelectorAll('#s14 .action-item');
+  const cnt=document.querySelectorAll('#s14 .action-item.checked').length;
+  document.getElementById('actCount14').textContent=cnt;
+}
+function restartModule(){
+  qCurr=0;qScore=0;qAnswered=false;
+  dtCurrent=dtRoot;dtPath=[];
+  goTo(1);
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

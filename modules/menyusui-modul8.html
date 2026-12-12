@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanda Bahaya & Kapan Mencari Bantuan Profesional — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+  --red:#DC2626;--red-light:#FEE2E2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--p),var(--pink));transition:width .5s ease}
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+.chip-red{background:var(--red-light);color:var(--red)}
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+/* HOOK — deep crimson to rose (unique for this module) */
+.hook-hero{background:linear-gradient(145deg,#7F1D1D 0%,var(--red) 45%,var(--rose) 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-hero::after{content:'';position:absolute;left:-16px;bottom:-32px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:21px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:var(--red);border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--purple-light);color:var(--p);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--p);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--purple-light);font-size:13px;font-weight:500;color:#534AB7;line-height:1.5;border-top:.5px solid rgba(91,43,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--p)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(91,43,224,.2);transition:all .2s}
+.card-dot.active{background:var(--p);width:16px;border-radius:3px}
+/* TANDA BAHAYA TABS + ACCORDION — S4 */
+.danger-tabs{display:flex;gap:6px;margin-bottom:14px}
+.danger-tab{flex:1;padding:9px 8px;border-radius:10px;font-size:12px;font-weight:600;border:1.5px solid rgba(220,38,38,.2);background:transparent;color:var(--muted);cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;text-align:center}
+.danger-tab.active{background:var(--red);color:white;border-color:var(--red)}
+.danger-content{display:none}
+.danger-content.active{display:block;animation:fadeIn .2s ease}
+.danger-item{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:.5px solid rgba(220,38,38,.08);cursor:pointer}
+.danger-item:last-child{border-bottom:none}
+.danger-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.danger-dot.segera{background:var(--red)}
+.danger-dot.waspada{background:var(--amber)}
+.danger-dot.pantau{background:var(--teal)}
+.danger-label{font-size:14px;font-weight:500;color:var(--text);line-height:1.4}
+.danger-sub{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.55;display:none}
+.danger-item.open .danger-sub{display:block}
+.danger-badge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:100px;display:inline-block;margin-top:4px}
+.danger-badge.segera{background:var(--red-light);color:var(--red)}
+.danger-badge.waspada{background:var(--amber-light);color:var(--amber)}
+.danger-badge.pantau{background:var(--teal-light);color:#0F6E56}
+/* STATUS GRID — S5 */
+.status-grid{display:flex;flex-direction:column;gap:10px}
+.status-card{border-radius:14px;border:.5px solid transparent;padding:14px 16px;cursor:pointer;transition:all .2s}
+.status-card.s-red{background:var(--red-light);border-color:rgba(220,38,38,.25)}
+.status-card.s-amber{background:var(--amber-light);border-color:rgba(186,117,23,.25)}
+.status-card.s-green{background:var(--teal-light);border-color:rgba(29,158,117,.25)}
+.status-header{display:flex;align-items:center;gap:10px}
+.status-dot-lg{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.s-red .status-dot-lg{background:var(--red)}
+.s-amber .status-dot-lg{background:var(--amber)}
+.s-green .status-dot-lg{background:var(--teal)}
+.status-title{font-size:14px;font-weight:600}
+.s-red .status-title{color:#7F1D1D}
+.s-amber .status-title{color:#633806}
+.s-green .status-title{color:#085041}
+.status-chevron{margin-left:auto;font-size:15px;color:var(--muted);transition:transform .25s}
+.status-card.open .status-chevron{transform:rotate(180deg)}
+.status-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.status-card.open .status-body{max-height:600px}
+.status-body-inner{padding-top:12px;font-size:13px;line-height:1.65}
+.status-list{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.status-list-item{display:flex;gap:8px;align-items:flex-start;font-size:13px}
+.status-list-item i{font-size:14px;flex-shrink:0;margin-top:1px}
+/* FACTOR GRID */
+.factor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.factor-card{border-radius:14px;padding:14px;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.factor-card.open{border-color:var(--p);box-shadow:0 0 0 3px rgba(91,43,224,.08)}
+.factor-icon-wrap{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;background:rgba(255,255,255,.55)}
+.factor-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+.factor-impact{font-size:10px;font-weight:500;padding:2px 8px;border-radius:100px;display:inline-block}
+.factor-detail{font-size:11px;color:var(--muted);line-height:1.55;margin-top:8px;display:none}
+.factor-card.open .factor-detail{display:block}
+/* FLIP */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.flip-wrap{perspective:1000px;height:148px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;border-radius:14px}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front i{font-size:26px;margin-bottom:8px}
+.flip-front-title{font-size:12px;font-weight:600}
+.flip-hint{font-size:10px;margin-top:4px;opacity:.65}
+.flip-back-title{font-size:11px;font-weight:600;margin-bottom:5px}
+.flip-back-text{font-size:11px;line-height:1.5}
+/* DRAG DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:44px}
+.dd-item{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:grab;border:.5px solid rgba(91,43,224,.2);background:var(--card);color:var(--text);user-select:none;transition:opacity .15s}
+.dd-item.placed{opacity:.3;pointer-events:none}
+.dd-zones{display:flex;flex-direction:column;gap:10px}
+.dd-zone{border:.5px dashed rgba(91,43,224,.3);border-radius:12px;padding:10px 14px;min-height:56px;display:flex;flex-direction:column;gap:6px;background:#F8F7FF;transition:background .2s}
+.dd-zone.drag-over{background:#EDE6FF;border-color:var(--p)}
+.dd-zone-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.dd-placed{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;display:inline-block;margin:2px}
+.dd-placed.correct{background:var(--teal-light);border:.5px solid var(--teal);color:#085041}
+.dd-placed.wrong{background:#FCEBEB;border:.5px solid #E24B4A;color:#791F1F}
+/* MYTH */
+.myth-card{border-radius:14px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.myth-statement{padding:15px 16px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5;border-bottom:.5px solid rgba(91,43,224,.08)}
+.myth-btns{display:flex}
+.myth-btn{flex:1;padding:13px;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F8F7FF;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.myth-btn:first-child{border-right:.5px solid rgba(91,43,224,.08)}
+.myth-btn:hover:not(:disabled){background:#EDE6FF;color:var(--p)}
+.myth-btn.correct{background:var(--teal-light) !important;color:#085041 !important;font-weight:600}
+.myth-btn.wrong{background:#FCEBEB !important;color:#791F1F !important;font-weight:600}
+.myth-btn:disabled{cursor:default}
+.myth-exp{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;line-height:1.7;color:var(--muted);transition:max-height .35s ease,padding .35s ease;border-top:0 solid rgba(91,43,224,.08)}
+.myth-exp.show{max-height:220px;padding:13px 16px;border-top-width:.5px}
+/* STORY */
+.story-card{border-radius:16px;overflow:hidden;margin-bottom:16px;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.story-header{padding:16px 18px 12px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-name{font-weight:600;font-size:15px;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted)}
+.story-section{padding:10px 18px;border-top:.5px solid rgba(91,43,224,.08)}
+.story-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:4px}
+.story-text{font-size:14px;color:var(--muted);line-height:1.65}
+.story-lesson{margin:0 18px 18px;background:var(--teal-light);border-radius:10px;padding:12px;font-size:13px;color:#085041;line-height:1.6}
+/* DECISION TREE */
+.dt-card{background:var(--card);border-radius:16px;padding:20px;border:.5px solid rgba(91,43,224,.1);margin-bottom:14px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:10px}
+.dt-opt{border:1.5px solid rgba(91,43,224,.18);border-radius:12px;padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);background:var(--card);text-align:left;transition:all .2s;font-family:'Inter',sans-serif;line-height:1.45;width:100%}
+.dt-opt:hover{border-color:var(--p);background:#F8F5FF}
+.dt-breadcrumb{font-size:11px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dt-crumb{padding:2px 8px;background:var(--purple-light);border-radius:100px;font-size:10px;color:#534AB7}
+.dt-result{border-radius:16px;padding:20px;margin-bottom:14px}
+.dt-result-icon{text-align:center;margin-bottom:10px}
+.dt-result-title{font-size:15px;font-weight:600;margin-bottom:7px}
+.dt-result-text{font-size:13px;line-height:1.65;color:var(--text)}
+/* QUIZ */
+.quiz-q-num{font-size:11px;color:var(--muted);margin-bottom:6px}
+.quiz-q-text{font-size:16px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(91,43,224,.15);font-size:14px;color:var(--text);cursor:pointer;background:var(--card);transition:all .2s;line-height:1.5;font-family:'Inter',sans-serif;text-align:left;width:100%}
+.quiz-opt:hover:not(:disabled){background:#F8F5FF;border-color:var(--p)}
+.quiz-opt.correct{background:var(--teal-light) !important;border-color:var(--teal) !important;color:#085041 !important;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB !important;border-color:#E24B4A !important;color:#791F1F !important;font-weight:500}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#F0EDFF;font-size:13px;color:#534AB7;line-height:1.7;display:none;border-left:3px solid var(--p)}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+/* REFLEKSI & ACTION */
+.refl-item{padding:14px 0;border-bottom:.5px solid rgba(91,43,224,.08);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.refl-item:last-child{border-bottom:none}
+.refl-q{font-size:14px;line-height:1.65;color:var(--text);flex:1}
+.refl-btns{display:flex;gap:6px;flex-shrink:0}
+.refl-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
+.refl-btn:hover{background:#F8F5FF;border-color:var(--p);color:var(--p)}
+.refl-btn.ya.sel{background:var(--teal-light);border-color:var(--teal);color:#0F6E56}
+.refl-btn.belum.sel{background:var(--amber-light);border-color:#EF9F27;color:#633806}
+.action-cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;color:var(--muted)}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08);cursor:pointer;transition:opacity .15s}
+.action-item:last-child{border-bottom:none}
+.action-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(91,43,224,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;color:white;font-size:12px;margin-top:1px}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal)}
+.action-text{font-size:14px;color:var(--text);line-height:1.6;transition:all .15s}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-counter{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+/* INSIGHT */
+.insight-meter{display:flex;gap:3px;margin:8px 0 16px}
+.insight-bar{flex:1;height:6px;border-radius:3px;background:rgba(91,43,224,.1)}
+.insight-bar.fill-low{background:#E24B4A}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-score-display{text-align:center;margin-bottom:18px}
+.insight-score-num{font-size:48px;font-weight:600;color:var(--p)}
+.insight-score-max{font-size:20px;color:var(--muted)}
+.insight-block{border-radius:12px;padding:14px;margin-bottom:10px}
+.insight-block-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.insight-block-text{font-size:14px;line-height:1.65}
+/* INFO NOTE */
+.info-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--amber-light);border-radius:12px;font-size:13px;color:#633806;line-height:1.6;margin-bottom:12px}
+.info-note i{font-size:16px;flex-shrink:0;margin-top:1px;color:var(--amber)}
+.info-ok{background:var(--teal-light);color:#085041}
+.info-ok i{color:var(--teal)}
+.info-red{background:var(--red-light);color:#7F1D1D}
+.info-red i{color:var(--red)}
+.info-purple{background:var(--purple-light);color:#534AB7}
+.info-purple i{color:var(--p)}
+/* LAYANAN TABS — S10 */
+.layanan-tabs{display:flex;gap:6px;margin-bottom:14px}
+.layanan-tab{flex:1;padding:9px 6px;border-radius:10px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);background:transparent;color:var(--muted);cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;text-align:center}
+.layanan-tab.active{background:var(--p);color:white;border-color:var(--p)}
+.layanan-content{display:none}
+.layanan-content.active{display:block;animation:fadeIn .2s ease}
+.layanan-item{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:.5px solid rgba(91,43,224,.07)}
+.layanan-item:last-child{border-bottom:none}
+.layanan-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.layanan-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px}
+.layanan-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.layanan-kapan{font-size:11px;font-weight:600;padding:2px 8px;border-radius:100px;display:inline-block;margin-top:4px;background:var(--purple-light);color:#534AB7}
+/* COMPLETION */
+.completion-hero{text-align:center;padding:28px 16px 20px}
+.completion-badge{font-size:64px;display:block;margin-bottom:12px}
+.completion-title{font-size:22px;font-weight:600;color:var(--p);margin-bottom:6px}
+.completion-sub{font-size:14px;color:var(--muted);line-height:1.6}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{font-size:20px;min-width:28px;text-align:center;margin-top:1px}
+.summary-text{font-size:14px;color:var(--muted);line-height:1.65}
+.summary-text strong{color:var(--text);font-weight:500}
+.next-card{background:var(--purple-light);border-radius:14px;padding:16px 18px;margin-top:8px}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#534AB7;margin-bottom:6px}
+.next-title{font-size:16px;font-weight:500;color:#3C3489;margin-bottom:4px}
+.next-desc{font-size:13px;color:#534AB7;line-height:1.5}
+</style>
+
+  
+
+
+
+  
+</head>
+<body>
+<div class="module-wrap">
+<div class="nav-bar">
+  <span class="nav-logo">Temanii</span>
+  <span class="nav-title" id="navTitle">Tanda Bahaya &amp; Bantuan Profesional</span>
+  <span class="nav-step" id="navStep">1 / 14</span>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- S1: HOOK -->
+<div class="screen active" id="s1">
+  <div style="padding:16px">
+    <div class="hook-hero">
+      <div class="hook-icon"><i class="ti ti-shield-exclamation" style="color:white;font-size:30px" aria-hidden="true"></i></div>
+      <h1 class="hook-title">Tanda Bahaya &amp; Kapan Mencari Bantuan Profesional</h1>
+      <div class="hook-fact">Sebagian besar komplikasi kehamilan dan pascamelahirkan <strong>bisa dicegah atau ditangani</strong> jika dikenali lebih awal. Pengetahuan ini bisa menyelamatkan nyawa.</div>
+      <p class="hook-q">"Apakah kamu tahu perbedaan keluhan yang wajar dengan tanda yang harus segera ditangani?"</p>
+      <div class="hook-stats">
+        <div class="hook-stat"><div class="hook-stat-num">14</div><div class="hook-stat-label">Slide</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">±20</div><div class="hook-stat-label">Menit</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">6</div><div class="hook-stat-label">Interaktif</div></div>
+      </div>
+      <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- S2: TUJUAN BELAJAR -->
+<div class="screen" id="s2">
+  <div class="ph">
+    <span class="chip chip-purple">Tujuan Belajar</span>
+    <h2 class="ph-title">Yang akan kamu pelajari</h2>
+    <p class="ph-sub">Selesaikan modul ini dan kamu bisa:</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Membedakan keluhan kehamilan yang wajar dari tanda bahaya yang perlu segera ditangani</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Mengenali tanda bahaya pada ibu hamil, ibu nifas, dan bayi baru lahir</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Memahami sistem "lampu lalu lintas" — merah, kuning, hijau — untuk menilai urgensi kondisi</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Mengetahui jenis layanan kesehatan dan kapan harus menggunakan masing-masing</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Menyiapkan "emergency kit" informasi yang harus selalu siap saat dibutuhkan</div></div>
+    </div>
+    <div class="info-note info-red">
+      <i class="ti ti-shield-exclamation" aria-hidden="true"></i>
+      Modul ini bersifat edukatif. Jika mengalami kondisi darurat, segera hubungi tenaga kesehatan atau pergi ke fasilitas kesehatan terdekat — jangan tunda.
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-purple" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- S3: KARTU BELAJAR -->
+<div class="screen" id="s3">
+  <div class="ph">
+    <span class="chip chip-red">Kartu Belajar</span>
+    <h2 class="ph-title">Konsep Utama</h2>
+    <p class="ph-sub">Ketuk panah untuk baca satu per satu.</p>
+  </div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FEE2E2"><i class="ti ti-traffic-lights" style="color:var(--red);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Sistem Triage: Merah, Kuning, Hijau</div>
+          <div class="learn-card-body">Tenaga kesehatan menggunakan sistem triage untuk memprioritaskan penanganan. Merah = darurat, ancaman jiwa, segera ke IGD. Kuning = perlu diperhatikan, hubungi dokter hari ini. Hijau = normal, pantau di rumah dengan panduan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-traffic-cone" aria-hidden="true"></i><span>Bayangkan lampu lalu lintas: merah berarti bergerak sekarang tanpa menunggu. Kuning berarti waspada dan bersiap. Hijau berarti aman, lanjutkan seperti biasa.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Jika ragu antara merah atau kuning, selalu perlakukan sebagai merah. Keselamatan tidak bisa ditunda.</div>
+      </div></div>
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FEE2E2"><i class="ti ti-droplet-half" style="color:var(--red);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Tanda Bahaya Perdarahan</div>
+          <div class="learn-card-body">Perdarahan adalah tanda bahaya paling kritis dalam kehamilan dan nifas. Perdarahan hebat pasca melahirkan (HPP) adalah penyebab kematian ibu nomor satu di Indonesia. Kenali perbedaan flek normal dengan perdarahan yang mengancam jiwa.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-alert-circle" aria-hidden="true"></i><span>Batas kritis: lebih dari 2 pembalut penuh dalam 1 jam, atau darah disertai gumpalan sebesar kepalan tangan — ini adalah sinyal darurat yang harus segera ditangani.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Perdarahan banyak pasca melahirkan bisa berakibat fatal dalam hitungan menit. Bertindak cepat menyelamatkan nyawa.</div>
+      </div></div>
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FEE2E2"><i class="ti ti-brain" style="color:var(--red);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Preeklampsia: Ancaman Diam-Diam</div>
+          <div class="learn-card-body">Preeklampsia adalah tekanan darah tinggi (&gt;140/90 mmHg) disertai protein dalam urin setelah usia kehamilan 20 minggu. Sering tanpa gejala awal yang jelas. Komplikasinya — eklampsia, kejang — bisa muncul tiba-tiba dan mengancam jiwa ibu dan janin.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-eye" aria-hidden="true"></i><span>Gejala yang sering diabaikan: sakit kepala hebat yang tidak hilang, penglihatan berkunang-kunang, bengkak mendadak wajah dan tangan, nyeri ulu hati. Kombinasi ini adalah alarm merah.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Periksa tekanan darah di setiap ANC. Preeklampsia hanya bisa dipantau jika rutin kontrol.</div>
+      </div></div>
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-mood-sad" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Depresi Pasca Melahirkan (PPD)</div>
+          <div class="learn-card-body">Baby blues (2 minggu pertama) adalah normal. Tapi jika perasaan sedih, cemas berlebihan, atau tidak mampu merawat bayi berlangsung lebih dari 2 minggu dan mengganggu fungsi sehari-hari, ini adalah depresi pasca melahirkan yang butuh bantuan profesional.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-heart" aria-hidden="true"></i><span>1 dari 5 ibu baru mengalami PPD — ini adalah kondisi medis, bukan kelemahan karakter. Sama seperti hipertensi atau diabetes, PPD butuh penanganan medis yang tepat.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Mencari bantuan untuk kesehatan mental adalah tindakan paling berani yang bisa dilakukan seorang ibu untuk dirinya dan bayinya.</div>
+      </div></div>
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--teal-light)"><i class="ti ti-baby" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Tanda Bahaya pada Bayi</div>
+          <div class="learn-card-body">Sistem imun bayi baru lahir masih sangat terbatas. Infeksi yang ringan pada dewasa bisa berkembang menjadi sepsis yang mengancam jiwa bayi dalam hitungan jam. Kenali tanda TIDAK NORMAL: demam, napas cepat, tidak mau menyusu, kejang, atau kuning parah.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-clock" aria-hidden="true"></i><span>Pada bayi baru lahir, sepsis bisa berkembang dari "tidak ada gejala" ke "kritis" dalam 6–12 jam. Kecepatan respons orang tua adalah kunci keselamatan bayi.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Pada bayi &lt; 3 bulan: demam ≥ 38°C SELALU darurat medis. Tidak ada pengecualian.</div>
+      </div></div>
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--purple-light)"><i class="ti ti-stethoscope" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Memilih Layanan yang Tepat</div>
+          <div class="learn-card-body">Fasilitas kesehatan memiliki tingkatan: Puskesmas/Klinik (layanan dasar, jadwal teratur), Dokter spesialis/RS (kondisi kompleks, rujukan), IGD (darurat 24 jam). Memilih fasilitas yang tepat menghemat waktu dan memastikan penanganan efisien.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-building-hospital" aria-hidden="true"></i><span>Tidak semua kondisi harus ke IGD — tapi semua kondisi darurat HARUS ke IGD. Pelajari perbedaannya untuk menghindari keterlambatan yang berbahaya.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Simpan nomor IGD RS terdekat, bidan, dan dokter sebelum minggu-minggu akhir kehamilan.</div>
+      </div></div>
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FEE2E2"><i class="ti ti-first-aid-kit" style="color:var(--red);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Birth Emergency Kit</div>
+          <div class="learn-card-body">Setiap keluarga dengan ibu hamil atau bayi baru lahir perlu menyiapkan "emergency kit" informasi: dokumen medis terkini, nomor kontak darurat, rute ke RS, daftar alergi dan obat rutin, serta nama dokter/bidan yang menangani. Siapkan sebelum diperlukan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-clipboard-list" aria-hidden="true"></i><span>Di momen darurat, otak manusia sulit berpikir jernih. Emergency kit adalah "otak cadangan" yang memastikan semua informasi kritis tersedia dalam hitungan detik.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Foto semua dokumen medis dan simpan di cloud. Bagikan rute RS ke semua keluarga yang relevan.</div>
+      </div></div>
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--teal-light)"><i class="ti ti-shield-check" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Hak Pasien: Berani Bertanya</div>
+          <div class="learn-card-body">Setiap pasien berhak mendapat informasi lengkap tentang kondisi dan pilihan penanganan, memberikan persetujuan atau menolak tindakan, meminta second opinion, dan didampingi pendamping. Berani bertanya bukan berarti tidak percaya dokter — itu adalah hak yang dilindungi undang-undang.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-message-circle" aria-hidden="true"></i><span>Empat pertanyaan wajib: "Apa diagnosisnya?" — "Apa pilihan penanganannya?" — "Apa yang terjadi jika tidak ditangani?" — "Kapan harus kembali atau hubungi dokter?"</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Pasien yang aktif bertanya dan memahami kondisinya mendapatkan hasil kesehatan yang lebih baik.</div>
+      </div></div>
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Kembali</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Lanjut →</button>
+  </div>
+  <div class="btn-row" style="margin-top:4px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(2)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(4)">Selesai, Lanjut →</button>
+  </div>
+</div>
+
+<!-- S4: TANDA BAHAYA PER FASE -->
+<div class="screen" id="s4">
+  <div class="ph">
+    <span class="chip chip-red">Interaktif</span>
+    <h2 class="ph-title">Tanda Bahaya per Fase</h2>
+    <p class="ph-sub">Pilih fase, ketuk tanda untuk melihat penjelasan &amp; urgensinya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="danger-tabs">
+      <button class="danger-tab active" onclick="showDanger(0,this)">🤰 Hamil</button>
+      <button class="danger-tab" onclick="showDanger(1,this)">🤱 Nifas</button>
+      <button class="danger-tab" onclick="showDanger(2,this)">👶 Bayi</button>
+    </div>
+    <div class="card" style="padding:14px 16px">
+      <div style="display:flex;gap:14px;margin-bottom:12px;padding-bottom:10px;border-bottom:.5px solid rgba(220,38,38,.1);flex-wrap:wrap">
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--red);font-weight:600"><span style="width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block"></span>Segera ke IGD</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--amber);font-weight:600"><span style="width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block"></span>Hubungi dokter hari ini</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--teal);font-weight:600"><span style="width:8px;height:8px;border-radius:50%;background:var(--teal);display:inline-block"></span>Pantau &amp; lapor</span>
+      </div>
+      <div id="dc0"></div>
+      <div id="dc1" style="display:none"></div>
+      <div id="dc2" style="display:none"></div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(3)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(5)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- S5: SISTEM LAMPU LALU LINTAS -->
+<div class="screen" id="s5">
+  <div class="ph">
+    <span class="chip chip-red">Panduan Visual</span>
+    <h2 class="ph-title">Sistem Lampu Lalu Lintas</h2>
+    <p class="ph-sub">Ketuk tiap lampu untuk melihat contoh kondisi dan panduan tindakan.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="status-grid" id="statusGrid"></div>
+    <div class="info-note info-purple">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      Jika tidak yakin kondisi masuk kategori mana, selalu perlakukan sebagai MERAH. Lebih baik tiba di IGD dan ternyata tidak darurat, daripada menunggu dan terlambat.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(4)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(6)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- S6: FAKTOR RISIKO -->
+<div class="screen" id="s6">
+  <div class="ph">
+    <span class="chip chip-orange">Faktor Risiko</span>
+    <h2 class="ph-title">Siapa yang Lebih Berisiko?</h2>
+    <p class="ph-sub">Ketuk kartu untuk memahami faktor risiko dan langkah pencegahannya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="factor-grid" id="factorGrid"></div>
+    <div class="info-note info-ok" style="margin-top:4px">
+      <i class="ti ti-shield-check" aria-hidden="true"></i>
+      Memiliki faktor risiko bukan berarti komplikasi pasti terjadi — artinya kamu butuh pemantauan lebih ketat dan komunikasi terbuka dengan tim medis sejak awal.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(5)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(7)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- S7: FLIP CARDS — NORMAL VS TIDAK NORMAL -->
+<div class="screen" id="s7">
+  <div class="ph">
+    <span class="chip chip-teal">Flip Cards</span>
+    <h2 class="ph-title">Normal vs Tidak Normal</h2>
+    <p class="ph-sub">Ketuk kartu untuk melihat perbedaan yang wajar dengan yang butuh perhatian.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="flip-grid" id="flipGrid"></div>
+    <div class="info-note">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      Batas antara normal dan tidak normal bisa bergeser tergantung usia kehamilan, kondisi sebelumnya, dan riwayat medis. Selalu komunikasikan dengan tenaga kesehatan yang menanganimu.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(6)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(8)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- S8: DRAG & DROP -->
+<div class="screen" id="s8">
+  <div class="ph">
+    <span class="chip chip-purple">Latihan Interaktif</span>
+    <h2 class="ph-title">Drag &amp; Drop: Darurat atau Bisa Tunggu?</h2>
+    <p class="ph-sub">Kategorikan kondisi berikut dengan tepat.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Kondisi yang mungkin dialami ibu atau bayi:</div>
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-darurat" ondragover="ddAllowDrop(event,'darurat')" ondragleave="ddLeaveDrop('darurat')" ondrop="ddDrop(event,'darurat')">
+        <div class="dd-zone-label"><i class="ti ti-ambulance" style="color:var(--red)" aria-hidden="true"></i>Segera ke IGD / hubungi nakes darurat</div>
+      </div>
+      <div class="dd-zone" id="zone-tunggu" ondragover="ddAllowDrop(event,'tunggu')" ondragleave="ddLeaveDrop('tunggu')" ondrop="ddDrop(event,'tunggu')">
+        <div class="dd-zone-label"><i class="ti ti-calendar" style="color:var(--teal)" aria-hidden="true"></i>Buat janji &amp; pantau di rumah</div>
+      </div>
+    </div>
+    <div id="ddResult"></div>
+    <div style="margin-top:12px"><button class="btn btn-outline btn-sm" onclick="resetDD()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(7)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(9)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- S9: MITOS VS FAKTA -->
+<div class="screen" id="s9">
+  <div class="ph">
+    <span class="chip chip-pink">Mitos vs Fakta</span>
+    <h2 class="ph-title">Luruskan Miskonsepsi Darurat</h2>
+    <p class="ph-sub">Untuk setiap pernyataan, pilih: Mitos atau Fakta?</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="mythList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(8)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(10)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- S10: PANDUAN LAYANAN -->
+<div class="screen" id="s10">
+  <div class="ph">
+    <span class="chip chip-teal">Panduan Layanan</span>
+    <h2 class="ph-title">Pilih Layanan yang Tepat</h2>
+    <p class="ph-sub">Pilih kategori untuk panduan menggunakan layanan kesehatan yang sesuai.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="layanan-tabs">
+      <button class="layanan-tab active" onclick="showLayanan(0,this)">🚨 Darurat</button>
+      <button class="layanan-tab" onclick="showLayanan(1,this)">📋 Rutin</button>
+      <button class="layanan-tab" onclick="showLayanan(2,this)">🧠 Mental</button>
+    </div>
+    <div class="card" style="padding:14px 16px">
+      <div id="lc0"></div>
+      <div id="lc1" style="display:none"></div>
+      <div id="lc2" style="display:none"></div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(9)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(11)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- S11: STUDI KASUS -->
+<div class="screen" id="s11">
+  <div class="ph">
+    <span class="chip chip-rose">Studi Kasus</span>
+    <h2 class="ph-title">Belajar dari Pengalaman Nyata</h2>
+    <p class="ph-sub">Dua kisah yang menggambarkan pentingnya mengenali tanda bahaya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#FEE2E2"><i class="ti ti-heart-broken" style="color:var(--red);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Dewi, 28 tahun</div><div class="story-age">Hamil 32 minggu · riwayat tekanan darah normal</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Apa yang terjadi</div><div class="story-text">Dewi merasakan sakit kepala berat sejak pagi, tapi menganggapnya kelelahan. Sore hari, penglihatannya berkunang-kunang dan kakinya bengkak tiba-tiba. Suaminya mengira itu efek cuaca panas.</div></div>
+      <div class="story-section"><div class="story-label">Keputusan kritis</div><div class="story-text">Malam harinya, Dewi kejang. Keluarga panik dan terlambat membawa ke RS. Ternyata preeklampsia berat yang berkembang sepanjang hari. Dewi dan bayinya selamat, tapi bayi lahir prematur dan harus di NICU 3 minggu.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Sakit kepala hebat + penglihatan terganggu + bengkak mendadak wajah/tangan saat hamil adalah kombinasi tanda bahaya yang HARUS segera ke RS — bukan istirahat di rumah.</div>
+    </div>
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#E1F5EE"><i class="ti ti-user-check" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Reza — Respons Cepat Ayah</div><div class="story-age">Bayi 10 hari · pertama kali sakit</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Tengah malam, Reza memperhatikan bayinya terasa hangat dan menolak menyusu. Istrinya mengira bayi hanya rewel karena kolik. Reza mengukur suhu: 38.4°C.</div></div>
+      <div class="story-section"><div class="story-label">Tindakan yang diambil</div><div class="story-text">Reza langsung membawa bayi ke IGD tanpa menunggu pagi. Dokter menemukan infeksi saluran napas atas yang jika dibiarkan bisa berkembang ke sepsis. Bayi mendapat antibiotik dan pulih dalam 2 hari.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Pada bayi &lt; 3 bulan, demam ≥ 38°C tidak boleh ditunggu sampai pagi. Keputusan Reza yang cepat mencegah komplikasi yang jauh lebih serius.</div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(10)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(12)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- S12: DECISION TREE -->
+<div class="screen" id="s12">
+  <div class="ph">
+    <span class="chip chip-red">Panduan Darurat</span>
+    <h2 class="ph-title">Harus Ke Mana Sekarang?</h2>
+    <p class="ph-sub">Jawab pertanyaan untuk mendapat panduan tindakan yang tepat.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="dtArea"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(11)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(13)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- S13: KUIS -->
+<div class="screen" id="s13">
+  <div class="ph">
+    <span class="chip chip-purple">Uji Pemahaman</span>
+    <h2 class="ph-title">Kuis: 10 Soal</h2>
+    <p class="ph-sub">Jawab setiap soal — ada penjelasan setelah menjawab.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px"><div id="quizContainer"></div></div>
+</div>
+
+<!-- S14: REFLEKSI & SELESAI -->
+<div class="screen" id="s14">
+  <div class="ph">
+    <span class="chip chip-teal">Refleksi</span>
+    <h2 class="ph-title">Cek Kesiapan Daruratmu</h2>
+    <p class="ph-sub">Jujurlah — kesiapan dimulai dari mengakui apa yang belum ada.</p>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="refl-item"><div class="refl-q">Saya tahu tanda bahaya kehamilan dan pasca melahirkan yang harus segera ditangani.</div><div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Sudah</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div></div>
+      <div class="refl-item"><div class="refl-q">Nomor dokter, bidan, dan IGD RS terdekat sudah tersimpan di ponsel saya.</div><div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Sudah</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div></div>
+      <div class="refl-item"><div class="refl-q">Pasangan/pendamping saya juga tahu tanda bahaya dan cara menghubungi bantuan darurat.</div><div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Sudah</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div></div>
+      <div class="refl-item"><div class="refl-q">Saya merasa percaya diri untuk mencari bantuan profesional kapanpun dibutuhkan.</div><div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Sudah</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div></div>
+    </div>
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px">Action plan — centang yang akan kamu lakukan</div>
+    <div class="action-counter" id="actionCounter">0 dari 9 selesai</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="action-cat">Persiapan informasi darurat</div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Simpan nomor IGD RS terdekat, bidan, dan dokter kandungan dengan label jelas di ponsel</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Foto dan simpan semua dokumen medis (buku KIA, hasil lab, USG terbaru) di cloud</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Rencanakan rute ke RS dan estimasi waktu tempuh di berbagai kondisi lalu lintas</div></div>
+      <div class="action-cat">Pengetahuan bersama keluarga</div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Diskusikan tanda bahaya kehamilan dengan pasangan dan anggota keluarga serumah</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Tentukan siapa yang mengantar ke RS dalam kondisi darurat (terutama jika suami sering keluar kota)</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Siapkan akses BPJS atau dana cadangan untuk biaya penanganan darurat tanpa hambatan administrasi</div></div>
+      <div class="action-cat">Pemantauan rutin</div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Rutin ukur tekanan darah setiap ANC dan catat hasilnya di buku KIA</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Pantau gerakan janin setiap hari setelah usia 28 minggu (minimal 10 gerakan dalam 2 jam)</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Sampaikan ke dokter/bidan jika ada kekhawatiran sekecil apapun — tidak ada pertanyaan yang berlebihan</div></div>
+    </div>
+    <div class="completion-hero" style="padding:20px 0 8px">
+      <span class="completion-badge">🛡️</span>
+      <div class="completion-title">Modul Selesai!</div>
+      <div class="completion-sub">Kamu kini memiliki pengetahuan untuk melindungi diri dan keluarga. Pengetahuan ini bisa menyelamatkan nyawa — termasuk nyawa yang paling kamu cintai.</div>
+    </div>
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-traffic-lights" style="color:var(--red)" aria-hidden="true"></i></div><div class="summary-text"><strong>Sistem merah-kuning-hijau</strong> membantu menilai urgensi kondisi dengan cepat dan tepat.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-droplet-half" style="color:var(--rose)" aria-hidden="true"></i></div><div class="summary-text"><strong>Perdarahan, preeklampsia, dan sepsis</strong> adalah tiga kondisi yang paling sering terlambat ditangani.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-baby" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>Demam ≥ 38°C pada bayi &lt; 3 bulan</strong> selalu darurat medis — tidak ada pengecualian.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-mood-sad" style="color:var(--amber)" aria-hidden="true"></i></div><div class="summary-text"><strong>Depresi pasca melahirkan</strong> adalah kondisi medis nyata yang butuh penanganan profesional.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-phone-call" style="color:var(--p)" aria-hidden="true"></i></div><div class="summary-text"><strong>Siapkan kontak darurat</strong> sebelum dibutuhkan — di momen panik, otak tidak bisa berpikir jernih.</div></div>
+    </div>
+    <div class="next-card">
+      <div class="next-label">Modul Berikutnya</div>
+      <div class="next-title">Nutrisi &amp; Gaya Hidup Ibu Menyusui</div>
+      <div class="next-desc">Pelajari kebutuhan nutrisi ibu selama menyusui, makanan yang mendukung produksi ASI, dan kebiasaan sehari-hari yang menjaga kesehatan ibu dan kualitas ASI.</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-purple" onclick="restartModule()">Ulangi dari Awal</button></div>
+  </div>
+</div>
+</div>
+<script>
+/* ─── NAVIGATION ──────────────────────────────────────────────── */
+const TOTAL = 14;
+const TITLES = {
+  1:'Tanda Bahaya & Bantuan Profesional',2:'Tujuan Belajar',3:'Kartu Belajar',
+  4:'Tanda Bahaya per Fase',5:'Sistem Lampu Lalu Lintas',6:'Faktor Risiko',
+  7:'Normal vs Tidak Normal',8:'Drag & Drop',9:'Mitos vs Fakta',
+  10:'Panduan Layanan',11:'Studi Kasus',12:'Harus Ke Mana?',
+  13:'Kuis',14:'Refleksi & Rencana'
+};
+function goTo(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent=TITLES[n]||'';
+  document.getElementById('navStep').textContent=n+' / '+TOTAL;
+  document.getElementById('progressFill').style.width=Math.round((n/TOTAL)*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===13) renderQuiz();
+}
+function restartModule(){
+  qCurr=0;qScore=0;qAnswered=false;dtCurrent=dtRoot;dtPath=[];
+  goTo(1);
+}
+
+/* ─── CAROUSEL ────────────────────────────────────────────────── */
+let cardIdx=0;
+const TOTAL_CARDS=8;
+(function initDots(){
+  const w=document.getElementById('cardDots');
+  for(let i=0;i<TOTAL_CARDS;i++){
+    const d=document.createElement('div');
+    d.className='card-dot'+(i===0?' active':'');
+    w.appendChild(d);
+  }
+})();
+function moveCard(dir){
+  cardIdx=Math.max(0,Math.min(TOTAL_CARDS-1,cardIdx+dir));
+  document.getElementById('cardsTrack').style.transform='translateX(-'+(cardIdx*100)+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i)=>d.classList.toggle('active',i===cardIdx));
+  document.getElementById('cardPrev').disabled=cardIdx===0;
+  document.getElementById('cardNext').disabled=cardIdx===TOTAL_CARDS-1;
+}
+
+/* ─── TANDA BAHAYA PER FASE (S4) ─────────────────────────────── */
+const dangerData=[
+  [/* HAMIL */
+    {lv:'segera',lb:'Perdarahan hebat dari kelamin',sub:'Lebih dari 1 pembalut penuh per jam, atau darah segar mengalir deras kapanpun usia kehamilan. Ini darurat mutlak.'},
+    {lv:'segera',lb:'Tidak ada gerakan janin > 12 jam (usia ≥ 28 minggu)',sub:'Hitung gerakan janin setiap hari. Kurang dari 10 gerakan dalam 2 jam atau tidak ada gerakan > 12 jam: segera ke IGD untuk CTG.'},
+    {lv:'segera',lb:'Sakit kepala hebat + penglihatan berkunang-kunang',sub:'Kombinasi ini dengan bengkak wajah/tangan adalah tanda preeklampsia berat. Bisa berkembang menjadi kejang dalam hitungan jam.'},
+    {lv:'segera',lb:'Nyeri perut sangat hebat & mendadak',sub:'Terutama di trimester 3, bisa menandakan solusio plasenta yang mengancam jiwa janin dalam hitungan menit.'},
+    {lv:'segera',lb:'Kejang atau tidak sadarkan diri',sub:'Ini adalah eklampsia — kedaruratan medis tertinggi dalam kebidanan. Segera panggil bantuan dan ke IGD.'},
+    {lv:'waspada',lb:'Bengkak mendadak pada wajah dan tangan',sub:'Bengkak kaki ringan sore hari bisa normal. Bengkak mendadak wajah, tangan, atau seluruh tubuh perlu evaluasi tekanan darah hari ini.'},
+    {lv:'waspada',lb:'Demam > 38°C',sub:'Demam saat hamil bisa berbahaya bagi perkembangan janin dan menandakan infeksi. Hubungi dokter/bidan hari ini.'},
+    {lv:'waspada',lb:'Keputihan berbau atau berubah warna',sub:'Keputihan normal berwarna putih/bening tanpa bau menyengat. Jika berbau, kuning/hijau, atau disertai gatal: perlu diperiksa.'},
+    {lv:'pantau',lb:'Kontraksi sebelum 37 minggu',sub:'Kontraksi teratur < 5 menit sebelum 37 minggu bisa menandakan persalinan prematur. Hubungi bidan dan pantau frekuensinya.'},
+    {lv:'pantau',lb:'Mual/muntah berlebihan hingga tidak bisa makan',sub:'Mual pagi hari normal. Jika tidak bisa minum air sama sekali dan berat turun > 5%, perlu evaluasi dan kemungkinan terapi cairan.'}
+  ],
+  [/* NIFAS */
+    {lv:'segera',lb:'Perdarahan > 2 pembalut penuh per jam',sub:'Perdarahan pasca melahirkan (HPP) adalah penyebab kematian ibu #1. Lebih dari 2 pembalut per jam atau gumpalan besar: IGD sekarang.'},
+    {lv:'segera',lb:'Demam tinggi + nyeri perut bawah',sub:'Kombinasi ini bisa menandakan infeksi rahim (endometritis) atau sepsis pasca melahirkan yang memerlukan antibiotik segera.'},
+    {lv:'segera',lb:'Sesak napas mendadak',sub:'Bisa menandakan emboli paru (bekuan darah di paru) — kedaruratan kardiopulmonal yang sering disalahartikan sebagai kelelahan.'},
+    {lv:'segera',lb:'Nyeri & bengkak pada betis satu sisi',sub:'Tanda deep vein thrombosis (DVT) — bekuan darah di pembuluh kaki yang bisa lepas menuju paru. Tidak boleh diabaikan.'},
+    {lv:'waspada',lb:'Luka operasi/jahitan terasa panas & bernanah',sub:'Tanda infeksi luka yang bisa menyebar. Perlu evaluasi dan kemungkinan antibiotik hari ini.'},
+    {lv:'waspada',lb:'Sedih atau cemas berlebihan > 2 minggu',sub:'Baby blues normal 2 minggu. Jika berlanjut dan mengganggu fungsi sehari-hari atau muncul pikiran menyakiti diri/bayi: ini PPD, butuh bantuan.'},
+    {lv:'waspada',lb:'Payudara merah, panas, bengkak disertai demam',sub:'Tanda mastitis (infeksi payudara). Terus menyusu di sisi itu, kompres hangat, dan hubungi dokter untuk evaluasi antibiotik.'},
+    {lv:'pantau',lb:'Lochea (nifas) berbau tidak normal',sub:'Nifas normal berbau amis ringan dan berangsur berkurang. Bau sangat menyengat bisa tanda infeksi. Pantau dan laporkan ke bidan.'},
+    {lv:'pantau',lb:'Nyeri jahitan perineum > 2 minggu',sub:'Nyeri ringan hingga 2 minggu adalah normal. Jika sangat nyeri, bengkak, atau bernanah: evaluasi ke bidan atau dokter.'}
+  ],
+  [/* BAYI */
+    {lv:'segera',lb:'Demam ≥ 38°C pada bayi < 3 bulan',sub:'Tidak ada pengecualian. Sistem imun bayi belum matang — infeksi bisa berkembang ke sepsis dalam jam. Langsung IGD, tidak menunggu pagi.'},
+    {lv:'segera',lb:'Tidak bernapas atau napas berhenti sejenak (apnea)',sub:'Apnea pada bayi adalah darurat mutlak. Rangsang bayi, jika tidak respons: panggil bantuan dan lakukan resusitasi.'},
+    {lv:'segera',lb:'Kejang — gerakan kaku atau kedutan simetris',sub:'Bukan bayi "kaget" biasa. Kejang pada bayi baru lahir selalu darurat neurologis yang butuh evaluasi segera.'},
+    {lv:'segera',lb:'Bibir & ujung jari kebiruan (sianosis)',sub:'Menandakan oksigen darah rendah. Jika biru saat tidak menangis dan berlanjut > beberapa menit: IGD segera.'},
+    {lv:'waspada',lb:'Tidak mau menyusu lebih dari 2 sesi berturutan',sub:'Tanda pertama infeksi pada bayi sering berupa malas menyusu. Jangan abaikan — evaluasi ke bidan/dokter hari ini.'},
+    {lv:'waspada',lb:'Kuning muncul < 24 jam atau sangat pekat',sub:'Ikterus normal di hari 2–4. Tapi kuning sebelum 24 jam atau sangat pekat sampai telapak tangan/kaki perlu cek bilirubin segera.'},
+    {lv:'waspada',lb:'Napas cepat > 60x per menit saat tenang',sub:'Napas cepat bisa tanda infeksi paru atau masalah jantung. Hitung selama 1 menit penuh saat bayi sedang tenang.'},
+    {lv:'pantau',lb:'Tali pusar berbau atau merah menyebar',sub:'Tanda infeksi tali pusar. Perlu evaluasi dokter, kemungkinan antibiotik topikal atau oral.'},
+    {lv:'pantau',lb:'Berat badan turun > 10% dari berat lahir',sub:'Penurunan > 10% perlu evaluasi pola menyusu. Mungkin ada masalah pelekatan atau suplai ASI yang perlu bantuan konselor laktasi.'}
+  ]
+];
+(function buildDangers(){
+  dangerData.forEach((fase,fi)=>{
+    document.getElementById('dc'+fi).innerHTML=fase.map((d,i)=>
+      '<div class="danger-item" id="di'+fi+'_'+i+'" onclick="toggleDanger('+fi+','+i+')">'+
+      '<div class="danger-dot '+d.lv+'"></div>'+
+      '<div><div class="danger-label">'+d.lb+'</div>'+
+      '<div class="danger-sub">'+d.sub+
+      '<div style="margin-top:6px"><span class="danger-badge '+d.lv+'">'+(d.lv==='segera'?'🚨 Segera ke IGD':d.lv==='waspada'?'⚠️ Hubungi dokter hari ini':'👁 Pantau & lapor')+'</span></div>'+
+      '</div></div></div>'
+    ).join('');
+  });
+})();
+function showDanger(idx,btn){
+  document.querySelectorAll('.danger-tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  [0,1,2].forEach(i=>{
+    const el=document.getElementById('dc'+i);
+    el.style.display=i===idx?'block':'none';
+    i===idx?el.classList.add('active'):el.classList.remove('active');
+  });
+}
+function toggleDanger(fi,i){
+  const el=document.getElementById('di'+fi+'_'+i);
+  const wasOpen=el.classList.contains('open');
+  document.querySelectorAll('#dc'+fi+' .danger-item').forEach(d=>d.classList.remove('open'));
+  if(!wasOpen) el.classList.add('open');
+}
+
+/* ─── STATUS GRID (S5) ───────────────────────────────────────── */
+const statusData=[
+  {cls:'s-red',dot:'red',title:'MERAH — Segera ke IGD',
+   intro:'Kondisi mengancam jiwa. Tidak boleh menunggu, tidak boleh coba diatasi sendiri.',
+   items:[
+    {ic:'ti-droplet-half',col:'var(--red)',t:'Perdarahan hebat yang tidak berhenti'},
+    {ic:'ti-brain',col:'var(--red)',t:'Kejang atau tidak sadarkan diri'},
+    {ic:'ti-lungs',col:'var(--red)',t:'Sesak napas mendadak atau bibir kebiruan'},
+    {ic:'ti-thermometer',col:'var(--red)',t:'Demam ≥ 38°C pada bayi < 3 bulan'},
+    {ic:'ti-eye',col:'var(--red)',t:'Sakit kepala hebat + gangguan penglihatan saat hamil'},
+    {ic:'ti-baby',col:'var(--red)',t:'Tidak ada gerakan janin > 12 jam (≥ 28 minggu)'}
+   ],
+   tc:'#7F1D1D',
+   action:'Panggil bantuan, pergi ke IGD sekarang. Jangan menyetir sendiri. Beritahu IGD kondisi saat menuju RS.'},
+  {cls:'s-amber',dot:'amber',title:'KUNING — Hubungi Dokter Hari Ini',
+   intro:'Tidak darurat detik ini, tetapi butuh evaluasi medis dalam 24 jam.',
+   items:[
+    {ic:'ti-thermometer',col:'var(--amber)',t:'Demam > 38°C pada ibu hamil atau nifas'},
+    {ic:'ti-mood-sad',col:'var(--amber)',t:'Perasaan sedih/cemas berlebihan > 2 minggu'},
+    {ic:'ti-droplet',col:'var(--amber)',t:'Keputihan berbau atau berubah warna'},
+    {ic:'ti-alert-circle',col:'var(--amber)',t:'Bengkak mendadak pada wajah dan tangan'},
+    {ic:'ti-heart',col:'var(--amber)',t:'Detak jantung sangat cepat atau berdebar-debar'},
+    {ic:'ti-milk',col:'var(--amber)',t:'Payudara merah, bengkak, disertai demam (mastitis)'}
+   ],
+   tc:'#633806',
+   action:'Hubungi dokter atau bidan hari ini. Jika tidak bisa dihubungi dalam 2–3 jam, pergi ke klinik atau puskesmas.'},
+  {cls:'s-green',dot:'green',title:'HIJAU — Pantau di Rumah',
+   intro:'Kondisi normal atau bisa ditangani di rumah. Tetap perhatikan jika memburuk.',
+   items:[
+    {ic:'ti-circle-check',col:'var(--teal)',t:'Mual pagi hari (trimester 1) yang masih bisa makan/minum'},
+    {ic:'ti-circle-check',col:'var(--teal)',t:'Nyeri punggung ringan yang membaik dengan istirahat'},
+    {ic:'ti-circle-check',col:'var(--teal)',t:'Baby blues (2 minggu pertama) dengan dukungan keluarga'},
+    {ic:'ti-circle-check',col:'var(--teal)',t:'Ikterus bayi di hari 2–4 yang masih menyusu baik'},
+    {ic:'ti-circle-check',col:'var(--teal)',t:'Bengkak kaki ringan di sore hari yang hilang saat berbaring'},
+    {ic:'ti-circle-check',col:'var(--teal)',t:'Kelelahan dan kurang tidur yang berangsur membaik'}
+   ],
+   tc:'#085041',
+   action:'Pantau di rumah, terapkan saran bidan/dokter, dan sampaikan di kunjungan ANC berikutnya.'}
+];
+(function buildStatus(){
+  document.getElementById('statusGrid').innerHTML=statusData.map((s,i)=>
+    '<div class="status-card '+s.cls+'" id="sc'+i+'" onclick="toggleStatus('+i+')">'+
+    '<div class="status-header">'+
+    '<div class="status-dot-lg"></div>'+
+    '<div class="status-title">'+s.title+'</div>'+
+    '<i class="ti ti-chevron-down status-chevron" aria-hidden="true"></i>'+
+    '</div>'+
+    '<div class="status-body"><div class="status-body-inner" style="color:'+s.tc+'">'+
+    '<div style="font-size:13px;margin-bottom:8px">'+s.intro+'</div>'+
+    '<div class="status-list">'+
+    s.items.map(it=>'<div class="status-list-item"><i class="ti '+it.ic+'" style="color:'+it.col+'" aria-hidden="true"></i><span>'+it.t+'</span></div>').join('')+
+    '</div>'+
+    '<div style="margin-top:10px;font-size:12px;font-weight:600;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.5)">'+s.action+'</div>'+
+    '</div></div></div>'
+  ).join('');
+})();
+function toggleStatus(i){
+  const c=document.getElementById('sc'+i);
+  const was=c.classList.contains('open');
+  document.querySelectorAll('.status-card').forEach(x=>x.classList.remove('open'));
+  if(!was) c.classList.add('open');
+}
+
+/* ─── FACTOR GRID (S6) ───────────────────────────────────────── */
+const factors=[
+  {ic:'ti-user',bg:'#FEE2E2',c:'#991B1B',nm:'Usia < 20 atau > 35 thn',tg:'Risiko tinggi',tb:'#FCEBEB',tc:'#791F1F',dt:'Kehamilan di ujung usia reproduksi berisiko lebih tinggi untuk preeklampsia, diabetes gestasional, dan kelainan kromosom. Perlu pemantauan lebih ketat.'},
+  {ic:'ti-chart-bar',bg:'#FFF0E6',c:'#C2410C',nm:'Riwayat komplikasi sebelumnya',tg:'Risiko tinggi',tb:'#FCEBEB',tc:'#791F1F',dt:'Riwayat preeklampsia, perdarahan, keguguran berulang, atau BBLR meningkatkan risiko berulang. Wajib disampaikan ke dokter sejak kunjungan pertama.'},
+  {ic:'ti-heart-rate-monitor',bg:'var(--amber-light)',c:'var(--amber)',nm:'Hipertensi / Diabetes',tg:'Risiko sedang',tb:'var(--amber-light)',tc:'#633806',dt:'Kondisi kronis sebelum hamil meningkatkan risiko preeklampsia dan komplikasi persalinan. Perlu kontrol obat yang disesuaikan selama kehamilan.'},
+  {ic:'ti-twins',bg:'var(--purple-light)',c:'var(--p)',nm:'Kehamilan kembar',tg:'Risiko sedang',tb:'var(--purple-light)',tc:'#3C3489',dt:'Kehamilan kembar berisiko lebih tinggi untuk persalinan prematur, IUGR, dan preeklampsia. Frekuensi ANC biasanya lebih sering.'},
+  {ic:'ti-scale',bg:'var(--teal-light)',c:'var(--teal)',nm:'Obesitas (BMI > 30)',tg:'Risiko sedang',tb:'var(--teal-light)',tc:'#085041',dt:'Obesitas meningkatkan risiko diabetes gestasional, hipertensi, preeklampsia, dan komplikasi persalinan. Target kenaikan berat badan lebih ketat.'},
+  {ic:'ti-cigarette-off',bg:'#FCEBEB',c:'#791F1F',nm:'Merokok / Alkohol',tg:'Risiko sedang',tb:'#FCEBEB',tc:'#791F1F',dt:'Merokok meningkatkan risiko solusio plasenta, BBLR, dan kematian janin. Alkohol menyebabkan fetal alcohol syndrome. Hentikan segera.'},
+  {ic:'ti-dna',bg:'var(--purple-light)',c:'var(--p)',nm:'Kelainan genetik / Tiroid',tg:'Perlu pantau',tb:'var(--purple-light)',tc:'#3C3489',dt:'Riwayat kelainan tiroid, autoimun, atau kelainan genetik keluarga perlu evaluasi sebelum dan selama kehamilan dengan spesialis terkait.'},
+  {ic:'ti-heart-off',bg:'#FFE6F2',c:'var(--rose)',nm:'Depresi / Kecemasan',tg:'Perlu pantau',tb:'#FFE6F2',tc:'#72243E',dt:'Riwayat depresi atau gangguan kecemasan meningkatkan risiko PPD. Diskusikan dengan dokter sejak awal kehamilan untuk rencana dukungan mental.'}
+];
+(function buildFactors(){
+  document.getElementById('factorGrid').innerHTML=factors.map(f=>
+    '<div class="factor-card" style="background:'+f.bg+'" onclick="toggleFactor(this)">'+
+    '<div class="factor-icon-wrap"><i class="ti '+f.ic+'" style="color:'+f.c+';font-size:19px" aria-hidden="true"></i></div>'+
+    '<div class="factor-name">'+f.nm+'</div>'+
+    '<span class="factor-impact" style="background:'+f.tb+';color:'+f.tc+'">'+f.tg+'</span>'+
+    '<div class="factor-detail">'+f.dt+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function toggleFactor(el){el.classList.toggle('open');}
+
+/* ─── FLIP CARDS (S7) ────────────────────────────────────────── */
+const flips=[
+  {ic:'ti-droplet-half',fg:'#FEF2F2',bg:'#FEE2E2',c:'#991B1B',ft:'Perdarahan',bt:'Normal vs Darurat',bx:'Flek cokelat setelah hubungan intim: bisa normal. Darah merah segar mengalir kapanpun kehamilan: darurat segera.'},
+  {ic:'ti-brain',fg:'#FFF7F0',bg:'#FFF0E6',c:'#C2410C',ft:'Sakit Kepala',bt:'Normal vs Waspada',bx:'Sakit kepala ringan karena dehidrasi: normal, minum air. Sakit kepala hebat + gangguan penglihatan: tanda preeklampsia.'},
+  {ic:'ti-foot-print',fg:'#F0FFF9',bg:'#E1F5EE',c:'#085041',ft:'Bengkak Kaki',bt:'Normal vs Perhatian',bx:'Bengkak kaki ringan sore hari yang hilang saat berbaring: normal trimester 3. Bengkak mendadak wajah & tangan: hubungi dokter.'},
+  {ic:'ti-mood-sad',fg:'#FFFBF0',bg:'var(--amber-light)',c:'var(--amber)',ft:'Mood / Emosi',bt:'Baby Blues vs PPD',bx:'Mudah menangis di minggu pertama: baby blues normal. Berlanjut > 2 minggu & mengganggu fungsi: PPD, butuh bantuan profesional.'},
+  {ic:'ti-baby',fg:'#F5F0FF',bg:'var(--purple-light)',c:'var(--p)',ft:'Bayi Kuning',bt:'Fisiologis vs Patologis',bx:'Kuning di hari 2–4, bayi aktif menyusu: fisiologis normal. Kuning sebelum 24 jam atau sangat pekat di telapak: perlu cek bilirubin segera.'},
+  {ic:'ti-thermometer',fg:'#FEF2F2',bg:'#FEE2E2',c:'#991B1B',ft:'Demam Bayi',bt:'Kapan Darurat?',bx:'Bayi > 3 bulan, demam < 38.5°C, masih aktif: pantau. Bayi < 3 bulan demam ≥ 38°C kapanpun: IGD sekarang, tanpa pengecualian.'}
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML=flips.map(f=>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.fg+'">'+
+    '<i class="ti '+f.ic+'" style="color:'+f.c+';font-size:26px" aria-hidden="true"></i>'+
+    '<div class="flip-front-title" style="color:'+f.c+'">'+f.ft+'</div>'+
+    '<div class="flip-hint">Ketuk untuk detail</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.bg+'">'+
+    '<div class="flip-back-title" style="color:'+f.c+'">'+f.bt+'</div>'+
+    '<div class="flip-back-text" style="color:var(--text)">'+f.bx+'</div>'+
+    '</div></div></div>'
+  ).join('');
+})();
+
+/* ─── DRAG & DROP (S8) ────────────────────────────────────────── */
+const ddData=[
+  {lb:'Kejang saat hamil',ans:'darurat'},
+  {lb:'Keputihan ringan berbau',ans:'tunggu'},
+  {lb:'Perdarahan hebat pasca melahirkan',ans:'darurat'},
+  {lb:'Baby blues hari ke-5',ans:'tunggu'},
+  {lb:'Sesak napas mendadak',ans:'darurat'},
+  {lb:'Nyeri jahitan ringan',ans:'tunggu'},
+  {lb:'Demam 38°C bayi 2 minggu',ans:'darurat'},
+  {lb:'Bengkak kaki sore hari',ans:'tunggu'}
+];
+let ddSrc=null;
+function buildDD(){
+  ['darurat','tunggu'].forEach(z=>{
+    const zone=document.getElementById('zone-'+z);
+    const lbl=zone.querySelector('.dd-zone-label');
+    zone.innerHTML='';
+    zone.appendChild(lbl);
+    zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult').innerHTML='';
+  document.getElementById('ddItems').innerHTML=ddData.map((d,i)=>
+    '<div class="dd-item" draggable="true" id="ddi'+i+'" data-answer="'+d.ans+'"'+
+    ' ondragstart="ddSrc=this" ondragend="ddSrc=null">'+d.lb+'</div>'
+  ).join('');
+}
+function ddAllowDrop(e,z){e.preventDefault();document.getElementById('zone-'+z).classList.add('drag-over');}
+function ddLeaveDrop(z){document.getElementById('zone-'+z).classList.remove('drag-over');}
+function ddDrop(e,z){
+  e.preventDefault();
+  document.getElementById('zone-'+z).classList.remove('drag-over');
+  if(!ddSrc) return;
+  const ok=ddSrc.dataset.answer===z;
+  const p=document.createElement('div');
+  p.className='dd-placed '+(ok?'correct':'wrong');
+  p.textContent=ddSrc.textContent;
+  p.title='Klik untuk hapus dan coba lagi';
+  const src=ddSrc;
+  p.onclick=function(){p.remove();src.classList.remove('placed');ddSrc=null;document.getElementById('ddResult').innerHTML='';};
+  document.getElementById('zone-'+z).appendChild(p);
+  ddSrc.classList.add('placed');
+  ddSrc=null;
+  ddCheckAll();
+}
+function ddCheckAll(){
+  const all=document.querySelectorAll('#ddItems .dd-item');
+  if(!Array.from(all).every(el=>el.classList.contains('placed'))) return;
+  const n=document.querySelectorAll('.dd-placed.correct').length;
+  document.getElementById('ddResult').innerHTML=
+    '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+(n===8?'var(--teal-light)':'var(--amber-light)')+';color:'+(n===8?'#085041':'#633806')+'">'+
+    (n===8?'✓ Sempurna! Semua benar!':n+' dari 8 benar. Klik item untuk coba lagi.')+'</div>';
+}
+function resetDD(){buildDD();}
+buildDD();
+
+/* ─── MYTH VS FACT (S9) ──────────────────────────────────────── */
+const myths=[
+  {st:'Perdarahan sedikit saat hamil selalu normal dan tidak perlu dikhawatirkan.',cr:'mitos',ex:'Setiap perdarahan saat hamil harus dilaporkan ke tenaga kesehatan. Flek implantasi di awal kehamilan bisa normal, tetapi perdarahan merah segar kapanpun — terutama trimester 2–3 — selalu butuh evaluasi.'},
+  {st:'Preeklampsia hanya bisa terjadi pada kehamilan pertama.',cr:'mitos',ex:'Preeklampsia bisa terjadi di kehamilan manapun. Riwayat preeklampsia sebelumnya justru meningkatkan risiko berulang. Monitoring tekanan darah wajib di setiap ANC tanpa pengecualian.'},
+  {st:'Jika bayi baru lahir demam tinggi tapi masih menyusu, boleh tunggu sampai pagi untuk ke dokter.',cr:'mitos',ex:'Demam ≥ 38°C pada bayi < 3 bulan adalah darurat medis yang harus ditangani sekarang. Kemampuan menyusu tidak menjamin kondisi tidak serius — infeksi bisa berkembang ke sepsis dalam jam.'},
+  {st:'Baby blues dan depresi pasca melahirkan (PPD) adalah hal yang sama.',cr:'mitos',ex:'Baby blues (hingga 2 minggu, ringan, membaik sendiri) berbeda dari PPD (berlangsung > 2 minggu, mengganggu fungsi, butuh bantuan profesional). Keduanya nyata tapi penanganannya sangat berbeda.'},
+  {st:'Ke IGD untuk kondisi yang ternyata tidak darurat adalah tindakan yang memalukan.',cr:'mitos',ex:'Lebih baik datang ke IGD dan ternyata tidak darurat daripada menunggu dan terlambat. Tenaga kesehatan di IGD tidak akan menghakimi keputusanmu. Keselamatan selalu lebih penting dari rasa canggung.'}
+];
+(function buildMyths(){
+  document.getElementById('mythList').innerHTML=myths.map((m,i)=>
+    '<div class="myth-card">'+
+    '<div class="myth-statement">'+m.st+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'+
+    '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp'+i+'">'+m.ex+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth(i,chosen){
+  const cr=myths[i].cr;
+  const bM=document.getElementById('mb'+i+'_mitos');
+  const bF=document.getElementById('mb'+i+'_fakta');
+  bM.disabled=true;bF.disabled=true;
+  if(chosen==='mitos') bM.classList.add(chosen===cr?'correct':'wrong');
+  else bF.classList.add(chosen===cr?'correct':'wrong');
+  if(cr==='mitos') bM.classList.add('correct');
+  else bF.classList.add('correct');
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ─── LAYANAN TABS (S10) ─────────────────────────────────────── */
+const layananData=[
+  [/* DARURAT */
+    {ic:'ti-building-hospital',bg:'#FEE2E2',c:'var(--red)',nm:'IGD Rumah Sakit',kpn:'Darurat 24 jam',ds:'Untuk kondisi mengancam jiwa: perdarahan hebat, kejang, sesak napas mendadak, demam bayi < 3 bulan, tidak sadar. Langsung pergi — tidak perlu daftar dulu.'},
+    {ic:'ti-ambulance',bg:'#FFF0E6',c:'#C2410C',nm:'Ambulans (119)',kpn:'Jika tidak bisa bergerak',ds:'Hubungi 119 jika tidak ada yang bisa mengantar atau kondisi terlalu parah untuk bergerak. Jelaskan kondisi dengan jelas agar ambulans yang tepat dikirim.'},
+    {ic:'ti-phone-call',bg:'var(--amber-light)',c:'var(--amber)',nm:'Hotline Bidan / Dokter',kpn:'Darurat namun masih stabil',ds:'Jika kondisi darurat tapi masih stabil, hubungi bidan atau dokter yang menangani terlebih dahulu. Mereka bisa mengarahkan ke fasilitas yang tepat dengan cepat.'}
+  ],
+  [/* RUTIN */
+    {ic:'ti-first-aid-kit',bg:'var(--teal-light)',c:'var(--teal)',nm:'Puskesmas / Klinik',kpn:'ANC rutin & keluhan ringan',ds:'Untuk pemeriksaan kehamilan rutin, imunisasi, KB, dan keluhan ringan. Biaya terjangkau dengan BPJS. Jadwalkan kunjungan secara teratur sesuai trimester.'},
+    {ic:'ti-stethoscope',bg:'var(--purple-light)',c:'var(--p)',nm:'Dokter SpOG / RS',kpn:'Kondisi kompleks & rujukan',ds:'Untuk kondisi berisiko tinggi, kehamilan kembar, kelainan janin, atau saat dirujuk dari puskesmas. Perlu jadwal — jangan untuk kondisi darurat.'},
+    {ic:'ti-baby-carriage',bg:'#FFE6F2',c:'var(--rose)',nm:'Bidan Praktik Mandiri',kpn:'Kehamilan normal & nifas',ds:'Untuk ANC kehamilan normal, persalinan normal, dan perawatan nifas. Bidan lebih mudah dihubungi dan sering tersedia di luar jam praktik.'},
+    {ic:'ti-milk',bg:'var(--amber-light)',c:'var(--amber)',nm:'Konselor Laktasi (IBCLC)',kpn:'Masalah menyusu',ds:'Untuk kesulitan pelekatan, nyeri menyusu, ASI sedikit, atau masalah laktasi lainnya. Cari yang bersertifikat IBCLC untuk penanganan yang komprehensif.'}
+  ],
+  [/* MENTAL */
+    {ic:'ti-brain',bg:'#FEE2E2',c:'var(--red)',nm:'Psikiatri',kpn:'PPD berat & pikiran menyakiti diri',ds:'Jika depresi pasca melahirkan berat, ada pikiran menyakiti diri sendiri atau bayi, atau kondisi yang memerlukan obat. Rujuk dari dokter umum atau langsung ke RS jiwa.'},
+    {ic:'ti-heart-handshake',bg:'var(--purple-light)',c:'var(--p)',nm:'Psikolog Klinis',kpn:'PPD ringan-sedang & kecemasan',ds:'Untuk depresi ringan-sedang, kecemasan pengasuhan, atau konseling penyesuaian peran baru. Bisa dilakukan via online untuk fleksibilitas ibu menyusui.'},
+    {ic:'ti-users',bg:'var(--teal-light)',c:'var(--teal)',nm:'Komunitas & Support Group',kpn:'Dukungan emosional & informasi',ds:'Komunitas ibu, kelompok menyusui, atau support group PPD memberikan dukungan sebaya yang sangat berharga. Tidak menggantikan profesional tetapi melengkapi.'},
+    {ic:'ti-message-circle',bg:'var(--amber-light)',c:'var(--amber)',nm:'Hotline Jiwa: 119 ext 8',kpn:'Krisis mental, butuh bicara segera',ds:'Hotline Into The Light Indonesia (Kemenkes): 119 ext 8. Untuk kondisi krisis mental yang butuh dukungan segera. Tersedia 24 jam.'}
+  ]
+];
+(function buildLayanan(){
+  layananData.forEach((cat,ci)=>{
+    document.getElementById('lc'+ci).innerHTML=cat.map(l=>
+      '<div class="layanan-item">'+
+      '<div class="layanan-icon" style="background:'+l.bg+'"><i class="ti '+l.ic+'" style="color:'+l.c+';font-size:18px" aria-hidden="true"></i></div>'+
+      '<div><div class="layanan-name">'+l.nm+'</div>'+
+      '<div class="layanan-desc">'+l.ds+'</div>'+
+      '<span class="layanan-kapan">'+l.kpn+'</span>'+
+      '</div></div>'
+    ).join('');
+  });
+})();
+function showLayanan(idx,btn){
+  document.querySelectorAll('.layanan-tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  [0,1,2].forEach(i=>{
+    const el=document.getElementById('lc'+i);
+    el.style.display=i===idx?'block':'none';
+    i===idx?el.classList.add('active'):el.classList.remove('active');
+  });
+}
+
+/* ─── DECISION TREE (S12) ────────────────────────────────────── */
+const dtRoot={
+  q:'Siapa yang mengalami kondisi yang mengkhawatirkan?',
+  opts:[
+    {lb:'Ibu hamil',nx:{q:'Apa yang dialami?',opts:[
+      {lb:'Perdarahan atau nyeri perut sangat hebat',nx:{r:1,ic:'ti-ambulance',bg:'#FEE2E2',tc:'#991B1B',ti:'🚨 Segera ke IGD sekarang',tx:'Perdarahan atau nyeri perut hebat saat hamil bisa menandakan solusio plasenta yang mengancam jiwa janin. Jangan menunggu — pergi ke IGD atau panggil ambulans sekarang.'}},
+      {lb:'Sakit kepala hebat + gangguan penglihatan',nx:{r:1,ic:'ti-ambulance',bg:'#FEE2E2',tc:'#991B1B',ti:'🚨 Segera ke IGD — waspadai preeklampsia',tx:'Kombinasi ini adalah tanda preeklampsia berat yang bisa berkembang menjadi kejang eklampsia. Kedaruratan medis yang tidak boleh ditunggu.'}},
+      {lb:'Tidak ada gerakan janin sejak tadi',nx:{q:'Usia kehamilan?',opts:[
+        {lb:'Di atas 28 minggu',nx:{r:1,ic:'ti-ambulance',bg:'#FEE2E2',tc:'#991B1B',ti:'🚨 Segera ke IGD untuk monitoring CTG',tx:'Setelah 28 minggu, minimal 10 gerakan dalam 2 jam adalah normal. Jika tidak ada gerakan sejak pagi, perlu CTG segera untuk memastikan kondisi janin.'}},
+        {lb:'Di bawah 28 minggu',nx:{r:1,ic:'ti-stethoscope',bg:'var(--amber-light)',tc:'#633806',ti:'⚠️ Hubungi dokter/bidan hari ini',tx:'Gerakan janin biasanya mulai terasa di 18–25 minggu. Di bawah 28 minggu gerakan belum sekuat trimester akhir, tetapi tetap perlu dilaporkan ke dokter hari ini.'}}
+      ]}},
+      {lb:'Keluhan lain: mual, bengkak ringan, kontraksi jarang',nx:{r:1,ic:'ti-calendar',bg:'var(--teal-light)',tc:'#085041',ti:'Jadwalkan ANC atau hubungi bidan',tx:'Keluhan ini umumnya bisa dipantau di rumah dan dilaporkan saat kunjungan ANC berikutnya. Hubungi bidan jika keluhan memburuk atau muncul gejala baru.'}}
+    ]}},
+    {lb:'Ibu pasca melahirkan (nifas)',nx:{q:'Apa yang dialami?',opts:[
+      {lb:'Perdarahan lebih dari 2 pembalut per jam',nx:{r:1,ic:'ti-ambulance',bg:'#FEE2E2',tc:'#991B1B',ti:'🚨 Darurat — segera ke IGD',tx:'Perdarahan pasca melahirkan (HPP) adalah penyebab kematian ibu terbanyak. Lebih dari 2 pembalut per jam adalah kedaruratan yang harus ditangani dalam hitungan menit.'}},
+      {lb:'Sesak napas mendadak atau nyeri dada',nx:{r:1,ic:'ti-ambulance',bg:'#FEE2E2',tc:'#991B1B',ti:'🚨 Kemungkinan emboli paru — IGD segera',tx:'Sesak mendadak dan nyeri dada pasca melahirkan bisa menandakan emboli paru — salah satu komplikasi paling berbahaya pasca persalinan.'}},
+      {lb:'Demam + nyeri perut bawah',nx:{r:1,ic:'ti-stethoscope',bg:'var(--amber-light)',tc:'#633806',ti:'⚠️ Kemungkinan infeksi — hubungi dokter hari ini',tx:'Demam disertai nyeri perut bawah pada masa nifas bisa menandakan infeksi rahim. Butuh evaluasi dan kemungkinan antibiotik segera.'}},
+      {lb:'Sedih atau cemas berlebihan > 2 minggu',nx:{r:1,ic:'ti-heart',bg:'var(--purple-light)',tc:'#3C3489',ti:'Kemungkinan PPD — cari bantuan profesional',tx:'Ini adalah tanda depresi pasca melahirkan. Hubungi dokter, psikolog, atau hotline kesehatan jiwa 119 ext 8. PPD adalah kondisi medis yang bisa ditangani.'}}
+    ]}},
+    {lb:'Bayi baru lahir',nx:{q:'Berapa usia bayi?',opts:[
+      {lb:'Di bawah 3 bulan',nx:{q:'Apa yang terjadi pada bayi?',opts:[
+        {lb:'Demam ≥ 38°C',nx:{r:1,ic:'ti-ambulance',bg:'#FEE2E2',tc:'#991B1B',ti:'🚨 Segera ke IGD — tidak ada pengecualian',tx:'Demam pada bayi < 3 bulan adalah darurat medis tanpa pengecualian. Sistem imun belum matang dan infeksi bisa berkembang ke sepsis dalam jam.'}},
+        {lb:'Tidak mau menyusu + lemas atau ngantuk terus',nx:{r:1,ic:'ti-ambulance',bg:'#FEE2E2',tc:'#991B1B',ti:'🚨 Tanda infeksi awal — IGD segera',tx:'Malas menyusu dan lemas adalah tanda pertama infeksi serius pada bayi baru lahir. Jangan tunggu gejala lain — pergi ke IGD sekarang.'}},
+        {lb:'Napas cepat atau warna kebiruan',nx:{r:1,ic:'ti-ambulance',bg:'#FEE2E2',tc:'#991B1B',ti:'🚨 Darurat pernapasan — IGD segera',tx:'Napas > 60x/menit saat tenang atau warna kebiruan pada bibir/ujung jari adalah tanda darurat pernapasan. Pergi ke IGD sekarang.'}},
+        {lb:'Kuning pekat atau sangat menyebar',nx:{r:1,ic:'ti-stethoscope',bg:'var(--amber-light)',tc:'#633806',ti:'⚠️ Perlu cek bilirubin segera',tx:'Kuning sangat pekat atau menyebar sampai telapak tangan/kaki perlu cek bilirubin hari ini. Hiperbilirubinemia berat bisa berbahaya bagi otak bayi.'}}
+      ]}},
+      {lb:'3 bulan atau lebih',nx:{r:1,ic:'ti-stethoscope',bg:'var(--teal-light)',tc:'#085041',ti:'Evaluasi sesuai kondisi',tx:'Untuk bayi > 3 bulan: demam < 38.5°C dengan bayi masih aktif bisa dipantau dan hubungi dokter jika tidak membaik dalam 24 jam. Demam > 39°C atau disertai kejang tetap perlu ke IGD.'}}
+    ]}}
+  ]
+};
+let dtCurrent=dtRoot,dtPath=[];
+function renderDT(){
+  const a=document.getElementById('dtArea');
+  if(dtCurrent.r){
+    a.innerHTML=
+      (dtPath.length?'<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>':'')+
+      '<div class="dt-result" style="background:'+dtCurrent.bg+'">'+
+      '<div class="dt-result-icon"><i class="ti '+dtCurrent.ic+'" style="color:'+dtCurrent.tc+';font-size:36px" aria-hidden="true"></i></div>'+
+      '<div class="dt-result-title" style="color:'+dtCurrent.tc+'">'+dtCurrent.ti+'</div>'+
+      '<div class="dt-result-text">'+dtCurrent.tx+'</div>'+
+      '</div>'+
+      '<div class="info-note info-red" style="margin-top:12px"><i class="ti ti-phone-call" aria-hidden="true"></i>Jika ragu antara merah dan kuning, selalu pilih merah. Keselamatan tidak bisa ditunda.</div>'+
+      '<button class="btn btn-outline" style="margin-top:10px" onclick="dtCurrent=dtRoot;dtPath=[];renderDT()">Cek kondisi lain</button>';
+    return;
+  }
+  a.innerHTML=
+    (dtPath.length?'<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>':'')+
+    '<div class="dt-card"><div class="dt-q">'+dtCurrent.q+'</div>'+
+    '<div class="dt-opts">'+dtCurrent.opts.map((o,i)=>'<button class="dt-opt" onclick="chooseDT('+i+')">'+o.lb+'</button>').join('')+'</div></div>';
+}
+function chooseDT(i){dtPath.push(dtCurrent.opts[i].lb);dtCurrent=dtCurrent.opts[i].nx;renderDT();}
+renderDT();
+
+/* ─── QUIZ (S13) ─────────────────────────────────────────────── */
+const quizData=[
+  {q:'Tanda yang HARUS segera membawa ibu hamil ke IGD adalah:',
+   opts:['Mual ringan di pagi hari','Kram kaki saat tidur','Sakit kepala hebat + penglihatan berkunang saat hamil','Bengkak kaki ringan di sore hari'],ans:2,
+   ex:'Sakit kepala hebat disertai gangguan penglihatan adalah tanda preeklampsia berat yang bisa berkembang menjadi eklampsia (kejang). Ini kedaruratan medis — segera ke IGD.'},
+  {q:'Berapa perdarahan pasca melahirkan yang menjadi tanda bahaya darurat?',
+   opts:['Sedikit flek setiap hari','Lebih dari 1 pembalut per hari','Lebih dari 2 pembalut penuh per JAM','Ganti pembalut 4x per hari'],ans:2,
+   ex:'Lebih dari 2 pembalut penuh dalam 1 jam adalah tanda HPP (perdarahan pasca persalinan) yang bisa fatal dalam menit. HPP adalah penyebab kematian ibu #1 di Indonesia.'},
+  {q:'Untuk bayi berusia 6 minggu, demam 38.2°C pukul 2 pagi harus:',
+   opts:['Ditunggu sampai pagi untuk ke dokter','Diberi obat turun panas dulu, lalu tunggu','Langsung dibawa ke IGD sekarang','Dikompres dan dipantau sampai siang'],ans:2,
+   ex:'Demam ≥ 38°C pada bayi < 3 bulan adalah darurat medis tanpa pengecualian, kapanpun waktunya. Sistem imun bayi belum matang dan infeksi bisa berkembang ke sepsis dalam jam.'},
+  {q:'Perbedaan baby blues dan depresi pasca melahirkan (PPD) yang paling tepat:',
+   opts:['Baby blues lebih berat dari PPD','Baby blues berlangsung > 2 minggu, PPD < 2 minggu','Baby blues membaik sendiri dalam 2 minggu, PPD butuh penanganan medis','Keduanya sama dan tidak perlu ditangani'],ans:2,
+   ex:'Baby blues berlangsung hingga 2 minggu pertama dan biasanya membaik sendiri. PPD berlangsung > 2 minggu, mengganggu fungsi sehari-hari, dan memerlukan bantuan profesional.'},
+  {q:'Tanda preeklampsia yang PALING SERING diabaikan adalah:',
+   opts:['Bengkak kaki ringan di sore hari','Bengkak mendadak wajah dan tangan disertai sakit kepala hebat','Kenaikan berat badan normal','Mual di trimester pertama'],ans:1,
+   ex:'Bengkak mendadak pada wajah dan tangan — berbeda dengan bengkak kaki normal — disertai sakit kepala hebat adalah kombinasi tanda preeklampsia yang sering disalahartikan sebagai kelelahan biasa.'},
+  {q:'Jika ibu nifas mengalami sesak napas mendadak, tindakan yang BENAR adalah:',
+   opts:['Istirahat dan minum air putih','Minum obat asma yang ada di rumah','Langsung ke IGD — kemungkinan emboli paru','Tunggu sampai membaik dalam 30 menit'],ans:2,
+   ex:'Sesak mendadak pada masa nifas bisa menandakan emboli paru — bekuan darah yang menuju paru. Ini kedaruratan kardiopulmonal yang tidak boleh ditunggu.'},
+  {q:'Gerakan janin minimal per hari setelah usia 28 minggu yang harus dipantau:',
+   opts:['5 gerakan dalam 24 jam','10 gerakan dalam 2 jam','20 gerakan setiap pagi','Tidak perlu dihitung'],ans:1,
+   ex:'Panduan standar: minimal 10 gerakan dalam 2 jam setelah usia 28 minggu. Jika tidak mencapai 10 dalam 2 jam atau tidak ada gerakan > 12 jam, segera ke IGD untuk CTG.'},
+  {q:'Ikterus (kuning) pada bayi yang HARUS segera dievaluasi dokter:',
+   opts:['Kuning di hari ke-2 sampai ke-4, bayi aktif menyusu','Kuning yang muncul sebelum usia 24 jam','Kuning ringan yang hilang sebelum minggu ke-2','Tinja mulai berwarna kuning keemasan'],ans:1,
+   ex:'Ikterus yang muncul sebelum 24 jam adalah ikterus patologis yang memerlukan evaluasi segera. Bisa menandakan ketidakcocokan golongan darah atau kondisi serius lain.'},
+  {q:'Fasilitas kesehatan yang TEPAT untuk kondisi darurat malam hari:',
+   opts:['Puskesmas keesokan harinya','Apotek untuk membeli obat dulu','IGD Rumah Sakit — langsung tanpa daftar','Menunggu bidan buka jam 8 pagi'],ans:2,
+   ex:'IGD Rumah Sakit beroperasi 24 jam dan siap menangani kondisi darurat kapanpun. Untuk kondisi yang mengancam jiwa, langsung pergi ke IGD tanpa perlu mendaftar terlebih dahulu.'},
+  {q:'Mana pernyataan yang BENAR tentang mencari bantuan medis?',
+   opts:['Ke IGD untuk kondisi ringan adalah pemborosan','Menunggu sampai pagi lebih baik untuk kondisi yang tidak yakin','Jika ragu antara darurat atau tidak, selalu perlakukan sebagai darurat','Baby blues tidak perlu dilaporkan ke dokter'],ans:2,
+   ex:'Prinsip keamanan: jika ragu antara darurat atau tidak, selalu perlakukan sebagai darurat. Lebih baik tiba di IGD dan ternyata tidak darurat daripada menunggu dan terlambat.'}
+];
+let qCurr=0,qScore=0,qAnswered=false;
+function renderQuiz(){
+  const c=document.getElementById('quizContainer');
+  if(!c) return;
+  if(qCurr>=quizData.length){showQuizResult();return;}
+  const q=quizData[qCurr];
+  c.innerHTML=
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+
+    q.opts.map((o,i)=>'<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+
+    '</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.ex+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+    (qCurr<quizData.length-1
+      ?'<button class="btn btn-purple" onclick="nextQuiz()">Soal Berikutnya →</button>'
+      :'<button class="btn btn-purple" onclick="showQuizResult()">Lihat Hasil →</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+function answerQuiz(chosen){
+  if(qAnswered) return;
+  qAnswered=true;
+  const q=quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((b,idx)=>{
+    b.disabled=true;
+    if(idx===q.ans) b.classList.add('correct');
+    else if(idx===chosen) b.classList.add('wrong');
+  });
+  if(chosen===q.ans) qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display='block';
+}
+function nextQuiz(){qCurr++;qAnswered=false;renderQuiz();}
+function showQuizResult(){
+  const pct=Math.round((qScore/quizData.length)*100);
+  let lv,ti,ip,st,ar;
+  if(pct<50){lv='low';ti='Terus Belajar — Pengetahuan Ini Bisa Menyelamatkan Nyawa!';ip='Masih ada celah penting yang perlu ditutup. Coba baca ulang kartu belajar dan ulangi kuis.';st='Kamu sudah mengambil langkah paling kritis: mencari tahu sebelum darurat.';ar='Fokus pada: tanda bahaya darurat, perbedaan normal vs tidak normal, dan kapan harus ke IGD.';}
+  else if(pct<80){lv='mid';ti='Pemahaman Cukup Baik!';ip='Kamu memahami sebagian besar tanda bahaya. Beberapa kondisi batas masih perlu diperdalam.';st='Kamu tahu tanda darurat utama dan tidak akan panik menghadapi kondisi umum.';ar='Perkuat pemahaman tentang preeklampsia, tanda bahaya bayi baru lahir, dan cara memilih fasilitas.';}
+  else{lv='high';ti='Luar Biasa! Kamu Siap Melindungi Keluarga!';ip='Pengetahuanmu tentang tanda bahaya dan penanganan darurat sangat solid.';st='Kamu memahami semua aspek kritis — dari tanda bahaya hingga sistem triage dan pilihan layanan.';ar='Selanjutnya: terapkan action plan dan bagikan pengetahuan ini ke seluruh keluarga.';}
+  const bars=quizData.map((_,i)=>'<div class="insight-bar'+(i<qScore?' fill-'+lv:'')+'"></div>').join('');
+  document.getElementById('quizContainer').innerHTML=
+    '<div class="insight-score-display">'+
+    '<span class="insight-score-num">'+qScore+'</span>'+
+    '<span class="insight-score-max"> / '+quizData.length+'</span>'+
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div>'+
+    '</div>'+
+    '<div class="insight-meter">'+bars+'</div>'+
+    '<div class="insight-block" style="background:#F8F7FF;border:.5px solid rgba(91,43,224,.1)">'+
+    '<div class="insight-block-label" style="color:var(--p)">'+ti+'</div>'+
+    '<div class="insight-block-text" style="color:var(--muted)">'+ip+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--teal-light)">'+
+    '<div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div>'+
+    '<div class="insight-block-text" style="color:#085041">'+st+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--amber-light)">'+
+    '<div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div>'+
+    '<div class="insight-block-text" style="color:#633806">'+ar+'</div>'+
+    '</div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+    '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+    '<button class="btn btn-purple" onclick="goTo(14)">Lanjutkan ke Refleksi →</button>'+
+    '</div>';
+}
+
+/* ─── REFLEKSI ───────────────────────────────────────────────── */
+function setRefl(btn){
+  const p=btn.closest('.refl-btns');
+  p.querySelectorAll('.refl-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+/* ─── ACTION PLAN ────────────────────────────────────────────── */
+function toggleAction(el){
+  el.classList.toggle('checked');
+  const all=document.querySelectorAll('#s14 .action-item');
+  const done=document.querySelectorAll('#s14 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent=done+' dari '+all.length+' selesai';
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

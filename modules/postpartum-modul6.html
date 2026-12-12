@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tidur, Istirahat & Manajemen Energi Postpartum — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--p),var(--pink));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+.chip-blue{background:#E6EEFF;color:#1A4BA8}
+
+/* PAGE HEADER */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK */
+.hook-hero{background:linear-gradient(145deg,#3A1FA8 0%,var(--p) 45%,#9B3CC8 80%,var(--pink) 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-hero::after{content:'';position:absolute;left:-16px;bottom:-32px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:22px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:var(--p);border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+.hook-btn:active{opacity:.85}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--purple-light);color:var(--p);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--p);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--purple-light);font-size:13px;font-weight:500;color:#534AB7;line-height:1.5;border-top:.5px solid rgba(91,43,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--p)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(91,43,224,.2);transition:all .2s}
+.card-dot.active{background:var(--p);width:16px;border-radius:3px}
+
+/* SLEEP STAGES (pengganti cycle-track) */
+.sleep-track{display:flex;gap:3px;height:16px;border-radius:8px;overflow:hidden;margin-bottom:8px}
+.sleep-phase{flex:1;cursor:pointer;transition:opacity .2s;border-radius:4px}
+.sleep-phase.dim{opacity:.4}
+.sleep-phase-labels{display:flex;gap:3px;margin-bottom:14px}
+.sleep-phase-lbl{flex:1;text-align:center;font-size:9px;font-weight:600}
+.phase-info-box{border-radius:14px;padding:14px;min-height:80px;transition:all .3s}
+
+/* ENERGY METER interaktif */
+.energy-meter{display:flex;flex-direction:column;gap:10px}
+.energy-row{display:flex;align-items:center;gap:10px}
+.energy-label{font-size:12px;font-weight:500;color:var(--text);min-width:90px}
+.energy-bar-wrap{flex:1;height:10px;background:rgba(91,43,224,.08);border-radius:100px;overflow:hidden;cursor:pointer}
+.energy-bar{height:10px;border-radius:100px;transition:width .6s ease}
+.energy-val{font-size:12px;font-weight:600;min-width:32px;text-align:right}
+
+/* TIMELINE */
+.tl-item{display:flex;gap:14px;cursor:pointer}
+.tl-left{display:flex;flex-direction:column;align-items:center;min-width:36px}
+.tl-circle{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0;transition:all .3s;border:.5px solid rgba(91,43,224,.2);background:#F0EDFF;color:var(--muted)}
+.tl-circle.act{background:var(--p);color:white;border-color:var(--p)}
+.tl-line-v{flex:1;width:1.5px;background:rgba(91,43,224,.15);margin:4px 0;min-height:16px}
+.tl-content{padding-bottom:18px;flex:1}
+.tl-day{font-size:11px;color:var(--muted);margin-bottom:2px}
+.tl-event{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+.tl-desc{font-size:13px;color:var(--muted);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.tl-desc.open{max-height:200px}
+
+/* FACTOR GRID */
+.factor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.factor-card{border-radius:14px;padding:14px;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.factor-card.open{border-color:var(--p);box-shadow:0 0 0 3px rgba(91,43,224,.08)}
+.factor-icon-wrap{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;background:rgba(255,255,255,.55)}
+.factor-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+.factor-impact{font-size:10px;font-weight:500;padding:2px 8px;border-radius:100px;display:inline-block}
+.factor-detail{font-size:11px;color:var(--muted);line-height:1.55;margin-top:8px;display:none}
+.factor-card.open .factor-detail{display:block}
+
+/* FLIP */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.flip-wrap{perspective:1000px;height:138px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;border-radius:14px}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front i{font-size:26px;margin-bottom:8px}
+.flip-front-title{font-size:12px;font-weight:600}
+.flip-hint{font-size:10px;margin-top:4px;opacity:.65}
+.flip-back-title{font-size:11px;font-weight:600;margin-bottom:5px}
+.flip-back-text{font-size:11px;line-height:1.5}
+
+/* DRAG DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:44px}
+.dd-item{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:grab;border:.5px solid rgba(91,43,224,.2);background:var(--card);color:var(--text);user-select:none;transition:all .15s}
+.dd-item.placed{opacity:.3;pointer-events:none}
+.dd-zones{display:flex;flex-direction:column;gap:10px}
+.dd-zone{border:.5px dashed rgba(91,43,224,.3);border-radius:12px;padding:10px 14px;min-height:56px;display:flex;flex-direction:column;gap:6px;background:#F8F7FF;transition:background .2s}
+.dd-zone.drag-over{background:#EDE6FF;border-color:var(--p)}
+.dd-zone-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.dd-placed{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:var(--card);border:.5px solid rgba(91,43,224,.2);display:inline-block;margin:2px}
+.dd-placed.correct{background:var(--teal-light);border-color:var(--teal);color:#085041}
+.dd-placed.wrong{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+
+/* MYTH */
+.myth-card{border-radius:14px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.myth-statement{padding:15px 16px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5;border-bottom:.5px solid rgba(91,43,224,.08)}
+.myth-btns{display:flex}
+.myth-btn{flex:1;padding:13px;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F8F7FF;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.myth-btn:first-child{border-right:.5px solid rgba(91,43,224,.08)}
+.myth-btn:hover:not(:disabled){background:#EDE6FF;color:var(--p)}
+.myth-btn.correct{background:var(--teal-light) !important;color:#085041 !important;font-weight:600}
+.myth-btn.wrong{background:#FCEBEB !important;color:#791F1F !important;font-weight:600}
+.myth-btn:disabled{cursor:default}
+.myth-exp{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;line-height:1.7;color:var(--muted);transition:max-height .35s ease,padding .35s ease;border-top:0 solid rgba(91,43,224,.08)}
+.myth-exp.show{max-height:220px;padding:13px 16px;border-top-width:.5px}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border-radius:16px;padding:20px;border:.5px solid rgba(91,43,224,.1);margin-bottom:14px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:10px}
+.dt-opt{border:1.5px solid rgba(91,43,224,.18);border-radius:12px;padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);background:var(--card);text-align:left;transition:all .2s;font-family:'Inter',sans-serif;line-height:1.45;width:100%}
+.dt-opt:hover{border-color:var(--p);background:#F8F5FF}
+.dt-opt:active{transform:scale(.98)}
+.dt-breadcrumb{font-size:11px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dt-crumb{padding:2px 8px;background:var(--purple-light);border-radius:100px;font-size:10px;color:#534AB7}
+.dt-result{border-radius:16px;padding:20px;margin-bottom:14px}
+.dt-result-icon{text-align:center;margin-bottom:10px}
+.dt-result-title{font-size:15px;font-weight:600;margin-bottom:7px}
+.dt-result-text{font-size:13px;line-height:1.65;color:var(--text)}
+
+/* QUIZ */
+.quiz-q-num{font-size:11px;color:var(--muted);margin-bottom:6px}
+.quiz-q-text{font-size:16px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(91,43,224,.15);font-size:14px;color:var(--text);cursor:pointer;background:var(--card);transition:all .2s;line-height:1.5;font-family:'Inter',sans-serif;text-align:left;width:100%}
+.quiz-opt:hover:not(:disabled){background:#F8F5FF;border-color:var(--p)}
+.quiz-opt.correct{background:var(--teal-light) !important;border-color:var(--teal) !important;color:#085041 !important;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB !important;border-color:#E24B4A !important;color:#791F1F !important;font-weight:500}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#F0EDFF;font-size:13px;color:#534AB7;line-height:1.7;display:none;border-left:3px solid var(--p)}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* STORY */
+.story-card{border-radius:16px;overflow:hidden;margin-bottom:16px;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.story-header{padding:16px 18px 12px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-name{font-weight:600;font-size:15px;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted)}
+.story-section{padding:10px 18px;border-top:.5px solid rgba(91,43,224,.08)}
+.story-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:4px}
+.story-text{font-size:14px;color:var(--muted);line-height:1.65}
+.story-lesson{margin:0 18px 18px;background:var(--teal-light);border-radius:10px;padding:12px;font-size:13px;color:#085041;line-height:1.6}
+
+/* REFLECTION */
+.refl-item{padding:14px 0;border-bottom:.5px solid rgba(91,43,224,.08);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.refl-item:last-child{border-bottom:none}
+.refl-q{font-size:14px;line-height:1.65;color:var(--text);flex:1}
+.refl-btns{display:flex;gap:6px;flex-shrink:0}
+.refl-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
+.refl-btn:hover{background:#F8F5FF;border-color:var(--p);color:var(--p)}
+.refl-btn.ya.sel{background:var(--teal-light);border-color:var(--teal);color:#0F6E56}
+.refl-btn.belum.sel{background:var(--amber-light);border-color:#EF9F27;color:#633806}
+
+/* ACTION */
+.action-cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;color:var(--muted)}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08);cursor:pointer;transition:opacity .15s}
+.action-item:last-child{border-bottom:none}
+.action-item:active{opacity:.7}
+.action-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(91,43,224,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;color:white;font-size:12px;margin-top:1px}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal)}
+.action-text{font-size:14px;color:var(--text);line-height:1.6;transition:all .15s}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-counter{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* INSIGHT */
+.insight-meter{display:flex;gap:3px;margin:8px 0 16px}
+.insight-bar{flex:1;height:6px;border-radius:3px;background:rgba(91,43,224,.1)}
+.insight-bar.fill-low{background:#E24B4A}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-score-display{text-align:center;margin-bottom:18px}
+.insight-score-num{font-size:48px;font-weight:600;color:var(--p)}
+.insight-score-max{font-size:20px;color:var(--muted)}
+.insight-block{border-radius:12px;padding:14px;margin-bottom:10px}
+.insight-block-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.insight-block-text{font-size:14px;line-height:1.65}
+
+/* INFO NOTE */
+.info-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--amber-light);border-radius:12px;font-size:13px;color:#633806;line-height:1.6;margin-bottom:12px}
+.info-note i{font-size:16px;flex-shrink:0;margin-top:1px;color:var(--amber)}
+.info-ok{background:var(--teal-light);color:#085041}
+.info-ok i{color:var(--teal)}
+.info-purple{background:var(--purple-light);color:#534AB7}
+.info-purple i{color:var(--p)}
+
+/* COMPLETION */
+.completion-hero{text-align:center;padding:28px 16px 20px}
+.completion-badge{font-size:64px;display:block;margin-bottom:12px}
+.completion-title{font-size:22px;font-weight:600;color:var(--p);margin-bottom:6px}
+.completion-sub{font-size:14px;color:var(--muted);line-height:1.6}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{font-size:20px;min-width:28px;text-align:center;margin-top:1px}
+.summary-text{font-size:14px;color:var(--muted);line-height:1.65}
+.summary-text strong{color:var(--text);font-weight:500}
+.next-card{background:var(--purple-light);border-radius:14px;padding:16px 18px;margin-top:8px}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#534AB7;margin-bottom:6px}
+.next-title{font-size:16px;font-weight:500;color:#3C3489;margin-bottom:4px}
+.next-desc{font-size:13px;color:#534AB7;line-height:1.5}
+
+/* SCHEDULE BUILDER (khas modul ini) */
+.sched-slot{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;border:.5px solid rgba(91,43,224,.12);background:var(--card);margin-bottom:8px;cursor:pointer;transition:all .2s}
+.sched-slot.active-slot{border-color:var(--p);background:var(--purple-light)}
+.sched-time{font-size:12px;font-weight:600;color:var(--p);min-width:52px}
+.sched-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.sched-label{font-size:13px;color:var(--text);flex:1}
+.sched-tag{font-size:10px;font-weight:500;padding:2px 8px;border-radius:100px}
+
+/* NAP CALCULATOR */
+.nap-input-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.nap-label{font-size:13px;color:var(--muted);min-width:110px}
+.nap-input{font-size:15px;padding:9px 12px;border:.5px solid rgba(91,43,224,.2);border-radius:10px;font-family:'Inter',sans-serif;color:var(--text);background:var(--card);flex:1}
+.nap-input:focus{outline:none;border-color:var(--p)}
+.nap-result{background:var(--purple-light);border-radius:14px;padding:16px;margin-top:4px}
+</style>
+
+  
+
+
+
+  
+</head>
+<body>
+<div class="module-wrap">
+
+  <div class="nav-bar">
+    <span class="nav-logo">Temanii</span>
+    <span class="nav-title" id="navTitle">Tidur & Energi Postpartum</span>
+    <span class="nav-step" id="navStep">1 / 14</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- ═══ S1: HOOK ════════════════════════════════════════════════ -->
+<div class="screen active" id="s1">
+  <div style="padding:16px">
+    <div class="hook-hero">
+      <div class="hook-icon"><i class="ti ti-moon-stars" style="color:white;font-size:30px" aria-hidden="true"></i></div>
+      <h1 class="hook-title">Tidur, Istirahat & Manajemen Energi Postpartum</h1>
+      <div class="hook-fact">Tahukah kamu? Orang tua baru bisa kehilangan hingga <strong>600 jam tidur</strong> di tahun pertama — setara dengan 25 hari penuh tanpa tidur sama sekali.</div>
+      <p class="hook-q">"Kelelahan postpartum bukan tanda kelemahan — ini respons tubuh yang normal. Yang penting adalah cara kamu meresponsnya."</p>
+      <div class="hook-stats">
+        <div class="hook-stat"><div class="hook-stat-num">14</div><div class="hook-stat-label">Slide</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">±20</div><div class="hook-stat-label">Menit</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">6</div><div class="hook-stat-label">Interaktif</div></div>
+      </div>
+      <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S2: TUJUAN BELAJAR ══════════════════════════════════════ -->
+<div class="screen" id="s2">
+  <div class="ph">
+    <span class="chip chip-purple">Tujuan Belajar</span>
+    <h2 class="ph-title">Yang akan kamu pelajari</h2>
+    <p class="ph-sub">Selesaikan modul ini dan kamu bisa:</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Memahami mengapa pola tidur berubah drastis setelah melahirkan</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Mengenali tanda-tanda kelelahan postpartum yang perlu diwaspadai</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Menerapkan strategi tidur cerdas (sleep smarter, not longer)</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Menjaga energi harian dengan manajemen aktivitas yang efektif</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Mengetahui kapan kelelahan memerlukan bantuan profesional</div></div>
+    </div>
+    <div class="info-note info-ok">
+      <i class="ti ti-shield-check" aria-hidden="true"></i>
+      Informasi ini bersifat edukatif. Jika kelelahan sangat mengganggu fungsi sehari-hari, segera konsultasikan dengan dokter atau bidan.
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-purple" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- ═══ S3: KARTU BELAJAR ════════════════════════════════════════ -->
+<div class="screen" id="s3">
+  <div class="ph">
+    <span class="chip chip-teal">Kartu Belajar</span>
+    <h2 class="ph-title">Konsep Utama</h2>
+    <p class="ph-sub">Ketuk panah untuk baca satu per satu.</p>
+  </div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-moon-stars" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Mengapa Tidur Berubah Total?</div>
+          <div class="learn-card-body">Setelah melahirkan, tubuh mengalami lonjakan dan penurunan hormon yang dramatis — terutama estrogen dan progesteron. Prolaktin (hormon menyusui) justru mengganggu tidur nyenyak (REM). Bayi baru lahir belum punya ritme sirkadian, sehingga pola tidurnya acak dan berlangsung 2–4 jam per siklus.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Bayangkan jam biologis tubuhmu yang terlatih selama 9 bulan tiba-tiba harus menyesuaikan diri dengan "jadwal" bayi yang tidak bisa diprediksi.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Ini bukan gagalmu — ini biologi. Tubuh sedang beradaptasi, bukan rusak.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-brain" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Apa yang Terjadi Saat Kurang Tidur?</div>
+          <div class="learn-card-body">Kurang tidur kronis pada masa postpartum memengaruhi fungsi kognitif (susah fokus, lupa), regulasi emosi (mudah menangis, marah), sistem imun (lebih mudah sakit), dan pemulihan fisik (luka lebih lama sembuh). Pada ibu menyusui, kelelahan ekstrem dapat memengaruhi produksi ASI.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Efek kurang tidur pada otak mirip dengan efek alkohol ringan — respons melambat, emosi tidak stabil, dan pengambilan keputusan terganggu.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Istirahat bukan kemewahan — ini kebutuhan medis nyata untuk pemulihan postpartum.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-bed" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Strategi "Sleep Smarter"</div>
+          <div class="learn-card-body">Bukan soal berapa lama tidur, tapi seberapa efektif. Prinsip utama: tidur saat bayi tidur (tidur siang juga sah!), berbagi shift malam dengan pasangan atau pendamping, dan tidak memaksakan diri tidur terus-menerus jika sulit. Tidur 4×2 jam per hari lebih baik daripada 0 tidur nyenyak.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Konsep "sleep banking" — menabung tidur sebelum malam sulit — terbukti membantu tubuh lebih tahan terhadap gangguan tidur berikutnya.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Tidur saat bayi tidur adalah strategi, bukan kemalasan.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-bolt" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Manajemen Energi: Prioritas, Bukan Efisiensi</div>
+          <div class="learn-card-body">Energi postpartum terbatas — manajemennya bukan soal melakukan lebih banyak, tapi memilih lebih bijak. Prinsip "Big Three": identifikasi 3 hal terpenting hari ini. Sisanya bisa ditunda, didelegasikan, atau ditiadakan. Rumah berantakan bukan darurat; kamu yang kelelahan adalah darurat.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Bayangkan energimu sebagai baterai 100% tiap pagi — setiap aktivitas menguras persentase. Pilih aktivitas yang mengisi, bukan hanya menguras.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Yang perlu diselesaikan hari ini: dirimu, bayimu, sisanya bisa menunggu.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-users" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Peran Pasangan & Support System</div>
+          <div class="learn-card-body">Tidur bukan urusan ibu saja. Pembagian shift malam yang adil dan jelas adalah kunci — bahkan untuk ibu menyusui (pasangan bisa tangani sebelum dan sesudah menyusui). Support system yang aktif (keluarga, teman, profesional) terbukti mengurangi risiko kelelahan ekstrem dan baby blues.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Penelitian menunjukkan: ibu yang merasa didukung pasangannya dalam hal tidur malam mengalami gejala depresi postpartum yang lebih rendah.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Minta bantuan bukan kelemahan — itu kecerdasan.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-heart-rate-monitor" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Power Nap: Senjata Rahasia Orang Tua Baru</div>
+          <div class="learn-card-body">Tidur siang 20–30 menit ("power nap") terbukti memulihkan kewaspadaan dan suasana hati tanpa menyebabkan sleep inertia (rasa groggy). Hindari tidur siang lebih dari 45 menit karena memasuki tidur dalam — lebih sulit terbangun. Waktu terbaik: 13.00–15.00 setelah makan siang.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Astronot NASA menggunakan 26 menit power nap — meningkatkan performa 34% dan kewaspadaan 100%. Ini sains, bukan gaya hidup mewah.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>20 menit power nap = lebih efektif dari 1 cangkir kopi.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-alert-triangle" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Kelelahan Postpartum vs Depresi Postpartum</div>
+          <div class="learn-card-body">Kelelahan postpartum normal: terasa setelah aktivitas, membaik dengan istirahat, tidak disertai perasaan hampa atau tidak ingin mengurus bayi. Depresi postpartum: perasaan sedih persisten >2 minggu, sulit bonding dengan bayi, pikiran menyakiti diri sendiri, atau tidak bisa berfungsi. Ini berbeda dan perlu penanganan berbeda.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>1 dari 5 ibu mengalami depresi postpartum. Ini kondisi medis nyata, bukan kelemahan karakter. Semakin cepat ditangani, semakin baik hasilnya.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Kenali perbedaannya — jika ragu, segera konsultasi ke dokter.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-sunrise" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Ritme Harian yang Realistis</div>
+          <div class="learn-card-body">Tidak ada jadwal "sempurna" untuk orang tua baru. Yang terbukti membantu: paparan cahaya pagi 15 menit (membantu reset ritme sirkadian), makan teratur meski sederhana, micro-break 5 menit setiap 2 jam, dan ritme tidur-bangun yang konsisten meski tidak sempurna.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Konsistensi sinyal tubuh — cahaya, makan, aktivitas — lebih penting dari durasi tidur sempurna dalam membantu tubuh beradaptasi dengan peran baru.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Konsisten dalam ketidaksempurnaan lebih baik dari sempurna tapi tidak bisa dipertahankan.</div>
+      </div></div>
+
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Kembali</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Lanjut →</button>
+  </div>
+  <div class="btn-row" style="margin-top:4px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(2)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(4)">Selesai, Lanjut →</button>
+  </div>
+</div>
+
+<!-- ═══ S4: TAHAPAN TIDUR POSTPARTUM ════════════════════════════ -->
+<div class="screen" id="s4">
+  <div class="ph">
+    <span class="chip chip-teal">Interaktif</span>
+    <h2 class="ph-title">Fase Tidur & Dampaknya</h2>
+    <p class="ph-sub">Ketuk tiap fase untuk memahami apa yang terjadi pada tubuh ibu postpartum.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between"><span>Ringan</span><span>Dalam</span><span>REM</span></div>
+      <div class="sleep-track" id="sleepTrack">
+        <div class="sleep-phase" style="flex:2;background:#B5D4F4" onclick="showSleepPhase(0)"></div>
+        <div class="sleep-phase" style="flex:2;background:#5B8FD6" onclick="showSleepPhase(1)"></div>
+        <div class="sleep-phase" style="flex:1.5;background:#3A5CB8" onclick="showSleepPhase(2)"></div>
+        <div class="sleep-phase" style="flex:2.5;background:#FF9EE6" onclick="showSleepPhase(3)"></div>
+      </div>
+      <div class="sleep-phase-labels">
+        <div class="sleep-phase-lbl" style="flex:2;color:#0C447C">NREM 1</div>
+        <div class="sleep-phase-lbl" style="flex:2;color:#1A3A8F">NREM 2</div>
+        <div class="sleep-phase-lbl" style="flex:1.5;color:#1A2D7A">NREM 3</div>
+        <div class="sleep-phase-lbl" style="flex:2.5;color:#72243E">REM</div>
+      </div>
+      <div class="phase-info-box" id="sleepPhaseInfo" style="background:#F8F7FF">
+        <div style="font-size:13px;color:var(--muted);text-align:center;padding:8px 0">Ketuk salah satu fase di atas untuk detail</div>
+      </div>
+    </div>
+
+    <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:10px">Pemulihan energi minggu per minggu — ketuk tiap tahap</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="tl-item" onclick="toggleTL(0)">
+        <div class="tl-left"><div class="tl-circle" id="tlc0">1</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Minggu 1–2</div><div class="tl-event">Mode survival: fokus pada kebutuhan dasar</div><div class="tl-desc" id="tld0">Prioritas utama: tidur kapanpun bisa, makan meski sederhana, tidak memaksakan aktivitas. Tubuh masih dalam mode pemulihan fisik pasca persalinan. Target 8–10 jam tidur total per hari (boleh terfragmentasi).</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(1)">
+        <div class="tl-left"><div class="tl-circle" id="tlc1">2</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Minggu 3–6</div><div class="tl-event">Mulai membangun rutinitas longgar</div><div class="tl-desc" id="tld1">Bayi mulai punya pola tidur yang sedikit lebih bisa diprediksi. Mulai identifikasi "jendela tidur" yang konsisten. Perkenalkan shift malam dengan pasangan. Jangan memaksakan rutinitas ketat — fleksibilitas adalah kuncinya.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(2)">
+        <div class="tl-left"><div class="tl-circle" id="tlc2">3</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Bulan 2–3</div><div class="tl-event">Transisi ke pola tidur yang lebih terstruktur</div><div class="tl-desc" id="tld2">Bayi mulai bisa tidur lebih lama (3–5 jam berturutan). Ini saat yang tepat untuk mulai menerapkan sleep training ringan. Ibu bisa mulai recovery aktivitas fisik ringan — justru membantu kualitas tidur malam.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(3)">
+        <div class="tl-left"><div class="tl-circle" id="tlc3">4</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Bulan 4–6</div><div class="tl-event">Energi mulai pulih secara signifikan</div><div class="tl-desc" id="tld3">Sebagian besar bayi sudah bisa tidur 5–6 jam berturutan. Ritme sirkadian ibu mulai menstabilkan diri. Fokus pada kualitas tidur: lingkungan gelap, suhu sejuk, dan konsistensi waktu tidur mulai membantu.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(4)">
+        <div class="tl-left"><div class="tl-circle" id="tlc4">5</div></div>
+        <div class="tl-content" style="padding-bottom:0"><div class="tl-day">Bulan 6+</div><div class="tl-event">Pemulihan penuh dimulai</div><div class="tl-desc" id="tld4">Banyak bayi sudah sleep through the night. Energi ibu mulai kembali mendekati normal. Ini saatnya membangun kembali rutinitas self-care, olahraga ringan, dan aktivitas sosial yang pernah terhenti.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(3)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(5)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S5: FAKTOR YANG MEMENGARUHI KUALITAS TIDUR ══════════════ -->
+<div class="screen" id="s5">
+  <div class="ph">
+    <span class="chip chip-orange">Faktor Tidur</span>
+    <h2 class="ph-title">Apa yang Memengaruhi Kualitas Tidurmu?</h2>
+    <p class="ph-sub">Ketuk kartu untuk melihat penjelasan dan tips praktis tiap faktor.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="factor-grid" id="factorGrid"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(4)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(6)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S6: FLIP CARDS – TANDA KELELAHAN ════════════════════════ -->
+<div class="screen" id="s6">
+  <div class="ph">
+    <span class="chip chip-pink">Kenali Tandanya</span>
+    <h2 class="ph-title">Tanda Kelelahan Postpartum</h2>
+    <p class="ph-sub">Ketuk tiap kartu — kenali perbedaan antara normal dan perlu diwaspadai.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="flip-grid" id="flipGrid"></div>
+    <div class="info-note">
+      <i class="ti ti-alert-circle" aria-hidden="true"></i>
+      Jika 3 atau lebih tanda "waspada" berlangsung lebih dari 2 minggu, segera hubungi dokter atau bidan.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(5)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(7)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S7: DRAG & DROP – STRATEGI TIDUR ════════════════════════ -->
+<div class="screen" id="s7">
+  <div class="ph">
+    <span class="chip chip-purple">Latihan Interaktif</span>
+    <h2 class="ph-title">Drag &amp; Drop: Strategi Tidur</h2>
+    <p class="ph-sub">Seret tiap strategi ke kategori yang tepat — membantu atau mengganggu kualitas tidur postpartum.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Strategi yang perlu dikategorikan:</div>
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-membantu"
+        ondragover="ddAllowDrop(event,'membantu')"
+        ondragleave="ddLeaveDrop('membantu')"
+        ondrop="ddDrop(event,'membantu')">
+        <div class="dd-zone-label"><i class="ti ti-circle-check" style="color:var(--teal)" aria-hidden="true"></i>Membantu tidur lebih berkualitas</div>
+      </div>
+      <div class="dd-zone" id="zone-mengganggu"
+        ondragover="ddAllowDrop(event,'mengganggu')"
+        ondragleave="ddLeaveDrop('mengganggu')"
+        ondrop="ddDrop(event,'mengganggu')">
+        <div class="dd-zone-label"><i class="ti ti-circle-x" style="color:#E24B4A" aria-hidden="true"></i>Mengganggu kualitas tidur</div>
+      </div>
+    </div>
+    <div id="ddResult"></div>
+    <div style="margin-top:12px">
+      <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(6)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(8)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S8: MITOS VS FAKTA ══════════════════════════════════════ -->
+<div class="screen" id="s8">
+  <div class="ph">
+    <span class="chip chip-pink">Mitos vs Fakta</span>
+    <h2 class="ph-title">Luruskan Miskonsepsi</h2>
+    <p class="ph-sub">Untuk setiap pernyataan, pilih: Mitos atau Fakta?</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="mythList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(7)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(9)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S9: STUDI KASUS ══════════════════════════════════════════ -->
+<div class="screen" id="s9">
+  <div class="ph">
+    <span class="chip chip-rose">Studi Kasus</span>
+    <h2 class="ph-title">Belajar dari Cerita Nyata</h2>
+    <p class="ph-sub">Dua kisah yang mencerminkan pengalaman kelelahan postpartum yang umum terjadi.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#FFE6F2"><i class="ti ti-user-heart" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Rini</div><div class="story-age">28 tahun · bayi 6 minggu · ibu baru pertama kali</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Rini merasa harus melakukan segalanya sendiri. Menolak bantuan karena merasa "ibu yang baik harus bisa," tidak pernah tidur siang karena "ada kerjaan rumah," dan merespons setiap tangisan bayi meski sudah sangat kelelahan.</div></div>
+      <div class="story-section"><div class="story-label">Titik balik</div><div class="story-text">Minggu ke-6, Rini menangis tidak berhenti selama satu jam tanpa tahu alasannya. Suami mengambil alih shift malam 2 hari berturutan, dan Rini tidur total 9 jam. Perubahan suasana hatinya drastis.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Menerima bantuan dan mendelegasikan shift malam bukan tanda kegagalan — itu keputusan cerdas yang melindungi kesehatan mental ibu dan kualitas pengasuhan bayi.</div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#EDE6FF"><i class="ti ti-user" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Arif</div><div class="story-age">31 tahun · ayah baru · shift malam diambil alih</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Arif merasa tidak bisa membantu karena istrinya menyusui. Ia tidur di kamar berbeda agar "tidak mengganggu," dan menganggap kelelahan malam adalah tugas istri semata.</div></div>
+      <div class="story-section"><div class="story-label">Perubahan yang dilakukan</div><div class="story-text">Setelah belajar tentang peran ayah postpartum, Arif mulai menggantikan popok, menggendong bayi pasca menyusui, dan menangani tangisan pertama agar istri bisa tidur lebih lama. Kualitas hubungan keduanya meningkat signifikan.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Ayah bisa berkontribusi besar dalam manajemen tidur postpartum — tidak harus menyusui untuk berbagi beban malam.</div>
+    </div>
+
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(8)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(10)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S10: KALKULATOR NAP OPTIMAL ═════════════════════════════ -->
+<div class="screen" id="s10">
+  <div class="ph">
+    <span class="chip chip-purple">Kalkulator</span>
+    <h2 class="ph-title">Perencana Tidur Harian</h2>
+    <p class="ph-sub">Masukkan data tidurmu untuk mendapatkan rekomendasi waktu power nap dan strategi malam ini.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="nap-input-row">
+        <label class="nap-label" for="sleepLastNight">Tidur semalam (jam)</label>
+        <input class="nap-input" type="number" id="sleepLastNight" min="0" max="12" step="0.5" value="4" placeholder="mis. 4">
+      </div>
+      <div class="nap-input-row">
+        <label class="nap-label" for="wakeCount">Terbangun berapa kali?</label>
+        <input class="nap-input" type="number" id="wakeCount" min="0" max="15" step="1" value="3" placeholder="mis. 3">
+      </div>
+      <div class="nap-input-row">
+        <label class="nap-label" for="babyNapTime">Perkiraan tidur siang bayi (jam)</label>
+        <input class="nap-input" type="number" id="babyNapTime" min="0" max="6" step="0.5" value="2" placeholder="mis. 2">
+      </div>
+      <button class="btn btn-purple" onclick="calcNap()">Hitung Rencana Tidurku</button>
+      <div id="napResult" style="display:none"></div>
+    </div>
+    <div class="info-note">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      Hasil ini adalah panduan umum. Dengarkan tubuhmu — jika mengantuk, itu sinyal paling akurat.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(9)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(11)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S11: DECISION TREE – KAPAN BUTUH BANTUAN ════════════════ -->
+<div class="screen" id="s11">
+  <div class="ph">
+    <span class="chip chip-rose">Panduan</span>
+    <h2 class="ph-title">Kapan Kelelahan Butuh Bantuan Profesional?</h2>
+    <p class="ph-sub">Ikuti panduan ini untuk mengenali apakah kelelahan yang kamu rasakan perlu penanganan lebih lanjut.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="dtArea"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(10)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(12)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S12: KUIS ════════════════════════════════════════════════ -->
+<div class="screen" id="s12">
+  <div class="ph">
+    <span class="chip chip-purple">Uji Pemahaman</span>
+    <h2 class="ph-title">Kuis: 10 Soal</h2>
+    <p class="ph-sub">Jawab setiap soal, ada penjelasan setelah menjawab.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<!-- ═══ S13: REFLEKSI & RENCANA ══════════════════════════════════ -->
+<div class="screen" id="s13">
+  <div class="ph">
+    <span class="chip chip-teal">Refleksi</span>
+    <h2 class="ph-title">Cek Kondisimu Sekarang</h2>
+    <p class="ph-sub">Jujurlah dengan dirimu — tidak ada jawaban yang salah.</p>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="refl-item">
+        <div class="refl-q">Saya (atau pasangan) sudah punya sistem pembagian shift malam yang jelas.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya memanfaatkan waktu bayi tidur untuk beristirahat, bukan hanya untuk beres-beres.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya sudah meminta atau menerima bantuan dari orang sekitar untuk urusan rumah.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya tahu perbedaan antara kelelahan normal dan tanda depresi postpartum.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px">Action plan — centang yang akan kamu lakukan</div>
+    <div class="action-counter" id="actionCounter">0 dari 9 selesai</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="action-cat">Strategi tidur</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Tidur saat bayi tidur — minimal sekali per hari meski hanya 20 menit</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Sepakati jadwal shift malam dengan pasangan atau pendamping</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Coba power nap 20 menit saat bayi tidur siang terpanjang</div>
+      </div>
+      <div class="action-cat">Manajemen energi</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Tetapkan "Big Three" — 3 hal terpenting yang perlu dilakukan hari ini</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Delegasikan satu tugas rumah ke orang lain atau tunda dengan sadar</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Luangkan 15 menit di luar ruangan tiap pagi untuk paparan cahaya alami</div>
+      </div>
+      <div class="action-cat">Kesehatan mental</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Ceritakan kondisi kelelahan ke pasangan atau orang terdekat secara terbuka</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Pantau suasana hati — jika sedih persisten >2 minggu, segera ke dokter</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Bergabung dengan komunitas atau grup orang tua baru untuk saling dukung</div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:8px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(12)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(14)">Selesai →</button>
+  </div>
+</div>
+
+<!-- ═══ S14: SELESAI ════════════════════════════════════════════ -->
+<div class="screen" id="s14">
+  <div class="completion-hero">
+    <span class="completion-badge">🌙</span>
+    <div class="completion-title">Modul Selesai!</div>
+    <div class="completion-sub">Kamu telah menyelesaikan modul Tidur, Istirahat & Manajemen Energi Postpartum. Ingat — tidur yang cukup adalah bentuk pengasuhan terbaik untuk bayimu.</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-moon-stars" style="color:var(--p)" aria-hidden="true"></i></div><div class="summary-text"><strong>Perubahan tidur postpartum</strong> adalah respons biologis normal — bukan tanda kelemahan atau kegagalan.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-clock" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>Power nap 20–30 menit</strong> lebih efektif dari kopi dan memulihkan energi tanpa mengganggu tidur malam.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-bolt" style="color:var(--orange)" aria-hidden="true"></i></div><div class="summary-text"><strong>Manajemen energi</strong> bukan soal melakukan lebih banyak, tapi memilih prioritas lebih bijak setiap hari.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-users" style="color:var(--rose)" aria-hidden="true"></i></div><div class="summary-text"><strong>Berbagi beban malam</strong> dengan pasangan terbukti mengurangi risiko depresi postpartum pada ibu.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-stethoscope" style="color:var(--amber)" aria-hidden="true"></i></div><div class="summary-text"><strong>Kelelahan persisten >2 minggu</strong> disertai perubahan mood ekstrem perlu ditangani oleh profesional kesehatan.</div></div>
+    </div>
+    <div class="next-card">
+      <div class="next-label">Modul Berikutnya</div>
+      <div class="next-title">Nutrisi & Pemulihan Fisik Postpartum</div>
+      <div class="next-desc">Pelajari kebutuhan nutrisi spesifik ibu setelah melahirkan, makanan yang mendukung pemulihan, dan cara menjaga energi lewat pola makan yang tepat.</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-purple" onclick="restartModule()">Ulangi dari Awal</button></div>
+  </div>
+</div>
+
+</div><!-- /module-wrap -->
+
+<script>
+/* ─── NAVIGATION ────────────────────────────────────────────────── */
+const TOTAL = 14;
+const TITLES = {
+  1:'Tidur & Energi Postpartum', 2:'Tujuan Belajar', 3:'Kartu Belajar',
+  4:'Fase Tidur & Pemulihan', 5:'Faktor Kualitas Tidur', 6:'Tanda Kelelahan',
+  7:'Drag & Drop', 8:'Mitos vs Fakta', 9:'Studi Kasus',
+  10:'Perencana Tidur', 11:'Kapan Butuh Bantuan?', 12:'Kuis',
+  13:'Refleksi & Rencana', 14:'Selesai'
+};
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent = TITLES[n] || '';
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progressFill').style.width = Math.round((n/TOTAL)*100) + '%';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function restartModule() {
+  qCurr = 0; qScore = 0; qAnswered = false;
+  dtCurrent = dtRoot; dtPath = [];
+  renderQuiz();
+  goTo(1);
+}
+
+/* ─── CAROUSEL ──────────────────────────────────────────────────── */
+let cardIdx = 0;
+const TOTAL_CARDS = 8;
+(function initDots(){
+  const wrap = document.getElementById('cardDots');
+  for(let i = 0; i < TOTAL_CARDS; i++){
+    const d = document.createElement('div');
+    d.className = 'card-dot' + (i===0?' active':'');
+    wrap.appendChild(d);
+  }
+})();
+function moveCard(dir) {
+  cardIdx = Math.max(0, Math.min(TOTAL_CARDS-1, cardIdx + dir));
+  document.getElementById('cardsTrack').style.transform = 'translateX(-'+(cardIdx*100)+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i) => d.classList.toggle('active', i===cardIdx));
+  document.getElementById('cardPrev').disabled = cardIdx === 0;
+  document.getElementById('cardNext').disabled = cardIdx === TOTAL_CARDS-1;
+}
+
+/* ─── SLEEP PHASES ──────────────────────────────────────────────── */
+const sleepPhases = [
+  {title:'NREM Stage 1 — Transisi Ringan', text:'Tidur paling dangkal, berlangsung 5–10 menit. Mudah terbangun. Pada ibu postpartum, seringkali terhenti di fase ini karena kewaspadaan terhadap suara bayi. Kontribusi pemulihan fisik: rendah.', bg:'#E6F1FB', color:'#0C447C'},
+  {title:'NREM Stage 2 — Tidur Ringan-Menengah', text:'Detak jantung dan suhu tubuh mulai turun. Memori konsolidasi terjadi di sini. Sekitar 50% total waktu tidur dihabiskan di fase ini. Penting untuk fungsi kognitif — termasuk kesabaran mengurus bayi.', bg:'#D6E4F5', color:'#1A3A8F'},
+  {title:'NREM Stage 3 — Tidur Dalam (Deep Sleep)', text:'Fase paling restoratif secara fisik. Tubuh memperbaiki jaringan, membangun otot, memperkuat imunitas. Pada postpartum, fase ini sering terganggu oleh terbangun malam. Inilah yang paling "dicuri" oleh bayi.', bg:'#C4D4EE', color:'#1A2D7A'},
+  {title:'REM — Rapid Eye Movement', text:'Fase pemulihan emosi dan memori. Mimpi terjadi di sini. Pada ibu menyusui, prolaktin menekan REM — menyebabkan perasaan tidak segar meski sudah tidur cukup lama. Power nap pagi/siang membantu memulihkan defisit REM.', bg:'#FFE6F5', color:'#72243E'}
+];
+function showSleepPhase(i) {
+  document.querySelectorAll('.sleep-phase').forEach((p,idx) => p.classList.toggle('dim', idx !== i));
+  const d = sleepPhases[i];
+  document.getElementById('sleepPhaseInfo').style.background = d.bg;
+  document.getElementById('sleepPhaseInfo').innerHTML =
+    '<div style="font-size:13px;font-weight:600;color:'+d.color+';margin-bottom:6px">'+d.title+'</div>'+
+    '<div style="font-size:13px;color:var(--muted);line-height:1.6">'+d.text+'</div>';
+}
+
+/* ─── TIMELINE ──────────────────────────────────────────────────── */
+function toggleTL(idx) {
+  for(let i = 0; i < 5; i++) {
+    const isOpen = document.getElementById('tld'+i).classList.contains('open');
+    const shouldOpen = i === idx && !isOpen;
+    document.getElementById('tlc'+i).classList.toggle('act', shouldOpen);
+    document.getElementById('tld'+i).classList.toggle('open', shouldOpen);
+  }
+}
+
+/* ─── FACTOR GRID ───────────────────────────────────────────────── */
+const factors = [
+  {icon:'ti-moon',bg:'#EDE6FF',ic:'#5B2BE0',name:'Hormon',tag:'Dampak tinggi',tc:'#791F1F',tb:'#FCEBEB',detail:'Prolaktin (menyusui) menekan tidur REM. Penurunan estrogen pasca melahirkan mengganggu thermoregulasi saat tidur. Hormon stres (kortisol) meningkat karena fragmentasi tidur.'},
+  {icon:'ti-ear',bg:'#FFF1E0',ic:'#C05000',name:'Suara Bayi',tag:'Dampak tinggi',tc:'#791F1F',tb:'#FCEBEB',detail:'Otak ibu "diprogram" untuk hyperresponsive terhadap suara bayi. Bahkan saat tidur ringan, otak tetap waspada. White noise di kamar bayi membantu meredam sinyal ini.'},
+  {icon:'ti-coffee',bg:'#FCEBEB',ic:'#791F1F',name:'Kafein',tag:'Dampak tinggi',tc:'#791F1F',tb:'#FCEBEB',detail:'Kafein bersisa 5–6 jam dalam tubuh. Kafein setelah jam 14.00 mengganggu kualitas tidur malam. Masuk ke ASI dalam kadar kecil — batasi 200mg/hari (1–2 cangkir) untuk ibu menyusui.'},
+  {icon:'ti-device-mobile',bg:'#FFE6F2',ic:'#72243E',name:'Layar/Cahaya Biru',tag:'Dampak sedang',tc:'#633806',tb:'#FFF1E0',detail:'Cahaya biru dari HP/TV menekan melatonin — hormon yang memicu kantuk. Hindari layar 30 menit sebelum tidur. Mode gelap dan redupkan layar setelah malam hari.'},
+  {icon:'ti-temperature',bg:'#E1F5EE',ic:'#085041',name:'Suhu Kamar',tag:'Dampak sedang',tc:'#633806',tb:'#FFF1E0',detail:'Suhu ideal untuk tidur: 18–22°C. Tubuh perlu menurunkan suhu inti untuk masuk tidur dalam. Ibu postpartum sering berkeringat malam — sirkulasi udara baik sangat membantu.'},
+  {icon:'ti-brain',bg:'#FFF1E0',ic:'#C05000',name:'Kecemasan',tag:'Dampak tinggi',tc:'#791F1F',tb:'#FCEBEB',detail:'Kecemasan tentang bayi membuat otak sulit "off" meski tubuh lelah. Teknik 4-7-8 breathing (hirup 4 detik, tahan 7, hembus 8) terbukti mengaktifkan sistem parasimpatis dalam 2 menit.'},
+  {icon:'ti-salad',bg:'#EAF3DE',ic:'#27500A',name:'Pola Makan',tag:'Dampak sedang',tc:'#085041',tb:'#E1F5EE',detail:'Makan besar dekat waktu tidur mengganggu kualitas tidur. Jika lapar malam, pilih snack ringan kaya triptofan: pisang, keju, segelas susu hangat — mendukung produksi melatonin alami.'},
+  {icon:'ti-run',bg:'#E6F1FB',ic:'#0C447C',name:'Aktivitas Fisik',tag:'Dampak positif',tc:'#085041',tb:'#E1F5EE',detail:'Jalan kaki ringan 15–20 menit setelah 6 minggu postpartum meningkatkan kualitas tidur malam dan suasana hati. Hindari olahraga intens dalam 3 jam sebelum tidur.'}
+];
+(function buildFactors(){
+  document.getElementById('factorGrid').innerHTML = factors.map(f =>
+    '<div class="factor-card" style="background:'+f.bg+'" onclick="toggleFactor(this)">'+
+    '<div class="factor-icon-wrap"><i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:19px" aria-hidden="true"></i></div>'+
+    '<div class="factor-name">'+f.name+'</div>'+
+    '<span class="factor-impact" style="background:'+f.tb+';color:'+f.tc+'">'+f.tag+'</span>'+
+    '<div class="factor-detail">'+f.detail+'</div>'+
+    '</div>').join('');
+})();
+function toggleFactor(el) { el.classList.toggle('open'); }
+
+/* ─── FLIP CARDS ────────────────────────────────────────────────── */
+const flips = [
+  {icon:'ti-zzz',fg:'#F3EDFF',bg:'#EDE6FF',ic:'#5B2BE0',title:'Lelah Fisik Normal',bTitle:'Ciri khas',bText:'Terasa setelah aktivitas, membaik setelah tidur/istirahat singkat, tidak disertai perubahan suasana hati yang ekstrem. Ini normal dan akan membaik.'},
+  {icon:'ti-mood-sad',fg:'#FFF0F7',bg:'#FFE6F2',ic:'#72243E',title:'Baby Blues',bTitle:'Perlu diwaspadai',bText:'Menangis tanpa sebab jelas, mudah marah, perasaan kewalahan — dalam 2 minggu pertama. Dialami 80% ibu. Biasanya membaik sendiri dalam 2 minggu. Jika berlanjut, konsultasi dokter.'},
+  {icon:'ti-alert-triangle',fg:'#FFF8F0',bg:'#FFF1E0',ic:'#C05000',title:'Kelelahan Kronis',bTitle:'Tanda bahaya',bText:'Tidak membaik meski sudah tidur, disertai nyeri tubuh, sulit konsentrasi ekstrem, atau perasaan tidak mampu merawat bayi. Ini sinyal butuh evaluasi medis.'},
+  {icon:'ti-heart-broken',fg:'#FCEBEB',bg:'#FDDEDE',ic:'#791F1F',title:'Depresi Postpartum',bTitle:'Perlu penanganan segera',bText:'Perasaan hampa/sedih >2 minggu, sulit bonding dengan bayi, pikiran menyakiti diri/bayi, tidak bisa berfungsi. Bukan kelemahan — ini kondisi medis yang bisa diobati.'},
+  {icon:'ti-battery-charging',fg:'#F0FFF9',bg:'#E1F5EE',ic:'#085041',title:'Pemulihan Energi Positif',bTitle:'Tanda baik',bText:'Merasa lebih segar setelah power nap, menikmati momen bersama bayi (meski lelah), dan mampu tertawa atau merasa senang — ini tanda pemulihan berjalan baik.'}
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML = flips.map(f =>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.fg+'">'+
+    '<i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:26px" aria-hidden="true"></i>'+
+    '<div class="flip-front-title" style="color:'+f.ic+'">'+f.title+'</div>'+
+    '<div class="flip-hint">Ketuk untuk detail</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.bg+'">'+
+    '<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'+
+    '<div class="flip-back-text" style="color:var(--text)">'+f.bText+'</div>'+
+    '</div></div></div>').join('');
+})();
+
+/* ─── DRAG & DROP ───────────────────────────────────────────────── */
+const ddData = [
+  {label:'Tidur saat bayi tidur',answer:'membantu'},
+  {label:'Scroll HP sebelum tidur',answer:'mengganggu'},
+  {label:'Power nap 20 menit',answer:'membantu'},
+  {label:'Kopi jam 16.00',answer:'mengganggu'},
+  {label:'White noise di kamar',answer:'membantu'},
+  {label:'Menunda tidur untuk beres-beres',answer:'mengganggu'},
+  {label:'Berbagi shift malam',answer:'membantu'},
+  {label:'Minum alkohol untuk rileks',answer:'mengganggu'}
+];
+let ddDragSrc = null;
+function buildDD() {
+  ['membantu','mengganggu'].forEach(z => {
+    const zone = document.getElementById('zone-'+z);
+    const label = zone.querySelector('.dd-zone-label');
+    zone.innerHTML = '';
+    zone.appendChild(label);
+    zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult').innerHTML = '';
+  document.getElementById('ddItems').innerHTML = ddData.map((d,i) =>
+    '<div class="dd-item" draggable="true" id="ddi'+i+'" data-idx="'+i+'" data-answer="'+d.answer+'"'+
+    ' ondragstart="ddDragSrc=this" ondragend="ddDragSrc=null">'+d.label+'</div>'
+  ).join('');
+}
+function ddAllowDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.add('drag-over');
+}
+function ddLeaveDrop(zone) {
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+}
+function ddDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+  if(!ddDragSrc) return;
+  const answer = ddDragSrc.dataset.answer;
+  const correct = answer === zone;
+  const placed = document.createElement('div');
+  placed.className = 'dd-placed ' + (correct ? 'correct' : 'wrong');
+  placed.textContent = ddDragSrc.textContent;
+  placed.title = 'Klik untuk hapus dan coba lagi';
+  const srcEl = ddDragSrc;
+  placed.onclick = function() {
+    placed.remove();
+    srcEl.classList.remove('placed');
+    ddDragSrc = null;
+    document.getElementById('ddResult').innerHTML = '';
+  };
+  document.getElementById('zone-'+zone).appendChild(placed);
+  ddDragSrc.classList.add('placed');
+  ddDragSrc = null;
+  ddCheckAll();
+}
+function ddCheckAll() {
+  const all = document.querySelectorAll('#ddItems .dd-item');
+  const done = Array.from(all).every(el => el.classList.contains('placed'));
+  if(!done) return;
+  const correct = document.querySelectorAll('.dd-placed.correct').length;
+  const total = ddData.length;
+  document.getElementById('ddResult').innerHTML =
+    '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+(correct===total?'var(--teal-light)':'var(--amber-light)')+';color:'+(correct===total?'#085041':'#633806')+'">'+
+    (correct===total ? 'Sempurna! Semua '+total+' strategi dikategorikan dengan benar!' : correct+' dari '+total+' benar. Klik item untuk coba lagi.')+
+    '</div>';
+}
+function resetDD() { buildDD(); }
+buildDD();
+
+/* ─── MYTH VS FACT ──────────────────────────────────────────────── */
+const myths = [
+  {stmt:'Ibu yang baik tidak butuh tidur siang — itu untuk bayi saja.',correct:'mitos',exp:'Tidur siang adalah strategi pemulihan medis yang sah untuk orang tua baru. Tidur saat bayi tidur adalah rekomendasi dari para dokter dan ahli, bukan tanda kemalasan.'},
+  {stmt:'Efek kurang tidur pada otak mirip dengan pengaruh alkohol ringan.',correct:'fakta',exp:'Benar. Penelitian menunjukkan 17–19 jam terjaga terus-menerus menghasilkan gangguan kognitif setara dengan kadar alkohol 0.05% dalam darah — melemahkan respons dan pengambilan keputusan.'},
+  {stmt:'Ibu menyusui tidak bisa berbagi shift malam karena harus selalu ada.',correct:'mitos',exp:'Pasangan bisa menangani sebelum dan sesudah sesi menyusui — menggantikan popok, menggendong, menidurkan kembali bayi. Ibu cukup bangun saat menyusui, lalu tidur lagi. Ini sangat efektif.'},
+  {stmt:'Power nap lebih dari 30 menit lebih baik karena memberikan istirahat lebih lama.',correct:'mitos',exp:'Tidur siang >45 menit memasuki fase tidur dalam (NREM 3). Saat dibangunkan dari sini, terjadi "sleep inertia" — rasa groggy dan disorientasi yang bisa berlangsung 20–30 menit. Power nap ideal: 20–30 menit.'},
+  {stmt:'Baby blues dan depresi postpartum adalah hal yang sama.',correct:'mitos',exp:'Baby blues (2 minggu pertama, membaik sendiri) dan depresi postpartum (berlangsung lebih lama, lebih intens, butuh penanganan medis) adalah kondisi yang berbeda. Membedakannya penting untuk mendapatkan bantuan yang tepat.'}
+];
+(function buildMyths(){
+  document.getElementById('mythList').innerHTML = myths.map((m,i) =>
+    '<div class="myth-card" id="mc'+i+'">'+
+    '<div class="myth-statement">'+m.stmt+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'+
+    '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth(i, chosen) {
+  const correct = myths[i].correct;
+  const btnMitos = document.getElementById('mb'+i+'_mitos');
+  const btnFakta = document.getElementById('mb'+i+'_fakta');
+  btnMitos.disabled = true;
+  btnFakta.disabled = true;
+  if(chosen === 'mitos') btnMitos.classList.add(chosen === correct ? 'correct' : 'wrong');
+  else btnFakta.classList.add(chosen === correct ? 'correct' : 'wrong');
+  if(correct === 'mitos') btnMitos.classList.add('correct');
+  else btnFakta.classList.add('correct');
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ─── NAP CALCULATOR ────────────────────────────────────────────── */
+function calcNap() {
+  const sleep = parseFloat(document.getElementById('sleepLastNight').value) || 0;
+  const wakes = parseInt(document.getElementById('wakeCount').value) || 0;
+  const babyNap = parseFloat(document.getElementById('babyNapTime').value) || 0;
+  const deficit = Math.max(0, 7 - sleep);
+  const quality = Math.max(1, 10 - wakes);
+  let napRec, strategy, alert, alertColor;
+  if(sleep >= 6 && wakes <= 2) {
+    napRec = '15–20 menit';
+    strategy = 'Kamu cukup baik! Power nap singkat mempertahankan energimu.';
+    alert = 'Kondisi tidurmu relatif baik untuk standar postpartum.';
+    alertColor = 'var(--teal-light)'; alertTc = '#085041';
+  } else if(sleep >= 4 || wakes <= 4) {
+    napRec = '20–30 menit';
+    strategy = 'Tidur siang 20–30 menit saat bayi tidur terpanjang hari ini sangat disarankan.';
+    alert = 'Defisit tidur moderat — power nap wajib hari ini.';
+    alertColor = 'var(--amber-light)'; alertTc = '#633806';
+  } else {
+    napRec = '30–45 menit (maks)';
+    strategy = 'Prioritaskan istirahat hari ini. Minta seseorang menjaga bayi minimal 45 menit.';
+    alert = 'Defisit tidur signifikan — pertimbangkan minta bantuan hari ini.';
+    alertColor = '#FCEBEB'; alertTc = '#791F1F';
+  }
+  const usable = Math.min(babyNap, 1.5);
+  const el = document.getElementById('napResult');
+  el.style.display = 'block';
+  el.innerHTML =
+    '<div style="margin-bottom:12px;padding:10px 12px;border-radius:10px;background:'+alertColor+';font-size:13px;color:'+alertTc+';font-weight:500">'+alert+'</div>'+
+    '<div style="display:flex;flex-direction:column;gap:8px">'+
+    '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:.5px solid rgba(91,43,224,.1)">'+
+    '<span style="font-size:13px;color:var(--muted)">Rekomendasi power nap</span>'+
+    '<span style="font-size:15px;font-weight:600;color:var(--p)">'+napRec+'</span>'+
+    '</div>'+
+    '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:.5px solid rgba(91,43,224,.1)">'+
+    '<span style="font-size:13px;color:var(--muted)">Waktu tidur yang tersedia</span>'+
+    '<span style="font-size:15px;font-weight:600;color:var(--teal)">~'+usable.toFixed(1)+' jam</span>'+
+    '</div>'+
+    '<div style="padding:8px 0">'+
+    '<div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Strategi hari ini</div>'+
+    '<div style="font-size:13px;color:var(--text);line-height:1.6">'+strategy+'</div>'+
+    '</div>'+
+    '</div>';
+}
+
+/* ─── DECISION TREE ─────────────────────────────────────────────── */
+const dtRoot = {
+  q:'Sudah berapa lama kamu merasakan kelelahan yang mengganggu ini?',
+  opts:[
+    {label:'Baru beberapa hari', next:{
+      q:'Apakah kelelahan membaik setelah kamu beristirahat singkat?',
+      opts:[
+        {label:'Ya, membaik setelah istirahat', next:{result:true,icon:'ti-heart',bg:'#E1F5EE',tc:'#085041',title:'Kelelahan Normal Postpartum',text:'Ini adalah kelelahan postpartum yang wajar dan diharapkan. Teruslah menerapkan strategi tidur cerdas — tidur saat bayi tidur, berbagi shift malam, dan power nap. Tubuhmu sedang beradaptasi.'}},
+        {label:'Tidak, tetap lelah meski istirahat', next:{result:true,icon:'ti-alert-circle',bg:'#FFF1E0',tc:'#633806',title:'Perlu Pemantauan Lebih',text:'Kelelahan yang tidak membaik meski istirahat bisa menandakan defisit tidur yang dalam atau kondisi lain. Coba pastikan ada tidur tak terfragmentasi minimal 3–4 jam berturutan dalam 24 jam. Jika tidak membaik dalam 3 hari, hubungi dokter.'}}
+      ]
+    }},
+    {label:'Lebih dari 2 minggu', next:{
+      q:'Apakah kamu juga merasakan hal-hal berikut?',
+      opts:[
+        {label:'Sedih terus-menerus, tidak mau merawat bayi, atau pikiran negatif tentang diri sendiri', next:{result:true,icon:'ti-stethoscope',bg:'#FCEBEB',tc:'#791F1F',title:'Segera Konsultasi ke Dokter',text:'Gejala ini bisa menandakan depresi postpartum — kondisi medis nyata yang dialami 1 dari 5 ibu. Ini bukan kelemahan dan bisa diobati. Segera hubungi dokter, bidan, atau psikolog. Jangan tunggu.'}},
+        {label:'Hanya kelelahan ekstrem tanpa perubahan mood signifikan', next:{
+          q:'Apakah kamu mendapatkan setidaknya satu sesi tidur ≥3 jam berturutan per hari?',
+          opts:[
+            {label:'Tidak, belum pernah', next:{result:true,icon:'ti-moon',bg:'#FFF1E0',tc:'#633806',title:'Prioritaskan Tidur Terkonsolidasi',text:'Tidur terfragmentasi terus-menerus tanpa satu sesi tidur panjang adalah penyebab utama kelelahan kronis. Minta bantuan untuk menjaga bayi selama 3–4 jam berturutan minimal sekali per hari. Ini darurat istirahat.'}},
+            {label:'Ya, kadang bisa 3–4 jam', next:{result:true,icon:'ti-check',bg:'#E1F5EE',tc:'#085041',title:'Kelelahan Normal, Terus Pantau',text:'Kamu sudah dalam jalur yang lebih baik. Pastikan tidur terkonsolidasi ini konsisten. Jika dalam 1–2 minggu ke depan tidak ada perbaikan meski sudah istirahat lebih baik, konsultasikan ke dokter.'}}
+          ]
+        }}
+      ]
+    }},
+    {label:'Sudah lebih dari sebulan', next:{result:true,icon:'ti-stethoscope',bg:'#FCEBEB',tc:'#791F1F',title:'Konsultasi Segera',text:'Kelelahan ekstrem yang berlangsung lebih dari sebulan perlu dievaluasi secara medis. Bisa jadi ada kondisi seperti anemia postpartum, hipotiroidisme, atau depresi postpartum yang perlu ditangani. Hubungi dokter minggu ini.'}}
+  ]
+};
+let dtCurrent = dtRoot, dtPath = [];
+function renderDT() {
+  const a = document.getElementById('dtArea');
+  if(dtCurrent.result) {
+    a.innerHTML =
+      (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '') +
+      '<div class="dt-result" style="background:'+dtCurrent.bg+'">'+
+      '<div class="dt-result-icon"><i class="ti '+dtCurrent.icon+'" style="color:'+dtCurrent.tc+';font-size:36px" aria-hidden="true"></i></div>'+
+      '<div class="dt-result-title" style="color:'+dtCurrent.tc+'">'+dtCurrent.title+'</div>'+
+      '<div class="dt-result-text">'+dtCurrent.text+'</div>'+
+      '</div>'+
+      '<div class="info-note info-ok" style="margin-top:12px"><i class="ti ti-heart" aria-hidden="true"></i>Meminta bantuan adalah tanda kekuatan — bukan kelemahan. Kamu tidak harus melalui ini sendirian.</div>'+
+      '<button class="btn btn-outline" style="margin-top:10px" onclick="dtCurrent=dtRoot;dtPath=[];renderDT()">Mulai ulang panduan</button>';
+    return;
+  }
+  a.innerHTML =
+    (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '') +
+    '<div class="dt-card"><div class="dt-q">'+dtCurrent.q+'</div><div class="dt-opts">'+
+    dtCurrent.opts.map((o,i)=>'<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>').join('')+
+    '</div></div>';
+}
+function chooseDT(i) {
+  dtPath.push(dtCurrent.opts[i].label);
+  dtCurrent = dtCurrent.opts[i].next;
+  renderDT();
+}
+renderDT();
+
+/* ─── QUIZ ──────────────────────────────────────────────────────── */
+const quizData = [
+  {q:'Hormon menyusui yang mengganggu fase tidur REM pada ibu postpartum adalah…',opts:['Estrogen','Progesteron','Prolaktin','Oksitosin'],ans:2,exp:'Prolaktin — hormon yang diproduksi saat menyusui — menekan fase REM. Ini sebabnya ibu menyusui sering tidak merasa segar meski sudah tidur cukup lama. Power nap pagi hari dapat membantu memulihkan defisit REM ini.'},
+  {q:'Durasi power nap yang paling efektif untuk memulihkan energi tanpa menyebabkan sleep inertia adalah…',opts:['5–10 menit','20–30 menit','45–60 menit','90 menit'],ans:1,exp:'Power nap 20–30 menit ideal karena tidak memasuki fase tidur dalam (NREM 3). Tidur >45 menit menyebabkan sleep inertia — rasa groggy saat bangun yang bisa berlangsung 20–30 menit.'},
+  {q:'Fase tidur yang paling restoratif untuk pemulihan fisik tubuh adalah…',opts:['NREM Stage 1','NREM Stage 2','NREM Stage 3 (Deep Sleep)','REM'],ans:2,exp:'NREM Stage 3 (deep sleep) adalah fase di mana tubuh memperbaiki jaringan, membangun otot, dan memperkuat sistem imun. Fase ini yang paling sering "dicuri" oleh terbangun malam merawat bayi.'},
+  {q:'Baby blues pada ibu postpartum umumnya berlangsung selama…',opts:['Beberapa jam','2 minggu pertama dan membaik sendiri','Lebih dari 2 bulan','Sepanjang masa menyusui'],ans:1,exp:'Baby blues umumnya dialami dalam 2 minggu pertama pasca melahirkan dan membaik sendiri. Jika gejala sedih dan kewalahan berlangsung lebih dari 2 minggu atau semakin parah, ini perlu dievaluasi sebagai kemungkinan depresi postpartum.'},
+  {q:'Suhu kamar yang ideal untuk mendukung kualitas tidur adalah…',opts:['15–17°C','18–22°C','24–26°C','28–30°C'],ans:1,exp:'Suhu 18–22°C optimal karena mendukung penurunan suhu inti tubuh yang dibutuhkan untuk masuk fase tidur dalam. Ibu postpartum yang sering berkeringat malam akan sangat terbantu dengan suhu kamar yang sejuk.'},
+  {q:'Kafein sebaiknya dihindari berapa jam sebelum waktu tidur?',opts:['1 jam','3 jam','5–6 jam','12 jam'],ans:2,exp:'Kafein memiliki "half-life" sekitar 5–6 jam dalam tubuh. Artinya secangkir kopi pukul 14.00 masih terasa efeknya pukul 20.00. Untuk ibu postpartum, batasi konsumsi kafein setelah jam 14.00.'},
+  {q:'Apa prinsip "Big Three" dalam manajemen energi postpartum?',opts:['Tidur 3 kali sehari','Identifikasi 3 hal terpenting yang perlu dilakukan hari ini','Makan 3 kali sehari secara teratur','Beristirahat 3 jam berturutan'],ans:1,exp:'"Big Three" adalah strategi fokus: identifikasi hanya 3 hal yang benar-benar perlu diselesaikan hari ini. Sisanya didelegasikan, ditunda, atau diabaikan. Ini mencegah kelelahan energi mental dari daftar tugas yang tidak realistis.'},
+  {q:'Kondisi medis mana yang bisa menjadi penyebab kelelahan ekstrem postpartum selain kurang tidur?',opts:['Diabetes gestasional','Anemia postpartum dan hipotiroidisme','Hipertensi pasca melahirkan','Mastitis'],ans:1,exp:'Anemia (kekurangan zat besi) dan hipotiroidisme (kelenjar tiroid kurang aktif) adalah dua kondisi medis yang sering menyebabkan kelelahan ekstrem postpartum dan mudah terlewat. Keduanya bisa dideteksi dengan tes darah sederhana.'},
+  {q:'Penelitian menunjukkan 17–19 jam terjaga terus-menerus menghasilkan gangguan kognitif setara dengan…',opts:['Kadar alkohol 0.02% dalam darah','Kadar alkohol 0.05% dalam darah','Mengonsumsi obat penenang ringan','Kondisi hipoglikemia ringan'],ans:1,exp:'Studi menunjukkan 17–19 jam terjaga setara dengan gangguan kognitif kadar alkohol 0.05% — melemahkan respons, penilaian, dan pengambilan keputusan. Ini konteks penting mengapa manajemen tidur postpartum bukan sekadar soal kenyamanan.'},
+  {q:'Manfaat utama paparan cahaya matahari pagi 15 menit bagi ibu postpartum adalah…',opts:['Meningkatkan produksi vitamin D saja','Membantu reset ritme sirkadian dan meningkatkan suasana hati','Mengurangi produksi prolaktin','Menurunkan berat badan pasca melahirkan'],ans:1,exp:'Cahaya pagi (terutama 07.00–09.00) membantu mereset jam biologis tubuh (ritme sirkadian) dan meningkatkan produksi serotonin yang mendukung suasana hati positif. Ini salah satu intervensi paling mudah dan efektif untuk mendukung pemulihan energi postpartum.'}
+];
+let qCurr = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if(!container) return;
+  if(qCurr >= quizData.length) { showQuizResult(); return; }
+  const q = quizData[qCurr];
+  container.innerHTML =
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+
+    q.opts.map((o,i)=>'<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+
+    '</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+    (qCurr < quizData.length-1
+      ? '<button class="btn btn-purple" onclick="nextQuiz()">Soal Berikutnya →</button>'
+      : '<button class="btn btn-purple" onclick="showQuizResult()">Lihat Hasil →</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+function answerQuiz(chosen) {
+  if(qAnswered) return;
+  qAnswered = true;
+  const q = quizData[qCurr];
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach((btn, idx) => {
+    btn.disabled = true;
+    if(idx === q.ans) btn.classList.add('correct');
+    else if(idx === chosen) btn.classList.add('wrong');
+  });
+  if(chosen === q.ans) qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display = 'block';
+}
+function nextQuiz() { qCurr++; qAnswered = false; renderQuiz(); }
+function showQuizResult() {
+  const pct = Math.round((qScore / quizData.length) * 100);
+  let level, title, interp, strength, area;
+  if(pct < 50) {
+    level='low'; title='Terus Belajar — Setiap Langkah Berarti!';
+    interp='Kamu baru memulai perjalanan memahami tidur postpartum. Itu wajar! Coba baca ulang kartu belajar dan ulangi kuis.';
+    strength='Kamu sudah sadar bahwa kelelahan postpartum perlu dikelola — itu langkah terpenting.';
+    area='Fokus ulang pada: strategi power nap, peran hormon prolaktin, dan perbedaan baby blues vs depresi postpartum.';
+  } else if(pct < 80) {
+    level='mid'; title='Sudah Paham, Tinggal Diterapkan!';
+    interp='Pemahaman cukup baik. Beberapa konsep teknis mungkin masih perlu diperdalam.';
+    strength='Kamu memahami konsep dasar kelelahan postpartum dan strategi manajemen tidur.';
+    area='Perdalam tentang fase-fase tidur, efek kafein dan cahaya biru, serta kapan kelelahan perlu bantuan profesional.';
+  } else {
+    level='high'; title='Luar Biasa! Kamu Siap Menghadapinya!';
+    interp='Pemahaman tentang tidur dan energi postpartummu sangat solid. Kamu bisa mengelola ini dengan jauh lebih baik.';
+    strength='Kamu memahami sains di balik kelelahan postpartum dari hormon hingga strategi praktis sehari-hari.';
+    area='Lanjutkan ke modul berikutnya untuk membangun fondasi pemulihan postpartum yang lebih lengkap.';
+  }
+  const bars = quizData.map((_,i) => '<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>').join('');
+  document.getElementById('quizContainer').innerHTML =
+    '<div class="insight-score-display">'+
+    '<span class="insight-score-num">'+qScore+'</span>'+
+    '<span class="insight-score-max"> / '+quizData.length+'</span>'+
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div>'+
+    '</div>'+
+    '<div class="insight-meter">'+bars+'</div>'+
+    '<div class="insight-block" style="background:#F8F7FF;border:.5px solid rgba(91,43,224,.1)">'+
+    '<div class="insight-block-label" style="color:var(--p)">'+title+'</div>'+
+    '<div class="insight-block-text" style="color:var(--muted)">'+interp+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--teal-light)">'+
+    '<div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div>'+
+    '<div class="insight-block-text" style="color:#085041">'+strength+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--amber-light)">'+
+    '<div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div>'+
+    '<div class="insight-block-text" style="color:#633806">'+area+'</div>'+
+    '</div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+    '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+    '<button class="btn btn-purple" onclick="goTo(13)">Lanjutkan ke Refleksi →</button>'+
+    '</div>';
+}
+renderQuiz();
+
+/* ─── REFLECTION ────────────────────────────────────────────────── */
+function setRefl(btn) {
+  const pair = btn.closest('.refl-btns');
+  pair.querySelectorAll('.refl-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+/* ─── ACTION PLAN ───────────────────────────────────────────────── */
+function toggleAction(el) {
+  el.classList.toggle('checked');
+  const all = document.querySelectorAll('#s13 .action-item');
+  const done = document.querySelectorAll('#s13 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent = done + ' dari ' + all.length + ' selesai';
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

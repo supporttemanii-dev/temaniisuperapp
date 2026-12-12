@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutrisi Trimester Kedua — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+  --green:#2E7D32;--green-light:#E8F5E9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--p),var(--pink));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+.chip-green{background:var(--green-light);color:var(--green)}
+
+/* PAGE HEADER */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK */
+.hook-hero{background:linear-gradient(145deg,#2E7D32 0%,#1D9E75 55%,#FFA24B 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-hero::after{content:'';position:absolute;left:-16px;bottom:-32px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:22px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:var(--green);border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+.hook-btn:active{opacity:.85}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--purple-light);color:var(--p);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--p);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--purple-light);font-size:13px;font-weight:500;color:#534AB7;line-height:1.5;border-top:.5px solid rgba(91,43,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--p)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(91,43,224,.2);transition:all .2s}
+.card-dot.active{background:var(--p);width:16px;border-radius:3px}
+
+/* NUTRIENT GRID — Tap to expand */
+.nutr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nutr-card{border-radius:14px;padding:14px;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.nutr-card.open{border-color:var(--p);box-shadow:0 0 0 3px rgba(91,43,224,.08)}
+.nutr-icon-wrap{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;background:rgba(255,255,255,.55)}
+.nutr-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:3px}
+.nutr-dose{font-size:10px;font-weight:500;padding:2px 8px;border-radius:100px;display:inline-block;margin-bottom:0}
+.nutr-detail{font-size:11px;color:var(--muted);line-height:1.55;margin-top:8px;display:none}
+.nutr-sources{font-size:11px;color:var(--p);font-weight:500;margin-top:5px;display:none}
+.nutr-card.open .nutr-detail{display:block}
+.nutr-card.open .nutr-sources{display:block}
+
+/* FOOD PLATE — visual */
+.plate-wrap{position:relative;width:100%;aspect-ratio:1;max-width:280px;margin:0 auto 16px}
+.plate-circle{width:100%;height:100%;border-radius:50%;border:3px solid rgba(91,43,224,.12);background:white;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.plate-seg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;transition:filter .15s;padding:8px}
+.plate-seg:hover{filter:brightness(.95)}
+.plate-seg:nth-child(1){border-right:1.5px solid rgba(255,255,255,.7);border-bottom:1.5px solid rgba(255,255,255,.7);border-radius:50% 0 0 0}
+.plate-seg:nth-child(2){border-left:1.5px solid rgba(255,255,255,.7);border-bottom:1.5px solid rgba(255,255,255,.7);border-radius:0 50% 0 0}
+.plate-seg:nth-child(3){border-right:1.5px solid rgba(255,255,255,.7);border-top:1.5px solid rgba(255,255,255,.7);border-radius:0 0 0 50%}
+.plate-seg:nth-child(4){border-left:1.5px solid rgba(255,255,255,.7);border-top:1.5px solid rgba(255,255,255,.7);border-radius:0 0 50% 0}
+.plate-seg-icon{font-size:22px}
+.plate-seg-label{font-size:10px;font-weight:600;text-align:center;line-height:1.3}
+.plate-info{background:var(--card);border-radius:14px;padding:14px;border:.5px solid rgba(91,43,224,.1);min-height:72px}
+.plate-info-title{font-size:13px;font-weight:600;margin-bottom:5px}
+.plate-info-text{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* TRIMESTER WEEK BAR */
+.week-bar-wrap{margin-bottom:16px}
+.week-bar-track{display:flex;height:12px;border-radius:8px;overflow:hidden;gap:2px;margin-bottom:8px}
+.week-seg{flex:1;border-radius:3px;cursor:pointer;transition:opacity .2s}
+.week-seg.dim{opacity:.38}
+.week-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:10px}
+.week-info{border-radius:14px;padding:14px;min-height:80px;transition:all .3s}
+
+/* TIMELINE */
+.tl-item{display:flex;gap:14px;cursor:pointer}
+.tl-left{display:flex;flex-direction:column;align-items:center;min-width:36px}
+.tl-circle{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0;transition:all .3s;border:.5px solid rgba(91,43,224,.2);background:#F0EDFF;color:var(--muted)}
+.tl-circle.act{background:var(--p);color:white;border-color:var(--p)}
+.tl-line-v{flex:1;width:1.5px;background:rgba(91,43,224,.15);margin:4px 0;min-height:16px}
+.tl-content{padding-bottom:18px;flex:1}
+.tl-day{font-size:11px;color:var(--muted);margin-bottom:2px}
+.tl-event{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+.tl-desc{font-size:13px;color:var(--muted);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.tl-desc.open{max-height:200px}
+
+/* FLIP CARDS */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.flip-wrap{perspective:1000px;height:142px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;border-radius:14px}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front i{font-size:26px;margin-bottom:8px}
+.flip-front-title{font-size:12px;font-weight:600}
+.flip-hint{font-size:10px;margin-top:4px;opacity:.65}
+.flip-back-title{font-size:11px;font-weight:600;margin-bottom:5px}
+.flip-back-text{font-size:11px;line-height:1.5}
+
+/* DRAG DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:44px}
+.dd-item{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:grab;border:.5px solid rgba(91,43,224,.2);background:var(--card);color:var(--text);user-select:none;transition:all .15s}
+.dd-item.placed{opacity:.3;pointer-events:none}
+.dd-zones{display:flex;flex-direction:column;gap:10px}
+.dd-zone{border:.5px dashed rgba(91,43,224,.3);border-radius:12px;padding:10px 14px;min-height:60px;display:flex;flex-direction:column;gap:6px;background:#F8F7FF;transition:background .2s}
+.dd-zone.drag-over{background:#EDE6FF;border-color:var(--p)}
+.dd-zone-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.dd-placed{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:var(--card);border:.5px solid rgba(91,43,224,.2);display:inline-block;margin:2px}
+.dd-placed.correct{background:var(--teal-light);border-color:var(--teal);color:#085041}
+.dd-placed.wrong{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+
+/* MYTH */
+.myth-card{border-radius:14px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.myth-statement{padding:15px 16px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5;border-bottom:.5px solid rgba(91,43,224,.08)}
+.myth-btns{display:flex}
+.myth-btn{flex:1;padding:13px;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F8F7FF;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.myth-btn:first-child{border-right:.5px solid rgba(91,43,224,.08)}
+.myth-btn:hover:not(:disabled){background:#EDE6FF;color:var(--p)}
+.myth-btn.correct{background:var(--teal-light) !important;color:#085041 !important;font-weight:600}
+.myth-btn.wrong{background:#FCEBEB !important;color:#791F1F !important;font-weight:600}
+.myth-btn:disabled{cursor:default}
+.myth-exp{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;line-height:1.7;color:var(--muted);transition:max-height .35s ease,padding .35s ease;border-top:0 solid rgba(91,43,224,.08)}
+.myth-exp.show{max-height:220px;padding:13px 16px;border-top-width:.5px}
+
+/* STORY */
+.story-card{border-radius:16px;overflow:hidden;margin-bottom:16px;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.story-header{padding:16px 18px 12px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-name{font-weight:600;font-size:15px;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted)}
+.story-section{padding:10px 18px;border-top:.5px solid rgba(91,43,224,.08)}
+.story-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:4px}
+.story-text{font-size:14px;color:var(--muted);line-height:1.65}
+.story-lesson{margin:0 18px 18px;background:var(--teal-light);border-radius:10px;padding:12px;font-size:13px;color:#085041;line-height:1.6}
+
+/* QUIZ */
+.quiz-q-num{font-size:11px;color:var(--muted);margin-bottom:6px}
+.quiz-q-text{font-size:16px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(91,43,224,.15);font-size:14px;color:var(--text);cursor:pointer;background:var(--card);transition:all .2s;line-height:1.5;font-family:'Inter',sans-serif;text-align:left;width:100%}
+.quiz-opt:hover:not(:disabled){background:#F8F5FF;border-color:var(--p)}
+.quiz-opt.correct{background:var(--teal-light) !important;border-color:var(--teal) !important;color:#085041 !important;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB !important;border-color:#E24B4A !important;color:#791F1F !important;font-weight:500}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#F0EDFF;font-size:13px;color:#534AB7;line-height:1.7;display:none;border-left:3px solid var(--p)}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border-radius:16px;padding:20px;border:.5px solid rgba(91,43,224,.1);margin-bottom:14px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:10px}
+.dt-opt{border:1.5px solid rgba(91,43,224,.18);border-radius:12px;padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);background:var(--card);text-align:left;transition:all .2s;font-family:'Inter',sans-serif;line-height:1.45;width:100%}
+.dt-opt:hover{border-color:var(--p);background:#F8F5FF}
+.dt-opt:active{transform:scale(.98)}
+.dt-breadcrumb{font-size:11px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dt-crumb{padding:2px 8px;background:var(--purple-light);border-radius:100px;font-size:10px;color:#534AB7}
+.dt-result{border-radius:16px;padding:20px;margin-bottom:14px}
+.dt-result-icon{text-align:center;margin-bottom:10px}
+.dt-result-title{font-size:15px;font-weight:600;margin-bottom:7px}
+.dt-result-text{font-size:13px;line-height:1.65;color:var(--text)}
+
+/* REFLECTION */
+.refl-item{padding:14px 0;border-bottom:.5px solid rgba(91,43,224,.08);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.refl-item:last-child{border-bottom:none}
+.refl-q{font-size:14px;line-height:1.65;color:var(--text);flex:1}
+.refl-btns{display:flex;gap:6px;flex-shrink:0}
+.refl-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
+.refl-btn:hover{background:#F8F5FF;border-color:var(--p);color:var(--p)}
+.refl-btn.ya.sel{background:var(--teal-light);border-color:var(--teal);color:#0F6E56}
+.refl-btn.belum.sel{background:var(--amber-light);border-color:#EF9F27;color:#633806}
+
+/* ACTION */
+.action-cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;color:var(--muted)}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08);cursor:pointer;transition:opacity .15s}
+.action-item:last-child{border-bottom:none}
+.action-item:active{opacity:.7}
+.action-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(91,43,224,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;color:white;font-size:12px;margin-top:1px}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal)}
+.action-text{font-size:14px;color:var(--text);line-height:1.6;transition:all .15s}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-counter{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* INSIGHT */
+.insight-meter{display:flex;gap:3px;margin:8px 0 16px}
+.insight-bar{flex:1;height:6px;border-radius:3px;background:rgba(91,43,224,.1)}
+.insight-bar.fill-low{background:#E24B4A}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-score-display{text-align:center;margin-bottom:18px}
+.insight-score-num{font-size:48px;font-weight:600;color:var(--p)}
+.insight-score-max{font-size:20px;color:var(--muted)}
+.insight-block{border-radius:12px;padding:14px;margin-bottom:10px}
+.insight-block-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.insight-block-text{font-size:14px;line-height:1.65}
+
+/* INFO NOTE */
+.info-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--amber-light);border-radius:12px;font-size:13px;color:#633806;line-height:1.6;margin-bottom:12px}
+.info-note i{font-size:16px;flex-shrink:0;margin-top:1px;color:var(--amber)}
+.info-ok{background:var(--teal-light);color:#085041}
+.info-ok i{color:var(--teal)}
+.info-purple{background:var(--purple-light);color:#534AB7}
+.info-purple i{color:var(--p)}
+
+/* STAT ROW */
+.stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.stat-box{border-radius:14px;padding:14px;text-align:center}
+.stat-num{font-size:22px;font-weight:600;margin-bottom:2px}
+.stat-label{font-size:11px;line-height:1.4}
+
+/* COMPLETION */
+.completion-hero{text-align:center;padding:28px 16px 20px}
+.completion-badge{font-size:64px;display:block;margin-bottom:12px}
+.completion-title{font-size:22px;font-weight:600;color:var(--p);margin-bottom:6px}
+.completion-sub{font-size:14px;color:var(--muted);line-height:1.6}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{font-size:20px;min-width:28px;text-align:center;margin-top:1px}
+.summary-text{font-size:14px;color:var(--muted);line-height:1.65}
+.summary-text strong{color:var(--text);font-weight:500}
+.next-card{background:var(--purple-light);border-radius:14px;padding:16px 18px;margin-top:8px}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#534AB7;margin-bottom:6px}
+.next-title{font-size:16px;font-weight:500;color:#3C3489;margin-bottom:4px}
+.next-desc{font-size:13px;color:#534AB7;line-height:1.5}
+
+/* FOOD TAG */
+.food-tag{display:inline-block;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:500;margin:2px;background:var(--green-light);color:var(--green)}
+.food-tag-orange{background:#FFF1E0;color:#8B4000}
+
+/* SYMPTOM CARD */
+.sym-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.sym-item:last-child{border-bottom:none}
+.sym-icon{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.sym-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+.sym-text{font-size:12px;color:var(--muted);line-height:1.55}
+</style>
+</head>
+<body>
+<div class="module-wrap">
+  <div class="nav-bar">
+    <span class="nav-logo">Temanii</span>
+    <span class="nav-title" id="navTitle">Nutrisi Trimester Kedua</span>
+    <span class="nav-step" id="navStep">1 / 14</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- ═══ S1: HOOK ══════════════════════════════════════════════════ -->
+<div class="screen active" id="s1">
+  <div style="padding:16px">
+    <div class="hook-hero">
+      <div class="hook-icon"><i class="ti ti-apple" style="color:white;font-size:30px" aria-hidden="true"></i></div>
+      <h1 class="hook-title">Nutrisi untuk Pertumbuhan Janin Optimal di Trimester Kedua</h1>
+      <div class="hook-fact">Tahukah kamu? Di trimester kedua, janin bertumbuh dari ukuran <strong>jeruk lemon (minggu 13) hingga jagung (minggu 27)</strong>. Setiap nutrisi yang masuk langsung membentuk otak, tulang, dan organ vitalnya.</div>
+      <p class="hook-q">"Sudahkah asupan harianmu cukup untuk dua kehidupan yang sedang bertumbuh?"</p>
+      <div class="hook-stats">
+        <div class="hook-stat"><div class="hook-stat-num">14</div><div class="hook-stat-label">Slide</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">±20</div><div class="hook-stat-label">Menit</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">7</div><div class="hook-stat-label">Interaktif</div></div>
+      </div>
+      <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S2: TUJUAN BELAJAR ════════════════════════════════════════ -->
+<div class="screen" id="s2">
+  <div class="ph">
+    <span class="chip chip-green">Tujuan Belajar</span>
+    <h2 class="ph-title">Yang akan kamu pelajari</h2>
+    <p class="ph-sub">Setelah modul ini, kamu bisa:</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Memahami mengapa trimester kedua adalah fase kritis pertumbuhan janin</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Mengenali 8 nutrisi utama yang dibutuhkan janin beserta sumber makanannya</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Menyusun piring makan ideal sesuai kebutuhan ibu hamil trimester kedua</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Mengetahui makanan yang harus dihindari dan alasan medisnya</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Membuat action plan nutrisi harian yang realistis dan berkelanjutan</div></div>
+    </div>
+    <div class="info-note info-ok">
+      <i class="ti ti-shield-check" aria-hidden="true"></i>
+      Informasi dalam modul ini bersifat edukatif. Konsultasikan kebutuhan nutrisi spesifik dengan dokter atau ahli gizi kandunganmu.
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-purple" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- ═══ S3: TRIMESTER KEDUA — GAMBARAN UMUM ═══════════════════════ -->
+<div class="screen" id="s3">
+  <div class="ph">
+    <span class="chip chip-teal">Gambaran Umum</span>
+    <h2 class="ph-title">Trimester Kedua: Fase Emas Pertumbuhan</h2>
+    <p class="ph-sub">Minggu 13–27 adalah periode pertumbuhan paling pesat. Ketuk tiap minggu untuk melihat perkembangan janin.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="week-bar-wrap">
+        <div class="week-bar-track" id="weekTrack">
+          <div class="week-seg" style="background:#A8D5BA" onclick="showWeek(0)"></div>
+          <div class="week-seg" style="background:#7EC8A0" onclick="showWeek(1)"></div>
+          <div class="week-seg" style="background:#5DBB8A" onclick="showWeek(2)"></div>
+          <div class="week-seg" style="background:#3AAE74" onclick="showWeek(3)"></div>
+          <div class="week-seg" style="background:#1D9E75" onclick="showWeek(4)"></div>
+        </div>
+        <div class="week-labels">
+          <span>Minggu 13</span><span>Minggu 15</span><span>Minggu 18</span><span>Minggu 22</span><span>Minggu 27</span>
+        </div>
+        <div class="week-info" id="weekInfo" style="background:#F8F7FF">
+          <div style="font-size:13px;color:var(--muted);text-align:center;padding:8px 0">Ketuk salah satu bagian di atas untuk detail</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-box" style="background:#E8F5E9">
+        <div class="stat-num" style="color:var(--green)">+300</div>
+        <div class="stat-label" style="color:var(--green)">kkal/hari tambahan dibutuhkan</div>
+      </div>
+      <div class="stat-box" style="background:var(--purple-light)">
+        <div class="stat-num" style="color:var(--p)">8</div>
+        <div class="stat-label" style="color:var(--p)">nutrisi kritis yang harus dipenuhi</div>
+      </div>
+      <div class="stat-box" style="background:var(--amber-light)">
+        <div class="stat-num" style="color:var(--amber)">400g</div>
+        <div class="stat-label" style="color:var(--amber)">berat janin di akhir trimester ini</div>
+      </div>
+    </div>
+
+    <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:10px">Yang berkembang di trimester kedua — ketuk untuk detail</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="tl-item" onclick="toggleTL(0)">
+        <div class="tl-left"><div class="tl-circle" id="tlc0">1</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Minggu 13–16</div><div class="tl-event">Otak & sistem saraf memiliki lonjakan terbesar</div><div class="tl-desc" id="tld0">Neuron terbentuk dengan kecepatan 250.000 per menit. DHA dan omega-3 adalah "bahan bakar" utama di fase ini. Kekurangan dapat memengaruhi perkembangan kognitif jangka panjang.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(1)">
+        <div class="tl-left"><div class="tl-circle" id="tlc1">2</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Minggu 16–20</div><div class="tl-event">Tulang dan gigi mulai mengeras (osifikasi)</div><div class="tl-desc" id="tld1">Kalsium dan vitamin D menjadi sangat kritis. Jika asupan ibu kurang, janin akan mengambil kalsium dari tulang ibu — menyebabkan ibu berisiko osteoporosis dini.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(2)">
+        <div class="tl-left"><div class="tl-circle" id="tlc2">3</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Minggu 20–24</div><div class="tl-event">Paru-paru dan sistem imun berkembang</div><div class="tl-desc" id="tld2">Vitamin C, zinc, dan protein mendukung pembentukan jaringan paru dan sel imun pertama janin. Protein juga dibutuhkan untuk pertumbuhan otot yang pesat di fase ini.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(3)">
+        <div class="tl-left"><div class="tl-circle" id="tlc3">4</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Minggu 24–27</div><div class="tl-event">Sel darah merah diproduksi mandiri</div><div class="tl-desc" id="tld3">Janin mulai memproduksi sel darah merahnya sendiri — zat besi menjadi sangat penting. Kekurangan zat besi pada fase ini meningkatkan risiko anemia neonatal dan berat badan lahir rendah.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(2)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(4)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S4: KARTU NUTRISI UTAMA ═══════════════════════════════════ -->
+<div class="screen" id="s4">
+  <div class="ph">
+    <span class="chip chip-teal">Kartu Belajar</span>
+    <h2 class="ph-title">8 Nutrisi Kritis Trimester Kedua</h2>
+    <p class="ph-sub">Ketuk panah untuk baca satu per satu.</p>
+  </div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E8F5E9"><i class="ti ti-egg" style="color:var(--green);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Protein — Pembangun Sel Janin</div>
+          <div class="learn-card-body">Protein adalah bahan baku utama untuk membangun setiap sel janin — dari otot, organ, hingga antibodi pertama. Kebutuhan meningkat menjadi <strong>71–75 gram per hari</strong> di trimester kedua (naik dari 46g sebelum hamil).</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-tools-kitchen-2" aria-hidden="true"></i><span>Sumber terbaik: telur, ayam, ikan salmon, tempe, tahu, edamame, kacang-kacangan, dan susu. Pastikan protein hewani dimasak hingga matang sempurna.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Setiap sel baru yang terbentuk pada janin membutuhkan protein. Tanpa cukup protein, pertumbuhan janin akan terhambat secara signifikan.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFF1E0"><i class="ti ti-bone" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Kalsium — Tulang & Gigi Janin</div>
+          <div class="learn-card-body">Janin membutuhkan kalsium untuk membangun 300 tulang yang akan dimilikinya. Kebutuhan ibu hamil: <strong>1.000 mg per hari</strong>. Jika asupan kurang, janin akan mengambil kalsium langsung dari tulang ibu, meningkatkan risiko osteoporosis.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-tools-kitchen-2" aria-hidden="true"></i><span>Sumber terbaik: susu, yogurt, keju, ikan teri, tempe, tahu sutra, brokoli, bayam, dan produk susu yang diperkaya kalsium.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Vitamin D membantu penyerapan kalsium. Kombinasikan asupan kalsium dengan paparan sinar matahari pagi 10–15 menit sehari.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FCEBEB"><i class="ti ti-droplet-half" style="color:#791F1F;font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Zat Besi — Oksigen untuk Janin</div>
+          <div class="learn-card-body">Zat besi membentuk hemoglobin yang membawa oksigen ke janin. Kebutuhan melonjak jadi <strong>27 mg per hari</strong> (hampir 2x lipat normal). Kekurangan zat besi adalah penyebab anemia kehamilan paling umum di Indonesia.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-tools-kitchen-2" aria-hidden="true"></i><span>Sumber terbaik: daging merah tanpa lemak, hati ayam (batasi 1x/minggu), bayam, kacang merah, biji labu, tahu, dan sereal yang diperkaya zat besi.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Konsumsi zat besi bersama vitamin C (jeruk, tomat) untuk meningkatkan penyerapan. Hindari konsumsi bersama teh atau kopi yang menghambat absorbsinya.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-brain" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">DHA & Omega-3 — Otak & Mata Janin</div>
+          <div class="learn-card-body">DHA (docosahexaenoic acid) adalah komponen utama sel otak dan retina mata janin. Kebutuhan ibu hamil: <strong>200–300 mg DHA per hari</strong>. Defisiensi DHA dikaitkan dengan keterlambatan perkembangan kognitif dan masalah penglihatan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-tools-kitchen-2" aria-hidden="true"></i><span>Sumber terbaik: ikan salmon, sarden, makarel, ikan kembung, biji chia, biji rami, kenari, dan suplemen minyak ikan (konsultasikan dulu ke dokter).</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Makan ikan 2–3 porsi per minggu sudah mencukupi kebutuhan DHA. Pilih ikan rendah merkuri seperti salmon, sarden, dan kembung.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-sun" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Vitamin D — Penyerapan & Imunitas</div>
+          <div class="learn-card-body">Vitamin D membantu penyerapan kalsium dan fosfor untuk tulang janin, serta mendukung sistem imun. Kebutuhan: <strong>600 IU per hari</strong>. Banyak ibu hamil di Indonesia defisiensi vitamin D karena kurang paparan sinar matahari.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-tools-kitchen-2" aria-hidden="true"></i><span>Sumber terbaik: sinar matahari pagi (10–15 menit), ikan berlemak, kuning telur, susu yang diperkaya vitamin D, dan suplemen jika direkomendasikan dokter.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Paparan sinar matahari pagi adalah sumber vitamin D paling alami. Namun untuk ibu hamil yang banyak di dalam ruangan, suplemen vitamin D sering diperlukan.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-leaf" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Folat — Perlindungan Tabung Saraf</div>
+          <div class="learn-card-body">Meski paling kritis di trimester pertama, folat tetap penting di trimester kedua untuk pembentukan sel darah merah dan DNA. Kebutuhan: <strong>600 mcg per hari</strong>. Suplemen asam folat umumnya dilanjutkan sepanjang kehamilan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-tools-kitchen-2" aria-hidden="true"></i><span>Sumber terbaik: bayam, asparagus, brokoli, kacang-kacangan, hati ayam, jeruk, alpukat, dan sereal yang diperkaya asam folat.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Folat dalam makanan (folate) berbeda dengan suplemen (asam folat). Keduanya penting — makanan memberikan folat alami, suplemen memastikan kecukupan dosis.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFF1E0"><i class="ti ti-droplets" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Cairan & Hidrasi — Sirkulasi Optimal</div>
+          <div class="learn-card-body">Volume darah ibu meningkat 40–50% selama kehamilan. Kebutuhan cairan naik menjadi <strong>2,5–3 liter per hari</strong>. Dehidrasi dapat menyebabkan kontraksi dini, sembelit, dan infeksi saluran kemih yang umum di trimester kedua.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-tools-kitchen-2" aria-hidden="true"></i><span>Sumber terbaik: air putih (utama), air kelapa, susu, jus buah tanpa gula, sup, dan buah-buahan dengan kadar air tinggi seperti semangka, melon, dan mentimun.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Cek warna urin: kuning pucat berarti hidrasi baik. Kuning pekat berarti butuh lebih banyak minum. Target 8–10 gelas air putih per hari.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-salad" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Serat — Pencernaan & Gula Darah</div>
+          <div class="learn-card-body">Serat membantu mencegah sembelit (keluhan #1 ibu hamil trimester 2) dan mengontrol kadar gula darah untuk mencegah diabetes gestasional. Kebutuhan: <strong>25–30 gram per hari</strong>. Kebanyakan ibu hamil hanya mengonsumsi 12–15 gram.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-tools-kitchen-2" aria-hidden="true"></i><span>Sumber terbaik: oatmeal, kacang-kacangan, biji-bijian utuh, sayuran hijau, apel (dengan kulit), pir, brokoli, dan ubi jalar dengan kulitnya.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Tambahkan serat secara bertahap untuk menghindari kembung. Kombinasikan dengan hidrasi yang cukup agar serat bekerja optimal dalam sistem pencernaan.</div>
+      </div></div>
+
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Kembali</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Lanjut →</button>
+  </div>
+  <div class="btn-row" style="margin-top:4px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(3)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(5)">Selesai, Lanjut →</button>
+  </div>
+</div>
+
+<!-- ═══ S5: TAP NUTRISI DETAIL ════════════════════════════════════ -->
+<div class="screen" id="s5">
+  <div class="ph">
+    <span class="chip chip-green">Interaktif</span>
+    <h2 class="ph-title">Nutrisi Kritis — Tap untuk Detail</h2>
+    <p class="ph-sub">Ketuk tiap nutrisi untuk melihat dosis, manfaat, dan sumber makanannya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="nutr-grid" id="nutrGrid"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(4)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(6)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S6: PIRING MAKAN IDEAL ════════════════════════════════════ -->
+<div class="screen" id="s6">
+  <div class="ph">
+    <span class="chip chip-teal">Interaktif</span>
+    <h2 class="ph-title">Piring Makanku — Proporsi Ideal</h2>
+    <p class="ph-sub">Ketuk tiap bagian piring untuk melihat panduan porsi dan pilihan makanan terbaik.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="plate-wrap">
+      <div class="plate-circle" id="plateCircle">
+        <div class="plate-seg" style="background:#E8F5E9" onclick="showPlate(0)">
+          <div class="plate-seg-icon">🥦</div>
+          <div class="plate-seg-label" style="color:var(--green)">Sayur & Buah<br>40%</div>
+        </div>
+        <div class="plate-seg" style="background:#FFF8E8" onclick="showPlate(1)">
+          <div class="plate-seg-icon">🍚</div>
+          <div class="plate-seg-label" style="color:#8B6000">Karbohidrat<br>30%</div>
+        </div>
+        <div class="plate-seg" style="background:#FEECEC" onclick="showPlate(2)">
+          <div class="plate-seg-icon">🍗</div>
+          <div class="plate-seg-label" style="color:#8B0000">Protein<br>20%</div>
+        </div>
+        <div class="plate-seg" style="background:#EDE6FF" onclick="showPlate(3)">
+          <div class="plate-seg-icon">🥛</div>
+          <div class="plate-seg-label" style="color:var(--p)">Susu & Lemak<br>10%</div>
+        </div>
+      </div>
+    </div>
+    <div class="plate-info" id="plateInfo">
+      <div class="plate-info-title" style="color:var(--muted)">Ketuk bagian piring untuk panduan porsi</div>
+      <div class="plate-info-text">Setiap warna mewakili kelompok makanan yang dibutuhkan ibu hamil trimester kedua.</div>
+    </div>
+
+    <div class="info-note info-purple" style="margin-top:12px">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      Tambahkan 300 kkal dari total kebutuhan sebelum hamil. Bagi menjadi 3 makanan utama + 2–3 camilan sehat per hari.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(5)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(7)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S7: MAKANAN YANG DIHINDARI — FLIP CARDS ══════════════════ -->
+<div class="screen" id="s7">
+  <div class="ph">
+    <span class="chip chip-pink">Perhatian Penting</span>
+    <h2 class="ph-title">Makanan yang Perlu Dihindari</h2>
+    <p class="ph-sub">Ketuk tiap kartu untuk tahu alasan medisnya dan alternatif amannya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="flip-grid" id="flipGrid"></div>
+    <div class="info-note">
+      <i class="ti ti-alert-triangle" aria-hidden="true"></i>
+      Hindari bukan berarti tidak boleh sama sekali seumur hidup — hanya selama kehamilan demi keamanan janin.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(6)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(8)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S8: DRAG & DROP — SORTIR MAKANAN ═════════════════════════ -->
+<div class="screen" id="s8">
+  <div class="ph">
+    <span class="chip chip-purple">Latihan Interaktif</span>
+    <h2 class="ph-title">Drag &amp; Drop: Boleh atau Hindari?</h2>
+    <p class="ph-sub">Seret tiap makanan ke kategori yang tepat untuk ibu hamil trimester kedua.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Makanan yang perlu dikategorikan:</div>
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-aman"
+        ondragover="ddAllowDrop(event,'aman')"
+        ondragleave="ddLeaveDrop('aman')"
+        ondrop="ddDrop(event,'aman')">
+        <div class="dd-zone-label"><i class="ti ti-circle-check" style="color:var(--teal)" aria-hidden="true"></i>Aman dikonsumsi</div>
+      </div>
+      <div class="dd-zone" id="zone-hindari"
+        ondragover="ddAllowDrop(event,'hindari')"
+        ondragleave="ddLeaveDrop('hindari')"
+        ondrop="ddDrop(event,'hindari')">
+        <div class="dd-zone-label"><i class="ti ti-circle-x" style="color:#E24B4A" aria-hidden="true"></i>Perlu dihindari</div>
+      </div>
+    </div>
+    <div id="ddResult"></div>
+    <div style="margin-top:12px">
+      <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(7)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(9)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S9: MITOS VS FAKTA NUTRISI ════════════════════════════════ -->
+<div class="screen" id="s9">
+  <div class="ph">
+    <span class="chip chip-pink">Mitos vs Fakta</span>
+    <h2 class="ph-title">Luruskan Miskonsepsi Nutrisi</h2>
+    <p class="ph-sub">5 mitos paling umum seputar makan selama kehamilan. Mitos atau Fakta?</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="mythList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(8)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(10)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S10: STUDI KASUS ══════════════════════════════════════════ -->
+<div class="screen" id="s10">
+  <div class="ph">
+    <span class="chip chip-rose">Studi Kasus</span>
+    <h2 class="ph-title">Belajar dari Pengalaman Nyata</h2>
+    <p class="ph-sub">Dua cerita yang mencerminkan tantangan nutrisi yang umum dihadapi ibu hamil trimester kedua.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#FFE6F2"><i class="ti ti-user-heart" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Dewi, 28 tahun</div><div class="story-age">Hamil 20 minggu · anemia ringan</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Dewi mengalami kelelahan ekstrem dan pusing di minggu ke-20. Hasil lab menunjukkan Hb 9,5 g/dL — anemia ringan karena defisiensi zat besi. Padahal ia merasa sudah makan cukup.</div></div>
+      <div class="story-section"><div class="story-label">Yang ditemukan</div><div class="story-text">Dewi rutin minum teh manis setelah makan — kebiasaan yang menghambat penyerapan zat besi hingga 60%. Ia juga jarang mengonsumsi protein hewani dan lebih banyak makan karbohidrat.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Setelah mengganti teh ke air putih/jus jeruk saat makan, menambah konsumsi daging dan bayam, Hb Dewi naik ke 11,2 g/dL dalam 6 minggu — tanpa tambahan suplemen baru.</div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#EDE6FF"><i class="ti ti-user" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Ratna, 32 tahun</div><div class="story-age">Hamil 22 minggu · hasil GDS tinggi</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Ratna mendapat hasil tes gula darah sewaktu 145 mg/dL di kontrol minggu ke-22. Dokter memperingatkan risiko diabetes gestasional. Ratna bingung karena merasa "makan untuk dua orang" adalah hal yang wajar.</div></div>
+      <div class="story-section"><div class="story-label">Yang diubah</div><div class="story-text">Ahli gizi membantu Ratna mengganti nasi putih ke nasi merah, mengurangi minuman manis, memperbanyak sayur dan protein, serta memecah porsi makan menjadi 5–6 kali kecil per hari.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> "Makan untuk dua" bukan berarti porsi dua kali lipat, tapi kualitas nutrisi dua kali lebih baik. GDS Ratna turun ke 108 mg/dL dalam 3 minggu hanya dengan perubahan pola makan.</div>
+    </div>
+
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(9)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(11)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S11: DECISION TREE — KONDISI KHUSUS ══════════════════════ -->
+<div class="screen" id="s11">
+  <div class="ph">
+    <span class="chip chip-rose">Panduan Personal</span>
+    <h2 class="ph-title">Nutrisi untuk Kondisiku</h2>
+    <p class="ph-sub">Ikuti panduan berdasarkan kondisi yang kamu alami saat ini.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="dtArea"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(10)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(12)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S12: KUIS ═════════════════════════════════════════════════ -->
+<div class="screen" id="s12">
+  <div class="ph">
+    <span class="chip chip-purple">Uji Pemahaman</span>
+    <h2 class="ph-title">Kuis: 10 Soal</h2>
+    <p class="ph-sub">Jawab setiap soal, ada penjelasan setelah menjawab.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<!-- ═══ S13: REFLEKSI & ACTION PLAN ══════════════════════════════ -->
+<div class="screen" id="s13">
+  <div class="ph">
+    <span class="chip chip-teal">Refleksi</span>
+    <h2 class="ph-title">Cek Nutrisi Harianku</h2>
+    <p class="ph-sub">Jujurlah dengan dirimu — ini titik awal perubahanmu.</p>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="refl-item">
+        <div class="refl-q">Saya mengonsumsi protein (telur, ayam, tempe, ikan) setiap hari.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya mendapat cukup kalsium dari susu, yogurt, atau ikan teri setiap hari.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya minum 8–10 gelas air putih per hari secara konsisten.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya mengonsumsi suplemen (asam folat/zat besi) sesuai anjuran dokter.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px">Action plan mingguan — centang yang akan kamu lakukan</div>
+    <div class="action-counter" id="actionCounter">0 dari 9 selesai</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="action-cat">Protein & Zat Besi</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Tambahkan 1 porsi protein hewani (telur/ikan/ayam) di setiap makan utama</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Ganti teh/kopi setelah makan dengan air putih atau jus jeruk untuk optimalkan penyerapan zat besi</div>
+      </div>
+      <div class="action-cat">Kalsium & Vitamin D</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Minum 2 gelas susu atau makan 1 porsi yogurt setiap hari</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Jemur diri di bawah sinar matahari pagi (sebelum jam 9) selama 10–15 menit</div>
+      </div>
+      <div class="action-cat">DHA & Otak Janin</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Konsumsi ikan 2–3 kali per minggu (salmon, sarden, atau kembung)</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Tambahkan kenari atau biji chia ke sarapan sebagai sumber omega-3 nabati</div>
+      </div>
+      <div class="action-cat">Hidrasi & Serat</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Siapkan botol air 1,5 liter dan habiskan sebelum jam 3 sore</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Tambahkan 1 porsi buah dan 1 porsi sayur di setiap makan utama</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Ganti nasi putih ke nasi merah atau campur keduanya untuk tambahan serat</div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:8px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(12)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(14)">Selesai →</button>
+  </div>
+</div>
+
+<!-- ═══ S14: SELESAI ══════════════════════════════════════════════ -->
+<div class="screen" id="s14">
+  <div class="completion-hero">
+    <span class="completion-badge">🥗</span>
+    <div class="completion-title">Modul Selesai!</div>
+    <div class="completion-sub">Kamu telah menyelesaikan modul Nutrisi Trimester Kedua. Setiap makanan bergizi yang kamu pilih hari ini adalah investasi terbaik untuk pertumbuhan si kecil.</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-egg" style="color:var(--green)" aria-hidden="true"></i></div><div class="summary-text"><strong>Protein 71–75 g/hari</strong> adalah fondasi pembentukan sel, otot, dan organ janin.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-bone" style="color:var(--amber)" aria-hidden="true"></i></div><div class="summary-text"><strong>Kalsium 1.000 mg/hari</strong> membangun 300 tulang janin — jika kurang, janin mengambil dari tulang ibu.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-droplet-half" style="color:#791F1F" aria-hidden="true"></i></div><div class="summary-text"><strong>Zat besi 27 mg/hari</strong> membawa oksigen ke janin — hindari teh/kopi bersamaan dengan konsumsinya.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-brain" style="color:var(--p)" aria-hidden="true"></i></div><div class="summary-text"><strong>DHA 200–300 mg/hari</strong> membangun otak dan mata janin — ikan 2–3x seminggu sudah cukup.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-droplets" style="color:var(--p2)" aria-hidden="true"></i></div><div class="summary-text"><strong>2,5–3 liter cairan/hari</strong> mendukung volume darah yang meningkat 40–50% selama kehamilan.</div></div>
+    </div>
+    <div class="next-card">
+      <div class="next-label">Modul Berikutnya</div>
+      <div class="next-title">Aktivitas Fisik Aman di Trimester Kedua</div>
+      <div class="next-desc">Pelajari gerakan olahraga yang aman, manfaat prenatal yoga, dan cara menjaga kebugaran tanpa membahayakan janin.</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-purple" onclick="restartModule()">Ulangi dari Awal</button></div>
+  </div>
+</div>
+
+</div><!-- /module-wrap -->
+
+<script>
+/* ─── NAVIGATION ──────────────────────────────────────────────── */
+const TOTAL = 14;
+const TITLES = {
+  1:'Nutrisi Trimester Kedua', 2:'Tujuan Belajar', 3:'Fase Emas Pertumbuhan',
+  4:'8 Nutrisi Kritis', 5:'Nutrisi — Tap Detail', 6:'Piring Makan Ideal',
+  7:'Makanan yang Dihindari', 8:'Boleh atau Hindari?', 9:'Mitos vs Fakta',
+  10:'Studi Kasus', 11:'Nutrisi untuk Kondisiku', 12:'Kuis',
+  13:'Refleksi & Action Plan', 14:'Selesai'
+};
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent = TITLES[n] || '';
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progressFill').style.width = Math.round((n/TOTAL)*100) + '%';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function restartModule() {
+  qCurr = 0; qScore = 0; qAnswered = false;
+  dtCurrent = dtRoot; dtPath = [];
+  renderQuiz(); renderDT();
+  goTo(1);
+}
+
+/* ─── WEEK BAR ────────────────────────────────────────────────── */
+const weeks = [
+  {title:'Minggu 13–14 · Ukuran: Lemon', text:'Janin mulai bisa mendengar detak jantungmu. Wajah terbentuk sempurna. Neuron otak bertambah 250.000/menit. Kebutuhan DHA dan folat sangat tinggi di fase ini.', bg:'#F0FFF4', color:'#2E7D32'},
+  {title:'Minggu 15–17 · Ukuran: Alpukat', text:'Tulang mulai mengeras. Janin bisa mengisap ibu jari. Sidik jari terbentuk. Kalsium dan vitamin D sangat dibutuhkan untuk proses osifikasi (pengerasan tulang) yang berlangsung pesat.', bg:'#E8F5E9', color:'#2E7D32'},
+  {title:'Minggu 18–21 · Ukuran: Mangga', text:'Janin bisa merasakan gerakan dan sentuhan. Lapisan myelin mulai terbentuk di sekitar saraf. Protein dan DHA adalah nutrisi kritis untuk pembentukan jaringan saraf ini.', bg:'#E1F5EE', color:'#1D9E75'},
+  {title:'Minggu 22–24 · Ukuran: Jagung', text:'Paru-paru mulai berlatih bernapas dengan menghirup cairan amnion. Berat janin sekitar 500–600 gram. Protein, vitamin C, dan zinc mendukung perkembangan jaringan paru yang belum matang ini.', bg:'#FFF8E8', color:'#BA7517'},
+  {title:'Minggu 25–27 · Ukuran: Kembang Kol', text:'Janin memproduksi sel darah merahnya sendiri. Otak berkembang sangat pesat — berat otak bertambah 3x lipat di fase ini. Zat besi dan DHA adalah nutrisi terpenting di minggu-minggu terakhir trimester kedua.', bg:'#FAEEDA', color:'#BA7517'}
+];
+function showWeek(i) {
+  document.querySelectorAll('.week-seg').forEach((s, idx) => s.classList.toggle('dim', idx !== i));
+  const d = weeks[i];
+  document.getElementById('weekInfo').style.background = d.bg;
+  document.getElementById('weekInfo').innerHTML =
+    '<div style="font-size:13px;font-weight:600;color:'+d.color+';margin-bottom:6px">'+d.title+'</div>'+
+    '<div style="font-size:13px;color:var(--muted);line-height:1.6">'+d.text+'</div>';
+}
+
+/* ─── TIMELINE ────────────────────────────────────────────────── */
+function toggleTL(idx) {
+  for(let i = 0; i < 4; i++) {
+    const isOpen = document.getElementById('tld'+i).classList.contains('open');
+    const open = (i === idx) && !isOpen;
+    document.getElementById('tlc'+i).classList.toggle('act', open);
+    document.getElementById('tld'+i).classList.toggle('open', open);
+  }
+}
+
+/* ─── CAROUSEL ────────────────────────────────────────────────── */
+let cardIdx = 0;
+const TOTAL_CARDS = 8;
+(function initDots(){
+  const wrap = document.getElementById('cardDots');
+  for(let i = 0; i < TOTAL_CARDS; i++){
+    const d = document.createElement('div');
+    d.className = 'card-dot' + (i===0?' active':'');
+    wrap.appendChild(d);
+  }
+})();
+function moveCard(dir) {
+  cardIdx = Math.max(0, Math.min(TOTAL_CARDS-1, cardIdx + dir));
+  document.getElementById('cardsTrack').style.transform = 'translateX(-'+(cardIdx*100)+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i) => d.classList.toggle('active', i===cardIdx));
+  document.getElementById('cardPrev').disabled = cardIdx === 0;
+  document.getElementById('cardNext').disabled = cardIdx === TOTAL_CARDS-1;
+}
+
+/* ─── NUTRIENT GRID ───────────────────────────────────────────── */
+const nutrs = [
+  {icon:'ti-egg',bg:'#E8F5E9',ic:'var(--green)',name:'Protein',dose:'71–75 g/hari',db:'#E8F5E9',dc:'var(--green)',detail:'Membangun setiap sel janin — otot, organ, kulit, dan antibodi pertama.',sources:'Telur, ayam, ikan, tempe, tahu, kacang merah, edamame'},
+  {icon:'ti-bone',bg:'#FFF1E0',ic:'var(--amber)',name:'Kalsium',dose:'1.000 mg/hari',db:'#FFF1E0',dc:'var(--amber)',detail:'Membangun 300 tulang dan gigi janin. Kurang = janin ambil dari tulang ibu.',sources:'Susu, yogurt, keju, ikan teri, tempe, bayam, brokoli'},
+  {icon:'ti-droplet-half',bg:'#FCEBEB',ic:'#791F1F',name:'Zat Besi',dose:'27 mg/hari',db:'#FCEBEB',dc:'#791F1F',detail:'Membentuk hemoglobin yang membawa oksigen ke janin. Cegah anemia.',sources:'Daging merah, hati ayam, bayam, kacang merah, biji labu'},
+  {icon:'ti-brain',bg:'#EDE6FF',ic:'var(--p)',name:'DHA',dose:'200–300 mg/hari',db:'#EDE6FF',dc:'var(--p)',detail:'Komponen utama sel otak dan retina mata janin. Kritis untuk kecerdasan.',sources:'Salmon, sarden, kembung, chia seed, kenari, minyak ikan'},
+  {icon:'ti-sun',bg:'#FFE6F2',ic:'var(--rose)',name:'Vitamin D',dose:'600 IU/hari',db:'#FFE6F2',dc:'var(--rose)',detail:'Membantu penyerapan kalsium dan mendukung sistem imun janin.',sources:'Sinar matahari pagi, ikan berlemak, kuning telur, susu fortifikasi'},
+  {icon:'ti-leaf',bg:'#E1F5EE',ic:'var(--teal)',name:'Folat',dose:'600 mcg/hari',db:'#E1F5EE',dc:'var(--teal)',detail:'Pembentukan sel darah merah dan DNA. Melindungi sistem saraf janin.',sources:'Bayam, asparagus, brokoli, kacang-kacangan, alpukat, jeruk'},
+  {icon:'ti-droplets',bg:'#E6F1FB',ic:'#0C447C',name:'Cairan',dose:'2,5–3 L/hari',db:'#E6F1FB',dc:'#0C447C',detail:'Mendukung volume darah yang naik 40–50% dan sirkulasi cairan amnion.',sources:'Air putih, air kelapa, susu, jus buah, semangka, mentimun'},
+  {icon:'ti-salad',bg:'#FAEEDA',ic:'var(--amber)',name:'Serat',dose:'25–30 g/hari',db:'#FAEEDA',dc:'var(--amber)',detail:'Mencegah sembelit dan mengontrol gula darah. Cegah diabetes gestasional.',sources:'Oatmeal, kacang-kacangan, sayur hijau, apel, pir, ubi jalar'},
+  {icon:'ti-shield-check',bg:'#F3EDFF',ic:'var(--p2)',name:'Zinc',dose:'11 mg/hari',db:'#F3EDFF',dc:'var(--p2)',detail:'Mendukung pembentukan sistem imun, pertumbuhan sel, dan sintesis DNA janin.',sources:'Daging sapi, biji labu, kacang mete, kerang, biji wijen'},
+  {icon:'ti-heart',bg:'#FFF0F4',ic:'#D4537E',name:'Vitamin C',dose:'85 mg/hari',db:'#FFF0F4',dc:'#D4537E',detail:'Membantu penyerapan zat besi, pembentukan kolagen, dan antioksidan untuk janin.',sources:'Jeruk, stroberi, kiwi, paprika merah, brokoli, tomat'}
+];
+(function buildNutrGrid(){
+  document.getElementById('nutrGrid').innerHTML = nutrs.map(n =>
+    '<div class="nutr-card" style="background:'+n.bg+'" onclick="this.classList.toggle(\'open\')">'+
+    '<div class="nutr-icon-wrap"><i class="ti '+n.icon+'" style="color:'+n.ic+';font-size:19px" aria-hidden="true"></i></div>'+
+    '<div class="nutr-name">'+n.name+'</div>'+
+    '<span class="nutr-dose" style="background:'+n.db+';color:'+n.dc+'">'+n.dose+'</span>'+
+    '<div class="nutr-detail">'+n.detail+'</div>'+
+    '<div class="nutr-sources"><i class="ti ti-tools-kitchen-2" style="font-size:12px" aria-hidden="true"></i> '+n.sources+'</div>'+
+    '</div>').join('');
+})();
+
+/* ─── PLATE ───────────────────────────────────────────────────── */
+const plateData = [
+  {title:'🥦 Sayur & Buah — 40% Piring',color:'var(--green)',text:'Setengah piring diisi sayur dan buah berwarna-warni. Targetkan 5 porsi per hari. Sayur hijau gelap (bayam, brokoli, kangkung) kaya folat dan zat besi. Buah warna cerah kaya vitamin C yang membantu penyerapan zat besi.',foods:'Bayam, brokoli, wortel, tomat, alpukat, jeruk, mangga, pepaya, semangka'},
+  {title:'🍚 Karbohidrat Kompleks — 30% Piring',color:'#8B6000',text:'Pilih karbohidrat kompleks yang lepas energi perlahan untuk menjaga gula darah stabil. Nasi merah, oatmeal, ubi, dan roti gandum utuh lebih baik dari nasi putih atau tepung putih yang memicu lonjakan gula darah.',foods:'Nasi merah, oatmeal, ubi jalar, singkong, roti gandum, jagung'},
+  {title:'🍗 Protein Berkualitas — 20% Piring',color:'#8B0000',text:'Pastikan ada sumber protein di setiap makan. Kombinasikan protein hewani (telur, ikan, ayam) dan nabati (tempe, tahu, kacang-kacangan). Variasi sumber protein memastikan semua asam amino esensial terpenuhi.',foods:'Telur, ikan salmon/sarden/kembung, ayam tanpa kulit, tempe, tahu, edamame'},
+  {title:'🥛 Susu & Lemak Sehat — 10% Piring',color:'var(--p)',text:'Lemak sehat dari produk susu dan minyak nabati mendukung penyerapan vitamin larut lemak (A, D, E, K) dan perkembangan otak janin. Pilih susu rendah lemak jika ada kekhawatiran berat badan berlebih.',foods:'Susu rendah lemak, yogurt plain, keju, minyak zaitun, alpukat, kenari'}
+];
+function showPlate(i) {
+  document.querySelectorAll('.plate-seg').forEach((s, idx) => {
+    s.style.filter = idx === i ? 'brightness(0.92)' : 'brightness(1)';
+  });
+  const d = plateData[i];
+  document.getElementById('plateInfo').innerHTML =
+    '<div class="plate-info-title" style="color:'+d.color+'">'+d.title+'</div>'+
+    '<div class="plate-info-text">'+d.text+'</div>'+
+    '<div style="margin-top:8px;font-size:12px;color:var(--p);font-weight:500">'+
+    '<i class="ti ti-tools-kitchen-2" style="font-size:12px" aria-hidden="true"></i> '+d.foods+'</div>';
+}
+
+/* ─── FLIP CARDS ──────────────────────────────────────────────── */
+const flips = [
+  {icon:'ti-fish',fg:'#FCEBEB',bg:'#FFE6F2',ic:'#791F1F',title:'Ikan Tinggi Merkuri',bTitle:'Mengapa dihindari?',bText:'Hiu, makarel raja, ikan pedang, dan tuna albacore mengandung merkuri tinggi yang merusak otak janin. Pilih salmon, sarden, atau kembung yang aman dan kaya DHA.'},
+  {icon:'ti-egg-off',fg:'#FFF1E0',bg:'#FAEEDA',ic:'#8B4000',title:'Telur & Daging Setengah Matang',bTitle:'Mengapa dihindari?',bText:'Mengandung bakteri Salmonella dan E. coli yang bisa menyebabkan infeksi serius pada janin. Pastikan telur matang sempurna (kuning tidak cair) dan daging tidak berwarna merah muda di tengah.'},
+  {icon:'ti-beer',fg:'#E8F5E9',bg:'#E1F5EE',ic:'var(--green)',title:'Alkohol',bTitle:'Mengapa dihindari?',bText:'Tidak ada batas aman alkohol selama kehamilan. Alkohol menembus plasenta dan dapat menyebabkan Fetal Alcohol Syndrome — cacat lahir, gangguan belajar, dan perkembangan abnormal.'},
+  {icon:'ti-coffee',fg:'#EDE6FF',bg:'#F3EDFF',ic:'var(--p)',title:'Kafein Berlebihan',bTitle:'Batasi berapa?',bText:'Batasi kafein di bawah 200 mg/hari (setara 1 cangkir kopi). Kafein berlebihan meningkatkan risiko keguguran dan berat badan lahir rendah. Teh, coklat, dan minuman energi juga mengandung kafein.'},
+  {icon:'ti-leaf-off',fg:'#FFE6F2',bg:'#FBEAF0',ic:'var(--rose)',title:'Keju & Susu Mentah (Unpasteurized)',bTitle:'Mengapa dihindari?',bText:'Mengandung bakteri Listeria yang sangat berbahaya bagi janin. Hindari keju lunak (brie, camembert, feta tidak pasteurisasi). Pilih keju keras atau produk susu berlabel "pasteurisasi".'},
+  {icon:'ti-plant-off',fg:'#E6F1FB',bg:'#EDE6FF',ic:'#0C447C',title:'Suplemen Herbal Tidak Terverifikasi',bTitle:'Mengapa dihindari?',bText:'Banyak suplemen herbal (termasuk produk "alami") belum diuji keamanannya untuk ibu hamil. Beberapa herbal seperti akar licorice, dong quai, dan teh herbal tertentu dapat merangsang kontraksi.'}
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML = flips.map(f =>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.fg+'">'+
+    '<i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:26px" aria-hidden="true"></i>'+
+    '<div class="flip-front-title" style="color:'+f.ic+'">'+f.title+'</div>'+
+    '<div class="flip-hint">Ketuk untuk detail</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.bg+'">'+
+    '<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'+
+    '<div class="flip-back-text" style="color:var(--text)">'+f.bText+'</div>'+
+    '</div></div></div>').join('');
+})();
+
+/* ─── DRAG & DROP ─────────────────────────────────────────────── */
+const ddData = [
+  {label:'Salmon panggang',answer:'aman'},
+  {label:'Sushi mentah',answer:'hindari'},
+  {label:'Yogurt plain',answer:'aman'},
+  {label:'Keju brie',answer:'hindari'},
+  {label:'Bayam rebus',answer:'aman'},
+  {label:'Teh herbal tidak terverifikasi',answer:'hindari'},
+  {label:'Telur rebus matang',answer:'aman'},
+  {label:'Kopi 3 cangkir/hari',answer:'hindari'}
+];
+let ddDragSrc = null;
+function buildDD() {
+  ['aman','hindari'].forEach(z => {
+    const zone = document.getElementById('zone-'+z);
+    const label = zone.querySelector('.dd-zone-label');
+    zone.innerHTML = '';
+    zone.appendChild(label);
+    zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult').innerHTML = '';
+  document.getElementById('ddItems').innerHTML = ddData.map((d,i) =>
+    '<div class="dd-item" draggable="true" id="ddi'+i+'" data-idx="'+i+'" data-answer="'+d.answer+'"'+
+    ' ondragstart="ddDragSrc=this" ondragend="ddDragSrc=null">'+d.label+'</div>'
+  ).join('');
+}
+function ddAllowDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.add('drag-over');
+}
+function ddLeaveDrop(zone) {
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+}
+function ddDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+  if(!ddDragSrc) return;
+  const answer = ddDragSrc.dataset.answer;
+  const correct = answer === zone;
+  const placed = document.createElement('div');
+  placed.className = 'dd-placed ' + (correct ? 'correct' : 'wrong');
+  placed.textContent = ddDragSrc.textContent;
+  placed.title = 'Klik untuk hapus dan coba lagi';
+  const srcEl = ddDragSrc;
+  placed.onclick = function() {
+    placed.remove();
+    srcEl.classList.remove('placed');
+    ddDragSrc = null;
+    document.getElementById('ddResult').innerHTML = '';
+  };
+  document.getElementById('zone-'+zone).appendChild(placed);
+  ddDragSrc.classList.add('placed');
+  ddDragSrc = null;
+  ddCheckAll();
+}
+function ddCheckAll() {
+  const all = document.querySelectorAll('#ddItems .dd-item');
+  const done = Array.from(all).every(el => el.classList.contains('placed'));
+  if(!done) return;
+  const correct = document.querySelectorAll('.dd-placed.correct').length;
+  document.getElementById('ddResult').innerHTML =
+    '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+(correct===8?'var(--teal-light)':'var(--amber-light)')+';color:'+(correct===8?'#085041':'#633806')+'">'+
+    (correct===8 ? 'Sempurna! Semua benar!' : correct+' dari 8 benar. Klik item untuk coba lagi.')+
+    '</div>';
+}
+function resetDD() { buildDD(); }
+buildDD();
+
+/* ─── MYTHS ───────────────────────────────────────────────────── */
+const myths = [
+  {stmt:'"Makan untuk dua" artinya porsi makan harus dua kali lipat saat hamil.',correct:'mitos',exp:'Yang dibutuhkan adalah kualitas nutrisi yang dua kali lebih baik, bukan kuantitas dua kali lipat. Tambahan kalori yang dibutuhkan hanya sekitar 300 kkal/hari — setara 1 gelas susu + 1 buah pisang.'},
+  {stmt:'Ibu hamil tidak boleh makan makanan pedas sama sekali.',correct:'mitos',exp:'Makanan pedas tidak terbukti berbahaya bagi janin dalam jumlah wajar. Namun bisa memperburuk heartburn (mulas) yang umum di trimester kedua. Batasi jika menyebabkan tidak nyaman, bukan karena berbahaya.'},
+  {stmt:'Suplemen prenatal bisa menggantikan makanan bergizi sepenuhnya.',correct:'mitos',exp:'Suplemen hanya melengkapi — bukan menggantikan. Makanan utuh mengandung kombinasi nutrisi, serat, dan fitokimia yang tidak bisa direplikasi oleh suplemen. Pola makan bergizi tetap fondasi utama.'},
+  {stmt:'Craving makanan tertentu menandakan kekurangan nutrisi yang spesifik.',correct:'mitos',exp:'Craving selama kehamilan lebih banyak dipengaruhi perubahan hormon dan sensitivitas indera, bukan sinyal kekurangan nutrisi spesifik. Namun pica (craving benda bukan makanan seperti tanah) perlu dievaluasi medis.'},
+  {stmt:'Konsumsi susu 3 gelas per hari sudah memenuhi semua kebutuhan kalsium harian ibu hamil.',correct:'fakta',exp:'Benar! Satu gelas susu (250 ml) mengandung sekitar 300–350 mg kalsium. Tiga gelas per hari = 900–1.050 mg — mendekati target 1.000 mg/hari. Ini cara praktis memenuhi kebutuhan kalsium harian.'}
+];
+(function buildMyths(){
+  document.getElementById('mythList').innerHTML = myths.map((m,i) =>
+    '<div class="myth-card" id="mc'+i+'">'+
+    '<div class="myth-statement">'+m.stmt+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'+
+    '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth(i, chosen) {
+  const correct = myths[i].correct;
+  const bM = document.getElementById('mb'+i+'_mitos');
+  const bF = document.getElementById('mb'+i+'_fakta');
+  bM.disabled = true; bF.disabled = true;
+  if(chosen === 'mitos') bM.classList.add(chosen === correct ? 'correct' : 'wrong');
+  else bF.classList.add(chosen === correct ? 'correct' : 'wrong');
+  if(correct === 'mitos') bM.classList.add('correct');
+  else bF.classList.add('correct');
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ─── DECISION TREE ───────────────────────────────────────────── */
+const dtRoot = {
+  q:'Apa kondisi yang paling kamu rasakan saat ini?',
+  opts:[
+    {label:'Sering mual dan susah makan', next:{
+      q:'Seberapa parah malasmu makan?',
+      opts:[
+        {label:'Masih bisa makan sedikit-sedikit', next:{result:true,icon:'ti-tools-kitchen-2',bg:'#E1F5EE',tc:'#085041',title:'Strategi makan sedikit tapi sering',text:'Bagi 3 porsi besar menjadi 5–6 porsi kecil. Pilih makanan kering seperti crackers gandum, roti panggang, atau nasi tim. Hindari makanan berlemak, pedas, dan berbau menyengat. Makan jahe (teh jahe, permen jahe) bisa membantu meredakan mual.'}},
+        {label:'Hampir tidak bisa makan apapun', next:{result:true,icon:'ti-stethoscope',bg:'#FCEBEB',tc:'#791F1F',title:'Konsultasi segera ke dokter',text:'Jika tidak bisa makan dan minum selama lebih dari 24 jam, ini bisa menjadi Hyperemesis Gravidarum yang memerlukan penanganan medis. Dokter mungkin akan meresepkan obat anti-mual atau infus untuk mencegah dehidrasi dan kekurangan nutrisi yang serius.'}}
+      ]
+    }},
+    {label:'Mudah lelah dan sering pusing', next:{
+      q:'Apakah kamu sudah cek hemoglobin (Hb) terakhir?',
+      opts:[
+        {label:'Belum atau sudah lama tidak cek', next:{result:true,icon:'ti-stethoscope',bg:'#FFF1E0',tc:'#633806',title:'Cek Hb dan konsultasi segera',text:'Kelelahan dan pusing adalah gejala utama anemia kehamilan. Minta dokter untuk cek darah lengkap termasuk Hb, ferritin, dan saturasi transferin. Jika Hb di bawah 11 g/dL, biasanya diperlukan suplemen zat besi tambahan.'}},
+        {label:'Hb normal (di atas 11 g/dL)', next:{result:true,icon:'ti-heart',bg:'#EDE6FF',tc:'#3C3489',title:'Perkuat asupan energi dan hidrasi',text:'Kelelahan di trimester kedua bisa karena volume darah yang meningkat pesat, bukan selalu anemia. Pastikan kalori cukup (tambah 300 kkal), hidrasi 2,5–3 liter per hari, dan tidur cukup. Magnesium dari kacang-kacangan dan bayam juga membantu mengurangi kelelahan.'}}
+      ]
+    }},
+    {label:'Sembelit dan perut tidak nyaman', next:{
+      q:'Berapa banyak cairan yang kamu minum per hari?',
+      opts:[
+        {label:'Kurang dari 6 gelas', next:{result:true,icon:'ti-droplets',bg:'#E1F5EE',tc:'#085041',title:'Hidrasi dulu, baru tambah serat',text:'Sembelit tanpa cukup cairan bisa memburuk jika langsung tambah serat. Mulai dengan target 8–10 gelas air per hari, tambah air kelapa dan jus pir. Setelah hidrasi baik, baru tambahkan serat bertahap dari oatmeal, pepaya, dan ubi.'}},
+        {label:'Sudah 8 gelas atau lebih', next:{result:true,icon:'ti-salad',bg:'#FAEEDA',tc:'var(--amber)',title:'Tambahkan serat dan probiotik',text:'Jika hidrasi sudah cukup tapi masih sembelit, fokus pada serat: tambah sayuran hijau, kacang-kacangan, dan biji-bijian utuh. Pepaya dan kiwi memiliki enzim alami yang membantu pencernaan. Yogurt dengan probiotik hidup juga terbukti mengurangi sembelit kehamilan.'}}
+      ]
+    }},
+    {label:'Khawatir gula darah tinggi (diabetes gestasional)', next:{
+      result:true,icon:'ti-chart-line',bg:'#E8F5E9',tc:'var(--green)',title:'Strategi makan untuk kontrol gula darah',text:'Kunci utama: pilih karbohidrat kompleks (nasi merah, ubi, oatmeal), hindari minuman manis, pecah porsi menjadi 5–6 kali kecil per hari, dan selalu kombinasikan karbohidrat dengan protein dan lemak sehat. Berjalan kaki 15–20 menit setelah makan juga terbukti efektif menurunkan lonjakan gula darah.'
+    }}
+  ]
+};
+let dtCurrent = dtRoot, dtPath = [];
+function renderDT() {
+  const a = document.getElementById('dtArea');
+  if(!a) return;
+  if(dtCurrent.result) {
+    a.innerHTML =
+      (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '') +
+      '<div class="dt-result" style="background:'+dtCurrent.bg+'">'+
+      '<div class="dt-result-icon"><i class="ti '+dtCurrent.icon+'" style="color:'+dtCurrent.tc+';font-size:36px" aria-hidden="true"></i></div>'+
+      '<div class="dt-result-title" style="color:'+dtCurrent.tc+'">'+dtCurrent.title+'</div>'+
+      '<div class="dt-result-text">'+dtCurrent.text+'</div>'+
+      '</div>'+
+      '<div class="info-note info-ok" style="margin-top:12px"><i class="ti ti-shield-check" aria-hidden="true"></i>Saran ini bersifat umum. Selalu diskusikan kondisi spesifik dengan dokter atau ahli gizi kandunganmu.</div>'+
+      '<button class="btn btn-outline" style="margin-top:10px" onclick="dtCurrent=dtRoot;dtPath=[];renderDT()">Mulai ulang panduan</button>';
+    return;
+  }
+  a.innerHTML =
+    (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '') +
+    '<div class="dt-card">'+
+    '<div class="dt-q">'+dtCurrent.q+'</div>'+
+    '<div class="dt-opts">'+
+    dtCurrent.opts.map((o,i)=>'<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>').join('')+
+    '</div></div>';
+}
+function chooseDT(i) {
+  dtPath.push(dtCurrent.opts[i].label);
+  dtCurrent = dtCurrent.opts[i].next;
+  renderDT();
+}
+renderDT();
+
+/* ─── QUIZ ────────────────────────────────────────────────────── */
+const quizData = [
+  {q:'Berapa tambahan kalori yang dibutuhkan ibu hamil di trimester kedua?',opts:['Tidak perlu tambahan','100–150 kkal/hari','300 kkal/hari','600–800 kkal/hari'],ans:2,exp:'Tambahan yang dibutuhkan adalah sekitar 300 kkal/hari — setara 1 gelas susu + 1 buah pisang. "Makan untuk dua" bukan berarti dua kali lipat porsi, tapi kualitas nutrisi yang dua kali lebih baik.'},
+  {q:'Nutrisi apa yang paling kritis untuk pembentukan otak dan mata janin di trimester kedua?',opts:['Kalsium','Zat besi','DHA (omega-3)','Vitamin C'],ans:2,exp:'DHA adalah komponen utama sel otak dan retina mata janin. Defisiensi DHA dikaitkan dengan keterlambatan perkembangan kognitif. Sumber terbaik: ikan salmon, sarden, kembung — konsumsi 2–3x per minggu.'},
+  {q:'Apa yang terjadi jika ibu hamil kekurangan kalsium di trimester kedua?',opts:['Tidak ada dampak signifikan','Janin tidak terbentuk','Janin mengambil kalsium dari tulang ibu','Janin lahir prematur'],ans:2,exp:'Janin akan mengambil kalsium langsung dari tulang ibu untuk membangun 300 tulangnya. Ini menyebabkan ibu berisiko mengalami osteoporosis dini. Kebutuhan: 1.000 mg/hari dari susu, yogurt, dan ikan teri.'},
+  {q:'Mengapa ibu hamil tidak boleh minum teh saat konsumsi suplemen zat besi?',opts:['Teh terlalu panas untuk lambung','Tannin dalam teh menghambat penyerapan zat besi','Teh menyebabkan mual','Teh mengurangi efek folat'],ans:1,exp:'Tannin dalam teh (dan kopi) berikatan dengan zat besi dan menghambat penyerapannya hingga 60%. Sebaliknya, vitamin C (jus jeruk, tomat) meningkatkan penyerapan zat besi. Jadi konsumsi suplemen zat besi bersama minuman kaya vitamin C, bukan teh.'},
+  {q:'Kebutuhan zat besi ibu hamil di trimester kedua adalah sekitar…',opts:['9 mg/hari','18 mg/hari','27 mg/hari','45 mg/hari'],ans:2,exp:'Kebutuhan zat besi melonjak menjadi 27 mg/hari — hampir 2x lipat kebutuhan wanita tidak hamil (18 mg/hari). Ini karena volume darah ibu meningkat 40–50% dan janin mulai memproduksi sel darah merahnya sendiri.'},
+  {q:'Berapa porsi ikan per minggu yang direkomendasikan untuk ibu hamil trimester kedua?',opts:['1 porsi per bulan','1 porsi per minggu','2–3 porsi per minggu','Setiap hari'],ans:2,exp:'2–3 porsi per minggu sudah mencukupi kebutuhan DHA. Pilih ikan rendah merkuri: salmon, sarden, kembung, dan teri. Hindari ikan tinggi merkuri seperti hiu, makarel raja, dan tuna albacore.'},
+  {q:'Apa gejala utama yang menandakan dehidrasi pada ibu hamil?',opts:['Mual berlebihan','Urin berwarna kuning pekat dan jarang buang air kecil','Nafsu makan meningkat','Kaki bengkak'],ans:1,exp:'Warna urin adalah indikator hidrasi terbaik: kuning pucat = hidrasi baik, kuning pekat = dehidrasi. Target 8–10 gelas air per hari (2,5–3 liter total cairan). Dehidrasi bisa memicu kontraksi dan infeksi saluran kemih.'},
+  {q:'Mengapa serat sangat penting di trimester kedua?',opts:['Untuk membentuk tulang janin','Untuk mencegah sembelit dan mengontrol gula darah','Untuk meningkatkan produksi ASI','Untuk perkembangan otak janin'],ans:1,exp:'Sembelit adalah keluhan #1 di trimester kedua karena hormon progesteron memperlambat sistem pencernaan. Serat mencegah sembelit dan mengontrol kadar gula darah untuk mencegah diabetes gestasional. Target 25–30 gram/hari.'},
+  {q:'Makanan mana yang AMAN dikonsumsi ibu hamil trimester kedua?',opts:['Sushi tuna mentah','Keju brie yang lunak','Telur mata sapi (kuning cair)','Salmon yang dipanggang'],ans:3,exp:'Salmon panggang aman dan sangat direkomendasikan karena kaya DHA. Sushi mentah berisiko bakteri dan parasit. Keju brie lunak bisa mengandung Listeria. Telur setengah matang berisiko Salmonella — kuning harus matang sempurna.'},
+  {q:'Apa yang dimaksud dengan "400 kkal trimester kedua" yang sering salah dipahami?',opts:['Ibu hamil harus makan 400 kkal lebih per hari','Hanya butuh tambahan 300 kkal per hari','Ibu hamil harus makan total 400 kkal per hari','Camilan tidak boleh melebihi 400 kkal'],ans:1,exp:'Yang benar: ibu hamil di trimester kedua hanya butuh tambahan 300 kkal/hari dari kebutuhan sebelum hamil — bukan 400 kkal, dan bukan dua kali lipat total. Kualitas nutrisi jauh lebih penting dari sekadar menambah jumlah kalori.'}
+];
+let qCurr = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if(!container) return;
+  if(qCurr >= quizData.length) { showQuizResult(); return; }
+  const q = quizData[qCurr];
+  container.innerHTML =
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+
+    q.opts.map((o,i)=>'<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+
+    '</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+    (qCurr < quizData.length-1
+      ? '<button class="btn btn-purple" onclick="nextQuiz()">Soal Berikutnya →</button>'
+      : '<button class="btn btn-purple" onclick="showQuizResult()">Lihat Hasil →</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+function answerQuiz(chosen) {
+  if(qAnswered) return;
+  qAnswered = true;
+  const q = quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((btn, idx) => {
+    btn.disabled = true;
+    if(idx === q.ans) btn.classList.add('correct');
+    else if(idx === chosen) btn.classList.add('wrong');
+  });
+  if(chosen === q.ans) qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display = 'block';
+}
+function nextQuiz() { qCurr++; qAnswered = false; renderQuiz(); }
+function showQuizResult() {
+  const pct = Math.round((qScore / quizData.length) * 100);
+  let level, title, interp, strength, area;
+  if(pct < 50) {
+    level='low'; title='Terus Semangat Belajar!';
+    interp='Nutrisi kehamilan adalah topik yang kompleks. Ulangi kartu belajar dan baca ulang materi — setiap pengetahuan yang kamu dapat bermanfaat untuk si kecil.';
+    strength='Kamu sudah mengambil langkah yang tepat dengan belajar tentang nutrisi kehamilan.';
+    area='Fokus pada: kebutuhan zat besi, cara menyerap kalsium optimal, dan makanan yang perlu dihindari.';
+  } else if(pct < 80) {
+    level='mid'; title='Pengetahuan Nutrisimu Sudah Baik!';
+    interp='Kamu memahami sebagian besar konsep nutrisi kehamilan. Beberapa detail mungkin masih perlu diperdalam.';
+    strength='Kamu memahami nutrisi kritis dan prinsip dasar pola makan sehat untuk kehamilan.';
+    area='Perdalam tentang interaksi nutrisi (vitamin C + zat besi, vitamin D + kalsium) dan makanan yang perlu dihindari.';
+  } else {
+    level='high'; title='Luar Biasa! Nutrisimu Terjaga!';
+    interp='Pemahaman nutrisi kehamilanmu sangat komprehensif. Kamu siap membuat pilihan makanan terbaik untuk janin.';
+    strength='Kamu memahami semua aspek — dari dosis nutrisi, interaksi antar nutrisi, hingga makanan yang aman dan dihindari.';
+    area='Lanjutkan ke modul berikutnya tentang aktivitas fisik aman di trimester kedua.';
+  }
+  const bars = quizData.map((_,i) => '<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>').join('');
+  document.getElementById('quizContainer').innerHTML =
+    '<div class="insight-score-display">'+
+    '<span class="insight-score-num">'+qScore+'</span>'+
+    '<span class="insight-score-max"> / '+quizData.length+'</span>'+
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div>'+
+    '</div>'+
+    '<div class="insight-meter">'+bars+'</div>'+
+    '<div class="insight-block" style="background:#F8F7FF;border:.5px solid rgba(91,43,224,.1)">'+
+    '<div class="insight-block-label" style="color:var(--p)">'+title+'</div>'+
+    '<div class="insight-block-text" style="color:var(--muted)">'+interp+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--teal-light)">'+
+    '<div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div>'+
+    '<div class="insight-block-text" style="color:#085041">'+strength+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--amber-light)">'+
+    '<div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div>'+
+    '<div class="insight-block-text" style="color:#633806">'+area+'</div>'+
+    '</div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+    '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+    '<button class="btn btn-purple" onclick="goTo(13)">Lanjutkan ke Refleksi →</button>'+
+    '</div>';
+}
+renderQuiz();
+
+/* ─── REFLECTION ──────────────────────────────────────────────── */
+function setRefl(btn) {
+  const pair = btn.closest('.refl-btns');
+  pair.querySelectorAll('.refl-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+/* ─── ACTION PLAN ─────────────────────────────────────────────── */
+function toggleAction(el) {
+  el.classList.toggle('checked');
+  const all = document.querySelectorAll('#s13 .action-item');
+  const done = document.querySelectorAll('#s13 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent = done + ' dari ' + all.length + ' selesai';
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

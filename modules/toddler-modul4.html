@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perkembangan Bahasa & Komunikasi Toddler — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+  --warm:#F97316;--warm-light:#FFF0E6;
+  --blue:#1D6FE0;--blue-light:#EBF3FF;
+  --cyan:#0891B2;--cyan-light:#ECFEFF;
+  --green:#16A34A;--green-light:#DCFCE7;
+  --lime:#65A30D;--lime-light:#F7FEE7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(29,111,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--blue)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#DBEAFE}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .5s ease}
+
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+.chip-warm{background:var(--warm-light);color:#C2410C}
+.chip-blue{background:var(--blue-light);color:#1D4ED8}
+.chip-cyan{background:var(--cyan-light);color:#0E7490}
+.chip-green{background:var(--green-light);color:#15803D}
+
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+.card{background:var(--card);border:.5px solid rgba(29,111,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-blue{background:linear-gradient(135deg,var(--blue),var(--cyan));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(29,111,224,.3);color:var(--text)}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK — blue-to-cyan gradient */
+.hook-hero{background:linear-gradient(145deg,#1E3A8A 0%,var(--blue) 45%,var(--cyan) 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-hero::after{content:'';position:absolute;left:-16px;bottom:-32px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:21px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:#1E3A8A;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(29,111,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--blue-light);color:var(--blue);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(29,111,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(29,111,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--blue);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--blue-light);font-size:13px;font-weight:500;color:#1D4ED8;line-height:1.5;border-top:.5px solid rgba(29,111,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--blue)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(29,111,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(29,111,224,.2);transition:all .2s}
+.card-dot.active{background:var(--blue);width:16px;border-radius:3px}
+
+/* MILESTONE TIMELINE (S4) */
+.mile-timeline{display:flex;flex-direction:column;gap:0}
+.mile-step{display:flex;gap:14px;cursor:pointer}
+.mile-left{display:flex;flex-direction:column;align-items:center;min-width:44px}
+.mile-circle{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;transition:all .3s;border:1.5px solid rgba(29,111,224,.25);background:var(--blue-light);color:var(--blue)}
+.mile-circle.act{background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,111,224,.15)}
+.mile-vline{flex:1;width:1.5px;background:rgba(29,111,224,.15);margin:4px 0;min-height:16px}
+.mile-content{padding-bottom:18px;flex:1}
+.mile-age{font-size:11px;color:var(--blue);font-weight:600;margin-bottom:2px;text-transform:uppercase;letter-spacing:.5px}
+.mile-event{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.mile-desc{font-size:13px;color:var(--muted);line-height:1.65;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.mile-desc.open{max-height:260px}
+.mile-tip{font-size:12px;padding:8px 10px;border-radius:8px;margin-top:6px;background:var(--blue-light);color:#1D4ED8;line-height:1.5;font-weight:500}
+
+/* FAKTOR GRID (S5) */
+.factor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.factor-card{border-radius:14px;padding:14px;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.factor-card:active{transform:scale(.98)}
+.factor-card.open{border-color:rgba(29,111,224,.3)}
+.factor-name{font-size:14px;font-weight:600;color:var(--text);margin:8px 0 4px}
+.factor-tag{display:inline-block;font-size:10px;font-weight:500;padding:2px 8px;border-radius:10px}
+.factor-detail{font-size:12px;color:var(--muted);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .3s ease;margin-top:6px}
+.factor-detail.open{max-height:120px}
+
+/* SINYAL KOMUNIKASI ACCORDION (S6) */
+.signal-list{display:flex;flex-direction:column;gap:8px}
+.signal-card{border-radius:14px;border:1.5px solid rgba(29,111,224,.12);overflow:hidden;background:var(--card);cursor:pointer;transition:border-color .2s}
+.signal-card.open{border-color:var(--blue)}
+.signal-header{padding:14px 16px;display:flex;align-items:center;gap:12px}
+.signal-badge{min-width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.signal-label{flex:1;font-size:14px;font-weight:600;color:var(--text)}
+.signal-age{font-size:11px;color:var(--muted);margin-top:1px}
+.signal-chevron{font-size:18px;color:var(--muted);transition:transform .25s}
+.signal-card.open .signal-chevron{transform:rotate(180deg)}
+.signal-detail{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.signal-detail.open{max-height:300px}
+.signal-body{padding:0 16px 14px;font-size:13px;color:var(--muted);line-height:1.7}
+.signal-examples{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.signal-ex{font-size:12px;padding:4px 10px;border-radius:8px;font-weight:500}
+
+/* FLIP CARDS (S7) */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.flip-wrap{height:140px;perspective:800px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip-front{background:var(--card);border:1.5px solid rgba(29,111,224,.15)}
+.flip-back{background:linear-gradient(135deg,var(--blue),var(--cyan));color:white;transform:rotateY(180deg)}
+.flip-icon{font-size:28px;margin-bottom:8px}
+.flip-label{font-size:13px;font-weight:600;color:var(--text)}
+.flip-back-text{font-size:12px;line-height:1.6;color:rgba(255,255,255,.92)}
+.flip-hint{text-align:center;font-size:12px;color:var(--muted);margin:8px 0 4px;display:flex;align-items:center;justify-content:center;gap:6px}
+
+/* DRAG & DROP (S8) */
+.dd-instr{font-size:13px;color:var(--muted);padding:0 16px 12px;line-height:1.6}
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px;min-height:48px}
+.dd-item{padding:8px 14px;border-radius:10px;background:var(--card);border:1.5px solid rgba(29,111,224,.2);font-size:13px;font-weight:500;cursor:grab;user-select:none;transition:all .15s}
+.dd-item:active{cursor:grabbing;opacity:.7}
+.dd-zones{display:flex;flex-direction:column;gap:10px;padding:0 16px}
+.dd-zone{border-radius:14px;border:2px dashed rgba(29,111,224,.2);padding:12px 14px;min-height:60px;transition:border-color .2s}
+.dd-zone.drag-over{border-color:var(--blue);background:var(--blue-light)}
+.dd-zone-title{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.dd-placed{display:inline-block;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:500;margin:3px;background:rgba(29,111,224,.1);color:var(--blue)}
+.dd-placed.correct{background:var(--green-light);color:var(--green)}
+.dd-placed.wrong{background:#FCEBEB;color:#C00}
+
+/* MITOS VS FAKTA (S9) */
+.myth-card{background:var(--card);border:.5px solid rgba(29,111,224,.12);border-radius:16px;padding:18px;margin:0 16px 12px}
+.myth-num{font-size:11px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.myth-statement{font-size:15px;font-weight:600;line-height:1.5;color:var(--text);margin-bottom:14px}
+.myth-btns{display:flex;gap:8px}
+.myth-btn{flex:1;padding:10px;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid rgba(29,111,224,.2);background:transparent;font-family:'Inter',sans-serif;color:var(--text);transition:all .15s}
+.myth-btn.sel-correct{background:var(--green-light);color:var(--green);border-color:var(--green)}
+.myth-btn.sel-wrong{background:#FCEBEB;color:#C00;border-color:#C00}
+.myth-exp{font-size:13px;color:var(--muted);line-height:1.65;margin-top:10px;padding-top:10px;border-top:.5px solid rgba(29,111,224,.1);display:none}
+.myth-exp.show{display:block}
+
+/* TABS INFO (S10) */
+.age-tabs{display:flex;gap:6px;padding:0 16px 12px;overflow-x:auto}
+.age-tab{padding:8px 16px;border-radius:10px;font-size:13px;font-weight:500;border:1.5px solid rgba(29,111,224,.15);background:transparent;cursor:pointer;white-space:nowrap;font-family:'Inter',sans-serif;color:var(--muted);transition:all .2s}
+.age-tab.active{background:var(--blue);color:white;border-color:var(--blue)}
+.age-content{display:none;padding:0 16px}
+.age-content.active{display:block}
+.lang-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:.5px solid rgba(29,111,224,.08)}
+.lang-item:last-child{border-bottom:none}
+.lang-emoji{font-size:20px;min-width:32px;text-align:center}
+.lang-text{font-size:14px;color:var(--text);line-height:1.55}
+.lang-sub{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* STUDI KASUS (S11) */
+.story-card{background:var(--card);border:.5px solid rgba(29,111,224,.12);border-radius:16px;overflow:hidden;margin:0 16px 12px}
+.story-header{padding:16px 18px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.story-name{font-size:15px;font-weight:600;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted);margin-top:2px}
+.story-section{padding:0 18px 6px}
+.story-section-title{font-size:11px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;margin-top:12px}
+.story-body{font-size:13px;color:var(--muted);line-height:1.7}
+.story-lesson{margin:12px 18px 18px;padding:12px 14px;border-radius:12px;background:var(--blue-light);font-size:13px;font-weight:500;color:#1D4ED8;line-height:1.6;display:flex;gap:8px}
+
+/* DECISION TREE (S12) */
+.dt-card{padding:0 16px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);line-height:1.5;padding:16px;background:var(--blue-light);border-radius:14px;margin-bottom:12px}
+.dt-opts{display:flex;flex-direction:column;gap:8px}
+.dt-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(29,111,224,.2);font-size:14px;font-weight:500;cursor:pointer;background:var(--card);color:var(--text);text-align:left;font-family:'Inter',sans-serif;transition:all .15s}
+.dt-opt:active{transform:scale(.99)}
+.dt-result{padding:16px;border-radius:14px;font-size:14px;line-height:1.7;margin-bottom:12px}
+.dt-result.green{background:var(--green-light);color:#14532D}
+.dt-result.blue{background:var(--blue-light);color:#1E3A8A}
+.dt-result.amber{background:var(--amber-light);color:#78350F}
+.dt-result.red{background:#FCEBEB;color:#7F1D1D}
+.dt-breadcrumb{font-size:12px;color:var(--muted);padding:0 16px 8px;line-height:1.6}
+
+/* KUIS (S13) */
+.quiz-header{padding:16px 16px 8px;display:flex;justify-content:space-between;align-items:center}
+.quiz-progress{font-size:13px;color:var(--muted)}
+.quiz-score{font-size:13px;font-weight:600;color:var(--blue)}
+.quiz-q-text{font-size:15px;font-weight:600;line-height:1.5;padding:0 16px 14px;color:var(--text)}
+.quiz-options{display:flex;flex-direction:column;gap:8px;padding:0 16px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(29,111,224,.15);font-size:14px;font-weight:500;cursor:pointer;background:var(--card);color:var(--text);text-align:left;font-family:'Inter',sans-serif;transition:all .15s}
+.quiz-opt.correct{background:var(--green-light);color:var(--green);border-color:var(--green)}
+.quiz-opt.wrong{background:#FCEBEB;color:#C00;border-color:#C00}
+.quiz-exp{font-size:13px;color:var(--muted);line-height:1.65;margin:10px 16px 0;padding:12px 14px;background:var(--blue-light);border-radius:10px;border-left:3px solid var(--blue);display:none}
+.quiz-exp.show{display:block}
+.quiz-next{margin:14px 16px 0}
+.quiz-result{text-align:center;padding:24px 16px}
+.quiz-result-score{font-size:48px;font-weight:600;color:var(--blue)}
+.quiz-result-label{font-size:16px;font-weight:600;color:var(--text);margin-bottom:6px}
+.quiz-result-sub{font-size:14px;color:var(--muted);line-height:1.6}
+
+/* REFLEKSI & ACTION (S14) */
+.refl-item{margin:0 16px 16px}
+.refl-label{font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px;line-height:1.5}
+.refl-btns{display:flex;gap:8px;flex-wrap:wrap}
+.refl-btn{padding:9px 16px;border-radius:10px;border:1.5px solid rgba(29,111,224,.2);font-size:13px;font-weight:500;cursor:pointer;background:transparent;font-family:'Inter',sans-serif;color:var(--text);transition:all .15s}
+.refl-btn.ya{background:var(--blue-light);color:var(--blue);border-color:var(--blue)}
+.refl-btn.belum{background:#FCEBEB;color:#C00;border-color:#C00}
+.refl-btn.netral{background:var(--amber-light);color:var(--amber);border-color:var(--amber)}
+.refl-btn.sel{font-weight:600}
+
+.action-section-title{font-size:13px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.5px;padding:0 16px;margin-bottom:8px;margin-top:4px}
+.action-cat{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:10px 16px 4px}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:11px 16px;border-bottom:.5px solid rgba(29,111,224,.06);cursor:pointer;transition:background .15s}
+.action-item:active{background:var(--blue-light)}
+.action-item.checked .action-check{background:var(--blue);border-color:var(--blue)}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-check{min-width:22px;height:22px;border-radius:6px;border:1.5px solid rgba(29,111,224,.25);display:flex;align-items:center;justify-content:center;color:white;font-size:12px;transition:all .2s;flex-shrink:0;margin-top:1px}
+.action-text{font-size:14px;color:var(--text);line-height:1.55}
+.action-counter-wrap{padding:12px 16px;display:flex;align-items:center;gap:10px}
+.action-counter{font-size:13px;font-weight:600;color:var(--blue)}
+.action-sub{font-size:12px;color:var(--muted)}
+
+.info-note{padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.6;margin-bottom:8px;display:flex;gap:8px;align-items:flex-start}
+.info-note i{flex-shrink:0;margin-top:1px}
+.info-blue{background:var(--blue-light);color:#1E3A8A}
+.info-green{background:var(--green-light);color:#14532D}
+.info-red{background:#FCEBEB;color:#7F1D1D}
+.info-amber{background:var(--amber-light);color:#78350F}
+.info-teal{background:var(--teal-light);color:#065F46}
+.info-purple{background:var(--purple-light);color:#4C1D95}
+
+.completion-hero{text-align:center;padding:28px 16px 16px}
+.completion-badge{font-size:48px;display:block;margin-bottom:12px}
+.completion-title{font-size:20px;font-weight:600;color:var(--text);margin-bottom:6px}
+.completion-sub{font-size:14px;color:var(--muted);line-height:1.7;max-width:320px;margin:0 auto}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:.5px solid rgba(29,111,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{min-width:32px;height:32px;border-radius:10px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.summary-text{font-size:13px;color:var(--text);line-height:1.6}
+.next-card{margin:12px 0;background:linear-gradient(135deg,#1E3A8A,var(--cyan));border-radius:16px;padding:20px;color:white}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;opacity:.7;margin-bottom:6px}
+.next-title{font-size:17px;font-weight:600;margin-bottom:6px}
+.next-desc{font-size:13px;opacity:.85;line-height:1.65}
+</style>
+</head>
+<body>
+<div class="module-wrap">
+
+<div class="nav-bar">
+  <span class="nav-logo">temanii</span>
+  <span class="nav-title" id="navTitle">Bahasa & Komunikasi</span>
+  <span class="nav-step" id="navStep">1 / 14</span>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- S1: HOOK -->
+<div class="screen active" id="s1">
+  <div class="hook-hero">
+    <div class="hook-icon"><i class="ti ti-message-circle" style="font-size:30px;color:white" aria-hidden="true"></i></div>
+    <div class="hook-title">Perkembangan Bahasa &amp; Komunikasi Toddler</div>
+    <div class="hook-fact">
+      <strong>Tahukah kamu?</strong> Pada usia 2 tahun, otak toddler memproses bahasa dengan kecepatan yang bahkan melampaui kemampuan orang dewasa penutur asli dalam belajar bahasa baru.
+    </div>
+    <div class="hook-stats">
+      <div class="hook-stat"><div class="hook-stat-num">1.000+</div><div class="hook-stat-label">kata dipahami usia 2 thn</div></div>
+      <div class="hook-stat"><div class="hook-stat-num">80%</div><div class="hook-stat-label">perkembangan bahasa ditentukan di 3 thn pertama</div></div>
+      <div class="hook-stat"><div class="hook-stat-num">30 juta</div><div class="hook-stat-label">kata gap antara anak kaya & miskin stimulasi</div></div>
+    </div>
+    <div class="hook-q">"Seberapa besar peran cara bicara kita sehari-hari terhadap kemampuan bahasa anak?"</div>
+    <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+  </div>
+</div>
+
+<!-- S2: TUJUAN BELAJAR -->
+<div class="screen" id="s2">
+  <div class="ph">
+    <span class="chip chip-blue">Modul Ini</span>
+    <div class="ph-title">Yang Akan Kamu Pahami</div>
+    <div class="ph-sub">6 tujuan belajar untuk menemani tumbuh kembang bahasa si kecil</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Memahami tahapan perkembangan bahasa toddler dari 12–36 bulan secara kronologis</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Mengenali perbedaan antara <em>language delay</em> yang normal vs. tanda yang perlu dievaluasi</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Memahami faktor-faktor yang mendukung dan menghambat perkembangan bahasa</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Menerapkan strategi stimulasi bahasa yang terbukti efektif dalam keseharian</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Mengetahui peran bilingualism, screen time, dan buku dalam perkembangan bahasa</div></div>
+      <div class="obj-item"><div class="obj-num">6</div><div class="obj-text">Merancang rencana stimulasi bahasa yang sesuai usia dan kondisi anak</div></div>
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-blue" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- S3: KARTU BELAJAR -->
+<div class="screen" id="s3">
+  <div class="ph">
+    <span class="chip chip-blue">Konsep Dasar</span>
+    <div class="ph-title">8 Kartu Belajar</div>
+    <div class="ph-sub">Geser untuk membaca konsep-konsep kunci perkembangan bahasa toddler</div>
+  </div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+
+      <div class="learn-card">
+        <div class="learn-card-inner">
+          <div class="learn-card-header">
+            <div class="learn-card-icon" style="background:#EBF3FF"><i class="ti ti-microphone" style="font-size:22px;color:var(--blue)" aria-hidden="true"></i></div>
+            <div class="learn-card-title">Receptive vs. Expressive Language</div>
+            <div class="learn-card-body">Bahasa terbagi dua dimensi: <strong>reseptif</strong> (kemampuan memahami) dan <strong>ekspresif</strong> (kemampuan mengungkapkan). Toddler selalu memahami jauh lebih banyak dari yang bisa mereka ucapkan — ini normal dan penting dipahami orang tua.</div>
+          </div>
+          <div class="learn-card-illus"><i class="ti ti-ear" aria-hidden="true"></i><span>Anak 18 bulan mungkin hanya bisa berkata 10 kata, tapi memahami 50+ instruksi sederhana.</span></div>
+          <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i><span>Jangan hanya hitung kata yang diucapkan — ukur juga pemahaman dan respons terhadap instruksi.</span></div>
+        </div>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-card-inner">
+          <div class="learn-card-header">
+            <div class="learn-card-icon" style="background:#ECFEFF"><i class="ti ti-brain" style="font-size:22px;color:var(--cyan)" aria-hidden="true"></i></div>
+            <div class="learn-card-title">Critical Period Hipotesis</div>
+            <div class="learn-card-body">Otak memiliki jendela sensitif untuk akuisisi bahasa, terutama hingga usia 7 tahun. Dalam periode ini, otak sangat plastis dan efisien menyerap pola bahasa tanpa usaha sadar — berbeda dengan belajar bahasa di usia dewasa.</div>
+          </div>
+          <div class="learn-card-illus"><i class="ti ti-clock" aria-hidden="true"></i><span>Anak yang terpapar bahasa kedua sebelum usia 5 tahun memiliki aksen dan tata bahasa yang hampir seperti penutur asli.</span></div>
+          <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i><span>Masa toddler adalah investasi terbaik untuk bahasa. Kualitas dan variasi input bahasa hari ini berdampak jangka panjang.</span></div>
+        </div>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-card-inner">
+          <div class="learn-card-header">
+            <div class="learn-card-icon" style="background:#DCFCE7"><i class="ti ti-vocabulary" style="font-size:22px;color:var(--green)" aria-hidden="true"></i></div>
+            <div class="learn-card-title">Vocabulary Explosion</div>
+            <div class="learn-card-body">Sekitar usia 18–24 bulan, banyak toddler mengalami <em>vocabulary spurt</em> — lonjakan kosakata dramatis di mana mereka mempelajari hingga 10 kata baru per hari. Otak tiba-tiba "klik" bahwa setiap benda punya nama.</div>
+          </div>
+          <div class="learn-card-illus"><i class="ti ti-trending-up" aria-hidden="true"></i><span>Sebelum spurt: 50 kata total. Dua bulan kemudian: 200+ kata. Lonjakan ini sering membuat orang tua terkejut.</span></div>
+          <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i><span>Jika belum terjadi di 18 bulan, tidak panik — ada rentang normal. Tapi konsultasi jika belum ada di usia 24 bulan.</span></div>
+        </div>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-card-inner">
+          <div class="learn-card-header">
+            <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-users" style="font-size:22px;color:var(--rose)" aria-hidden="true"></i></div>
+            <div class="learn-card-title">30 Million Word Gap</div>
+            <div class="learn-card-body">Penelitian Hart & Risley (1995) menemukan bahwa pada usia 3 tahun, anak dari keluarga dengan stimulasi bahasa tinggi sudah mendengar 30 juta kata lebih banyak dibanding anak dengan stimulasi rendah. Gap ini berdampak pada kemampuan bahasa, literasi, dan akademik jangka panjang.</div>
+          </div>
+          <div class="learn-card-illus"><i class="ti ti-message-2" aria-hidden="true"></i><span>Bukan seberapa mahal mainannya, tapi seberapa banyak dan berkualitas percakapan sehari-hari yang diterima anak.</span></div>
+          <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i><span>Berbicara, bernyanyi, dan membacakan cerita setiap hari — gratis dan lebih efektif dari mainan edukasi apapun.</span></div>
+        </div>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-card-inner">
+          <div class="learn-card-header">
+            <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-repeat" style="font-size:22px;color:var(--p)" aria-hidden="true"></i></div>
+            <div class="learn-card-title">Serve & Return — Percakapan Dua Arah</div>
+            <div class="learn-card-body">Konsep dari Harvard Center on the Developing Child: <em>serve</em> adalah inisiasi anak (vokalisasi, gesture, tatapan), dan <em>return</em> adalah respons orang tua. Siklus ini seperti "tenis bahasa" dan membangun koneksi neural yang mendukung bahasa.</div>
+          </div>
+          <div class="learn-card-illus"><i class="ti ti-ball-tennis" aria-hidden="true"></i><span>Bayi menunjuk burung → orang tua berkata "iya, itu burung, dia terbang!" → bayi vokalisasi lagi = satu siklus serve & return.</span></div>
+          <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i><span>Kualitas interaksi dua arah jauh lebih penting dari sekadar berbicara monolog ke anak.</span></div>
+        </div>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-card-inner">
+          <div class="learn-card-header">
+            <div class="learn-card-icon" style="background:#FFF0E6"><i class="ti ti-device-tv-off" style="font-size:22px;color:var(--warm)" aria-hidden="true"></i></div>
+            <div class="learn-card-title">Screen Time & Perkembangan Bahasa</div>
+            <div class="learn-card-body">AAP merekomendasikan <em>zero screen</em> di bawah 18 bulan (kecuali video call), dan di atas 2 tahun maksimal 1 jam/hari konten berkualitas dengan pendampingan. Layar tidak menghasilkan serve & return — ini inti masalahnya.</div>
+          </div>
+          <div class="learn-card-illus"><i class="ti ti-alert-triangle" aria-hidden="true"></i><span>Background TV saja — meski tidak ditonton — mengurangi durasi dan kualitas percakapan orang tua-anak secara signifikan.</span></div>
+          <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i><span>Konten berkualitas dengan diskusi aktif orang tua bisa positif, tapi tidak ada yang menggantikan interaksi langsung.</span></div>
+        </div>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-card-inner">
+          <div class="learn-card-header">
+            <div class="learn-card-icon" style="background:#ECFEFF"><i class="ti ti-language" style="font-size:22px;color:var(--cyan)" aria-hidden="true"></i></div>
+            <div class="learn-card-title">Bilingualism pada Toddler</div>
+            <div class="learn-card-body">Anak bilingual mungkin tampak "terlambat" di satu bahasa, tapi total kosakata gabungan dua bahasa sesuai usianya. Code-mixing (mencampur dua bahasa dalam satu kalimat) adalah tahap normal, bukan tanda kebingungan.</div>
+          </div>
+          <div class="learn-card-illus"><i class="ti ti-world" aria-hidden="true"></i><span>"Mama, aku mau drink air" adalah contoh code-mixing yang normal dan bahkan menunjukkan anak menguasai kedua sistem bahasa.</span></div>
+          <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i><span>Pendekatan OPOL (One Parent One Language) efektif, tapi konsistensi lebih penting dari metode spesifik.</span></div>
+        </div>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-card-inner">
+          <div class="learn-card-header">
+            <div class="learn-card-icon" style="background:#DCFCE7"><i class="ti ti-book-open" style="font-size:22px;color:var(--green)" aria-hidden="true"></i></div>
+            <div class="learn-card-title">Shared Book Reading</div>
+            <div class="learn-card-body">Membacakan buku bersama (shared reading) adalah salah satu aktivitas paling kuat untuk perkembangan bahasa. Manfaatnya melampaui kosakata — melatih narasi, pemahaman cerita, imajinasi, dan kecintaan pada literasi.</div>
+          </div>
+          <div class="learn-card-illus"><i class="ti ti-books" aria-hidden="true"></i><span>Dialogic reading (tanya-jawab saat membaca, bukan sekadar membacakan) melipatgandakan efek stimulasi bahasa.</span></div>
+          <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i><span>5–10 menit membaca bersama setiap hari, dengan berhenti bertanya "menurutmu apa yang terjadi selanjutnya?", sangat bermakna.</span></div>
+        </div>
+      </div>
+
+    </div><!-- /track -->
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Prev</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Next →</button>
+  </div>
+  <div class="btn-row"><button class="btn btn-blue" onclick="goTo(4)">Lanjutkan →</button></div>
+</div>
+
+<!-- S4: MILESTONE TIMELINE (UNIK) -->
+<div class="screen" id="s4">
+  <div class="ph">
+    <span class="chip chip-blue">Tahapan Usia</span>
+    <div class="ph-title">Tonggak Perkembangan Bahasa</div>
+    <div class="ph-sub">Ketuk setiap tahap untuk melihat detail dan cara stimulasi</div>
+  </div>
+  <div class="px">
+    <div class="info-note info-blue" style="margin-bottom:12px">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      <span>Rentang normal memiliki variasi individual. Gunakan ini sebagai panduan, bukan checklist kaku.</span>
+    </div>
+  </div>
+  <div id="mileTimeline" class="mile-timeline" style="padding:0 16px"></div>
+  <div class="btn-row" style="margin-top:8px"><button class="btn btn-blue" onclick="goTo(5)">Lanjutkan →</button></div>
+</div>
+
+<!-- S5: FAKTOR PENDUKUNG & PENGHAMBAT -->
+<div class="screen" id="s5">
+  <div class="ph">
+    <span class="chip chip-blue">Faktor Penentu</span>
+    <div class="ph-title">Apa yang Mempengaruhi Bahasa?</div>
+    <div class="ph-sub">Ketuk setiap kartu untuk memahami faktor pendukung dan penghambat</div>
+  </div>
+  <div class="px">
+    <div class="factor-grid" id="factorGrid"></div>
+  </div>
+  <div class="btn-row" style="margin-top:12px"><button class="btn btn-blue" onclick="goTo(6)">Lanjutkan →</button></div>
+</div>
+
+<!-- S6: STRATEGI STIMULASI ACCORDION -->
+<div class="screen" id="s6">
+  <div class="ph">
+    <span class="chip chip-blue">Strategi</span>
+    <div class="ph-title">Cara Stimulasi Bahasa yang Efektif</div>
+    <div class="ph-sub">Ketuk setiap strategi untuk tips praktis dan contoh penerapan</div>
+  </div>
+  <div class="signal-list px" id="signalList"></div>
+  <div class="btn-row" style="margin-top:8px"><button class="btn btn-blue" onclick="goTo(7)">Lanjutkan →</button></div>
+</div>
+
+<!-- S7: FLIP CARDS -->
+<div class="screen" id="s7">
+  <div class="ph">
+    <span class="chip chip-blue">Red Flags</span>
+    <div class="ph-title">Kapan Perlu Evaluasi?</div>
+    <div class="ph-sub">Ketuk kartu untuk melihat tanda yang perlu diwaspadai</div>
+  </div>
+  <div class="flip-hint"><i class="ti ti-hand-finger" aria-hidden="true"></i><span>Ketuk kartu untuk balik</span></div>
+  <div class="flip-grid" id="flipGrid"></div>
+  <div class="btn-row" style="margin-top:16px"><button class="btn btn-blue" onclick="goTo(8)">Lanjutkan →</button></div>
+</div>
+
+<!-- S8: DRAG & DROP -->
+<div class="screen" id="s8">
+  <div class="ph">
+    <span class="chip chip-blue">Interaktif</span>
+    <div class="ph-title">Stimulasi Tepat atau Tidak?</div>
+    <div class="ph-sub">Seret setiap aktivitas ke kategori yang tepat</div>
+  </div>
+  <div class="dd-instr">Manakah yang termasuk stimulasi bahasa yang efektif vs. kontraproduktif?</div>
+  <div class="dd-items" id="ddItems"></div>
+  <div class="dd-zones" id="ddZones"></div>
+  <div class="btn-row" style="margin-top:12px">
+    <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset</button>
+    <button class="btn btn-blue" onclick="checkDD()">Cek Jawaban</button>
+  </div>
+  <div class="btn-row" style="margin-top:4px"><button class="btn btn-blue" onclick="goTo(9)">Lanjutkan →</button></div>
+</div>
+
+<!-- S9: MITOS VS FAKTA -->
+<div class="screen" id="s9">
+  <div class="ph">
+    <span class="chip chip-cyan">Mitos vs Fakta</span>
+    <div class="ph-title">Luruskan Miskonsepsi</div>
+    <div class="ph-sub">Pilih Mitos atau Fakta untuk setiap pernyataan</div>
+  </div>
+  <div id="mythContainer"></div>
+  <div class="btn-row"><button class="btn btn-blue" onclick="goTo(10)">Lanjutkan →</button></div>
+</div>
+
+<!-- S10: TABEL USIA TABS -->
+<div class="screen" id="s10">
+  <div class="ph">
+    <span class="chip chip-blue">Referensi Usia</span>
+    <div class="ph-title">Kemampuan Bahasa per Tahap</div>
+    <div class="ph-sub">Pilih rentang usia untuk melihat detail kemampuan</div>
+  </div>
+  <div class="age-tabs">
+    <button class="age-tab active" onclick="showAge(0,this)">12–18 bln</button>
+    <button class="age-tab" onclick="showAge(1,this)">18–24 bln</button>
+    <button class="age-tab" onclick="showAge(2,this)">24–30 bln</button>
+    <button class="age-tab" onclick="showAge(3,this)">30–36 bln</button>
+  </div>
+  <div class="age-content active" id="age0">
+    <div class="card" style="margin:0">
+      <div class="lang-item"><div class="lang-emoji">🗣️</div><div><div class="lang-text">Mengucapkan 1–10 kata bermakna (mama, papa, mam, dll.)</div><div class="lang-sub">Kata pertama biasanya muncul sekitar 12 bulan</div></div></div>
+      <div class="lang-item"><div class="lang-emoji">👂</div><div><div class="lang-text">Memahami 50+ kata dan instruksi sederhana</div><div class="lang-sub">Bisa menunjuk benda jika disebut namanya</div></div></div>
+      <div class="lang-item"><div class="lang-emoji">👆</div><div><div class="lang-text">Menunjuk untuk berkomunikasi (protoimperatif & protodeklaratif)</div><div class="lang-sub">Menunjuk benda yang diinginkan vs. sekedar berbagi perhatian</div></div></div>
+      <div class="lang-item"><div class="lang-emoji">🎵</div><div><div class="lang-text">Menggunakan jargon panjang dengan intonasi bermakna</div><div class="lang-sub">Terdengar seperti "berbicara" meski belum ada kata jelas</div></div></div>
+      <div class="lang-item"><div class="lang-emoji">⚠️</div><div><div class="lang-text">Red flag: belum ada kata bermakna sama sekali di 16 bulan</div><div class="lang-sub">Konsultasikan ke dokter anak atau terapis wicara</div></div></div>
+    </div>
+  </div>
+  <div class="age-content" id="age1">
+    <div class="card" style="margin:0">
+      <div class="lang-item"><div class="lang-emoji">📈</div><div><div class="lang-text">Kosakata 20–50+ kata, mungkin mulai spurt kosakata</div><div class="lang-sub">Pertambahan 1–3 kata baru per minggu adalah normal</div></div></div>
+      <div class="lang-item"><div class="lang-emoji">🔗</div><div><div class="lang-text">Mulai menggabungkan 2 kata ("mama mam", "mau itu")</div><div class="lang-sub">Two-word combination adalah milestone kritis usia ini</div></div></div>
+      <div class="lang-item"><div class="lang-emoji">❓</div><div><div class="lang-text">Mulai menggunakan kata tanya "apa?" dan "mana?"</div><div class="lang-sub">Rasa ingin tahu bahasa meningkat tajam</div></div></div>
+      <div class="lang-item"><div class="lang-emoji">📖</div><div><div class="lang-text">Bisa menyebut gambar di buku dengan benar</div><div class="lang-sub">Menikmati buku bergambar sederhana berulang kali</div></div></div>
+      <div class="lang-item"><div class="lang-emoji">⚠️</div><div><div class="lang-text">Red flag: kurang dari 50 kata dan belum ada kombinasi 2 kata di 24 bulan</div><div class="lang-sub">Ini threshold penting untuk rujukan evaluasi</div></div></div>
+    </div>
+  </div>
+  <div class="age-content" id="age2">
+    <div class="card" style="margin:0">
+      <div class="lang-item"><div class="lang-emoji">💬</div><div><div class="lang-text">Kalimat 2–3 kata, mulai muncul kata kerja dan sifat</div><div class="lang-sub">Kosakata aktif 200–300+ kata</div></div></div>
+      <div class="lang-item"><div class="lang-emoji">🎭</div><div><div class="lang-text">Bermain peran dengan menggunakan bahasa ("boneka mau tidur")</div><div class="lang-sub">Bahasa mulai mewakili situasi imajiner</div></div></div>
+      <div class="lang-item"><div class="lang-emoji">🔢</div><div><div class="lang-text">Mulai memahami konsep jumlah (satu, banyak, sedikit)</div><div class="lang-sub">Dan konsep waktu sederhana (sekarang, nanti, sudah)</div></div></div>
+      <div class="lang-item"><div class="lang-emoji">🗺️</div><div><div class="lang-text">Bisa menceritakan pengalaman sederhana</div><div class="lang-sub">"Tadi aku jatuh, sakit, nangis" — narasi dasar mulai muncul</div></div></div>
+      <div class="lang-item"><div class="lang-emoji">⚠️</div><div><div class="lang-text">Red flag: ucapan sulit dipahami bahkan oleh orang tua di 30 bulan</div><div class="lang-sub">80% ucapan seharusnya dipahami orang yang dikenal</div></div></div>
+    </div>
+  </div>
+  <div class="age-content" id="age3">
+    <div class="card" style="margin:0">
+      <div class="lang-item"><div class="lang-emoji">🗨️</div><div><div class="lang-text">Kalimat 3–5 kata, mulai menggunakan kata sambung</div><div class="lang-sub">"dan", "karena", "tapi" mulai muncul</div></div></div>
+      <div class="lang-item"><div class="lang-emoji">❓</div><div><div class="lang-text">Fase "mengapa?" — pertanyaan kausal tak henti-henti</div><div class="lang-sub">Ini tanda perkembangan berpikir kausal yang sehat</div></div></div>
+      <div class="lang-item"><div class="lang-emoji">📱</div><div><div class="lang-text">Orang asing bisa memahami 75–100% ucapan anak</div><div class="lang-sub">Kejelasan artikulasi meningkat signifikan</div></div></div>
+      <div class="lang-item"><div class="lang-emoji">📚</div><div><div class="lang-text">Menceritakan ulang cerita sederhana dengan urutan yang benar</div><div class="lang-sub">Memori naratif mulai terbentuk</div></div></div>
+      <div class="lang-item"><div class="lang-emoji">✅</div><div><div class="lang-text">Siap untuk pra-literasi: tahu nama diri, beberapa huruf, rima</div><div class="lang-sub">Fondasi membaca dibangun dari kemampuan bahasa oral</div></div></div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:14px"><button class="btn btn-blue" onclick="goTo(11)">Lanjutkan →</button></div>
+</div>
+
+<!-- S11: STUDI KASUS -->
+<div class="screen" id="s11">
+  <div class="ph">
+    <span class="chip chip-blue">Studi Kasus</span>
+    <div class="ph-title">Dari Kehidupan Nyata</div>
+    <div class="ph-sub">Dua situasi yang sering ditemui orang tua toddler</div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-header">
+      <div class="story-avatar" style="background:#EBF3FF">👦</div>
+      <div><div class="story-name">Rafa, 22 bulan</div><div class="story-age">Belum banyak bicara — orang tua khawatir</div></div>
+    </div>
+    <div class="story-section">
+      <div class="story-section-title">Situasi</div>
+      <div class="story-body">Rafa hanya bisa berkata sekitar 15 kata di usia 22 bulan. Kakak-kakaknya bicara lebih dulu dan lebih banyak. Ibu Rafa membandingkan dan mulai cemas. Rafa sering diberi tablet untuk "belajar bahasa" dari video.</div>
+    </div>
+    <div class="story-section">
+      <div class="story-section-title">Apa yang Terjadi</div>
+      <div class="story-body">Setelah evaluasi, diketahui bahwa Rafa memahami 80+ kata dan bisa mengikuti instruksi 2 langkah. Masalahnya bukan kemampuan, tapi minimnya serve & return — karena kebutuhan Rafa sering "dijawab" oleh tablet sebelum ia sempat berkomunikasi.</div>
+    </div>
+    <div class="story-lesson"><i class="ti ti-bulb" style="flex-shrink:0;margin-top:1px" aria-hidden="true"></i><span><strong>Pelajaran:</strong> Kemampuan reseptif yang baik adalah tanda positif. Kurangi screen, tambah percakapan dua arah, dan beri "ruang" bagi anak untuk berinisiasi berkomunikasi.</span></div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-header">
+      <div class="story-avatar" style="background:#ECFEFF">👧</div>
+      <div><div class="story-name">Kirana, 28 bulan</div><div class="story-age">Keluarga bilingual — dua bahasa sekaligus</div></div>
+    </div>
+    <div class="story-section">
+      <div class="story-section-title">Situasi</div>
+      <div class="story-body">Ibu Kirana berbicara Jawa, ayahnya Sunda, dan mereka tinggal di Jakarta sehingga ada bahasa Indonesia juga. Kirana sering mencampur ketiga bahasa dalam satu kalimat. Nenek menyarankan agar "pilih satu bahasa saja supaya tidak bingung".</div>
+    </div>
+    <div class="story-section">
+      <div class="story-section-title">Pendekatan yang Tepat</div>
+      <div class="story-body">Code-mixing Kirana adalah tanda kecerdasan, bukan kebingungan. Total kosakata gabungannya melampaui rata-rata. Orang tua tetap konsisten dengan bahasa masing-masing (ayah Sunda, ibu Jawa, konteks sosial Indonesia) — dan ini justru memperkaya kemampuan kognitif Kirana.</div>
+    </div>
+    <div class="story-lesson"><i class="ti ti-bulb" style="flex-shrink:0;margin-top:1px" aria-hidden="true"></i><span><strong>Pelajaran:</strong> Bilingualism tidak membingungkan anak — justru melatih otak untuk lebih fleksibel. Konsistensi konteks lebih penting dari konsistensi satu bahasa tunggal.</span></div>
+  </div>
+
+  <div class="btn-row"><button class="btn btn-blue" onclick="goTo(12)">Lanjutkan →</button></div>
+</div>
+
+<!-- S12: DECISION TREE -->
+<div class="screen" id="s12">
+  <div class="ph">
+    <span class="chip chip-blue">Panduan Keputusan</span>
+    <div class="ph-title">Apa yang Harus Dilakukan?</div>
+    <div class="ph-sub">Temukan panduan berdasarkan situasi yang kamu hadapi</div>
+  </div>
+  <div id="dtBreadcrumb" class="dt-breadcrumb"></div>
+  <div class="dt-card" id="dtCard"></div>
+  <div class="btn-row" style="margin-top:4px"><button class="btn btn-blue" onclick="goTo(13)">Lanjutkan ke Kuis →</button></div>
+</div>
+
+<!-- S13: KUIS -->
+<div class="screen" id="s13">
+  <div id="quizArea">
+    <div class="quiz-header">
+      <span class="quiz-progress" id="quizProg">Soal 1 / 10</span>
+      <span class="quiz-score" id="quizScoreLabel">Skor: 0</span>
+    </div>
+    <div class="quiz-q-text" id="quizQ"></div>
+    <div class="quiz-options" id="quizOpts"></div>
+    <div class="quiz-exp" id="quizExp"></div>
+    <div class="quiz-next"><button class="btn btn-blue" id="quizNextBtn" onclick="nextQuiz()" style="display:none">Soal Berikutnya →</button></div>
+  </div>
+  <div id="quizResult" style="display:none">
+    <div class="quiz-result">
+      <div class="quiz-result-score" id="finalScore"></div>
+      <div class="quiz-result-label" id="finalLabel"></div>
+      <div class="quiz-result-sub" id="finalSub"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="restartQuiz()">Ulangi Kuis</button>
+      <button class="btn btn-blue" onclick="goTo(14)">Lanjutkan →</button>
+    </div>
+  </div>
+</div>
+
+<!-- S14: REFLEKSI & ACTION PLAN -->
+<div class="screen" id="s14">
+  <div class="ph">
+    <span class="chip chip-blue">Refleksi</span>
+    <div class="ph-title">Refleksi &amp; Rencana Aksi</div>
+    <div class="ph-sub">Tinjau kebiasaan saat ini dan susun langkah konkret</div>
+  </div>
+
+  <div class="refl-item">
+    <div class="refl-label">Seberapa sering kamu membacakan buku atau cerita untuk anak setiap hari?</div>
+    <div class="refl-btns">
+      <button class="refl-btn" onclick="setRefl(this,'ya')">Rutin setiap hari</button>
+      <button class="refl-btn" onclick="setRefl(this,'netral')">Kadang-kadang</button>
+      <button class="refl-btn" onclick="setRefl(this,'belum')">Belum rutin</button>
+    </div>
+  </div>
+
+  <div class="refl-item">
+    <div class="refl-label">Apakah kamu sering merespons vokalisasi dan gesture anak (serve & return)?</div>
+    <div class="refl-btns">
+      <button class="refl-btn" onclick="setRefl(this,'ya')">Ya, selalu</button>
+      <button class="refl-btn" onclick="setRefl(this,'netral')">Cukup sering</button>
+      <button class="refl-btn" onclick="setRefl(this,'belum')">Sering terlewat</button>
+    </div>
+  </div>
+
+  <div class="refl-item">
+    <div class="refl-label">Apakah screen time anak sudah sesuai panduan usia?</div>
+    <div class="refl-btns">
+      <button class="refl-btn" onclick="setRefl(this,'ya')">Sudah sesuai</button>
+      <button class="refl-btn" onclick="setRefl(this,'netral')">Sedang dalam proses</button>
+      <button class="refl-btn" onclick="setRefl(this,'belum')">Masih berlebih</button>
+    </div>
+  </div>
+
+  <div style="padding:4px 16px 8px">
+    <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px">Rencana Aksi</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:12px">Centang komitmenmu — setiap langkah kecil berarti besar bagi perkembangan bahasa anak</div>
+  </div>
+
+  <div class="action-counter-wrap">
+    <span class="action-counter" id="actionCounter">0 / 9</span>
+    <span class="action-sub">komitmen dipilih</span>
+  </div>
+
+  <div class="action-cat">Stimulasi Bahasa Sehari-hari</div>
+  <div class="action-item" onclick="toggleAction(this)">
+    <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+    <div class="action-text">Sediakan 10–15 menit setiap hari untuk membacakan buku bersama dengan dialogic reading</div>
+  </div>
+  <div class="action-item" onclick="toggleAction(this)">
+    <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+    <div class="action-text">Selalu respons inisiasi komunikasi anak (gesture, vokalisasi, tatapan) sebagai serve & return</div>
+  </div>
+  <div class="action-item" onclick="toggleAction(this)">
+    <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+    <div class="action-text">Gunakan bahasa yang kaya: bukan "ambil itu" tapi "tolong ambilkan bola merah yang besar itu"</div>
+  </div>
+
+  <div class="action-cat">Lingkungan & Kebiasaan</div>
+  <div class="action-item" onclick="toggleAction(this)">
+    <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+    <div class="action-text">Matikan TV/layar saat makan dan bermain bersama anak</div>
+  </div>
+  <div class="action-item" onclick="toggleAction(this)">
+    <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+    <div class="action-text">Beri anak "ruang tunggu" saat mereka kesulitan mengungkapkan — jangan terburu membantu atau memotong</div>
+  </div>
+  <div class="action-item" onclick="toggleAction(this)">
+    <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+    <div class="action-text">Nyanyikan lagu anak dan rima bersama — minimal 1 lagu baru per minggu</div>
+  </div>
+
+  <div class="action-cat">Pemantauan & Konsultasi</div>
+  <div class="action-item" onclick="toggleAction(this)">
+    <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+    <div class="action-text">Catat milestone bahasa anak setiap bulan dan bandingkan dengan panduan usia</div>
+  </div>
+  <div class="action-item" onclick="toggleAction(this)">
+    <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+    <div class="action-text">Jika ada kekhawatiran, konsultasikan ke dokter anak atau terapis wicara — jangan tunggu "pasti kejar sendiri"</div>
+  </div>
+  <div class="action-item" onclick="toggleAction(this)">
+    <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+    <div class="action-text">Bagikan pengetahuan ini ke pengasuh, nenek, atau anggota keluarga lain yang sering bersama anak</div>
+  </div>
+
+  <div class="completion-hero" style="padding:20px 0 8px">
+    <span class="completion-badge">🗣️</span>
+    <div class="completion-title">Modul Selesai!</div>
+    <div class="completion-sub">Kamu telah menyelesaikan modul Perkembangan Bahasa &amp; Komunikasi Toddler. Setiap kata yang kamu ucapkan ke anak hari ini adalah investasi masa depannya.</div>
+  </div>
+
+  <div class="card">
+    <div class="summary-item"><div class="summary-icon"><i class="ti ti-repeat" style="color:var(--blue)" aria-hidden="true"></i></div><div class="summary-text"><strong>Serve &amp; Return</strong> adalah inti stimulasi bahasa — respons dua arah membangun koneksi neural jauh lebih kuat dari monolog.</div></div>
+    <div class="summary-item"><div class="summary-icon"><i class="ti ti-book-open" style="color:var(--cyan)" aria-hidden="true"></i></div><div class="summary-text"><strong>Shared reading</strong> harian adalah aktivitas tunggal paling efektif untuk kosakata, narasi, dan kecintaan literasi.</div></div>
+    <div class="summary-item"><div class="summary-icon"><i class="ti ti-device-tv-off" style="color:var(--warm)" aria-hidden="true"></i></div><div class="summary-text"><strong>Screen time</strong> bukan stimulasi bahasa — interaksi langsung tidak tergantikan oleh konten digital apapun.</div></div>
+    <div class="summary-item"><div class="summary-icon"><i class="ti ti-language" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>Bilingual</strong> itu normal dan menguntungkan — code-mixing adalah tanda kemampuan, bukan kebingungan.</div></div>
+    <div class="summary-item"><div class="summary-icon"><i class="ti ti-alert-circle" style="color:var(--rose)" aria-hidden="true"></i></div><div class="summary-text"><strong>Jangan tunggu</strong> jika ada red flag — intervensi dini jauh lebih efektif dari menunggu anak "kejar sendiri".</div></div>
+  </div>
+
+  <div class="next-card">
+    <div class="next-label">Modul Berikutnya</div>
+    <div class="next-title">Stimulasi Kognitif &amp; Kecerdasan Majemuk</div>
+    <div class="next-desc">Pelajari bagaimana bermain dan aktivitas sehari-hari membentuk kemampuan berpikir, kreativitas, dan berbagai kecerdasan anak toddler.</div>
+  </div>
+  <div style="margin-top:16px;padding:0 16px"><button class="btn btn-blue" onclick="restartModule()">Ulangi dari Awal</button></div>
+</div>
+
+</div><!-- /module-wrap -->
+
+<script>
+/* ─── NAVIGATION ──────────────────────────────────────────────── */
+const TOTAL = 14;
+const TITLES = {
+  1:'Bahasa & Komunikasi', 2:'Tujuan Belajar', 3:'Kartu Belajar',
+  4:'Milestone Usia', 5:'Faktor Penentu', 6:'Strategi Stimulasi',
+  7:'Red Flags', 8:'Drag & Drop', 9:'Mitos vs Fakta',
+  10:'Kemampuan per Usia', 11:'Studi Kasus', 12:'Panduan Keputusan',
+  13:'Kuis', 14:'Refleksi & Rencana'
+};
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent = TITLES[n] || '';
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progressFill').style.width = Math.round((n/TOTAL)*100) + '%';
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(n === 13) renderQuiz();
+}
+function restartModule() {
+  qCurr = 0; qScore = 0; qAnswered = false;
+  dtCurrent = dtRoot; dtPath = [];
+  renderDT();
+  goTo(1);
+}
+
+/* ─── CAROUSEL ────────────────────────────────────────────────── */
+let cardIdx = 0;
+const TOTAL_CARDS = 8;
+(function initDots(){
+  const wrap = document.getElementById('cardDots');
+  for(let i = 0; i < TOTAL_CARDS; i++){
+    const d = document.createElement('div');
+    d.className = 'card-dot' + (i===0?' active':'');
+    wrap.appendChild(d);
+  }
+})();
+function moveCard(dir) {
+  cardIdx = Math.max(0, Math.min(TOTAL_CARDS-1, cardIdx + dir));
+  document.getElementById('cardsTrack').style.transform = 'translateX(-'+(cardIdx*100)+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i) => d.classList.toggle('active', i===cardIdx));
+  document.getElementById('cardPrev').disabled = cardIdx === 0;
+  document.getElementById('cardNext').disabled = cardIdx === TOTAL_CARDS-1;
+}
+
+/* ─── MILESTONE TIMELINE (S4) ────────────────────────────────── */
+const mileSteps = [
+  {age:'12–15 bulan',
+   event:'Kata pertama & komunikasi intentional',
+   desc:'Mengucapkan 1–5 kata bermakna. Menggunakan gesture (menunjuk, melambai, menggeleng) secara intentional. Jargon panjang dengan intonasi ekspresif. Memahami nama diri dan instruksi sederhana "tidak" dan "sini".',
+   tip:'Beri nama benda di sekitar anak secara konsisten. "Ini bola. Bola merah. Ayo lempar bola!" — repetisi kontekstual adalah kunci.'},
+  {age:'15–18 bulan',
+   event:'Ekspansi kosakata & imitasi',
+   desc:'Kosakata 5–20 kata. Mulai meniru kata yang didengar dengan aktif. Bisa menyebut 1–2 nama anggota keluarga. Menunjuk gambar di buku saat disebut. Memahami pertanyaan "mana...?"',
+   tip:'Perluas ucapan anak: ia berkata "mam" → kamu jawab "iya, mau makan? makan nasi yuk!" — teknik ini disebut expansion.'},
+  {age:'18–24 bulan',
+   event:'Two-word combination & vocabulary spurt',
+   desc:'Menggabungkan 2 kata bermakna ("mama pergi", "mau itu", "tidak mau"). Banyak yang mengalami lonjakan kosakata hingga 10 kata baru/hari. Mulai menggunakan kata tanya "apa" dan "mana".',
+   tip:'Gunakan teknik self-talk (ceritakan apa yang kamu lakukan) dan parallel talk (ceritakan apa yang anak lakukan) sebagai model bahasa.'},
+  {age:'24–30 bulan',
+   event:'Kalimat 3 kata & narasi dasar',
+   desc:'Kalimat 2–3 kata dengan kata kerja ("adik mau main", "mama pergi kerja"). Bisa menceritakan pengalaman sederhana. Mulai bermain peran dengan bahasa. Memahami instruksi 2 langkah.',
+   tip:'Ajak anak bercerita tentang hari mereka. "Tadi di playground ngapain? Siapa temannya?" — pertanyaan terbuka memperluas narasi.'},
+  {age:'30–36 bulan',
+   event:'Kalimat kompleks & fase "mengapa?"',
+   desc:'Kalimat 3–5 kata dengan kata sambung. Pertanyaan "mengapa?" muncul tak henti — ini tanda perkembangan berpikir kausal. Orang asing memahami 75%+ ucapan. Menceritakan ulang cerita dengan urutan logis.',
+   tip:'Jawab semua "mengapa?" dengan serius dan gunakan bahasa yang sedikit di atas level anak — ini disebut zone of proximal development dalam bahasa.'}
+];
+
+(function buildMile(){
+  document.getElementById('mileTimeline').innerHTML = mileSteps.map((s,i) =>
+    '<div class="mile-step" onclick="toggleMile('+i+')">' +
+    '<div class="mile-left">' +
+    '<div class="mile-circle" id="milec'+i+'">' + (i+1) + '</div>' +
+    (i < mileSteps.length-1 ? '<div class="mile-vline"></div>' : '') +
+    '</div>' +
+    '<div class="mile-content">' +
+    '<div class="mile-age">'+s.age+'</div>' +
+    '<div class="mile-event">'+s.event+'</div>' +
+    '<div class="mile-desc" id="miled'+i+'">' + s.desc +
+    '<div class="mile-tip"><i class="ti ti-bulb" style="font-size:13px;margin-right:4px" aria-hidden="true"></i>'+s.tip+'</div>' +
+    '</div>' +
+    '</div></div>'
+  ).join('');
+})();
+
+function toggleMile(idx) {
+  for(let i = 0; i < mileSteps.length; i++){
+    const isOpen = i === idx && !document.getElementById('miled'+i).classList.contains('open');
+    document.getElementById('milec'+i).classList.toggle('act', isOpen);
+    document.getElementById('miled'+i).classList.toggle('open', isOpen);
+  }
+}
+
+/* ─── FACTOR GRID (S5) ───────────────────────────────────────── */
+const factors = [
+  {icon:'ti-message-circle',bg:'#EBF3FF',ic:'#1D4ED8',name:'Kualitas Input Bahasa',tag:'Sangat Penting',tc:'#7F1D1D',tb:'#FCEBEB',detail:'Jumlah dan keragaman kata yang didengar anak setiap hari adalah prediktor terkuat kemampuan bahasa. Bukan mainan mahal — percakapan bermakna sehari-hari.'},
+  {icon:'ti-repeat',bg:'#ECFEFF',ic:'#0E7490',name:'Serve & Return',tag:'Sangat Penting',tc:'#7F1D1D',tb:'#FCEBEB',detail:'Respons orang tua terhadap inisiasi anak membangun koneksi neural bahasa. Setiap interaksi dua arah adalah latihan bahasa yang nyata.'},
+  {icon:'ti-book-open',bg:'#DCFCE7',ic:'#15803D',name:'Shared Reading',tag:'Penting',tc:'#1E3A8A',tb:'#EBF3FF',detail:'Membacakan buku bersama dengan dialogic reading mempercepat kosakata, pemahaman narasi, dan kecintaan literasi secara bersamaan.'},
+  {icon:'ti-ear',bg:'#EEEDFE',ic:'#5B2BE0',name:'Kemampuan Pendengaran',tag:'Medis',tc:'#7F1D1D',tb:'#FCEBEB',detail:'Gangguan pendengaran adalah penyebab tersering keterlambatan bahasa. Tes pendengaran (BERA/OAE) penting dilakukan jika ada kecurigaan.'},
+  {icon:'ti-device-tv',bg:'#FFF0E6',ic:'#C2410C',name:'Screen Time Berlebih',tag:'Penghambat',tc:'#78350F',tb:'#FAEEDA',detail:'Layar tidak menghasilkan serve & return. Background TV saja mengurangi kuantitas percakapan orang tua-anak secara signifikan.'},
+  {icon:'ti-language',bg:'#ECFEFF',ic:'#0E7490',name:'Paparan Bilingual',tag:'Positif',tc:'#065F46',tb:'#E1F5EE',detail:'Paparan dua bahasa atau lebih melatih fungsi eksekutif otak, tidak membingungkan anak, dan menguntungkan jangka panjang.'},
+  {icon:'ti-users',bg:'#FFE6F2',ic:'#72243E',name:'Interaksi Sosial',tag:'Penting',tc:'#1E3A8A',tb:'#EBF3FF',detail:'Bermain dengan anak sebaya, saudara, dan berbagai orang dewasa memperkaya konteks bahasa dan pragmatik (cara menggunakan bahasa secara sosial).'},
+  {icon:'ti-mood-puzzled',bg:'#FAEEDA',ic:'#BA7517',name:'Stres & Lingkungan',tag:'Perhatikan',tc:'#78350F',tb:'#FAEEDA',detail:'Stres kronis pada orang tua mengurangi kualitas interaksi bahasa. Lingkungan yang aman dan responsif adalah fondasi perkembangan bahasa.'}
+];
+
+(function buildFactors(){
+  document.getElementById('factorGrid').innerHTML = factors.map((f,i) =>
+    '<div class="factor-card" id="fc'+i+'" style="background:'+f.bg+'" onclick="toggleFactor(this,'+i+')">' +
+    '<i class="ti '+f.icon+'" style="font-size:24px;color:'+f.ic+'" aria-hidden="true"></i>' +
+    '<div class="factor-name">'+f.name+'</div>' +
+    '<span class="factor-tag" style="background:'+f.tb+';color:'+f.tc+'">'+f.tag+'</span>' +
+    '<div class="factor-detail" id="fd'+i+'">'+f.detail+'</div>' +
+    '</div>'
+  ).join('');
+})();
+
+function toggleFactor(el, i) {
+  const isOpen = !el.classList.contains('open');
+  document.querySelectorAll('.factor-card').forEach((c,j) => {
+    c.classList.remove('open');
+    document.getElementById('fd'+j).classList.remove('open');
+  });
+  if(isOpen) {
+    el.classList.add('open');
+    document.getElementById('fd'+i).classList.add('open');
+  }
+}
+
+/* ─── STRATEGI STIMULASI ACCORDION (S6) ─────────────────────── */
+const signals = [
+  {icon:'ti-repeat',bg:'#EBF3FF',ic:'#1D4ED8',label:'Expansion & Extension',age:'Semua usia toddler',
+   body:'Ketika anak berkata "bola jatuh", kamu bisa expand: "iya, bola merah itu jatuh ke lantai!" Lalu extend: "wah, sekarang bola menggelinding jauh ya?" Teknik ini memperluas kalimat anak tanpa mengoreksi secara langsung.',
+   examples:['Expansion: tambah detail','Extension: tambah informasi baru','Tanpa koreksi eksplisit']},
+  {icon:'ti-microphone-2',bg:'#ECFEFF',ic:'#0E7490',label:'Self-Talk & Parallel Talk',age:'12–24 bulan (paling efektif)',
+   body:'Self-talk: ceritakan apa yang KAMU lakukan. "Mama sekarang mencuci piring. Mama pakai sabun, lalu bilas dengan air." Parallel talk: ceritakan apa yang ANAK lakukan. "Kamu sedang membangun menara! Wah, tinggi sekali!" Ini memberi model bahasa tanpa memaksa anak merespons.',
+   examples:['Self-talk saat memasak','Parallel talk saat bermain','Tidak memaksa respons verbal']},
+  {icon:'ti-question-mark',bg:'#F7FEE7',ic:'#65A30D',label:'Open-Ended Questions',age:'18 bulan ke atas',
+   body:'Hindari pertanyaan ya/tidak yang menutup percakapan. Ganti "kamu senang apel?" dengan "buah apa yang kamu sukai?" atau "ceritakan tentang hari ini di playground." Pertanyaan terbuka mendorong anak memformulasikan jawaban yang lebih kaya.',
+   examples:['Hindari: "apa kamu lapar?"','Coba: "perutmu bagaimana?"','Wow statements juga efektif']},
+  {icon:'ti-books',bg:'#DCFCE7',ic:'#15803D',label:'Dialogic Reading',age:'12 bulan ke atas',
+   body:'Bukan sekadar membacakan teks — berhenti dan tanya. "Menurutmu apa yang terjadi selanjutnya?" "Pernah kamu merasakan seperti karakter ini?" Gunakan PEER: Prompt (tanya), Evaluate (dengar jawaban), Expand (perluas), Repeat (ulangi bersama). Efek stimulasi 2x lebih besar dari membaca biasa.',
+   examples:['PEER method','Berhenti dan tanya prediksi','Hubungkan cerita ke pengalaman nyata']},
+  {icon:'ti-music',bg:'#EEEDFE',ic:'#5B2BE0',label:'Lagu, Rima & Phonological Awareness',age:'Semua usia',
+   body:'Lagu anak dan permainan rima melatih phonological awareness — kemampuan mendengar dan memanipulasi bunyi bahasa, yang merupakan fondasi membaca. Tepuk tangan mengikuti irama melatih segmentasi suku kata secara implisit.',
+   examples:['Lagu dengan gerakan','Permainan rima: "apel-capel"','Tepuk suku kata nama sendiri']}
+];
+
+(function buildSignals(){
+  document.getElementById('signalList').innerHTML = signals.map((s,i) =>
+    '<div class="signal-card" id="sig'+i+'" onclick="toggleSignal('+i+')">' +
+    '<div class="signal-header">' +
+    '<div class="signal-badge" style="background:'+s.bg+'"><i class="ti '+s.icon+'" style="font-size:20px;color:'+s.ic+'" aria-hidden="true"></i></div>' +
+    '<div style="flex:1"><div class="signal-label">'+s.label+'</div><div class="signal-age">'+s.age+'</div></div>' +
+    '<i class="ti ti-chevron-down signal-chevron" aria-hidden="true"></i>' +
+    '</div>' +
+    '<div class="signal-detail" id="sigd'+i+'"><div class="signal-body">'+s.body+
+    '<div class="signal-examples">'+s.examples.map(e=>'<span class="signal-ex" style="background:#EBF3FF;color:#1E3A8A">'+e+'</span>').join('')+'</div>' +
+    '</div></div>' +
+    '</div>'
+  ).join('');
+})();
+
+function toggleSignal(i) {
+  const card = document.getElementById('sig'+i);
+  const det = document.getElementById('sigd'+i);
+  const isOpen = card.classList.contains('open');
+  document.querySelectorAll('.signal-card').forEach((c,j) => {
+    c.classList.remove('open');
+    document.getElementById('sigd'+j).classList.remove('open');
+  });
+  if(!isOpen) { card.classList.add('open'); det.classList.add('open'); }
+}
+
+/* ─── FLIP CARDS (S7 — RED FLAGS) ───────────────────────────── */
+const flips = [
+  {icon:'🗣️',bg:'#FCEBEB',label:'12 bulan',back:'Belum ada kata bermakna sama sekali (bukan "mama" atau "papa" yang spesifik)'},
+  {icon:'👆',bg:'#FFF0E6',label:'12 bulan',back:'Tidak menunjuk benda untuk berbagi perhatian (protodeklaratif pointing)'},
+  {icon:'💬',bg:'#ECFEFF',label:'16 bulan',back:'Kosakata aktif kurang dari 10 kata bermakna'},
+  {icon:'🔗',bg:'#F7FEE7',label:'24 bulan',back:'Belum bisa menggabungkan 2 kata ("mau mam", "mama pergi")'},
+  {icon:'📉',bg:'#FBEAF0',label:'Semua usia',back:'Kehilangan kemampuan bahasa yang sudah dimiliki — ini perlu evaluasi segera'},
+  {icon:'👂',bg:'#EEEDFE',label:'Semua usia',back:'Tidak merespons namanya sendiri dari jarak wajar — pertimbangkan tes pendengaran'}
+];
+
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML = flips.map((f,i) =>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">' +
+    '<div class="flip-inner">' +
+    '<div class="flip-front" style="background:'+f.bg+'">' +
+    '<div class="flip-icon">'+f.icon+'</div>' +
+    '<div class="flip-label" style="color:var(--text)">'+f.label+'</div>' +
+    '<div style="font-size:11px;color:var(--muted);margin-top:4px">Ketuk →</div>' +
+    '</div>' +
+    '<div class="flip-back">' +
+    '<div class="flip-back-text">'+f.back+'</div>' +
+    '</div>' +
+    '</div></div>'
+  ).join('');
+})();
+
+/* ─── DRAG & DROP (S8) ───────────────────────────────────────── */
+const ddData = [
+  {id:'ddi0',text:'Dialogic reading setiap malam',ans:'efektif'},
+  {id:'ddi1',text:'Menjawab semua kebutuhan sebelum anak berkata',ans:'kontra'},
+  {id:'ddi2',text:'Menyanyikan lagu anak bersama',ans:'efektif'},
+  {id:'ddi3',text:'Background TV sepanjang hari',ans:'kontra'},
+  {id:'ddi4',text:'Self-talk saat memasak bersama anak',ans:'efektif'},
+  {id:'ddi5',text:'Mengoreksi ucapan anak secara langsung',ans:'kontra'},
+  {id:'ddi6',text:'Pertanyaan terbuka tentang gambar',ans:'efektif'},
+  {id:'ddi7',text:'Screen time tanpa pendampingan >2 jam',ans:'kontra'}
+];
+const ddZoneDef = [
+  {id:'efektif',title:'✅ Stimulasi Efektif',color:'#DCFCE7',tc:'#14532D'},
+  {id:'kontra',title:'⚠️ Kontraproduktif',color:'#FCEBEB',tc:'#7F1D1D'}
+];
+
+function buildDD(){
+  const itemsEl = document.getElementById('ddItems');
+  const zonesEl = document.getElementById('ddZones');
+  itemsEl.innerHTML = ddData.map(d =>
+    '<div class="dd-item" id="'+d.id+'" draggable="true" ondragstart="ddDrag(event)" ontouchstart="ddTouchStart(event)" ontouchmove="ddTouchMove(event)" ontouchend="ddTouchEnd(event)">'+d.text+'</div>'
+  ).join('');
+  zonesEl.innerHTML = ddZoneDef.map(z =>
+    '<div class="dd-zone" id="z_'+z.id+'" style="background:'+z.color+';border-color:'+z.tc+'40" ondragover="ddAllowDrop(event)" ondragleave="ddLeaveDrop(event)" ondrop="ddDrop(event,\''+z.id+'\')">' +
+    '<div class="dd-zone-title" style="color:'+z.tc+'">'+z.title+'</div>' +
+    '</div>'
+  ).join('');
+}
+buildDD();
+
+let dragId = null;
+function ddDrag(e){ dragId = e.target.id; }
+function ddAllowDrop(e){ e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
+function ddLeaveDrop(e){ e.currentTarget.classList.remove('drag-over'); }
+function ddDrop(e, zoneId){
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  if(!dragId) return;
+  const el = document.getElementById(dragId);
+  if(el){
+    el.parentElement.removeChild(el);
+    el.draggable = false;
+    el.classList.add('dd-placed');
+    el.setAttribute('data-zone', zoneId);
+    e.currentTarget.appendChild(el);
+  }
+  dragId = null;
+}
+
+// Touch support
+let touchEl = null, touchClone = null;
+function ddTouchStart(e){
+  touchEl = e.currentTarget;
+  const r = touchEl.getBoundingClientRect();
+  touchClone = touchEl.cloneNode(true);
+  touchClone.style.cssText = 'position:fixed;z-index:9999;opacity:.8;pointer-events:none;width:'+r.width+'px;left:'+r.left+'px;top:'+r.top+'px;background:#EBF3FF;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:500;color:#1D4ED8';
+  document.body.appendChild(touchClone);
+}
+function ddTouchMove(e){
+  e.preventDefault();
+  const t = e.touches[0];
+  if(touchClone){ touchClone.style.left=(t.clientX-50)+'px'; touchClone.style.top=(t.clientY-20)+'px'; }
+}
+function ddTouchEnd(e){
+  if(touchClone){ document.body.removeChild(touchClone); touchClone=null; }
+  const t = e.changedTouches[0];
+  const el = document.elementFromPoint(t.clientX, t.clientY);
+  const zone = el ? el.closest('.dd-zone') : null;
+  if(zone && touchEl){
+    const zoneId = zone.id.replace('z_','');
+    touchEl.parentElement.removeChild(touchEl);
+    touchEl.draggable = false;
+    touchEl.classList.add('dd-placed');
+    touchEl.setAttribute('data-zone', zoneId);
+    zone.appendChild(touchEl);
+  }
+  touchEl = null;
+}
+
+function checkDD(){
+  document.querySelectorAll('.dd-placed').forEach(el => {
+    const item = ddData.find(d => d.id === el.id);
+    if(item){
+      const placed = el.getAttribute('data-zone');
+      el.classList.remove('correct','wrong');
+      el.classList.add(placed === item.ans ? 'correct' : 'wrong');
+    }
+  });
+}
+function resetDD(){ buildDD(); }
+
+/* ─── MITOS VS FAKTA (S9) ─────────────────────────────────────── */
+const myths = [
+  {st:'Anak bilingual pasti terlambat bicara dibanding anak monolingual.',
+   ans:'mitos', exp:'Penelitian tidak mendukung klaim ini. Total kosakata anak bilingual (gabungan dua bahasa) setara dengan monolingual. Perbedaan perkembangan antar individu jauh lebih besar dari perbedaan bilingual vs. monolingual.'},
+  {st:'Mengoreksi ucapan anak secara langsung ("bukan bobi, tapi bola") adalah cara terbaik mengajarkan pengucapan yang benar.',
+   ans:'mitos', exp:'Koreksi eksplisit dapat membuat anak enggan berbicara. Lebih efektif dengan expansion: ulangi ucapan anak dalam bentuk yang benar secara alami, tanpa menunjukkan kesalahannya.'},
+  {st:'Anak yang belum banyak bicara di usia 2 tahun pasti memiliki gangguan bahasa.',
+   ans:'mitos', exp:'Ada "late talkers" — anak dengan pemahaman baik tapi produksi kata terlambat. Banyak yang kejar tanpa intervensi. Tapi evaluasi tetap dianjurkan jika <50 kata dan tidak ada 2-kata combo di 24 bulan.'},
+  {st:'Video edukasi berbahasa Inggris sebelum usia 2 tahun efektif untuk mengajarkan bahasa kedua.',
+   ans:'mitos', exp:'Bayi dan toddler belajar bahasa dari interaksi langsung dengan manusia, bukan dari layar. Penelitian menunjukkan toddler tidak belajar kosakata baru dari video — butuh "live human" untuk transmisi bahasa.'},
+  {st:'Kemampuan menunjuk (pointing) adalah tanda penting kesiapan bahasa yang sering diabaikan.',
+   ans:'fakta', exp:'Pointing adalah jembatan antara komunikasi non-verbal dan verbal. Protodeklaratif pointing (menunjuk untuk berbagi minat, bukan hanya meminta) adalah tanda perkembangan sosial-komunikasi yang sangat penting di 9–14 bulan.'}
+];
+
+(function buildMyths(){
+  document.getElementById('mythContainer').innerHTML = myths.map((m,i) =>
+    '<div class="myth-card">' +
+    '<div class="myth-num">Pernyataan '+(i+1)+' dari '+myths.length+'</div>' +
+    '<div class="myth-statement">'+m.st+'</div>' +
+    '<div class="myth-btns">' +
+    '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">🚫 Mitos</button>' +
+    '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">✅ Fakta</button>' +
+    '</div>' +
+    '<div class="myth-exp" id="me'+i+'">'+m.exp+'</div>' +
+    '</div>'
+  ).join('');
+})();
+
+function checkMyth(i, chosen) {
+  const correct = myths[i].ans;
+  const mBtn = document.getElementById('mb'+i+'_mitos');
+  const fBtn = document.getElementById('mb'+i+'_fakta');
+  mBtn.disabled = true; fBtn.disabled = true;
+  if(chosen === correct) {
+    document.getElementById('mb'+i+'_'+chosen).classList.add('sel-correct');
+  } else {
+    document.getElementById('mb'+i+'_'+chosen).classList.add('sel-wrong');
+    document.getElementById('mb'+i+'_'+correct).classList.add('sel-correct');
+  }
+  document.getElementById('me'+i).classList.add('show');
+}
+
+/* ─── AGE TABS (S10) ─────────────────────────────────────────── */
+function showAge(idx, btn) {
+  document.querySelectorAll('.age-content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.age-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('age'+idx).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ─── DECISION TREE (S12) ──────────────────────────────────────── */
+const dtRoot = {
+  q: 'Apa situasi yang ingin kamu cari panduan?',
+  opts: [
+    {label:'Anak tampak terlambat bicara', next:{
+      q:'Bagaimana kemampuan memahami anak?',
+      opts:[
+        {label:'Pemahaman baik, hanya produksi kurang', next:{type:'result',cls:'blue',msg:'Ini profil "late talker" — kemampuan reseptif baik adalah tanda positif. Perbanyak serve & return, kurangi screen time. Evaluasi ke dokter anak jika >24 bulan dengan <50 kata atau belum ada 2-word combination.'}},
+        {label:'Pemahaman juga tampak terbatas', next:{type:'result',cls:'amber',msg:'Keterbatasan reseptif dan ekspresif sekaligus memerlukan evaluasi lebih menyeluruh. Konsultasikan ke dokter anak untuk rujukan ke terapis wicara atau audiolog. Jangan tunggu.'}},
+        {label:'Tidak yakin / sulit menilai', next:{type:'result',cls:'blue',msg:'Minta dokter anak melakukan skrining perkembangan bahasa (misalnya M-CHAT atau Denver II). Ini gratis, cepat, dan memberi gambaran yang lebih objektif.'}}
+      ]
+    }},
+    {label:'Khawatir soal screen time', next:{
+      q:'Berapa jam screen time anak saat ini?',
+      opts:[
+        {label:'<1 jam/hari (di atas 2 tahun)', next:{type:'result',cls:'green',msg:'Masih dalam batas wajar jika konten berkualitas dengan pendampingan. Fokus pada kualitas interaksi saat menonton — diskusikan isi konten bersama anak.'}},
+        {label:'1–2 jam/hari', next:{type:'result',cls:'amber',msg:'Perhatikan konteks: apakah ada pendampingan? Apakah menggantikan waktu bermain/membaca bersama? Kurangi secara bertahap dan gantikan dengan aktivitas bahasa yang lebih interaktif.'}},
+        {label:'>2 jam/hari, atau di bawah 2 tahun', next:{type:'result',cls:'red',msg:'Ini melebihi panduan AAP dan berisiko mengurangi kualitas interaksi bahasa. Buat jadwal screen-free time — terutama saat makan, 1 jam sebelum tidur, dan selama bermain bersama. Reduksi bertahap lebih sustainable.'}}
+      ]
+    }},
+    {label:'Keluarga menggunakan 2+ bahasa', next:{
+      q:'Apa kekhawatiran spesifiknya?',
+      opts:[
+        {label:'Anak mencampur dua bahasa (code-mixing)', next:{type:'result',cls:'green',msg:'Code-mixing adalah tahap NORMAL perkembangan bilingual dan tanda anak menguasai kedua sistem bahasa. Tidak perlu dikoreksi. Tetap konsisten dengan konteks bahasa masing-masing anggota keluarga.'}},
+        {label:'Satu bahasa jauh lebih dominan', next:{type:'result',cls:'blue',msg:'Ini umum — bahasa yang lebih banyak digunakan dan lebih berguna secara sosial cenderung dominan. Perkuat bahasa minoritas dengan membacakan buku, aktivitas khusus, atau koneksi dengan komunitas penutur bahasa tersebut.'}},
+        {label:'Anak menolak berbicara dalam satu bahasa', next:{type:'result',cls:'amber',msg:'Biasanya karena bahasa tersebut kurang terasa "berguna" atau kurang menyenangkan. Ciptakan konteks positif dan motivasi alami (misalnya berkomunikasi dengan kakek/nenek yang hanya bisa bahasa itu).'}}
+      ]
+    }},
+    {label:'Cara memilih buku untuk toddler', next:{
+      q:'Berapa usia anak?',
+      opts:[
+        {label:'12–18 bulan', next:{type:'result',cls:'blue',msg:'Pilih board book dengan gambar besar, jelas, dan realistis. Satu gambar per halaman ideal. Buku tentang rutinitas sehari-hari (makan, tidur, mandi) sangat efektif. Buku dengan tekstur dan interaktif menambah keterlibatan.'}},
+        {label:'18–30 bulan', next:{type:'result',cls:'blue',msg:'Buku dengan cerita sederhana 4–8 halaman. Karakter yang bisa diidentifikasi (hewan, anak kecil). Repetisi dan irama membantu. Buku yang sama dibaca berulang justru memperkuat kosakata — jangan ganti terlalu cepat.'}},
+        {label:'30–36 bulan', next:{type:'result',cls:'blue',msg:'Cerita dengan konflik dan resolusi sederhana. Buku yang memicu diskusi emosi dan sebab-akibat. Mulai kenalkan non-fiksi sederhana (hewan, kendaraan, alam). Buku dengan sedikit teks per halaman masih ideal.'}},
+      ]
+    }}
+  ]
+};
+let dtCurrent = dtRoot, dtPath = [];
+
+function renderDT() {
+  const card = document.getElementById('dtCard');
+  const bc = document.getElementById('dtBreadcrumb');
+  if(dtCurrent.type === 'result') {
+    card.innerHTML = '<div class="dt-result '+dtCurrent.cls+'"><i class="ti ti-bulb" style="font-size:16px;margin-right:8px" aria-hidden="true"></i>'+dtCurrent.msg+'</div>' +
+      '<button class="btn btn-outline" style="margin-top:4px" onclick="resetDT()">← Mulai Ulang</button>';
+  } else {
+    card.innerHTML = '<div class="dt-q">'+dtCurrent.q+'</div>' +
+      '<div class="dt-opts">'+dtCurrent.opts.map((o,i) =>
+        '<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>'
+      ).join('')+'</div>';
+  }
+  bc.textContent = dtPath.length ? 'Jalur: ' + dtPath.join(' › ') : '';
+}
+renderDT();
+
+function chooseDT(i) {
+  dtPath.push(dtCurrent.opts[i].label);
+  dtCurrent = dtCurrent.opts[i].next;
+  renderDT();
+}
+function resetDT() { dtCurrent = dtRoot; dtPath = []; renderDT(); }
+
+/* ─── KUIS (S13) ──────────────────────────────────────────────── */
+const quizData = [
+  {q:'Apa yang dimaksud dengan "receptive language" pada toddler?',
+   opts:['Kemampuan mengucapkan kata dengan jelas','Kemampuan memahami bahasa yang didengar','Kemampuan meniru intonasi orang dewasa','Kemampuan menulis dan membaca'],
+   ans:1, exp:'Receptive language adalah kemampuan MEMAHAMI — mengerti kata, instruksi, dan makna. Ini selalu lebih berkembang dari expressive language (kemampuan berbicara) pada toddler.'},
+  {q:'Pada usia berapa kebanyakan toddler mulai menggabungkan 2 kata dalam satu ucapan?',
+   opts:['12–15 bulan','15–18 bulan','18–24 bulan','30–36 bulan'],
+   ans:2, exp:'Two-word combination ("mama pergi", "mau itu") biasanya muncul di 18–24 bulan dan merupakan milestone kritis. Jika belum ada di usia 24 bulan, perlu evaluasi.'},
+  {q:'Apa yang dimaksud dengan teknik "expansion" dalam stimulasi bahasa?',
+   opts:['Mengulang kata yang anak ucapkan','Memperluas ucapan anak dengan menambahkan detail dalam bentuk yang benar','Mengoreksi langsung kesalahan tata bahasa anak','Meminta anak mengulang kalimat yang benar'],
+   ans:1, exp:'Expansion = anak berkata "bola" → orang tua memperluas "iya, bola merah itu jatuh!" tanpa koreksi eksplisit. Ini model bahasa yang alami dan tidak membuat anak enggan bicara.'},
+  {q:'Mengapa background TV yang terus menyala dapat menghambat perkembangan bahasa, bahkan jika anak tidak menontonnya?',
+   opts:['TV menghasilkan gelombang yang merusak otak','Background TV mengurangi durasi dan kualitas percakapan orang tua-anak','TV membuat anak mengantuk sehingga kurang aktif bermain','TV menghasilkan suara yang membingungkan anak'],
+   ans:1, exp:'Penelitian menunjukkan background TV mengurangi jumlah kata yang diucapkan orang tua ke anak dan mengganggu pola percakapan — inilah mengapa mematikan TV saat berinteraksi sangat penting.'},
+  {q:'Apa yang disebut "serve & return" dalam konteks perkembangan bahasa?',
+   opts:['Anak berbicara, orang tua menyimak dengan baik','Siklus inisiasi anak dan respons orang tua yang membangun koneksi neural','Orang tua berbicara, anak meniru dengan tepat','Permainan lempar tangkap bola sebagai stimulasi motorik'],
+   ans:1, exp:'Serve & return adalah siklus: anak berinisiasi (vokalisasi, gesture, tatapan) → orang tua merespons → anak merespons balik. Siklus ini membangun koneksi neural bahasa dan dikembangkan oleh Harvard Center on the Developing Child.'},
+  {q:'Anak bilingual yang mencampur dua bahasa dalam satu kalimat (code-mixing) menunjukkan...',
+   opts:['Kebingungan bahasa yang perlu dikoreksi','Kemampuan menguasai dua sistem bahasa sekaligus','Keterlambatan bahasa yang perlu dievaluasi','Kurangnya paparan salah satu bahasa'],
+   ans:1, exp:'Code-mixing adalah tahap normal dan bahkan tanda kemampuan kognitif yang baik — anak mengakses dua kosakata dan memilih yang paling tepat atau paling terasa natural saat itu.'},
+  {q:'Red flag mana yang paling perlu mendapat evaluasi segera?',
+   opts:['Anak 20 bulan belum bisa menyebut nama binatang','Anak 2 tahun belum bisa menghitung 1 sampai 10','Anak yang sudah bisa berkata 5 kata tiba-tiba berhenti berbicara','Anak 18 bulan lebih senang main sendiri daripada bersama orang lain'],
+   ans:2, exp:'Regresi bahasa — kehilangan kemampuan yang sudah dimiliki — adalah red flag serius yang harus segera dievaluasi. Ini berbeda dari sekadar terlambat berkembang.'},
+  {q:'Apa yang dimaksud dengan "dialogic reading"?',
+   opts:['Membacakan buku setiap malam sebelum tidur','Membaca buku sambil mendiskusikannya dengan pertanyaan terbuka dan respons terhadap anak','Anak membaca sendiri tanpa dibantu orang tua','Membaca buku dengan suara yang ekspresif dan dramatis'],
+   ans:1, exp:'Dialogic reading = membaca buku sebagai percakapan dua arah, bukan monolog. Teknik PEER (Prompt, Evaluate, Expand, Repeat) melipatgandakan efek stimulasi bahasa dibanding membaca biasa.'},
+  {q:'Menurut penelitian Hart & Risley, apa penyebab utama "30 million word gap"?',
+   opts:['Perbedaan kualitas mainan dan buku yang dimiliki anak','Perbedaan jumlah dan kualitas percakapan yang diterima anak dalam keluarga','Perbedaan program pendidikan usia dini yang diikuti','Perbedaan kemampuan bawaan (genetik) anak'],
+   ans:1, exp:'Gap 30 juta kata antara anak dengan stimulasi tinggi vs. rendah berasal dari perbedaan frekuensi dan kualitas percakapan sehari-hari dalam keluarga — bukan mainan, program, atau faktor genetik.'},
+  {q:'Pada usia berapa panduan AAP mulai mengizinkan screen time (dengan batasan)?',
+   opts:['18 bulan (hanya video call sebelum itu)','24 bulan ke atas dengan pendampingan dan konten berkualitas','12 bulan sudah boleh dengan konten edukasi','36 bulan ke atas'],
+   ans:1, exp:'AAP: di bawah 18 bulan zero screen kecuali video call. Di atas 18–24 bulan bisa diperkenalkan konten berkualitas dengan pendampingan aktif orang tua. Di atas 2 tahun maksimal 1 jam/hari.'}
+];
+
+let qCurr = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  qCurr = 0; qScore = 0; qAnswered = false;
+  document.getElementById('quizArea').style.display = 'block';
+  document.getElementById('quizResult').style.display = 'none';
+  showQ();
+}
+function showQ() {
+  qAnswered = false;
+  const q = quizData[qCurr];
+  document.getElementById('quizProg').textContent = 'Soal '+(qCurr+1)+' / '+quizData.length;
+  document.getElementById('quizScoreLabel').textContent = 'Skor: '+qScore;
+  document.getElementById('quizQ').textContent = q.q;
+  document.getElementById('quizExp').textContent = '';
+  document.getElementById('quizExp').classList.remove('show');
+  document.getElementById('quizNextBtn').style.display = 'none';
+  document.getElementById('quizOpts').innerHTML = q.opts.map((o,i) =>
+    '<button class="quiz-opt" id="qo'+i+'" onclick="answerQuiz('+i+')">'+o+'</button>'
+  ).join('');
+}
+function answerQuiz(chosen) {
+  if(qAnswered) return;
+  qAnswered = true;
+  const q = quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((b,i) => {
+    b.disabled = true;
+    if(i === q.ans) b.classList.add('correct');
+    else if(i === chosen && chosen !== q.ans) b.classList.add('wrong');
+  });
+  if(chosen === q.ans) qScore++;
+  document.getElementById('quizExp').textContent = q.exp;
+  document.getElementById('quizExp').classList.add('show');
+  if(qCurr < quizData.length - 1) {
+    document.getElementById('quizNextBtn').style.display = 'block';
+  } else {
+    setTimeout(showQuizResult, 700);
+  }
+}
+function nextQuiz() { qCurr++; showQ(); }
+function restartQuiz() { renderQuiz(); }
+function showQuizResult() {
+  document.getElementById('quizArea').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'block';
+  const pct = Math.round((qScore/quizData.length)*100);
+  document.getElementById('finalScore').textContent = qScore+'/'+quizData.length;
+  let label, sub;
+  if(pct >= 80){ label='Luar biasa! 🎉'; sub='Kamu memahami perkembangan bahasa toddler dengan sangat baik. Pengetahuan ini akan sangat membantu dalam mendampingi si kecil.'; }
+  else if(pct >= 60){ label='Bagus! 👏'; sub='Pemahaman kamu sudah cukup baik. Ulangi bagian yang belum kamu kuasai untuk memperkuat pengetahuan.'; }
+  else{ label='Terus Belajar! 💪'; sub='Jangan menyerah — ulangi modul ini untuk memperkuat pemahaman tentang perkembangan bahasa toddler.'; }
+  document.getElementById('finalLabel').textContent = label;
+  document.getElementById('finalSub').textContent = sub;
+}
+
+/* ─── REFLEKSI (S14) ─────────────────────────────────────────── */
+function setRefl(btn) {
+  const btns = btn.closest('.refl-btns');
+  btns.querySelectorAll('.refl-btn').forEach(b => b.classList.remove('ya','belum','netral','sel'));
+  btn.classList.add(btn.getAttribute('onclick').match(/'([^']+)'\)/)[1], 'sel');
+}
+
+/* ─── ACTION PLAN (S14) ──────────────────────────────────────── */
+function toggleAction(el) {
+  el.classList.toggle('checked');
+  const items = document.querySelectorAll('#s14 .action-item');
+  const checked = document.querySelectorAll('#s14 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent = checked + ' / ' + items.length;
+}
+
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanda Bahaya Trimester 1 — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+  --red:#DC2626;--red-light:#FEF2F2;--red-mid:#FECACA;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--p),var(--pink));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+.chip-red{background:var(--red-light);color:var(--red)}
+
+/* PAGE HEADER */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-red{background:var(--red);color:white}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK */
+.hook-hero{background:linear-gradient(145deg,#991B1B 0%,#DC2626 50%,#F87171 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-hero::after{content:'';position:absolute;left:-16px;bottom:-32px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:22px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:var(--red);border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+.hook-btn:active{opacity:.85}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--purple-light);color:var(--p);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--p);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--purple-light);font-size:13px;font-weight:500;color:#534AB7;line-height:1.5;border-top:.5px solid rgba(91,43,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--p)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(91,43,224,.2);transition:all .2s}
+.card-dot.active{background:var(--p);width:16px;border-radius:3px}
+
+/* DANGER SIGN CARDS — khusus modul ini */
+.danger-list{display:flex;flex-direction:column;gap:10px}
+.danger-item{border-radius:14px;overflow:hidden;border:.5px solid transparent;cursor:pointer;transition:all .2s}
+.danger-item.level-merah{background:var(--red-light);border-color:var(--red-mid)}
+.danger-item.level-kuning{background:#FFFBEB;border-color:#FDE68A}
+.danger-item.level-merah.open{border-color:var(--red);box-shadow:0 0 0 3px rgba(220,38,38,.08)}
+.danger-item.level-kuning.open{border-color:#D97706;box-shadow:0 0 0 3px rgba(217,119,6,.08)}
+.danger-header{padding:13px 16px;display:flex;align-items:center;gap:12px}
+.danger-badge{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.danger-badge.red{background:var(--red);color:white}
+.danger-badge.yellow{background:#D97706;color:white}
+.danger-title{font-size:14px;font-weight:600;flex:1;line-height:1.35}
+.danger-item.level-merah .danger-title{color:#991B1B}
+.danger-item.level-kuning .danger-title{color:#92400E}
+.danger-chevron{font-size:18px;color:var(--muted);transition:transform .3s;flex-shrink:0}
+.danger-item.open .danger-chevron{transform:rotate(180deg)}
+.danger-body{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .3s ease;padding:0 16px;font-size:13px;line-height:1.7}
+.danger-item.open .danger-body{max-height:300px;padding:0 16px 14px}
+.danger-item.level-merah .danger-body{color:#7F1D1D}
+.danger-item.level-kuning .danger-body{color:#78350F}
+.danger-action{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:12px;font-weight:600;padding:5px 12px;border-radius:100px}
+.da-red{background:var(--red);color:white}
+.da-yellow{background:#D97706;color:white}
+
+/* TRAFFIC LIGHT VISUAL */
+.tl-legend{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.tl-legend-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:500}
+.tl-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+
+/* TIMELINE */
+.tl-item{display:flex;gap:14px;cursor:pointer}
+.tl-left{display:flex;flex-direction:column;align-items:center;min-width:36px}
+.tl-circle{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0;transition:all .3s;border:.5px solid rgba(91,43,224,.2);background:#F0EDFF;color:var(--muted)}
+.tl-circle.act{background:var(--p);color:white;border-color:var(--p)}
+.tl-line-v{flex:1;width:1.5px;background:rgba(91,43,224,.15);margin:4px 0;min-height:16px}
+.tl-content{padding-bottom:18px;flex:1}
+.tl-day{font-size:11px;color:var(--muted);margin-bottom:2px}
+.tl-event{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+.tl-desc{font-size:13px;color:var(--muted);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.tl-desc.open{max-height:200px}
+
+/* FLIP */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.flip-wrap{perspective:1000px;height:138px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;border-radius:14px}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front i{font-size:26px;margin-bottom:8px}
+.flip-front-title{font-size:12px;font-weight:600}
+.flip-hint{font-size:10px;margin-top:4px;opacity:.65}
+.flip-back-title{font-size:11px;font-weight:600;margin-bottom:5px}
+.flip-back-text{font-size:11px;line-height:1.5}
+
+/* DRAG DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:44px}
+.dd-item{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:grab;border:.5px solid rgba(91,43,224,.2);background:var(--card);color:var(--text);user-select:none;transition:all .15s}
+.dd-item.placed{opacity:.3;pointer-events:none}
+.dd-zones{display:flex;flex-direction:column;gap:10px}
+.dd-zone{border:.5px dashed rgba(91,43,224,.3);border-radius:12px;padding:10px 14px;min-height:56px;display:flex;flex-direction:column;gap:6px;background:#F8F7FF;transition:background .2s}
+.dd-zone.drag-over{background:#EDE6FF;border-color:var(--p)}
+.dd-zone-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.dd-placed{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:var(--card);border:.5px solid rgba(91,43,224,.2);display:inline-block;margin:2px}
+.dd-placed.correct{background:var(--teal-light);border-color:var(--teal);color:#085041}
+.dd-placed.wrong{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+
+/* MYTH */
+.myth-card{border-radius:14px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.myth-statement{padding:15px 16px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5;border-bottom:.5px solid rgba(91,43,224,.08)}
+.myth-btns{display:flex}
+.myth-btn{flex:1;padding:13px;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F8F7FF;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.myth-btn:first-child{border-right:.5px solid rgba(91,43,224,.08)}
+.myth-btn:hover:not(:disabled){background:#EDE6FF;color:var(--p)}
+.myth-btn.correct{background:var(--teal-light) !important;color:#085041 !important;font-weight:600}
+.myth-btn.wrong{background:#FCEBEB !important;color:#791F1F !important;font-weight:600}
+.myth-btn:disabled{cursor:default}
+.myth-exp{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;line-height:1.7;color:var(--muted);transition:max-height .35s ease,padding .35s ease;border-top:0 solid rgba(91,43,224,.08)}
+.myth-exp.show{max-height:220px;padding:13px 16px;border-top-width:.5px}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border-radius:16px;padding:20px;border:.5px solid rgba(91,43,224,.1);margin-bottom:14px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:10px}
+.dt-opt{border:1.5px solid rgba(91,43,224,.18);border-radius:12px;padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);background:var(--card);text-align:left;transition:all .2s;font-family:'Inter',sans-serif;line-height:1.45;width:100%}
+.dt-opt:hover{border-color:var(--p);background:#F8F5FF}
+.dt-opt:active{transform:scale(.98)}
+.dt-breadcrumb{font-size:11px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dt-crumb{padding:2px 8px;background:var(--purple-light);border-radius:100px;font-size:10px;color:#534AB7}
+.dt-result{border-radius:16px;padding:20px;margin-bottom:14px}
+.dt-result-icon{text-align:center;margin-bottom:10px}
+.dt-result-title{font-size:15px;font-weight:600;margin-bottom:7px}
+.dt-result-text{font-size:13px;line-height:1.65;color:var(--text)}
+
+/* QUIZ */
+.quiz-q-num{font-size:11px;color:var(--muted);margin-bottom:6px}
+.quiz-q-text{font-size:16px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(91,43,224,.15);font-size:14px;color:var(--text);cursor:pointer;background:var(--card);transition:all .2s;line-height:1.5;font-family:'Inter',sans-serif;text-align:left;width:100%}
+.quiz-opt:hover:not(:disabled){background:#F8F5FF;border-color:var(--p)}
+.quiz-opt.correct{background:var(--teal-light) !important;border-color:var(--teal) !important;color:#085041 !important;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB !important;border-color:#E24B4A !important;color:#791F1F !important;font-weight:500}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#F0EDFF;font-size:13px;color:#534AB7;line-height:1.7;display:none;border-left:3px solid var(--p)}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* STORY */
+.story-card{border-radius:16px;overflow:hidden;margin-bottom:16px;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.story-header{padding:16px 18px 12px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-name{font-weight:600;font-size:15px;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted)}
+.story-section{padding:10px 18px;border-top:.5px solid rgba(91,43,224,.08)}
+.story-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:4px}
+.story-text{font-size:14px;color:var(--muted);line-height:1.65}
+.story-lesson{margin:0 18px 18px;background:var(--teal-light);border-radius:10px;padding:12px;font-size:13px;color:#085041;line-height:1.6}
+.story-lesson.warning{background:var(--red-light);color:#991B1B}
+
+/* REFLECTION */
+.refl-item{padding:14px 0;border-bottom:.5px solid rgba(91,43,224,.08);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.refl-item:last-child{border-bottom:none}
+.refl-q{font-size:14px;line-height:1.65;color:var(--text);flex:1}
+.refl-btns{display:flex;gap:6px;flex-shrink:0}
+.refl-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
+.refl-btn:hover{background:#F8F5FF;border-color:var(--p);color:var(--p)}
+.refl-btn.ya.sel{background:var(--teal-light);border-color:var(--teal);color:#0F6E56}
+.refl-btn.belum.sel{background:var(--amber-light);border-color:#EF9F27;color:#633806}
+
+/* ACTION */
+.action-cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;color:var(--muted)}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08);cursor:pointer;transition:opacity .15s}
+.action-item:last-child{border-bottom:none}
+.action-item:active{opacity:.7}
+.action-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(91,43,224,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;color:white;font-size:12px;margin-top:1px}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal)}
+.action-text{font-size:14px;color:var(--text);line-height:1.6;transition:all .15s}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-counter{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* INSIGHT / RESULT */
+.insight-meter{display:flex;gap:3px;margin:8px 0 16px}
+.insight-bar{flex:1;height:6px;border-radius:3px;background:rgba(91,43,224,.1)}
+.insight-bar.fill-low{background:#E24B4A}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-score-display{text-align:center;margin-bottom:18px}
+.insight-score-num{font-size:48px;font-weight:600;color:var(--p)}
+.insight-score-max{font-size:20px;color:var(--muted)}
+.insight-block{border-radius:12px;padding:14px;margin-bottom:10px}
+.insight-block-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.insight-block-text{font-size:14px;line-height:1.65}
+
+/* INFO NOTES */
+.info-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.6;margin-bottom:12px}
+.info-note i{font-size:16px;flex-shrink:0;margin-top:1px}
+.info-ok{background:var(--teal-light);color:#085041}
+.info-ok i{color:var(--teal)}
+.info-warn{background:var(--amber-light);color:#633806}
+.info-warn i{color:var(--amber)}
+.info-red{background:var(--red-light);color:#991B1B}
+.info-red i{color:var(--red)}
+.info-purple{background:var(--purple-light);color:#534AB7}
+.info-purple i{color:var(--p)}
+
+/* COMPLETION */
+.completion-hero{text-align:center;padding:28px 16px 20px}
+.completion-badge{font-size:64px;display:block;margin-bottom:12px}
+.completion-title{font-size:22px;font-weight:600;color:var(--p);margin-bottom:6px}
+.completion-sub{font-size:14px;color:var(--muted);line-height:1.6}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{font-size:20px;min-width:28px;text-align:center;margin-top:1px}
+.summary-text{font-size:14px;color:var(--muted);line-height:1.65}
+.summary-text strong{color:var(--text);font-weight:500}
+.next-card{background:var(--purple-light);border-radius:14px;padding:16px 18px;margin-top:8px}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#534AB7;margin-bottom:6px}
+.next-title{font-size:16px;font-weight:500;color:#3C3489;margin-bottom:4px}
+.next-desc{font-size:13px;color:#534AB7;line-height:1.5}
+
+/* HOTLINE CARD */
+.hotline-card{border-radius:14px;padding:16px;display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.hotline-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:22px}
+.hotline-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px}
+.hotline-num{font-size:16px;font-weight:700;color:var(--p)}
+.hotline-desc{font-size:11px;color:var(--muted);margin-top:2px}
+</style>
+</head>
+<body>
+<div class="module-wrap">
+
+  <div class="nav-bar">
+    <span class="nav-logo">Temanii</span>
+    <span class="nav-title" id="navTitle">Tanda Bahaya Trimester 1</span>
+    <span class="nav-step" id="navStep">1 / 14</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- ═══ S1: HOOK ════════════════════════════════════════════════ -->
+<div class="screen active" id="s1">
+  <div style="padding:16px">
+    <div class="hook-hero">
+      <div class="hook-icon"><i class="ti ti-shield-heart" style="color:white;font-size:30px" aria-hidden="true"></i></div>
+      <h1 class="hook-title">Tanda Bahaya &amp; Kapan Mencari Pertolongan</h1>
+      <div class="hook-fact">Tahukah kamu? Banyak ibu hamil di trimester pertama <strong>mengabaikan tanda bahaya</strong> karena dikira gejala kehamilan normal. Padahal, respons cepat bisa menyelamatkan jiwa.</div>
+      <p class="hook-q">"Sudahkah kamu tahu bedanya keluhan biasa dan tanda bahaya yang perlu segera ditangani?"</p>
+      <div class="hook-stats">
+        <div class="hook-stat"><div class="hook-stat-num">14</div><div class="hook-stat-label">Slide</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">±20</div><div class="hook-stat-label">Menit</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">6</div><div class="hook-stat-label">Interaktif</div></div>
+      </div>
+      <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S2: TUJUAN BELAJAR ══════════════════════════════════════ -->
+<div class="screen" id="s2">
+  <div class="ph">
+    <span class="chip chip-purple">Tujuan Belajar</span>
+    <h2 class="ph-title">Yang akan kamu pelajari</h2>
+    <p class="ph-sub">Selesaikan modul ini dan kamu bisa:</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Membedakan keluhan kehamilan normal dan tanda bahaya yang perlu diwaspadai</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Mengenali 8 tanda bahaya utama trimester pertama beserta artinya</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Memahami kapan harus segera ke UGD dan kapan cukup ke poli kandungan</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Mengetahui langkah pertama yang harus dilakukan saat tanda bahaya muncul</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Menyiapkan rencana darurat dan kontak penting yang perlu selalu tersedia</div></div>
+    </div>
+    <div class="info-note info-warn">
+      <i class="ti ti-alert-triangle" aria-hidden="true"></i>
+      Modul ini bersifat edukatif. Jika kamu sedang mengalami tanda bahaya, <strong>jangan tunda</strong> — segera hubungi tenaga kesehatan atau pergi ke fasilitas medis terdekat.
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-purple" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- ═══ S3: KARTU BELAJAR ════════════════════════════════════════ -->
+<div class="screen" id="s3">
+  <div class="ph">
+    <span class="chip chip-teal">Kartu Belajar</span>
+    <h2 class="ph-title">Memahami Trimester Pertama</h2>
+    <p class="ph-sub">Ketuk panah untuk baca satu per satu.</p>
+  </div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-calendar-event" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Trimester 1: Minggu 1–12</div>
+          <div class="learn-card-body">Trimester pertama berlangsung dari minggu ke-1 hingga ke-12 kehamilan. Ini adalah fase paling kritis karena pembentukan seluruh organ vital bayi terjadi di periode ini. Perubahan besar juga terjadi pada tubuh ibu — hormon melonjak drastis, rahim mulai membesar, dan tubuh beradaptasi penuh.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-baby-carriage" aria-hidden="true"></i><span>Di minggu ke-8, bayi sudah punya jantung yang berdetak, cikal bakal tangan dan kaki, serta otak yang mulai berkembang — semua dalam ukuran sebesar kacang mete.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Trimester 1 adalah masa pembentukan — paling rentan, paling krusial untuk diawasi.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-check-circle" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Keluhan Normal di Trimester 1</div>
+          <div class="learn-card-body">Banyak keluhan trimester pertama yang terlihat mengkhawatirkan tapi sebenarnya normal: mual muntah (morning sickness), payudara nyeri dan membesar, kelelahan ekstrem, sering buang air kecil, kembung, dan flek coklat ringan di awal kehamilan (implantation bleeding).</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-heart" aria-hidden="true"></i><span>Mual di pagi hari justru sering dianggap tanda kehamilan yang sehat — hormon hCG yang tinggi memicu mual, dan ini menandakan kehamilan berkembang dengan baik.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Tidak semua ketidaknyamanan di trimester 1 adalah tanda bahaya — kenali mana yang normal.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--red-light)"><i class="ti ti-alert-triangle" style="color:var(--red);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Apa itu Tanda Bahaya?</div>
+          <div class="learn-card-body">Tanda bahaya adalah gejala yang mengindikasikan adanya komplikasi serius yang membutuhkan evaluasi medis segera. Berbeda dari keluhan biasa, tanda bahaya tidak boleh "ditunggu" atau diatasi sendiri di rumah. Kemampuan mengenali tanda bahaya bisa menyelamatkan nyawa ibu dan bayi.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-shield-exclamation" aria-hidden="true"></i><span>Ibarat lampu merah di jalan — tanda bahaya adalah sinyal tubuh yang meminta kamu untuk berhenti dan segera mencari bantuan, bukan meneruskan perjalanan sendiri.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Tanda bahaya = sinyal SOS dari tubuh. Jangan tunda, jangan abaikan.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--red-light)"><i class="ti ti-droplet-filled" style="color:var(--red);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Perdarahan: Kapan Berbahaya?</div>
+          <div class="learn-card-body">Tidak semua perdarahan berbahaya — flek coklat ringan di awal kehamilan bisa normal. Yang berbahaya: perdarahan merah segar banyak (seperti haid atau lebih), disertai nyeri kram hebat, atau gumpalan. Ini bisa mengindikasikan ancaman keguguran, keguguran, atau kehamilan ektopik.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Bedakan: flek coklat ringan tanpa nyeri = bisa tunggu dan pantau. Perdarahan merah segar, banyak, atau dengan nyeri hebat = segera ke UGD.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Warna, jumlah, dan ada-tidaknya nyeri adalah kunci membedakan perdarahan normal dan darurat.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-map-pin" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Kehamilan Ektopik: Bahaya Tersembunyi</div>
+          <div class="learn-card-body">Kehamilan ektopik terjadi ketika embrio berkembang di luar rahim, paling sering di tuba falopi. Jika tuba pecah, dapat terjadi perdarahan internal massif yang mengancam jiwa. Gejalanya: nyeri tajam satu sisi perut bawah, perdarahan, dan pusing hebat atau pingsan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-alert-circle" aria-hidden="true"></i><span>Kehamilan ektopik yang pecah adalah kedaruratan bedah. Tidak ada cara menyelamatkan kehamilannya, tapi penanganan cepat menyelamatkan nyawa ibu.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Nyeri tajam satu sisi + perdarahan + pusing = waspadai kehamilan ektopik, segera ke UGD.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--red-light)"><i class="ti ti-mood-sick" style="color:var(--red);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Hiperemesis Gravidarum</div>
+          <div class="learn-card-body">Hiperemesis gravidarum adalah mual muntah yang sudah melampaui batas normal. Tanda-tandanya: muntah lebih dari 3–4 kali sehari hingga tidak bisa makan atau minum sama sekali, berat badan turun lebih dari 5% dalam waktu singkat, urin berwarna gelap (dehidrasi berat), atau pingsan akibat lemas.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-droplet" aria-hidden="true"></i><span>Mual biasa: masih bisa minum sedikit, berat badan stabil. Hiperemesis: tidak bisa minum sama sekali, lemas tidak berdaya, urin pekat kecoklatan — ini darurat medis.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Muntah ekstrem bukan "lebay" — hiperemesis bisa menyebabkan dehidrasi serius yang berbahaya bagi ibu dan janin.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-stethoscope" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Sistem Rujukan: UGD vs Poli Kandungan</div>
+          <div class="learn-card-body">Tidak semua tanda bahaya harus ke UGD. Tanda bahaya tingkat merah (perdarahan banyak, nyeri hebat, pingsan, tidak ada gerakan janin) → UGD sekarang. Tanda bahaya tingkat kuning (flek ringan, mual berlebih, demam ringan, tekanan darah tinggi tanpa gejala lain) → segera ke poli kandungan atau bidan hari itu juga.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-route" aria-hidden="true"></i><span>UGD = untuk kondisi yang mengancam nyawa dalam hitungan menit hingga jam. Poli kandungan = untuk kondisi serius yang perlu evaluasi cepat tapi tidak mengancam jiwa segera.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Tahu ke mana harus pergi sama pentingnya dengan tahu kapan harus pergi.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-checklist" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Siapkan Rencana Darurat Sekarang</div>
+          <div class="learn-card-body">Jangan tunggu tanda bahaya muncul baru mencari informasi. Siapkan dari sekarang: nomor dokter kandungan / bidan, alamat dan rute RS atau klinik terdekat 24 jam, nomor ambulans atau ojek online yang bisa antar malam, dan pastikan ada yang bisa menemani saat keadaan darurat.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-phone" aria-hidden="true"></i><span>Simpan nomor darurat di kontak HP dengan nama yang mudah ditemukan: "DOKTER KANDUNGAN", "BIDAN", "RS TERDEKAT". Jangan andalkan ingatan saat panik.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Rencana darurat yang disiapkan saat tenang akan sangat berguna saat panik.</div>
+      </div></div>
+
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Kembali</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Lanjut →</button>
+  </div>
+  <div class="btn-row" style="margin-top:4px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(2)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(4)">Selesai, Lanjut →</button>
+  </div>
+</div>
+
+<!-- ═══ S4: TANDA BAHAYA INTERAKTIF ════════════════════════════ -->
+<div class="screen" id="s4">
+  <div class="ph">
+    <span class="chip chip-red">Tanda Bahaya</span>
+    <h2 class="ph-title">8 Tanda Bahaya Utama</h2>
+    <p class="ph-sub">Ketuk tiap tanda untuk melihat penjelasan dan tindakan yang harus dilakukan.</p>
+  </div>
+  <div class="px" style="margin-bottom:8px">
+    <div class="tl-legend">
+      <div class="tl-legend-item" style="background:var(--red-light)">
+        <div class="tl-dot" style="background:var(--red)"></div>
+        <span style="color:#991B1B;font-size:13px"><strong>Merah</strong> — Segera ke UGD, tidak bisa ditunda</span>
+      </div>
+      <div class="tl-legend-item" style="background:#FFFBEB">
+        <div class="tl-dot" style="background:#D97706"></div>
+        <span style="color:#92400E;font-size:13px"><strong>Kuning</strong> — Segera ke dokter/bidan hari ini</span>
+      </div>
+    </div>
+    <div class="danger-list" id="dangerList"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(3)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(5)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S5: NORMAL VS BAHAYA — FLIP CARDS ══════════════════════ -->
+<div class="screen" id="s5">
+  <div class="ph">
+    <span class="chip chip-teal">Interaktif</span>
+    <h2 class="ph-title">Normal vs Perlu Diwaspadai</h2>
+    <p class="ph-sub">Ketuk kartu untuk melihat bedanya keluhan normal dan tanda bahaya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="flip-grid" id="flipGrid"></div>
+    <div class="info-note info-purple">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      Jika ragu apakah gejalamu normal atau tidak, selalu lebih aman untuk menghubungi dokter atau bidan. Tidak ada pertanyaan yang terlalu sepele untuk keselamatan ibu dan bayi.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(4)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(6)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S6: TIMELINE RESPONS DARURAT ═══════════════════════════ -->
+<div class="screen" id="s6">
+  <div class="ph">
+    <span class="chip chip-rose">Panduan Respons</span>
+    <h2 class="ph-title">Apa yang Harus Dilakukan?</h2>
+    <p class="ph-sub">Langkah-langkah saat tanda bahaya muncul. Ketuk tiap tahap untuk detailnya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card" style="padding:14px 16px">
+      <div class="tl-item" onclick="toggleTL(0)">
+        <div class="tl-left"><div class="tl-circle" id="tlc0">1</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Segera</div><div class="tl-event">Tetap tenang, jangan panik</div><div class="tl-desc" id="tld0">Panik memperburuk kondisi. Duduk atau berbaring dalam posisi nyaman. Tarik napas dalam. Fokus pada langkah berikutnya — bukan pada ketakutan. Minta orang terdekat untuk menemanimu.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(1)">
+        <div class="tl-left"><div class="tl-circle" id="tlc1">2</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">1–2 menit pertama</div><div class="tl-event">Nilai tingkat keparahan gejalamu</div><div class="tl-desc" id="tld1">Tanyakan pada diri sendiri: apakah ada perdarahan banyak? Nyeri hebat yang tidak tertahankan? Pusing atau hampir pingsan? Demam tinggi? Jika ya untuk salah satunya → langsung UGD. Jika tidak, evaluasi apakah perlu ke poli atau bidan.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(2)">
+        <div class="tl-left"><div class="tl-circle" id="tlc2">3</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Segera setelah</div><div class="tl-event">Hubungi dokter atau bidan terlebih dahulu</div><div class="tl-desc" id="tld2">Telepon dokter kandungan atau bidan kamu. Ceritakan gejala secara jelas: sudah berapa lama, seberapa berat, ada perdarahan atau tidak. Mereka akan memandu kamu ke langkah selanjutnya — apakah perlu ke UGD atau cukup ke klinik.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(3)">
+        <div class="tl-left"><div class="tl-circle" id="tlc3">4</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Saat perjalanan</div><div class="tl-event">Jangan mengemudi sendiri</div><div class="tl-desc" id="tld3">Minta pasangan, keluarga, atau tetangga untuk mengantar. Jika tidak ada, hubungi ojek online atau taksi. Dalam kondisi darurat, hubungi 119 (ambulans). Jangan mengemudi sendiri saat gejala berat — kondisimu bisa memburuk di jalan.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(4)">
+        <div class="tl-left"><div class="tl-circle" id="tlc4">5</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Di fasilitas medis</div><div class="tl-event">Informasikan status kehamilan segera</div><div class="tl-desc" id="tld4">Saat tiba di UGD atau klinik, segera sampaikan: "Saya sedang hamil, usia kehamilan ... minggu." Ini penting untuk triase dan penanganan. Bawa buku KIA, hasil USG terakhir, dan daftar obat yang sedang dikonsumsi jika memungkinkan.</div></div>
+      </div>
+    </div>
+    <div class="info-note info-red">
+      <i class="ti ti-alert-triangle" aria-hidden="true"></i>
+      <span><strong>Jangan tunggu sampai besok.</strong> Banyak komplikasi kehamilan yang bisa ditangani jika ditemukan lebih awal. Menunda bisa mengubah kondisi yang serius menjadi darurat.</span>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(5)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(7)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S7: DRAG & DROP ═════════════════════════════════════════ -->
+<div class="screen" id="s7">
+  <div class="ph">
+    <span class="chip chip-purple">Latihan Interaktif</span>
+    <h2 class="ph-title">Drag &amp; Drop: Pilah Gejalanya</h2>
+    <p class="ph-sub">Seret tiap gejala ke kategori yang tepat.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Gejala yang perlu dikategorikan:</div>
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-normal"
+        ondragover="ddAllowDrop(event,'normal')"
+        ondragleave="ddLeaveDrop('normal')"
+        ondrop="ddDrop(event,'normal')">
+        <div class="dd-zone-label"><i class="ti ti-check" style="color:var(--teal)" aria-hidden="true"></i>Keluhan Normal Kehamilan</div>
+      </div>
+      <div class="dd-zone" id="zone-bahaya"
+        ondragover="ddAllowDrop(event,'bahaya')"
+        ondragleave="ddLeaveDrop('bahaya')"
+        ondrop="ddDrop(event,'bahaya')">
+        <div class="dd-zone-label"><i class="ti ti-alert-triangle" style="color:var(--red)" aria-hidden="true"></i>Tanda Bahaya — Segera ke Dokter</div>
+      </div>
+    </div>
+    <div id="ddResult"></div>
+    <div style="margin-top:12px">
+      <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(6)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(8)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S8: MITOS VS FAKTA ══════════════════════════════════════ -->
+<div class="screen" id="s8">
+  <div class="ph">
+    <span class="chip chip-pink">Mitos vs Fakta</span>
+    <h2 class="ph-title">Luruskan Miskonsepsi</h2>
+    <p class="ph-sub">Pilih: apakah pernyataan berikut Mitos atau Fakta?</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="mythList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(7)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(9)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S9: STUDI KASUS ══════════════════════════════════════════ -->
+<div class="screen" id="s9">
+  <div class="ph">
+    <span class="chip chip-rose">Studi Kasus</span>
+    <h2 class="ph-title">Belajar dari Cerita Nyata</h2>
+    <p class="ph-sub">Dua kisah yang menggambarkan pentingnya mengenali tanda bahaya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#FFE6F2"><i class="ti ti-user-heart" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Rina, 28 tahun</div><div class="story-age">Kehamilan pertama · Usia kehamilan 8 minggu</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Rina mengalami flek merah dan nyeri kram di perut bawah sebelah kiri. Dia mengira ini hanya perdarahan implantasi normal. Suaminya juga meyakinkan bahwa ini wajar di awal kehamilan, jadi mereka memutuskan menunggu sampai jadwal kontrol minggu depan.</div></div>
+      <div class="story-section"><div class="story-label">Yang terjadi</div><div class="story-text">Dua jam kemudian, nyerinya semakin parah dan Rina mulai pusing hebat. Saat tiba di UGD, dokter mendiagnosis kehamilan ektopik dengan tuba yang hampir pecah. Rina langsung masuk kamar operasi darurat.</div></div>
+      <div class="story-lesson warning"><strong>Pelajaran:</strong> Nyeri satu sisi + perdarahan di awal kehamilan TIDAK boleh ditunggu. Ini bisa jadi tanda kehamilan ektopik — kondisi darurat yang mengancam jiwa. Penanganan Rina berhasil karena masih datang sebelum tuba benar-benar pecah.</div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#E1F5EE"><i class="ti ti-user" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Dewi, 32 tahun</div><div class="story-age">Kehamilan kedua · Usia kehamilan 10 minggu</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Dewi mengalami mual dan muntah yang sangat berat — tidak bisa minum air putih sama sekali selama 2 hari. Dia mengira ini bagian dari morning sickness biasa karena kehamilan pertamanya juga mual, walau tidak separah ini.</div></div>
+      <div class="story-section"><div class="story-label">Yang dilakukan</div><div class="story-text">Dewi memutuskan menghubungi bidan yang memberikannya kartu kontrol. Bidan langsung merujuk ke RS untuk infus dan pemeriksaan. Ternyata Dewi mengalami hiperemesis gravidarum dengan dehidrasi berat — kadar elektrolit sudah sangat rendah.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Dewi membuat keputusan yang tepat — tidak menunggu, tidak mengobati sendiri. Berkat respons cepatnya, janin tetap sehat dan kondisinya pulih setelah dua hari perawatan di RS.</div>
+    </div>
+
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(8)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(10)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S10: KAPAN KE UGD vs KAPAN KE POLI — DECISION TREE ════ -->
+<div class="screen" id="s10">
+  <div class="ph">
+    <span class="chip chip-red">Panduan Keputusan</span>
+    <h2 class="ph-title">Ke UGD atau ke Poli?</h2>
+    <p class="ph-sub">Ikuti panduan ini berdasarkan gejala yang kamu rasakan sekarang.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="dtArea"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(9)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(11)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S11: KONTAK DARURAT ══════════════════════════════════════ -->
+<div class="screen" id="s11">
+  <div class="ph">
+    <span class="chip chip-teal">Siapkan Sekarang</span>
+    <h2 class="ph-title">Kontak Penting &amp; Nomor Darurat</h2>
+    <p class="ph-sub">Simpan semua nomor ini di HP-mu sebelum dibutuhkan.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="hotline-card" style="background:var(--red-light);border:.5px solid var(--red-mid)">
+      <div class="hotline-icon" style="background:var(--red)"><i class="ti ti-ambulance" style="color:white;font-size:22px" aria-hidden="true"></i></div>
+      <div>
+        <div class="hotline-name">Ambulans Gawat Darurat Nasional</div>
+        <div class="hotline-num" style="color:var(--red)">119</div>
+        <div class="hotline-desc">Gratis, 24 jam, siap antar ke RS terdekat</div>
+      </div>
+    </div>
+    <div class="hotline-card" style="background:#FFF1E0;border:.5px solid #FDE68A">
+      <div class="hotline-icon" style="background:#D97706"><i class="ti ti-phone" style="color:white;font-size:22px" aria-hidden="true"></i></div>
+      <div>
+        <div class="hotline-name">Halo Kemkes (Kemenkes RI)</div>
+        <div class="hotline-num" style="color:#D97706">1500-567</div>
+        <div class="hotline-desc">Konsultasi kesehatan ibu dan anak, 24 jam</div>
+      </div>
+    </div>
+    <div class="hotline-card" style="background:var(--purple-light);border:.5px solid #D4C0FF">
+      <div class="hotline-icon" style="background:var(--p)"><i class="ti ti-building-hospital" style="color:white;font-size:22px" aria-hidden="true"></i></div>
+      <div>
+        <div class="hotline-name">RS / Klinik Terdekat 24 Jam</div>
+        <div class="hotline-num">Isi sendiri di buku KIA</div>
+        <div class="hotline-desc">Simpan di kontak HP sebagai "RS KANDUNGAN"</div>
+      </div>
+    </div>
+    <div class="hotline-card" style="background:var(--teal-light);border:.5px solid #9FE1CB">
+      <div class="hotline-icon" style="background:var(--teal)"><i class="ti ti-stethoscope" style="color:white;font-size:22px" aria-hidden="true"></i></div>
+      <div>
+        <div class="hotline-name">Dokter Kandungan / Bidan</div>
+        <div class="hotline-num">Simpan dari buku KIA-mu</div>
+        <div class="hotline-desc">Hubungi sebelum pergi ke faskes untuk arahan</div>
+      </div>
+    </div>
+
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin:16px 0 10px">Yang perlu disiapkan dari sekarang</div>
+    <div class="card">
+      <div class="obj-item"><div class="obj-num"><i class="ti ti-book" style="font-size:13px" aria-hidden="true"></i></div><div class="obj-text">Buku KIA selalu dalam tas — berisi riwayat kehamilan dan data penting</div></div>
+      <div class="obj-item"><div class="obj-num"><i class="ti ti-map-pin" style="font-size:13px" aria-hidden="true"></i></div><div class="obj-text">Simpan rute ke RS terdekat di Google Maps — cek apakah buka 24 jam</div></div>
+      <div class="obj-item"><div class="obj-num"><i class="ti ti-users" style="font-size:13px" aria-hidden="true"></i></div><div class="obj-text">Beritahu pasangan/keluarga di mana buku KIA disimpan dan apa yang harus dilakukan</div></div>
+      <div class="obj-item"><div class="obj-num"><i class="ti ti-credit-card" style="font-size:13px" aria-hidden="true"></i></div><div class="obj-text">Pastikan kartu BPJS/asuransi aktif dan selalu dibawa saat kontrol</div></div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(10)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(12)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S12: KUIS ════════════════════════════════════════════════ -->
+<div class="screen" id="s12">
+  <div class="ph">
+    <span class="chip chip-purple">Uji Pemahaman</span>
+    <h2 class="ph-title">Kuis: 10 Soal</h2>
+    <p class="ph-sub">Jawab setiap soal — ada penjelasan setelah menjawab.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<!-- ═══ S13: REFLEKSI ════════════════════════════════════════════ -->
+<div class="screen" id="s13">
+  <div class="ph">
+    <span class="chip chip-teal">Refleksi &amp; Rencana</span>
+    <h2 class="ph-title">Cek Kesiapanmu</h2>
+    <p class="ph-sub">Tinjau sejauh mana kamu sudah siap menghadapi tanda bahaya.</p>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="refl-item">
+        <div class="refl-q">Saya sudah menyimpan nomor dokter kandungan / bidan di HP.</div>
+        <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Sudah</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya tahu di mana RS atau klinik kandungan terdekat yang buka 24 jam.</div>
+        <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Tahu</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Pasangan atau keluarga saya tahu apa yang harus dilakukan jika tanda bahaya muncul.</div>
+        <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Tahu</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya bisa membedakan keluhan kehamilan normal dan tanda bahaya yang perlu segera ditangani.</div>
+        <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Bisa</button><button class="refl-btn belum" onclick="setRefl(this)">Masih ragu</button></div>
+      </div>
+    </div>
+
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px">Checklist kesiapan darurat — centang yang sudah dilakukan</div>
+    <div class="action-counter" id="actionCounter">0 dari 8 selesai</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="action-cat">Dokumen &amp; Identitas</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Buku KIA sudah dimiliki dan selalu dibawa saat kontrol</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Kartu BPJS atau asuransi kesehatan aktif dan tersimpan di dompet</div>
+      </div>
+      <div class="action-cat">Kontak Darurat</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Nomor dokter kandungan / bidan tersimpan di HP dengan label jelas</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Nomor 119 (ambulans) dan RS terdekat tersimpan di HP</div>
+      </div>
+      <div class="action-cat">Rencana Transportasi</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Rute ke RS atau klinik terdekat sudah disimpan di Google Maps</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Ada orang yang bisa mengantar kapan pun jika diperlukan (pasangan, keluarga, atau tetangga)</div>
+      </div>
+      <div class="action-cat">Edukasi Keluarga</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Pasangan sudah mengetahui tanda bahaya yang perlu diwaspadai</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Ada satu orang keluarga yang tahu lokasi semua dokumen penting kehamilan</div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:8px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(12)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(14)">Selesai →</button>
+  </div>
+</div>
+
+<!-- ═══ S14: SELESAI ════════════════════════════════════════════ -->
+<div class="screen" id="s14">
+  <div class="completion-hero">
+    <span class="completion-badge">🛡️</span>
+    <div class="completion-title">Modul Selesai!</div>
+    <div class="completion-sub">Kamu telah menyelesaikan modul Tanda Bahaya Trimester 1. Pengetahuan ini bisa menyelamatkan nyawa — milikmu dan si kecil.</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-alert-triangle" style="color:var(--red)" aria-hidden="true"></i></div><div class="summary-text"><strong>Tanda merah</strong> seperti perdarahan banyak, nyeri hebat satu sisi, atau pingsan memerlukan respons UGD segera.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-alert-circle" style="color:var(--amber)" aria-hidden="true"></i></div><div class="summary-text"><strong>Tanda kuning</strong> seperti muntah berlebihan, flek ringan persisten, atau demam memerlukan kunjungan ke dokter atau bidan hari itu juga.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-phone" style="color:var(--p)" aria-hidden="true"></i></div><div class="summary-text"><strong>Nomor 119</strong> adalah layanan ambulans gratis 24 jam yang bisa diandalkan saat darurat.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-clock" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>Jangan tunda.</strong> Waktu adalah faktor paling kritis dalam penanganan komplikasi kehamilan.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-book" style="color:var(--rose)" aria-hidden="true"></i></div><div class="summary-text"><strong>Buku KIA</strong> selalu dibawa — berisi semua riwayat kehamilan yang dibutuhkan tenaga medis saat darurat.</div></div>
+    </div>
+    <div class="info-note info-red" style="margin-top:4px">
+      <i class="ti ti-shield-heart" aria-hidden="true"></i>
+      <span>Jika kamu sedang mengalami tanda bahaya saat ini — <strong>hentikan modul ini dan segera cari bantuan medis.</strong></span>
+    </div>
+    <div class="next-card">
+      <div class="next-label">Modul Berikutnya</div>
+      <div class="next-title">Nutrisi Esensial di Trimester Pertama</div>
+      <div class="next-desc">Pelajari asupan penting yang mendukung perkembangan janin dan menjaga kesehatan ibu di 12 minggu pertama yang krusial.</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-purple" onclick="restartModule()">Ulangi dari Awal</button></div>
+  </div>
+</div>
+
+</div><!-- /module-wrap -->
+
+<script>
+/* ─── NAVIGATION ───────────────────────────────────────────── */
+const TOTAL = 14;
+const TITLES = {
+  1:'Tanda Bahaya Trimester 1', 2:'Tujuan Belajar', 3:'Kartu Belajar',
+  4:'8 Tanda Bahaya Utama', 5:'Normal vs Perlu Diwaspadai',
+  6:'Panduan Respons Darurat', 7:'Drag & Drop', 8:'Mitos vs Fakta',
+  9:'Studi Kasus', 10:'Ke UGD atau ke Poli?', 11:'Kontak Darurat',
+  12:'Kuis', 13:'Refleksi & Rencana', 14:'Selesai'
+};
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent = TITLES[n] || '';
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progressFill').style.width = Math.round((n/TOTAL)*100) + '%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function restartModule() {
+  qCurr=0; qScore=0; qAnswered=false;
+  dtCurrent=dtRoot; dtPath=[];
+  renderQuiz(); renderDT();
+  goTo(1);
+}
+
+/* ─── CAROUSEL ─────────────────────────────────────────────── */
+let cardIdx = 0;
+const TOTAL_CARDS = 8;
+(function initDots(){
+  const wrap = document.getElementById('cardDots');
+  for(let i=0;i<TOTAL_CARDS;i++){
+    const d = document.createElement('div');
+    d.className = 'card-dot'+(i===0?' active':'');
+    wrap.appendChild(d);
+  }
+})();
+function moveCard(dir) {
+  cardIdx = Math.max(0, Math.min(TOTAL_CARDS-1, cardIdx+dir));
+  document.getElementById('cardsTrack').style.transform = 'translateX(-'+(cardIdx*100)+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i) => d.classList.toggle('active', i===cardIdx));
+  document.getElementById('cardPrev').disabled = cardIdx===0;
+  document.getElementById('cardNext').disabled = cardIdx===TOTAL_CARDS-1;
+}
+
+/* ─── TIMELINE ─────────────────────────────────────────────── */
+function toggleTL(idx) {
+  for(let i=0;i<5;i++){
+    const isOpen = i===idx && !document.getElementById('tld'+i).classList.contains('open');
+    document.getElementById('tlc'+i).classList.toggle('act', isOpen);
+    document.getElementById('tld'+i).classList.toggle('open', isOpen);
+  }
+}
+
+/* ─── DANGER LIST ───────────────────────────────────────────── */
+const dangers = [
+  {level:'merah',icon:'ti-droplet-filled',title:'Perdarahan Merah Segar yang Banyak',
+   body:'Perdarahan sebanyak haid atau lebih, terutama jika disertai nyeri kram. Bisa menandakan ancaman keguguran, keguguran sedang terjadi, atau komplikasi lain yang memerlukan evaluasi segera.',
+   action:'Segera ke UGD', ac:'red'},
+  {level:'merah',icon:'ti-map-pin',title:'Nyeri Perut Hebat Satu Sisi',
+   body:'Nyeri tajam atau sangat kuat di satu sisi perut bawah, terutama jika disertai perdarahan dan pusing. Waspadai kehamilan ektopik — kondisi darurat bedah yang bisa mengancam jiwa jika terlambat ditangani.',
+   action:'Segera ke UGD', ac:'red'},
+  {level:'merah',icon:'ti-rotate',title:'Pusing Hebat atau Pingsan',
+   body:'Kehilangan kesadaran atau hampir pingsan, pusing berputar yang tidak membaik. Bisa menandakan perdarahan internal, tekanan darah sangat rendah, atau dehidrasi berat akibat muntah ekstrem.',
+   action:'Segera ke UGD', ac:'red'},
+  {level:'merah',icon:'ti-temperature',title:'Demam Tinggi (≥38°C) dengan Menggigil',
+   body:'Demam tinggi disertai menggigil, nyeri buang air kecil, atau keputihan berbau bisa menandakan infeksi serius (pielonefritis, korioamnionitis) yang berbahaya untuk janin dan ibu.',
+   action:'Segera ke UGD', ac:'red'},
+  {level:'kuning',icon:'ti-droplet',title:'Flek atau Perdarahan Ringan Berulang',
+   body:'Flek coklat atau merah muda ringan yang muncul berulang, meski tanpa nyeri. Perlu dievaluasi untuk menyingkirkan ancaman keguguran atau masalah plasenta.',
+   action:'Ke dokter/bidan hari ini', ac:'yellow'},
+  {level:'kuning',icon:'ti-mood-sick',title:'Muntah Ekstrem — Tidak Bisa Makan/Minum',
+   body:'Muntah lebih dari 3–4 kali sehari hingga tidak mampu mempertahankan cairan sama sekali, berat badan turun drastis, atau urin sangat pekat/gelap. Ini adalah hiperemesis gravidarum yang butuh penanganan medis.',
+   action:'Ke dokter/bidan hari ini', ac:'yellow'},
+  {level:'kuning',icon:'ti-heart-rate-monitor',title:'Tekanan Darah Sangat Tinggi',
+   body:'Tekanan darah ≥140/90 mmHg di awal kehamilan bisa menjadi tanda preeklamsia dini. Meski tanpa gejala lain, perlu evaluasi segera karena risiko komplikasi yang serius.',
+   action:'Ke dokter/bidan hari ini', ac:'yellow'},
+  {level:'kuning',icon:'ti-eye-off',title:'Gangguan Penglihatan atau Sakit Kepala Berat',
+   body:'Sakit kepala sangat kuat yang tidak membaik dengan istirahat, pandangan kabur, atau melihat bintang/kilat. Bisa menjadi tanda preeklamsia yang memerlukan evaluasi segera.',
+   action:'Ke dokter/bidan hari ini', ac:'yellow'},
+];
+(function buildDangers(){
+  document.getElementById('dangerList').innerHTML = dangers.map((d,i) =>
+    '<div class="danger-item level-'+d.level+'" id="di'+i+'" onclick="toggleDanger('+i+')">'+
+    '<div class="danger-header">'+
+    '<div class="danger-badge '+d.ac+'"><i class="ti '+d.icon+'" aria-hidden="true"></i></div>'+
+    '<div class="danger-title">'+d.title+'</div>'+
+    '<i class="ti ti-chevron-down danger-chevron" aria-hidden="true"></i>'+
+    '</div>'+
+    '<div class="danger-body">'+d.body+
+    '<div><span class="danger-action da-'+d.ac+'"><i class="ti ti-arrow-right" style="font-size:12px" aria-hidden="true"></i>'+d.action+'</span></div>'+
+    '</div>'+
+    '</div>'
+  ).join('');
+})();
+function toggleDanger(i) {
+  document.getElementById('di'+i).classList.toggle('open');
+}
+
+/* ─── FLIP CARDS ────────────────────────────────────────────── */
+const flips = [
+  {icon:'ti-droplet',fg:'#FEF2F2',bg:'#FECACA',ic:'#991B1B',
+   title:'Flek / Perdarahan',
+   bTitle:'Kapan berbahaya?',
+   bText:'Normal: flek coklat ringan tanpa nyeri di awal. BAHAYA: merah segar, banyak, atau disertai nyeri kram → segera ke UGD.'},
+  {icon:'ti-activity',fg:'#FFF9F0',bg:'#FDE68A',ic:'#92400E',
+   title:'Nyeri Perut',
+   bTitle:'Kapan berbahaya?',
+   bText:'Normal: kram ringan seperti kembung. BAHAYA: nyeri tajam hebat, satu sisi, tidak tertahankan, atau disertai perdarahan → segera ke UGD.'},
+  {icon:'ti-mood-sick',fg:'#F0FFF9',bg:'#D1FAE5',ic:'#065F46',
+   title:'Mual & Muntah',
+   bTitle:'Kapan berbahaya?',
+   bText:'Normal: mual pagi hari, muntah tapi masih bisa minum. BAHAYA: tidak bisa minum sama sekali, lemas berat, urin gelap → ke dokter hari ini.'},
+  {icon:'ti-temperature',fg:'#FFF8F0',bg:'#FEF3C7',ic:'#92400E',
+   title:'Demam',
+   bTitle:'Kapan berbahaya?',
+   bText:'Normal: tidak ada demam. BAHAYA: suhu ≥38°C disertai menggigil, nyeri BAK, atau keputihan berbau → segera ke UGD atau klinik.'},
+  {icon:'ti-rotate',fg:'#F8F7FF',bg:'#EDE6FF',ic:'#5B2BE0',
+   title:'Pusing',
+   bTitle:'Kapan berbahaya?',
+   bText:'Normal: pusing ringan saat berdiri cepat. BAHAYA: pusing berputar hebat, hampir pingsan, atau hilang kesadaran → segera ke UGD.'}
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML = flips.map(f =>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.fg+'">'+
+    '<i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:26px" aria-hidden="true"></i>'+
+    '<div class="flip-front-title" style="color:'+f.ic+'">'+f.title+'</div>'+
+    '<div class="flip-hint">Ketuk untuk tahu batasannya</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.bg+'">'+
+    '<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'+
+    '<div class="flip-back-text" style="color:'+f.ic+'">'+f.bText+'</div>'+
+    '</div></div></div>'
+  ).join('');
+})();
+
+/* ─── DRAG & DROP ───────────────────────────────────────────── */
+const ddData = [
+  {label:'Mual di pagi hari', answer:'normal'},
+  {label:'Perdarahan merah segar banyak', answer:'bahaya'},
+  {label:'Payudara nyeri & membesar', answer:'normal'},
+  {label:'Nyeri tajam satu sisi perut', answer:'bahaya'},
+  {label:'Sering buang air kecil', answer:'normal'},
+  {label:'Muntah ekstrem, tidak bisa minum', answer:'bahaya'},
+  {label:'Flek coklat ringan tanpa nyeri', answer:'normal'},
+  {label:'Demam tinggi ≥38°C', answer:'bahaya'},
+];
+let ddDragSrc = null;
+function buildDD() {
+  ['normal','bahaya'].forEach(z => {
+    const zone = document.getElementById('zone-'+z);
+    const label = zone.querySelector('.dd-zone-label');
+    zone.innerHTML = '';
+    zone.appendChild(label);
+    zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult').innerHTML = '';
+  document.getElementById('ddItems').innerHTML = ddData.map((d,i) =>
+    '<div class="dd-item" draggable="true" id="ddi'+i+'" data-idx="'+i+'" data-answer="'+d.answer+'"'+
+    ' ondragstart="ddDragSrc=this" ondragend="ddDragSrc=null">'+d.label+'</div>'
+  ).join('');
+}
+function ddAllowDrop(e,zone){ e.preventDefault(); document.getElementById('zone-'+zone).classList.add('drag-over'); }
+function ddLeaveDrop(zone){ document.getElementById('zone-'+zone).classList.remove('drag-over'); }
+function ddDrop(e,zone){
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+  if(!ddDragSrc) return;
+  const correct = ddDragSrc.dataset.answer === zone;
+  const placed = document.createElement('div');
+  placed.className = 'dd-placed '+(correct?'correct':'wrong');
+  placed.textContent = ddDragSrc.textContent;
+  placed.title = 'Klik untuk hapus dan coba lagi';
+  const srcEl = ddDragSrc;
+  placed.onclick = function(){
+    placed.remove();
+    srcEl.classList.remove('placed');
+    ddDragSrc = null;
+    document.getElementById('ddResult').innerHTML = '';
+  };
+  document.getElementById('zone-'+zone).appendChild(placed);
+  ddDragSrc.classList.add('placed');
+  ddDragSrc = null;
+  ddCheckAll();
+}
+function ddCheckAll(){
+  const all = document.querySelectorAll('#ddItems .dd-item');
+  if(!Array.from(all).every(el=>el.classList.contains('placed'))) return;
+  const correct = document.querySelectorAll('.dd-placed.correct').length;
+  const total = ddData.length;
+  document.getElementById('ddResult').innerHTML =
+    '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+(correct===total?'var(--teal-light)':'var(--amber-light)')+';color:'+(correct===total?'#085041':'#633806')+'">'+
+    (correct===total ? 'Sempurna! Semua '+total+' gejala benar dikategorikan!' : correct+' dari '+total+' benar. Klik item untuk coba lagi.')+
+    '</div>';
+}
+function resetDD(){ buildDD(); }
+buildDD();
+
+/* ─── MYTHS ─────────────────────────────────────────────────── */
+const myths = [
+  {stmt:'Flek atau bercak darah di trimester pertama selalu berarti keguguran.',
+   correct:'mitos',
+   exp:'Tidak selalu. Implantation bleeding (flek ringan coklat/merah muda tanpa nyeri) di awal kehamilan bisa normal. Namun perdarahan merah segar banyak ATAU flek yang disertai nyeri kram tetap harus dievaluasi dokter.'},
+  {stmt:'Muntah sangat parah hingga tidak bisa minum air adalah tanda bahaya yang perlu penanganan medis.',
+   correct:'fakta',
+   exp:'Benar. Hiperemesis gravidarum (muntah ekstrem) dapat menyebabkan dehidrasi berat, ketidakseimbangan elektrolit, dan membahayakan ibu serta janin. Kondisi ini memerlukan infus dan penanganan medis — bukan hanya istirahat di rumah.'},
+  {stmt:'Nyeri perut seperti kram ringan di trimester pertama selalu berbahaya dan harus segera ke UGD.',
+   correct:'mitos',
+   exp:'Tidak selalu. Kram ringan mirip menstruasi di awal kehamilan bisa normal — akibat rahim yang membesar dan ligamen yang meregang. Yang perlu diwaspadai adalah nyeri HEBAT, satu sisi, tidak tertahankan, atau disertai perdarahan.'},
+  {stmt:'Kehamilan ektopik bisa ditangani dengan istirahat total di rumah tanpa perlu ke rumah sakit.',
+   correct:'mitos',
+   exp:'Sama sekali tidak. Kehamilan ektopik adalah darurat medis yang memerlukan penanganan segera di rumah sakit — baik dengan obat maupun operasi. Menunggu di rumah saat tuba sudah terancam pecah bisa berakibat fatal.'},
+  {stmt:'Ibu hamil sebaiknya langsung ke UGD untuk SEMUA jenis keluhan, seberapapun ringannya.',
+   correct:'mitos',
+   exp:'Tidak semua keluhan perlu ke UGD. UGD adalah untuk kondisi mengancam jiwa: perdarahan banyak, nyeri hebat, pingsan, demam tinggi. Keluhan lebih ringan seperti flek tanpa nyeri atau tekanan darah sedikit tinggi bisa ditangani di poli kandungan atau bidan — namun tetap hari itu juga.'},
+];
+(function buildMyths(){
+  document.getElementById('mythList').innerHTML = myths.map((m,i) =>
+    '<div class="myth-card" id="mc'+i+'">'+
+    '<div class="myth-statement">'+m.stmt+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'+
+    '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth(i, chosen){
+  const correct = myths[i].correct;
+  const bM = document.getElementById('mb'+i+'_mitos');
+  const bF = document.getElementById('mb'+i+'_fakta');
+  bM.disabled = true; bF.disabled = true;
+  if(chosen==='mitos') bM.classList.add(chosen===correct?'correct':'wrong');
+  else bF.classList.add(chosen===correct?'correct':'wrong');
+  if(correct==='mitos') bM.classList.add('correct');
+  else bF.classList.add('correct');
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ─── DECISION TREE ─────────────────────────────────────────── */
+const dtRoot = {
+  q:'Apa gejala utama yang kamu alami sekarang?',
+  opts:[
+    {label:'Perdarahan dari jalan lahir', next:{
+      q:'Seberapa banyak perdarahannya?',
+      opts:[
+        {label:'Banyak — seperti haid atau lebih', next:{result:true,bg:'#FEF2F2',tc:'#991B1B',icon:'ti-ambulance',
+          title:'SEGERA ke UGD Sekarang',
+          text:'Perdarahan banyak di kehamilan trimester 1 adalah tanda bahaya tingkat merah. Jangan tunggu. Hubungi 119 atau minta diantar ke UGD terdekat segera. Baringkan diri sambil menunggu bantuan.'}},
+        {label:'Sedikit — flek atau bercak', next:{
+          q:'Apakah ada nyeri perut yang menyertai?',
+          opts:[
+            {label:'Ya, ada nyeri — terutama satu sisi', next:{result:true,bg:'#FEF2F2',tc:'#991B1B',icon:'ti-ambulance',
+              title:'SEGERA ke UGD',
+              text:'Flek + nyeri satu sisi bisa menandakan kehamilan ektopik — kondisi darurat. Segera ke UGD, jangan tunda meskipun fleknya sedikit.'}},
+            {label:'Tidak ada nyeri', next:{result:true,bg:'#FFFBEB',tc:'#92400E',icon:'ti-stethoscope',
+              title:'Ke Dokter atau Bidan Hari Ini',
+              text:'Flek tanpa nyeri bisa jadi normal (implantation bleeding) tapi tetap perlu evaluasi untuk memastikan kehamilan baik-baik saja. Jangan tunggu sampai jadwal kontrol berikutnya — pergi hari ini.'}}
+          ]
+        }}
+      ]
+    }},
+    {label:'Nyeri perut', next:{
+      q:'Bagaimana karakter nyerinya?',
+      opts:[
+        {label:'Sangat hebat, tidak tertahankan, atau satu sisi', next:{result:true,bg:'#FEF2F2',tc:'#991B1B',icon:'ti-ambulance',
+          title:'SEGERA ke UGD',
+          text:'Nyeri hebat atau satu sisi di trimester 1 harus dievaluasi segera untuk menyingkirkan kehamilan ektopik dan komplikasi serius lainnya. Pergi ke UGD sekarang.'}},
+        {label:'Ringan seperti kram, bisa ditahan', next:{result:true,bg:'#F0FFF9',tc:'#085041',icon:'ti-check-circle',
+          title:'Pantau dan Hubungi Bidan',
+          text:'Kram ringan di trimester 1 bisa normal karena rahim membesar. Pantau: apakah membaik? Ada perdarahan? Jika nyeri meningkat atau ada gejala lain, segera hubungi bidan atau dokter.'}}
+      ]
+    }},
+    {label:'Muntah sangat parah', next:{
+      q:'Sudah berapa lama tidak bisa minum/makan sama sekali?',
+      opts:[
+        {label:'Lebih dari 24 jam', next:{result:true,bg:'#FEF2F2',tc:'#991B1B',icon:'ti-ambulance',
+          title:'Segera ke UGD atau Klinik',
+          text:'Tidak bisa minum lebih dari 24 jam adalah tanda dehidrasi berat. Kamu memerlukan cairan infus segera. Pergi ke UGD atau klinik sekarang — jangan tunggu.'}},
+        {label:'Kurang dari 24 jam tapi sangat lemas', next:{result:true,bg:'#FFFBEB',tc:'#92400E',icon:'ti-stethoscope',
+          title:'Ke Dokter atau Bidan Hari Ini',
+          text:'Muntah berlebihan yang membuat sangat lemas adalah hiperemesis gravidarum. Hubungi bidan atau doktermu hari ini untuk mendapat penanganan — tidak perlu menunggu.'}}
+      ]
+    }},
+    {label:'Pusing hebat atau hampir pingsan', next:{result:true,bg:'#FEF2F2',tc:'#991B1B',icon:'ti-ambulance',
+      title:'SEGERA ke UGD',
+      text:'Pusing hebat atau hampir pingsan di kehamilan bisa menandakan perdarahan internal, tekanan darah sangat rendah, atau dehidrasi berat. Minta bantuan orang terdekat dan pergi ke UGD sekarang. Jangan mengemudi sendiri.'}},
+    {label:'Demam tinggi', next:{result:true,bg:'#FEF2F2',tc:'#991B1B',icon:'ti-ambulance',
+      title:'Segera ke UGD atau Dokter Hari Ini',
+      text:'Demam ≥38°C pada ibu hamil tidak boleh diabaikan. Bisa menandakan infeksi serius yang berbahaya bagi janin. Jika disertai menggigil atau nyeri punggung bawah — langsung UGD. Jika tidak, tetap ke dokter hari ini.'}}
+  ]
+};
+let dtCurrent = dtRoot, dtPath = [];
+function renderDT(){
+  const a = document.getElementById('dtArea');
+  if(!a) return;
+  if(dtCurrent.result){
+    a.innerHTML =
+      (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '')+
+      '<div class="dt-result" style="background:'+dtCurrent.bg+'">'+
+      '<div class="dt-result-icon"><i class="ti '+dtCurrent.icon+'" style="color:'+dtCurrent.tc+';font-size:36px" aria-hidden="true"></i></div>'+
+      '<div class="dt-result-title" style="color:'+dtCurrent.tc+'">'+dtCurrent.title+'</div>'+
+      '<div class="dt-result-text">'+dtCurrent.text+'</div>'+
+      '</div>'+
+      '<div class="info-note info-purple" style="margin-top:4px"><i class="ti ti-phone" aria-hidden="true"></i>Ambulans darurat: <strong>119</strong> &nbsp;·&nbsp; Halo Kemkes: <strong>1500-567</strong></div>'+
+      '<button class="btn btn-outline" style="margin-top:8px" onclick="dtCurrent=dtRoot;dtPath=[];renderDT()">Mulai ulang panduan</button>';
+    return;
+  }
+  a.innerHTML =
+    (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '')+
+    '<div class="dt-card">'+
+    '<div class="dt-q">'+dtCurrent.q+'</div>'+
+    '<div class="dt-opts">'+dtCurrent.opts.map((o,i)=>'<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>').join('')+'</div>'+
+    '</div>';
+}
+function chooseDT(i){
+  dtPath.push(dtCurrent.opts[i].label);
+  dtCurrent = dtCurrent.opts[i].next;
+  renderDT();
+}
+renderDT();
+
+/* ─── QUIZ ──────────────────────────────────────────────────── */
+const quizData = [
+  {q:'Manakah yang termasuk tanda bahaya tingkat MERAH yang memerlukan respons ke UGD segera?',
+   opts:['Mual ringan di pagi hari','Flek coklat tanpa nyeri di minggu ke-6','Perdarahan merah segar disertai nyeri kram hebat','Payudara terasa nyeri dan membesar'],
+   ans:2, exp:'Perdarahan merah segar + nyeri kram adalah tanda bahaya tingkat merah yang memerlukan evaluasi UGD segera. Bisa menandakan ancaman keguguran atau kehamilan ektopik. Tiga gejala lainnya adalah keluhan normal di trimester pertama.'},
+  {q:'Rina hamil 8 minggu mengalami nyeri tajam di sisi kiri perut bawah disertai flek merah. Apa yang paling tepat dilakukan?',
+   opts:['Istirahat di rumah dan tunggu sampai besok','Minum obat pereda nyeri dan pantau perkembangannya','Segera ke UGD karena kemungkinan kehamilan ektopik','Hubungi teman yang pernah hamil untuk minta saran'],
+   ans:2, exp:'Nyeri tajam satu sisi + perdarahan di trimester 1 adalah tanda klasik kehamilan ektopik — kondisi darurat yang bisa mengancam jiwa jika tuba falopi sampai pecah. Harus ke UGD segera, tidak boleh ditunda.'},
+  {q:'Apa yang membedakan hiperemesis gravidarum dari morning sickness biasa?',
+   opts:['Terjadi hanya di pagi hari, bukan siang','Tidak bisa mempertahankan cairan sama sekali dan menyebabkan dehidrasi berat','Mual tapi jarang sampai muntah','Berlangsung hanya di minggu pertama kehamilan'],
+   ans:1, exp:'Hiperemesis gravidarum ditandai dengan muntah yang sangat parah hingga tidak bisa mempertahankan cairan apapun, menyebabkan dehidrasi berat, dan sering disertai penurunan berat badan >5%. Morning sickness biasa masih bisa minum walau sedikit.'},
+  {q:'Berapa nomor darurat ambulans nasional yang bisa dihubungi 24 jam secara gratis?',
+   opts:['118','119','112','1500-567'],
+   ans:1, exp:'119 adalah nomor Ambulans Gawat Darurat Nasional (AGEN) yang gratis dan beroperasi 24 jam. Nomor 112 adalah darurat kepolisian. Nomor 1500-567 adalah Halo Kemkes untuk konsultasi kesehatan.'},
+  {q:'Kehamilan ektopik yang tidak segera ditangani paling berbahaya karena berpotensi menyebabkan...',
+   opts:['Kelahiran prematur','Perdarahan internal massif akibat tuba falopi yang pecah','Bayi lahir cacat','Tekanan darah tinggi yang ekstrem'],
+   ans:1, exp:'Kehamilan ektopik (embrio berkembang di tuba falopi) paling sering berakhir dengan tuba yang pecah, menyebabkan perdarahan internal yang masif dan bisa fatal. Itulah mengapa deteksi dan penanganan cepat sangat kritis.'},
+  {q:'Flek coklat ringan tanpa nyeri di usia kehamilan 6 minggu kemungkinan besar adalah...',
+   opts:['Tanda keguguran yang pasti akan terjadi','Implantation bleeding yang bisa normal di awal kehamilan','Tanda kehamilan ektopik','Infeksi saluran reproduksi yang berbahaya'],
+   ans:1, exp:'Implantation bleeding — flek ringan coklat atau merah muda tanpa nyeri di minggu-minggu awal kehamilan — bisa normal dan terjadi saat embrio menempel di dinding rahim. Namun tetap perlu dilaporkan ke dokter atau bidan untuk evaluasi, terutama jika berulang.'},
+  {q:'Mana yang BENAR tentang langkah saat tanda bahaya muncul?',
+   opts:['Tunggu sampai gejala hilang sendiri baru ke dokter','Langsung mengemudi sendiri ke RS agar lebih cepat','Hubungi dokter/bidan terlebih dahulu untuk mendapat arahan','Minum obat yang tersedia di rumah sambil memantau'],
+   ans:2, exp:'Menghubungi dokter atau bidan terlebih dahulu memungkinkan mereka memberikan arahan: apakah perlu UGD atau cukup klinik, dan persiapan apa yang perlu dilakukan. Mengemudi sendiri saat kondisi berat berbahaya. Menunggu atau minum obat sendiri bisa memperburuk kondisi.'},
+  {q:'Dokumen apa yang sebaiknya selalu dibawa saat kontrol kandungan dan sangat penting saat darurat?',
+   opts:['KTP saja sudah cukup','Buku KIA (Kesehatan Ibu dan Anak)','Foto USG terakhir yang dicetak','Kartu BPJS saja'],
+   ans:1, exp:'Buku KIA berisi seluruh riwayat kehamilan — termasuk hasil lab, tekanan darah, USG, dan catatan dokter. Saat darurat, buku KIA membantu tenaga medis mendapat gambaran kehamilan dengan cepat tanpa harus menggali riwayat dari awal.'},
+  {q:'Kapan ibu hamil trimester 1 TIDAK perlu langsung ke UGD, cukup ke poli kandungan atau bidan?',
+   opts:['Saat perdarahan merah segar banyak','Saat nyeri perut sangat hebat yang tidak tertahankan','Saat tekanan darah 145/92 tanpa gejala lain','Saat pusing sampai hampir pingsan'],
+   ans:2, exp:'Tekanan darah tinggi tanpa gejala lain (tanpa sakit kepala berat, gangguan penglihatan, atau nyeri ulu hati) dapat dievaluasi di poli kandungan atau bidan hari itu juga. Tiga pilihan lainnya adalah kondisi darurat yang memerlukan UGD segera.'},
+  {q:'Apa tindakan pertama yang PALING tepat saat tanda bahaya muncul?',
+   opts:['Langsung posting ke media sosial untuk minta saran','Tetap tenang, nilai tingkat keparahan, lalu hubungi dokter atau bidan','Minum air putih banyak dan tidur dulu','Cari informasi di internet minimal 1 jam sebelum memutuskan'],
+   ans:1, exp:'Langkah pertama yang benar adalah tetap tenang, menilai keparahan gejala (apakah termasuk tanda merah atau kuning), lalu segera menghubungi dokter atau bidan untuk mendapat arahan. Panik, menunda, atau mencari informasi sendiri justru membuang waktu berharga.'}
+];
+let qCurr=0, qScore=0, qAnswered=false;
+function renderQuiz(){
+  const c = document.getElementById('quizContainer');
+  if(!c) return;
+  if(qCurr >= quizData.length){ showQuizResult(); return; }
+  const q = quizData[qCurr];
+  c.innerHTML =
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+q.opts.map((o,i)=>'<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+'</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+    (qCurr<quizData.length-1
+      ? '<button class="btn btn-purple" onclick="nextQuiz()">Soal Berikutnya →</button>'
+      : '<button class="btn btn-purple" onclick="showQuizResult()">Lihat Hasil →</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+function answerQuiz(chosen){
+  if(qAnswered) return;
+  qAnswered = true;
+  const q = quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((btn,idx)=>{
+    btn.disabled = true;
+    if(idx===q.ans) btn.classList.add('correct');
+    else if(idx===chosen) btn.classList.add('wrong');
+  });
+  if(chosen===q.ans) qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display = 'block';
+}
+function nextQuiz(){ qCurr++; qAnswered=false; renderQuiz(); }
+function showQuizResult(){
+  const pct = Math.round((qScore/quizData.length)*100);
+  let level,title,interp,strength,area;
+  if(pct<50){
+    level='low'; title='Mari Pelajari Lagi!';
+    interp='Memahami tanda bahaya adalah hal yang sangat penting. Coba baca ulang kartu belajar dan ulangi kuis ini.';
+    strength='Kamu sudah mengambil langkah pertama yang tepat dengan mempelajari modul ini.';
+    area='Fokus ulang pada: perbedaan tanda bahaya merah vs kuning, dan kapan harus ke UGD vs ke poli.';
+  } else if(pct<80){
+    level='mid'; title='Hampir Siap!';
+    interp='Pemahaman cukup baik. Beberapa skenario spesifik mungkin perlu diperdalam.';
+    strength='Kamu memahami konsep dasar tanda bahaya dan respons yang tepat.';
+    area='Perdalam tentang gejala kehamilan ektopik dan langkah-langkah respons darurat yang benar.';
+  } else {
+    level='high'; title='Siap Menghadapi Situasi Darurat!';
+    interp='Pemahaman tanda bahayamu sangat baik. Kamu siap untuk mengenali dan merespons situasi darurat dengan tepat.';
+    strength='Kamu memahami semua tanda bahaya utama, cara membedakan tingkat keparahan, dan langkah respons yang benar.';
+    area='Bagikan pengetahuan ini kepada pasangan dan keluarga — semakin banyak yang tahu, semakin aman.';
+  }
+  const bars = quizData.map((_,i)=>'<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>').join('');
+  document.getElementById('quizContainer').innerHTML =
+    '<div class="insight-score-display">'+
+    '<span class="insight-score-num">'+qScore+'</span><span class="insight-score-max"> / '+quizData.length+'</span>'+
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div>'+
+    '</div>'+
+    '<div class="insight-meter">'+bars+'</div>'+
+    '<div class="insight-block" style="background:#F8F7FF;border:.5px solid rgba(91,43,224,.1)">'+
+    '<div class="insight-block-label" style="color:var(--p)">'+title+'</div>'+
+    '<div class="insight-block-text" style="color:var(--muted)">'+interp+'</div></div>'+
+    '<div class="insight-block" style="background:var(--teal-light)">'+
+    '<div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div>'+
+    '<div class="insight-block-text" style="color:#085041">'+strength+'</div></div>'+
+    '<div class="insight-block" style="background:var(--amber-light)">'+
+    '<div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div>'+
+    '<div class="insight-block-text" style="color:#633806">'+area+'</div></div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+    '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+    '<button class="btn btn-purple" onclick="goTo(13)">Lanjutkan ke Refleksi →</button>'+
+    '</div>';
+}
+renderQuiz();
+
+/* ─── REFLECTION ────────────────────────────────────────────── */
+function setRefl(btn){
+  btn.closest('.refl-btns').querySelectorAll('.refl-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+/* ─── ACTION PLAN ───────────────────────────────────────────── */
+function toggleAction(el){
+  el.classList.toggle('checked');
+  const all = document.querySelectorAll('#s13 .action-item');
+  const done = document.querySelectorAll('#s13 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent = done+' dari '+all.length+' selesai';
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

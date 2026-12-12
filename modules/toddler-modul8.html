@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanda Bahaya 1–3 Tahun — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+  --warm:#F97316;--warm-light:#FFF0E6;
+  --red:#DC2626;--red-light:#FEF2F2;
+  --green:#16A34A;--green-light:#DCFCE7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--red),var(--warm));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+.chip-warm{background:var(--warm-light);color:#C2410C}
+.chip-red{background:var(--red-light);color:var(--red)}
+.chip-green{background:var(--green-light);color:var(--green)}
+
+/* LAYOUT */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTON */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-red{background:linear-gradient(135deg,#991B1B,var(--red));color:white}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK — merah darurat gradient */
+.hook-hero{background:linear-gradient(145deg,#991B1B 0%,var(--red) 45%,#EA580C 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-hero::after{content:'';position:absolute;left:-16px;bottom:-32px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:21px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:#991B1B;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--purple-light);color:var(--p);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--p);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--purple-light);font-size:13px;font-weight:500;color:#534AB7;line-height:1.5;border-top:.5px solid rgba(91,43,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--p)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(91,43,224,.2);transition:all .2s}
+.card-dot.active{background:var(--p);width:16px;border-radius:3px}
+
+/* SINYAL TIMELINE (S4) */
+.sinyal-timeline{display:flex;flex-direction:column;gap:0}
+.sinyal-step{display:flex;gap:14px;cursor:pointer}
+.sinyal-left{display:flex;flex-direction:column;align-items:center;min-width:42px}
+.sinyal-circle{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0;transition:all .3s;border:1.5px solid rgba(220,38,38,.25);background:var(--red-light);color:var(--red)}
+.sinyal-circle.act{background:var(--red);color:white;border-color:var(--red);box-shadow:0 0 0 4px rgba(220,38,38,.15)}
+.sinyal-vline{flex:1;width:1.5px;background:rgba(220,38,38,.15);margin:4px 0;min-height:16px}
+.sinyal-content{padding-bottom:18px;flex:1}
+.sinyal-usia{font-size:11px;color:var(--red);font-weight:600;margin-bottom:2px;text-transform:uppercase;letter-spacing:.5px}
+.sinyal-event{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.sinyal-desc{font-size:13px;color:var(--muted);line-height:1.65;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.sinyal-desc.open{max-height:300px}
+.sinyal-why{font-size:12px;padding:8px 10px;border-radius:8px;margin-top:6px;background:var(--red-light);color:#7F1D1D;line-height:1.5;font-weight:500}
+
+/* FAKTOR GRID */
+.factor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.factor-card{border-radius:14px;padding:14px;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.factor-card.open{border-color:rgba(91,43,224,.2)}
+.factor-icon{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.factor-label{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px}
+.factor-detail{font-size:12px;color:var(--muted);line-height:1.5;max-height:0;overflow:hidden;transition:max-height .3s ease}
+.factor-detail.open{max-height:120px}
+.factor-tap{font-size:10px;color:var(--muted);margin-top:4px;opacity:.6}
+
+/* ACCORDION */
+.bahaya-card{background:var(--card);border:.5px solid rgba(220,38,38,.2);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.bahaya-header{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+.bahaya-badge{min-width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.bahaya-title{flex:1;font-size:14px;font-weight:600;color:var(--text)}
+.bahaya-chevron{font-size:16px;color:var(--muted);transition:transform .25s}
+.bahaya-card.open .bahaya-chevron{transform:rotate(180deg)}
+.bahaya-detail{font-size:13px;color:var(--muted);line-height:1.7;max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 16px}
+.bahaya-card.open .bahaya-detail{max-height:400px;padding:0 16px 14px}
+.bahaya-list{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.bahaya-list li{display:flex;gap:8px;align-items:flex-start}
+.bahaya-list li::before{content:'!';min-width:18px;height:18px;border-radius:50%;background:var(--red-light);color:var(--red);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.bahaya-green-list li::before{content:'✓';background:var(--green-light);color:var(--green)}
+
+/* FLIP CARDS */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.flip-wrap{height:140px;perspective:800px;cursor:pointer}
+.flip-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .45s}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;border-radius:14px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center}
+.flip-front{border:.5px solid rgba(91,43,224,.12)}
+.flip-back{background:var(--purple-light);border:.5px solid rgba(91,43,224,.2);transform:rotateY(180deg)}
+.flip-front i{font-size:28px;margin-bottom:8px}
+.flip-front-label{font-size:13px;font-weight:600;color:var(--text)}
+.flip-front-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.flip-back-text{font-size:12px;color:#534AB7;line-height:1.5;font-weight:500}
+
+/* DRAG & DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;min-height:48px}
+.dd-item{padding:8px 14px;background:var(--card);border:.5px solid rgba(91,43,224,.2);border-radius:10px;font-size:13px;font-weight:500;cursor:grab;user-select:none;transition:all .15s}
+.dd-item:active{cursor:grabbing;opacity:.7}
+.dd-zones{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.dd-zone{border:1.5px dashed rgba(91,43,224,.25);border-radius:14px;padding:12px;min-height:68px;transition:background .2s}
+.dd-zone.drag-over{background:var(--purple-light)}
+.dd-zone-label{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.dd-placed{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}
+.dd-placed .dd-item.correct{background:var(--green-light);border-color:var(--green);color:var(--green)}
+.dd-placed .dd-item.wrong{background:var(--red-light);border-color:var(--red);color:var(--red)}
+
+/* MITOS VS FAKTA */
+.myth-card{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;padding:18px;margin-bottom:12px}
+.myth-statement{font-size:15px;font-weight:500;color:var(--text);margin-bottom:14px;line-height:1.55}
+.myth-btns{display:flex;gap:10px}
+.myth-btn{flex:1;padding:10px;border-radius:12px;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid;font-family:'Inter',sans-serif;transition:all .15s}
+.myth-btn:disabled{cursor:default}
+.myth-exp{font-size:13px;color:var(--muted);line-height:1.6;margin-top:12px;padding:12px;background:#F8F7FF;border-radius:10px;border-left:3px solid var(--p);display:none}
+.myth-exp.show{display:block}
+
+/* TABS */
+.tab-row{display:flex;gap:6px;overflow-x:auto;padding:0 16px;scrollbar-width:none;margin-bottom:4px}
+.tab-row::-webkit-scrollbar{display:none}
+.tab-btn{padding:8px 16px;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;border:.5px solid rgba(91,43,224,.2);background:transparent;white-space:nowrap;color:var(--muted);font-family:'Inter',sans-serif;transition:all .15s}
+.tab-btn.active{background:var(--p);color:white;border-color:var(--p)}
+.tab-content{display:none;padding:0 16px}
+.tab-content.active{display:block}
+
+/* STORY */
+.story-card{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.story-header{padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+.story-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-name{font-size:15px;font-weight:600;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted);margin-top:2px}
+.story-section{padding:12px 18px;border-top:.5px solid rgba(91,43,224,.06)}
+.story-section-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.story-section-text{font-size:13px;color:var(--text);line-height:1.65}
+.story-lesson{margin:12px 18px;padding:12px;background:var(--purple-light);border-radius:12px;font-size:13px;color:#534AB7;font-weight:500;line-height:1.5;display:flex;gap:8px;align-items:flex-start}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;padding:18px;margin:0 16px}
+.dt-breadcrumb{font-size:12px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;min-height:18px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:14px;line-height:1.5}
+.dt-opts{display:flex;flex-direction:column;gap:8px}
+.dt-opt{padding:12px 14px;background:#F8F7FF;border:.5px solid rgba(91,43,224,.15);border-radius:12px;font-size:14px;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif;text-align:left;transition:all .15s;font-weight:500}
+.dt-opt:hover{background:var(--purple-light)}
+.dt-result{padding:16px;border-radius:14px;font-size:14px;line-height:1.65}
+.dt-result.green{background:var(--green-light);color:#14532D}
+.dt-result.red{background:var(--red-light);color:#7F1D1D}
+.dt-result.amber{background:var(--amber-light);color:#633806}
+.dt-result.purple{background:var(--purple-light);color:#3B1DA8}
+
+/* QUIZ */
+.quiz-q-num{font-size:12px;color:var(--muted);margin-bottom:6px}
+.quiz-q-text{font-size:15px;font-weight:500;color:var(--text);margin-bottom:14px;line-height:1.55}
+.quiz-options{display:flex;flex-direction:column;gap:8px}
+.quiz-opt{padding:12px 14px;background:#F8F7FF;border:.5px solid rgba(91,43,224,.15);border-radius:12px;font-size:14px;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif;text-align:left;transition:all .15s;font-weight:500}
+.quiz-opt:disabled{cursor:default}
+.quiz-opt.correct{background:var(--green-light);border-color:var(--green);color:#14532D}
+.quiz-opt.wrong{background:var(--red-light);border-color:var(--red);color:#7F1D1D}
+.quiz-exp{font-size:13px;color:var(--muted);line-height:1.6;margin-top:12px;padding:12px;background:#F8F7FF;border-radius:10px;border-left:3px solid var(--p);display:none}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);margin-top:12px;text-align:right}
+.insight-score-display{text-align:center;padding:20px 0 14px}
+.insight-score-num{font-size:42px;font-weight:600;color:var(--p)}
+.insight-score-max{font-size:22px;color:var(--muted)}
+.insight-meter{display:flex;gap:4px;justify-content:center;margin-bottom:16px}
+.insight-bar{width:22px;height:8px;border-radius:4px;background:rgba(91,43,224,.1)}
+.insight-bar.fill-high{background:var(--green)}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-low{background:var(--red)}
+.insight-block{border-radius:14px;padding:14px;margin-bottom:10px}
+.insight-block-label{font-size:13px;font-weight:600;margin-bottom:4px}
+.insight-block-text{font-size:13px;line-height:1.55}
+
+/* REFLEKSI */
+.refl-item{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:14px;padding:14px;margin-bottom:10px}
+.refl-q{font-size:14px;font-weight:500;color:var(--text);margin-bottom:10px;line-height:1.5}
+.refl-btns{display:flex;gap:8px}
+.refl-btn{flex:1;padding:9px;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid;font-family:'Inter',sans-serif;transition:all .15s}
+.refl-btn.ya{border-color:var(--green);color:var(--green);background:transparent}
+.refl-btn.ya.sel{background:var(--green);color:white}
+.refl-btn.belum{border-color:var(--amber);color:var(--amber);background:transparent}
+.refl-btn.belum.sel{background:var(--amber);color:white}
+
+/* ACTION PLAN */
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.06);cursor:pointer;transition:opacity .15s}
+.action-item:last-child{border-bottom:none}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal);color:white}
+.action-item.checked .action-text{text-decoration:line-through;opacity:.5}
+.action-check{width:24px;height:24px;border-radius:8px;border:1.5px solid rgba(91,43,224,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;transition:all .2s}
+.action-text{font-size:14px;color:var(--text);line-height:1.5;padding-top:2px}
+.action-counter{font-size:13px;color:var(--muted);text-align:center;margin-top:10px;padding:8px;background:#F8F7FF;border-radius:10px}
+
+/* SUMMARY */
+.summary-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:.5px solid rgba(91,43,224,.06)}
+.summary-item:last-child{border-bottom:none}
+.summary-item i{font-size:17px;color:var(--p);flex-shrink:0;margin-top:1px}
+.summary-item-text{font-size:13px;color:var(--text);line-height:1.55}
+.completion-hero{background:linear-gradient(145deg,#991B1B,var(--red),#EA580C);border-radius:20px;padding:24px 20px;margin:16px;text-align:center;color:white}
+.completion-hero i{font-size:40px;margin-bottom:10px}
+.completion-hero-title{font-size:18px;font-weight:600;margin-bottom:6px}
+.completion-hero-sub{font-size:13px;opacity:.85;line-height:1.5}
+.next-card{background:var(--card);border:.5px solid rgba(91,43,224,.15);border-radius:16px;padding:16px 18px;display:flex;gap:12px;align-items:center;margin:0 16px}
+.next-card-icon{width:44px;height:44px;border-radius:14px;background:var(--purple-light);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.next-card-title{font-size:14px;font-weight:600;color:var(--text)}
+.next-card-sub{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* INFO NOTES */
+.info-note{border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.6;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start}
+.info-note i{font-size:17px;flex-shrink:0;margin-top:1px}
+.info-red{background:var(--red-light);color:#7F1D1D}
+.info-red i{color:var(--red)}
+.info-green{background:var(--green-light);color:#14532D}
+.info-green i{color:var(--green)}
+.info-amber{background:var(--amber-light);color:#633806}
+.info-amber i{color:var(--amber)}
+.info-purple{background:var(--purple-light);color:#3B1DA8}
+.info-purple i{color:var(--p)}
+.info-teal{background:var(--teal-light);color:#0F6E56}
+.info-teal i{color:var(--teal)}
+
+/* USIA TABS */
+.usia-tabs{display:flex;gap:6px;padding:0 16px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
+.usia-tabs::-webkit-scrollbar{display:none}
+.usia-tab{padding:7px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;border:.5px solid rgba(220,38,38,.25);background:transparent;white-space:nowrap;color:var(--muted);font-family:'Inter',sans-serif;transition:all .15s;flex-shrink:0}
+.usia-tab.active{background:var(--red);color:white;border-color:var(--red)}
+.usia-content{display:none;padding:0 16px}
+.usia-content.active{display:block}
+
+/* MILESTONE ITEM */
+.ms-item{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:.5px solid rgba(91,43,224,.06)}
+.ms-item:last-child{border-bottom:none}
+.ms-dot{min-width:10px;height:10px;border-radius:50%;margin-top:4px;flex-shrink:0}
+.ms-dot.red{background:var(--red)}
+.ms-dot.amber{background:var(--amber)}
+.ms-dot.green{background:var(--green)}
+.ms-text{font-size:13px;color:var(--text);line-height:1.55}
+.ms-tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:6px;display:inline-block;margin-top:4px}
+.ms-tag.red{background:var(--red-light);color:var(--red)}
+.ms-tag.amber{background:var(--amber-light);color:var(--amber)}
+.ms-tag.green{background:var(--green-light);color:var(--green)}
+
+/* URGENCY BAND */
+.urgency-band{border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+.urgency-badge{min-width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.urgency-title{font-size:13px;font-weight:600;margin-bottom:3px}
+.urgency-text{font-size:12px;line-height:1.55;opacity:.85}
+.urgency-1{background:var(--red-light)}
+.urgency-1 .urgency-title{color:#7F1D1D}
+.urgency-1 .urgency-text{color:#7F1D1D}
+.urgency-2{background:var(--amber-light)}
+.urgency-2 .urgency-title{color:#633806}
+.urgency-2 .urgency-text{color:#633806}
+.urgency-3{background:var(--green-light)}
+.urgency-3 .urgency-title{color:#14532D}
+.urgency-3 .urgency-text{color:#14532D}
+</style>
+</head>
+<body>
+<div class="module-wrap">
+<div class="nav-bar">
+  <span class="nav-logo">temanii</span>
+  <span class="nav-title" id="navTitle">Tanda Bahaya 1–3 Tahun</span>
+  <span class="nav-step" id="navStep">1 / 14</span>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- ════ S1: HOOK ════ -->
+<div class="screen active" id="s1">
+<div class="hook-hero">
+  <div class="hook-icon"><i class="ti ti-alert-triangle" style="font-size:32px;color:white"></i></div>
+  <div class="hook-title">Tanda Bahaya Pertumbuhan, Perkembangan & Perilaku Usia 1–3 Tahun</div>
+  <div class="hook-fact"><strong>Tahukah kamu?</strong> 1 dari 6 anak usia 1–3 tahun mengalami keterlambatan perkembangan yang bisa dideteksi lebih awal — namun sebagian besar orang tua baru menyadari setelah anak masuk TK atau SD.</div>
+  <div class="hook-stats">
+    <div class="hook-stat"><div class="hook-stat-num">80%</div><div class="hook-stat-label">kasus bisa diintervensi dini</div></div>
+    <div class="hook-stat"><div class="hook-stat-num">3 th</div><div class="hook-stat-label">window emas otak berkembang</div></div>
+    <div class="hook-stat"><div class="hook-stat-num">4 domain</div><div class="hook-stat-label">yang perlu dipantau</div></div>
+  </div>
+  <div class="hook-q">"Apakah kamu tahu perbedaan antara variasi normal dan tanda bahaya sesungguhnya?"</div>
+  <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+</div>
+</div>
+
+<!-- ════ S2: TUJUAN ════ -->
+<div class="screen" id="s2">
+<div class="ph"><span class="chip chip-red">Tujuan Belajar</span>
+<div class="ph-title">Yang Akan Kamu Kuasai</div>
+<div class="ph-sub">Setelah modul ini, kamu bisa bertindak cepat dan tepat.</div></div>
+<div class="px">
+<div class="card">
+  <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Membedakan variasi normal vs tanda bahaya nyata dalam pertumbuhan fisik, perkembangan motorik, bicara, dan perilaku anak 1–3 tahun</div></div>
+  <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Mengenali <strong>red flags</strong> di setiap domain perkembangan berdasarkan usia dan memahami kapan harus segera ke dokter</div></div>
+  <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Memahami tanda bahaya perilaku termasuk potensi <strong>gangguan spektrum autisme</strong>, keterlambatan bicara, dan masalah sensoris</div></div>
+  <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Menggunakan <strong>decision tree</strong> praktis untuk memutuskan tindakan: pantau, konsultasi, atau darurat</div></div>
+  <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Menyusun rencana pemantauan rutin yang bisa langsung diterapkan di rumah</div></div>
+</div>
+</div>
+<div class="btn-row"><button class="btn btn-outline" onclick="goTo(1)">← Kembali</button><button class="btn btn-red" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- ════ S3: KARTU BELAJAR ════ -->
+<div class="screen" id="s3">
+<div class="ph"><span class="chip chip-red">Kartu Belajar</span>
+<div class="ph-title">8 Konsep Kunci</div>
+<div class="ph-sub">Tap kartu untuk menjelajahi — geser kiri/kanan untuk berpindah.</div></div>
+<div class="cards-carousel"><div class="cards-track" id="cardsTrack">
+
+<div class="learn-card"><div class="learn-card-inner">
+<div class="learn-card-header">
+<div class="learn-card-icon" style="background:#FEF2F2"><i class="ti ti-chart-line" style="font-size:22px;color:var(--red)"></i></div>
+<div class="learn-card-title">4 Domain Pemantauan</div>
+<div class="learn-card-body">Perkembangan anak dipantau di 4 domain utama: <strong>pertumbuhan fisik</strong> (BB, TB, LK), <strong>motorik</strong> (kasar & halus), <strong>bahasa/bicara</strong>, dan <strong>perilaku/sosial-emosi</strong>. Keterlambatan di satu domain sering berkaitan dengan domain lain — jangan dipantau secara terpisah.</div>
+</div>
+<div class="learn-card-illus"><i class="ti ti-info-circle"></i><span>Gunakan buku KMS (Kartu Menuju Sehat) dan jadwal imunisasi sebagai panduan pemantauan rutin. Dokter anak bisa melakukan KPSP (Kuesioner Pra-Skrining Perkembangan) setiap 3 bulan.</span></div>
+<div class="learn-card-takehome"><i class="ti ti-bulb"></i><span>Pemantauan holistik 4 domain jauh lebih akurat dari melihat satu aspek saja.</span></div>
+</div></div>
+
+<div class="learn-card"><div class="learn-card-inner">
+<div class="learn-card-header">
+<div class="learn-card-icon" style="background:#FEF2F2"><i class="ti ti-alert-triangle" style="font-size:22px;color:var(--red)"></i></div>
+<div class="learn-card-title">Red Flag vs Variasi Normal</div>
+<div class="learn-card-body"><strong>Variasi normal</strong>: setiap anak punya tempo berbeda dalam batas wajar. <strong>Red flag</strong>: keterlambatan yang melampaui batas atas usia normal, atau <em>regresi</em> — kemampuan yang sudah dimiliki kemudian menghilang. Regresi adalah sinyal lebih kuat dari keterlambatan progresif.</div>
+</div>
+<div class="learn-card-illus"><i class="ti ti-info-circle"></i><span>Anak yang belum bisa berjalan di usia 13–15 bulan masih dalam variasi normal. Anak yang sudah berjalan lalu tiba-tiba tidak bisa = red flag.</span></div>
+<div class="learn-card-takehome"><i class="ti ti-bulb"></i><span>Regresi (kemampuan yang hilang) selalu merupakan tanda bahaya — kapanpun itu terjadi.</span></div>
+</div></div>
+
+<div class="learn-card"><div class="learn-card-inner">
+<div class="learn-card-header">
+<div class="learn-card-icon" style="background:#DCFCE7"><i class="ti ti-ruler-measure" style="font-size:22px;color:var(--green)"></i></div>
+<div class="learn-card-title">Pertumbuhan Fisik Normal</div>
+<div class="learn-card-body">Usia 1–3 tahun: kenaikan BB ~2–2,5 kg/tahun, TB ~10–12 cm/tahun, LK ~2 cm/tahun. Pola kurva lebih penting dari angka tunggal — anak yang selalu di persentil 10 tapi tumbuh konsisten berbeda dengan anak yang <em>menyeberang</em> persentil ke bawah.</div>
+</div>
+<div class="learn-card-illus"><i class="ti ti-info-circle"></i><span>Waspada jika: BB tidak naik 2 kali kunjungan berturut-turut, atau garis di KMS turun memotong 2 garis persentil ke bawah.</span></div>
+<div class="learn-card-takehome"><i class="ti ti-bulb"></i><span>Tren persentil jauh lebih bermakna dibanding angka absolut di satu titik waktu.</span></div>
+</div></div>
+
+<div class="learn-card"><div class="learn-card-inner">
+<div class="learn-card-header">
+<div class="learn-card-icon" style="background:#FFF0E6"><i class="ti ti-run" style="font-size:22px;color:var(--warm)"></i></div>
+<div class="learn-card-title">Motorik Kasar & Halus</div>
+<div class="learn-card-body">Motorik kasar 1–3 tahun: berjalan mandiri (≤15 bln), berlari (18 bln), naik tangga (24 bln), lompat (30 bln). Motorik halus: menara 2 balok (15 bln), menggambar garis vertikal (24 bln), membuka botol (30 bln). Asimetri anggota gerak (satu sisi lebih lemah) adalah red flag kuat.</div>
+</div>
+<div class="learn-card-illus"><i class="ti ti-info-circle"></i><span>Motorik kasar dan halus berkembang dari proksimal ke distal (pusat ke ujung). Anak yang punya masalah koordinasi besar biasanya juga kesulitan motorik halus.</span></div>
+<div class="learn-card-takehome"><i class="ti ti-bulb"></i><span>Tidak berjalan mandiri di usia 18 bulan = perlu evaluasi segera, bukan "ditunggu dulu".</span></div>
+</div></div>
+
+<div class="learn-card"><div class="learn-card-inner">
+<div class="learn-card-header">
+<div class="learn-card-icon" style="background:var(--purple-light)"><i class="ti ti-message-circle" style="font-size:22px;color:var(--p)"></i></div>
+<div class="learn-card-title">Perkembangan Bahasa & Bicara</div>
+<div class="learn-card-body">Milestone bahasa kritis: kata pertama bermakna (≤12 bln), 2 kata berbeda (≤15 bln), 10+ kata (≤18 bln), 2 kata dikombinasikan (≤24 bln), kalimat 3 kata (≤30 bln). Bicara yang dapat dipahami orang asing: ~50% di usia 2 tahun, ~75% di usia 3 tahun.</div>
+</div>
+<div class="learn-card-illus"><i class="ti ti-info-circle"></i><span>Bilingual atau trilingual bisa menyebabkan sedikit keterlambatan, tapi milestone tetap harus tercapai — hanya dalam bahasa apapun yang digunakan.</span></div>
+<div class="learn-card-takehome"><i class="ti ti-bulb"></i><span>Tidak ada kata bermakna di usia 16 bulan = evaluasi segera, jangan tunggu.</span></div>
+</div></div>
+
+<div class="learn-card"><div class="learn-card-inner">
+<div class="learn-card-header">
+<div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-brain" style="font-size:22px;color:var(--rose)"></i></div>
+<div class="learn-card-title">Tanda Bahaya Perilaku & ASD</div>
+<div class="learn-card-body">ASD (Autism Spectrum Disorder) dapat dideteksi mulai usia 18 bulan dengan skrining M-CHAT. Red flags: tidak menunjuk (pointing) di usia 12 bln, tidak merespons nama, tidak ada kontak mata bermakna, bermain repetitif, meltdown ekstrem, tidak berbagi perhatian (joint attention), hipersensitivitas sensoris.</div>
+</div>
+<div class="learn-card-illus"><i class="ti ti-info-circle"></i><span>Diagnosis ASD tidak menghalangi perkembangan optimal — justru intervensi dini sebelum usia 3 tahun memiliki hasil terbaik karena plastisitas otak.</span></div>
+<div class="learn-card-takehome"><i class="ti ti-bulb"></i><span>M-CHAT (Modified Checklist for Autism in Toddlers) bisa diunduh gratis dan dilakukan mandiri di rumah.</span></div>
+</div></div>
+
+<div class="learn-card"><div class="learn-card-inner">
+<div class="learn-card-header">
+<div class="learn-card-icon" style="background:var(--teal-light)"><i class="ti ti-stethoscope" style="font-size:22px;color:var(--teal)"></i></div>
+<div class="learn-card-title">Kapan Harus ke Dokter?</div>
+<div class="learn-card-body">Ada 3 urgensi: <strong>Darurat</strong> (segera IGD) — kejang, penurunan kesadaran, regresi tiba-tiba; <strong>Segera</strong> (dalam 1–2 hari) — tidak ada milestone di batas atas usia; <strong>Elektif</strong> (jadwal kontrol) — pertumbuhan di bawah persentil tapi konsisten. Jangan hanya "tunggu dan lihat" tanpa batas waktu.</div>
+</div>
+<div class="learn-card-illus"><i class="ti ti-info-circle"></i><span>Dokter spesialis yang relevan: Sp.A (anak umum), Sp.A-KN (neurologi anak), Sp.KJ anak (psikiatri), atau ahli terapi wicara dan terapis okupasi.</span></div>
+<div class="learn-card-takehome"><i class="ti ti-bulb"></i><span>"Nanti juga bisa" tanpa batasan waktu adalah keputusan terbesar yang paling sering disesali orang tua.</span></div>
+</div></div>
+
+<div class="learn-card"><div class="learn-card-inner">
+<div class="learn-card-header">
+<div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-shield-check" style="font-size:22px;color:var(--amber)"></i></div>
+<div class="learn-card-title">Protektif vs Risiko</div>
+<div class="learn-card-body">Faktor <strong>protektif</strong>: stimulasi kaya (buku, lagu, bicara), gizi optimal, pemantauan rutin, lingkungan aman. Faktor <strong>risiko</strong>: screen time berlebihan (>1 jam/hari usia &lt;2 thn), paparan rokok, kurang interaksi sosial langsung, malnutrisi, infeksi berulang. Screen time adalah faktor risiko keterlambatan bicara yang paling sering diabaikan.</div>
+</div>
+<div class="learn-card-illus"><i class="ti ti-info-circle"></i><span>WHO dan AAP merekomendasikan: nol screen time usia &lt;18 bulan (kecuali video call), maksimal 1 jam/hari usia 2–3 tahun dengan konten berkualitas.</span></div>
+<div class="learn-card-takehome"><i class="ti ti-bulb"></i><span>Screen time berlebihan bukan hanya masalah konten — waktu yang dipakai untuk layar adalah waktu yang hilang dari interaksi manusia.</span></div>
+</div></div>
+
+</div></div>
+<div class="card-nav">
+  <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Prev</button>
+  <div class="card-dots" id="cardDots"></div>
+  <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Next →</button>
+</div>
+<div class="btn-row"><button class="btn btn-outline" onclick="goTo(2)">← Kembali</button><button class="btn btn-red" onclick="goTo(4)">Lanjutkan →</button></div>
+</div>
+
+<!-- ════ S4: SINYAL TIMELINE (Milestone Kritis per Usia) ════ -->
+<div class="screen" id="s4">
+<div class="ph"><span class="chip chip-red">Interaktif</span>
+<div class="ph-title">Milestone Kritis & Batas Waspada</div>
+<div class="ph-sub">Tap tiap usia untuk melihat red flags spesifik.</div></div>
+<div class="px">
+<div class="info-note info-amber"><i class="ti ti-info-circle"></i><div>Ini adalah batas <strong>waspada</strong> (upper limit) — bukan rata-rata. Jika anak belum mencapai ini di usia tersebut, perlu evaluasi.</div></div>
+<div class="sinyal-timeline" id="sinyalTimeline"></div>
+</div>
+<div class="btn-row"><button class="btn btn-outline" onclick="goTo(3)">← Kembali</button><button class="btn btn-red" onclick="goTo(5)">Lanjutkan →</button></div>
+</div>
+
+<!-- ════ S5: DOMAIN GRID (4 Domain Bahaya) ════ -->
+<div class="screen" id="s5">
+<div class="ph"><span class="chip chip-red">Interaktif</span>
+<div class="ph-title">4 Domain Tanda Bahaya</div>
+<div class="ph-sub">Tap setiap domain untuk melihat red flags spesifik.</div></div>
+<div class="px">
+<div class="factor-grid" id="domainGrid"></div>
+</div>
+<div class="btn-row"><button class="btn btn-outline" onclick="goTo(4)">← Kembali</button><button class="btn btn-red" onclick="goTo(6)">Lanjutkan →</button></div>
+</div>
+
+<!-- ════ S6: URGENSI ACCORDION ════ -->
+<div class="screen" id="s6">
+<div class="ph"><span class="chip chip-red">Panduan Tindakan</span>
+<div class="ph-title">Level Urgensi & Tindakan</div>
+<div class="ph-sub">Tap untuk melihat detail tanda dan langkah yang harus diambil.</div></div>
+<div class="px" id="urgensiList"></div>
+<div class="btn-row"><button class="btn btn-outline" onclick="goTo(5)">← Kembali</button><button class="btn btn-red" onclick="goTo(7)">Lanjutkan →</button></div>
+</div>
+
+<!-- ════ S7: FLIP CARDS ════ -->
+<div class="screen" id="s7">
+<div class="ph"><span class="chip chip-purple">Flip Cards</span>
+<div class="ph-title">Normal vs Perlu Perhatian</div>
+<div class="ph-sub">Tap setiap kartu untuk melihat penjelasannya.</div></div>
+<div class="flip-grid" id="flipGrid"></div>
+<div style="padding:12px 16px"><div class="info-note info-purple"><i class="ti ti-flip-horizontal"></i><div>Tap kartu untuk membaliknya dan lihat penjelasan detail.</div></div></div>
+<div class="btn-row"><button class="btn btn-outline" onclick="goTo(6)">← Kembali</button><button class="btn btn-red" onclick="goTo(8)">Lanjutkan →</button></div>
+</div>
+
+<!-- ════ S8: DRAG & DROP ════ -->
+<div class="screen" id="s8">
+<div class="ph"><span class="chip chip-purple">Drag & Drop</span>
+<div class="ph-title">Sortir: Segera Dokter atau Pantau Dulu?</div>
+<div class="ph-sub">Drag setiap tanda ke kategori yang tepat.</div></div>
+<div class="px">
+<div class="info-note info-red"><i class="ti ti-alert-triangle"></i><div>Letakkan setiap tanda ke kategori yang benar berdasarkan urgensinya.</div></div>
+<div class="dd-items" id="ddItems"></div>
+<div class="dd-zones" id="ddZones">
+  <div class="dd-zone" id="zone-segera" ondrop="ddDrop(event)" ondragover="ddAllowDrop(event)" ondragleave="ddLeaveDrop(event)">
+    <div class="dd-zone-label">🚨 Segera ke Dokter</div>
+    <div class="dd-placed" id="placed-segera"></div>
+  </div>
+  <div class="dd-zone" id="zone-pantau" ondrop="ddDrop(event)" ondragover="ddAllowDrop(event)" ondragleave="ddLeaveDrop(event)">
+    <div class="dd-zone-label">👁️ Pantau & Catat</div>
+    <div class="dd-placed" id="placed-pantau"></div>
+  </div>
+</div>
+<div style="display:flex;gap:8px;margin-top:10px">
+  <button class="btn btn-outline btn-sm" onclick="checkDD()">Cek Jawaban</button>
+  <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset</button>
+</div>
+<div id="ddResult" style="margin-top:10px;font-size:13px;color:var(--muted);display:none"></div>
+</div>
+<div class="btn-row"><button class="btn btn-outline" onclick="goTo(7)">← Kembali</button><button class="btn btn-red" onclick="goTo(9)">Lanjutkan →</button></div>
+</div>
+
+<!-- ════ S9: MITOS VS FAKTA ════ -->
+<div class="screen" id="s9">
+<div class="ph"><span class="chip chip-purple">Mitos vs Fakta</span>
+<div class="ph-title">Mitos yang Berbahaya</div>
+<div class="ph-sub">Pilih: apakah pernyataan ini MITOS atau FAKTA?</div></div>
+<div class="px" id="mythList"></div>
+<div class="btn-row"><button class="btn btn-outline" onclick="goTo(8)">← Kembali</button><button class="btn btn-red" onclick="goTo(10)">Lanjutkan →</button></div>
+</div>
+
+<!-- ════ S10: INFO TABS (Pemantauan per Usia) ════ -->
+<div class="screen" id="s10">
+<div class="ph"><span class="chip chip-teal">Referensi</span>
+<div class="ph-title">Checklist per Usia</div>
+<div class="ph-sub">Gunakan sebagai panduan kunjungan ke dokter anak.</div></div>
+<div class="usia-tabs" id="usiaTabs"></div>
+<div id="usiaContents"></div>
+<div class="btn-row"><button class="btn btn-outline" onclick="goTo(9)">← Kembali</button><button class="btn btn-red" onclick="goTo(11)">Lanjutkan →</button></div>
+</div>
+
+<!-- ════ S11: STUDI KASUS ════ -->
+<div class="screen" id="s11">
+<div class="ph"><span class="chip chip-purple">Studi Kasus</span>
+<div class="ph-title">Cerita Nyata, Pelajaran Nyata</div>
+<div class="ph-sub">Belajar dari pengalaman keluarga lain.</div></div>
+<div class="px">
+
+<div class="story-card">
+<div class="story-header">
+  <div class="story-icon" style="background:#FFF0E6"><i class="ti ti-user" style="font-size:22px;color:var(--warm)"></i></div>
+  <div><div class="story-name">Reza, 2 Tahun 4 Bulan</div><div class="story-age">Keterlambatan Bicara + Screen Time Tinggi</div></div>
+</div>
+<div class="story-section">
+  <div class="story-section-label">Kondisi</div>
+  <div class="story-section-text">Reza belum bisa mengucapkan kalimat 2 kata di usia 24 bulan. Hanya bicara 5–6 kata tunggal. Orang tua menganggap ini normal karena "ayahnya dulu juga telat bicara". Reza terbiasa menonton tablet 4–5 jam per hari sejak usia 1 tahun.</div>
+</div>
+<div class="story-section">
+  <div class="story-section-label">Yang Terjadi</div>
+  <div class="story-section-text">Di usia 28 bulan, orang tua baru konsultasi setelah guru playgroup menyarankan. Evaluasi menunjukkan keterlambatan bahasa ekspresif signifikan. Screen time diganti dengan waktu interaksi aktif. Terapi wicara dimulai 2× seminggu.</div>
+</div>
+<div class="story-section">
+  <div class="story-section-label">Hasil</div>
+  <div class="story-section-text">Setelah 6 bulan terapi, Reza sudah bisa membuat kalimat 3–4 kata. Progres baik, tapi dokter menjelaskan bahwa intervensi di usia 18–24 bulan akan memberi hasil lebih optimal karena plastisitas otak lebih tinggi.</div>
+</div>
+<div class="story-lesson"><i class="ti ti-bulb" style="color:var(--amber);flex-shrink:0;margin-top:1px"></i><span>"Faktor genetik tidak meniadakan kewajiban untuk mengevaluasi. Keterlambatan tetap perlu dinilai — terlepas dari riwayat keluarga."</span></div>
+</div>
+
+<div class="story-card">
+<div class="story-header">
+  <div class="story-icon" style="background:#FEF2F2"><i class="ti ti-heart" style="font-size:22px;color:var(--red)"></i></div>
+  <div><div class="story-name">Nayla, 18 Bulan</div><div class="story-age">Deteksi Dini ASD — Hasil Intervensi Optimal</div></div>
+</div>
+<div class="story-section">
+  <div class="story-section-label">Kondisi</div>
+  <div class="story-section-text">Di usia 12 bulan Nayla tidak menunjuk benda, tidak melambaikan tangan, dan jarang merespons namanya. Kontak mata minimal. Orang tua awalnya menganggap Nayla "pendiam dan mandiri".</div>
+</div>
+<div class="story-section">
+  <div class="story-section-label">Tindakan</div>
+  <div class="story-section-text">Ibu membaca tentang M-CHAT dan memutuskan melakukan skrining mandiri di usia 16 bulan. Hasilnya positif risiko tinggi. Segera konsultasi ke Sp.A. Diagnosis ASD ditegakkan di usia 18 bulan. Program terapi intensif (ABA + wicara + okupasi) segera dimulai.</div>
+</div>
+<div class="story-section">
+  <div class="story-section-label">Hasil</div>
+  <div class="story-section-text">Di usia 4 tahun, Nayla masuk sekolah reguler dengan pendampingan. Kosakata lebih dari 200 kata. Kemampuan sosial berkembang baik. Dokter menyebut ini salah satu kasus dengan progres terbaik berkat deteksi dan intervensi dini.</div>
+</div>
+<div class="story-lesson"><i class="ti ti-bulb" style="color:var(--p);flex-shrink:0;margin-top:1px"></i><span>"Deteksi dini ASD sebelum usia 2 tahun, dikombinasikan dengan terapi intensif, menghasilkan perbedaan yang sangat signifikan dalam outcome jangka panjang."</span></div>
+</div>
+
+</div>
+<div class="btn-row"><button class="btn btn-outline" onclick="goTo(10)">← Kembali</button><button class="btn btn-red" onclick="goTo(12)">Lanjutkan →</button></div>
+</div>
+
+<!-- ════ S12: DECISION TREE ════ -->
+<div class="screen" id="s12">
+<div class="ph"><span class="chip chip-purple">Decision Tree</span>
+<div class="ph-title">Harus Bagaimana Sekarang?</div>
+<div class="ph-sub">Ikuti panduan ini untuk memutuskan langkah tepat.</div></div>
+<div class="dt-card">
+  <div class="dt-breadcrumb" id="dtBreadcrumb"></div>
+  <div id="dtContent"></div>
+</div>
+<div style="padding:8px 16px"><button class="btn btn-outline btn-sm" id="dtReset" onclick="dtReset()" style="display:none">← Mulai Ulang</button></div>
+<div class="btn-row"><button class="btn btn-outline" onclick="goTo(11)">← Kembali</button><button class="btn btn-red" onclick="goTo(13)">Lanjutkan →</button></div>
+</div>
+
+<!-- ════ S13: KUIS ════ -->
+<div class="screen" id="s13">
+<div class="ph"><span class="chip chip-purple">Kuis</span>
+<div class="ph-title">Uji Pemahamanmu</div>
+<div class="ph-sub">10 soal — jawab dengan teliti.</div></div>
+<div class="px" id="quizContainer"></div>
+<div class="btn-row"><button class="btn btn-outline" onclick="goTo(12)">← Kembali</button></div>
+</div>
+
+<!-- ════ S14: REFLEKSI & ACTION PLAN ════ -->
+<div class="screen" id="s14">
+<div class="ph"><span class="chip chip-red">Refleksi</span>
+<div class="ph-title">Saatnya Bertindak</div>
+<div class="ph-sub">Tinjau kesiapanmu dan buat rencana konkret.</div></div>
+<div class="px">
+
+<div class="card">
+<div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:12px">Refleksi Diri</div>
+<div class="refl-item"><div class="refl-q">Apakah kamu sudah mengetahui milestone kunci yang harus dicapai anak di usianya sekarang?</div><div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">✓ Sudah</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div></div>
+<div class="refl-item"><div class="refl-q">Pernahkah kamu menggunakan M-CHAT atau KPSP untuk skrining perkembangan anakmu?</div><div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">✓ Pernah</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div></div>
+<div class="refl-item"><div class="refl-q">Apakah screen time anak sudah sesuai rekomendasi WHO/AAP untuk usianya?</div><div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">✓ Sudah</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div></div>
+<div class="refl-item" style="border:none"><div class="refl-q">Apakah kamu tahu kapan harus segera bawa anak ke dokter vs cukup pantau di rumah?</div><div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">✓ Tahu</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div></div>
+</div>
+
+<div class="card">
+<div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px">Action Plan</div>
+<div style="font-size:13px;color:var(--muted);margin-bottom:14px">Tap item untuk menandai selesai.</div>
+<div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px"></i></div><div class="action-text">Cek buku KMS anak — pastikan garis pertumbuhan tidak memotong 2 persentil ke bawah</div></div>
+<div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px"></i></div><div class="action-text">Lakukan skrining M-CHAT jika anak berusia 16–30 bulan (tersedia gratis online)</div></div>
+<div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px"></i></div><div class="action-text">Catat milestone yang sudah dan belum tercapai berdasarkan checklist usia ini</div></div>
+<div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px"></i></div><div class="action-text">Jadwalkan kunjungan ke dokter anak dalam 2 minggu jika ada red flag yang ditemukan</div></div>
+<div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px"></i></div><div class="action-text">Evaluasi screen time anak — kurangi dan ganti dengan interaksi langsung (baca buku, bernyanyi, bermain)</div></div>
+<div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px"></i></div><div class="action-text">Simpan nomor dokter anak dan IGD RS terdekat — siap diakses kapanpun dibutuhkan</div></div>
+<div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px"></i></div><div class="action-text">Berbagi informasi tanda bahaya ini dengan pasangan atau pengasuh anak</div></div>
+<div class="action-item" onclick="toggleAction(this)" style="border:none"><div class="action-check"><i class="ti ti-check" style="font-size:12px"></i></div><div class="action-text">Tandai jadwal kunjungan KPSP berikutnya bersama dokter anak (setiap 3 bulan)</div></div>
+<div class="action-counter" id="actionCounter">0 dari 8 selesai</div>
+</div>
+
+<div class="card">
+<div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:12px">Ringkasan Modul</div>
+<div class="summary-item"><i class="ti ti-alert-triangle"></i><div class="summary-item-text">Regresi kemampuan = selalu red flag, kapanpun terjadi</div></div>
+<div class="summary-item"><i class="ti ti-clock"></i><div class="summary-item-text">Tidak berjalan di 18 bln, tidak ada kata di 16 bln = evaluasi segera</div></div>
+<div class="summary-item"><i class="ti ti-chart-line"></i><div class="summary-item-text">Tren persentil lebih penting dari angka tunggal di KMS</div></div>
+<div class="summary-item"><i class="ti ti-brain"></i><div class="summary-item-text">M-CHAT untuk skrining ASD bisa dilakukan mandiri di rumah usia 16–30 bln</div></div>
+<div class="summary-item"><i class="ti ti-device-tv-off"></i><div class="summary-item-text">Nol screen time &lt;18 bln; maks 1 jam/hari usia 2–3 tahun</div></div>
+<div class="summary-item" style="border:none"><i class="ti ti-first-aid-kit"></i><div class="summary-item-text">Window emas intervensi = sebelum usia 3 tahun</div></div>
+</div>
+
+</div>
+
+<div class="completion-hero">
+  <i class="ti ti-shield-check"></i>
+  <div class="completion-hero-title">Modul Selesai! Kamu Lebih Siap</div>
+  <div class="completion-hero-sub">Pengetahuan ini bisa menjadi perbedaan antara "terlambat tahu" dan "bertindak tepat waktu".</div>
+</div>
+<div class="next-card" style="margin-bottom:16px">
+  <div class="next-card-icon"><i class="ti ti-vaccine" style="font-size:22px;color:var(--p)"></i></div>
+  <div>
+    <div class="next-card-title">Modul Berikutnya</div>
+    <div class="next-card-sub">Imunisasi & Jadwal Vaksin Anak 1–3 Tahun</div>
+  </div>
+</div>
+<div class="btn-row"><button class="btn btn-outline" onclick="goTo(13)">← Kembali</button><button class="btn btn-purple" onclick="restartModule()">Ulangi Modul</button></div>
+</div>
+
+</div><!-- /module-wrap -->
+
+<script>
+/* ─── NAV & SCREEN ───────────────────────────────────────── */
+const TOTAL = 14;
+const screenTitles = ['','Hook','Tujuan Belajar','Kartu Belajar','Milestone Kritis','4 Domain Bahaya','Level Urgensi','Normal vs Perlu Perhatian','Drag & Drop','Mitos vs Fakta','Checklist per Usia','Studi Kasus','Decision Tree','Kuis','Refleksi & Action Plan'];
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('s' + n);
+  if (!el) return;
+  el.classList.add('active');
+  el.scrollIntoView({behavior:'smooth', block:'start'});
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('navTitle').textContent = screenTitles[n] || '';
+  document.getElementById('progressFill').style.width = Math.round((n / TOTAL) * 100) + '%';
+  if (n === 4) initSinyal();
+  if (n === 5) initDomain();
+  if (n === 6) initUrgensi();
+  if (n === 7) initFlip();
+  if (n === 8) buildDD();
+  if (n === 9) initMyths();
+  if (n === 10) initUsia();
+  if (n === 12) renderDT();
+  if (n === 13) { qCurr = 0; qScore = 0; qAnswered = false; renderQuiz(); }
+  document.getElementById('dtReset').style.display = dtPath.length ? 'block' : 'none';
+}
+function restartModule() {
+  qCurr = 0; qScore = 0; qAnswered = false;
+  dtCurrent = dtRoot; dtPath = [];
+  goTo(1);
+}
+
+/* ─── CAROUSEL ───────────────────────────────────────────── */
+let cardIdx = 0;
+const TOTAL_CARDS = 8;
+function buildDots() {
+  const el = document.getElementById('cardDots');
+  if (!el) return;
+  el.innerHTML = Array.from({length:TOTAL_CARDS},(_,i)=>'<div class="card-dot'+(i===0?' active':'')+'"></div>').join('');
+}
+buildDots();
+function moveCard(dir) {
+  cardIdx = Math.max(0, Math.min(TOTAL_CARDS - 1, cardIdx + dir));
+  const track = document.getElementById('cardsTrack');
+  if (track) track.style.transform = 'translateX(-' + (cardIdx * 100) + '%)';
+  document.querySelectorAll('.card-dot').forEach((d, i) => d.classList.toggle('active', i === cardIdx));
+  const prev = document.getElementById('cardPrev');
+  const next = document.getElementById('cardNext');
+  if (prev) prev.disabled = cardIdx === 0;
+  if (next) next.disabled = cardIdx === TOTAL_CARDS - 1;
+}
+
+/* ─── S4: SINYAL TIMELINE ────────────────────────────────── */
+const sinyalData = [
+  {
+    usia: '12 Bulan',
+    event: 'Batas Waspada 12 Bulan',
+    desc: 'Belum bisa: berdiri sendiri meski sebentar, menggunakan ibu jari dan telunjuk untuk menjepit benda, mengucapkan setidaknya 1–2 kata bermakna (mama/papa), merespons namanya saat dipanggil, menunjuk atau melambaikan tangan.',
+    why: '⚠️ Red flag kuat: tidak merespons nama + tidak ada kata bermakna = evaluasi ASD dan gangguan pendengaran.'
+  },
+  {
+    usia: '15 Bulan',
+    event: 'Batas Waspada 15 Bulan',
+    desc: 'Belum bisa: berjalan dengan bantuan, mengucapkan 3–5 kata berbeda, mengikuti instruksi sederhana 1 langkah ("ambil bola"), menunjuk gambar di buku.',
+    why: '⚠️ Tidak berjalan sama sekali di 15 bulan = evaluasi neurologis dan ortopedi.'
+  },
+  {
+    usia: '18 Bulan',
+    event: 'Batas Waspada 18 Bulan',
+    desc: 'Belum bisa: berjalan MANDIRI, mengucapkan 10+ kata, menunjuk untuk meminta/menunjukkan sesuatu (pointing), bermain pura-pura sederhana, naik tangga dengan pegangan.',
+    why: '⚠️ Ini adalah titik skrining ASD pertama (M-CHAT). Tidak berjalan mandiri di 18 bulan = segera evaluasi.'
+  },
+  {
+    usia: '24 Bulan',
+    event: 'Batas Waspada 24 Bulan',
+    desc: 'Belum bisa: menggabungkan 2 kata bermakna ("mama minum"), berlari, memanjat, menggunakan sendok dengan cukup baik, mengikuti instruksi 2 langkah, mengenali dan menyebutkan bagian tubuh.',
+    why: '⚠️ Tidak ada kombinasi 2 kata di usia 24 bulan = tanda bahaya keterlambatan bahasa signifikan.'
+  },
+  {
+    usia: '30 Bulan',
+    event: 'Batas Waspada 30 Bulan',
+    desc: 'Belum bisa: berbicara dalam kalimat 2–3 kata, melompat dengan dua kaki, naik-turun tangga bergantian, bermain bersama anak lain (bukan hanya di dekat), menggunakan kata "aku/saya".',
+    why: '⚠️ Bicara yang tidak dapat dipahami sama sekali oleh orang asing di usia 30 bulan = evaluasi terapi wicara.'
+  },
+  {
+    usia: '36 Bulan',
+    event: 'Batas Waspada 36 Bulan',
+    desc: 'Belum bisa: berbicara dalam kalimat 3+ kata yang jelas, bermain bersama dan berbagi, mengikuti instruksi 3 langkah, menyebutkan nama lengkap, menggunakan toilet siang hari (sebagian besar).',
+    why: '⚠️ Di usia 3 tahun, 75% ucapan anak harus bisa dipahami orang yang belum kenal. Lebih rendah dari ini = evaluasi segera.'
+  }
+];
+let sinyalOpen = -1;
+function initSinyal() {
+  const el = document.getElementById('sinyalTimeline');
+  if (!el || el.children.length > 0) return;
+  el.innerHTML = sinyalData.map((s,i) =>
+    '<div class="sinyal-step" onclick="toggleSinyal('+i+')">' +
+    '<div class="sinyal-left">' +
+    '<div class="sinyal-circle" id="sc'+i+'">'+((i+1)+'</div>')+
+    (i < sinyalData.length-1 ? '<div class="sinyal-vline"></div>' : '') +
+    '</div>' +
+    '<div class="sinyal-content">' +
+    '<div class="sinyal-usia">'+s.usia+'</div>' +
+    '<div class="sinyal-event">'+s.event+'</div>' +
+    '<div class="sinyal-desc" id="sd'+i+'">'+s.desc+'<div class="sinyal-why">'+s.why+'</div></div>' +
+    '</div></div>'
+  ).join('');
+}
+function toggleSinyal(i) {
+  if (sinyalOpen === i) {
+    document.getElementById('sd'+i).classList.remove('open');
+    document.getElementById('sc'+i).classList.remove('act');
+    sinyalOpen = -1;
+  } else {
+    if (sinyalOpen >= 0) {
+      document.getElementById('sd'+sinyalOpen).classList.remove('open');
+      document.getElementById('sc'+sinyalOpen).classList.remove('act');
+    }
+    document.getElementById('sd'+i).classList.add('open');
+    document.getElementById('sc'+i).classList.add('act');
+    sinyalOpen = i;
+  }
+}
+
+/* ─── S5: DOMAIN GRID ────────────────────────────────────── */
+const domainData = [
+  {label:'Pertumbuhan Fisik', icon:'ti-ruler-measure', bg:'#DCFCE7', ic:'var(--green)',
+   detail:'BB tidak naik 2× berturut-turut; garis KMS turun >2 persentil; LK terlalu besar/kecil untuk usia; tinggi badan jauh di bawah -3 SD z-score.'},
+  {label:'Motorik Kasar & Halus', icon:'ti-run', bg:'#FFF0E6', ic:'var(--warm)',
+   detail:'Tidak berjalan mandiri >18 bln; asimetri gerak (satu sisi lemah); tidak bisa naik tangga >30 bln; tidak bisa menggambar lingkaran >36 bln; kehilangan kemampuan motorik yang sudah dimiliki.'},
+  {label:'Bahasa & Bicara', icon:'ti-message-circle', bg:'var(--purple-light)', ic:'var(--p)',
+   detail:'Tidak ada kata bermakna >16 bln; tidak kombinasi 2 kata >24 bln; tidak kalimat 3 kata >36 bln; echolalia (mengulang tanpa makna); bicara tidak dipahami orang asing >75% di usia 3 thn.'},
+  {label:'Perilaku & Sosial', icon:'ti-brain', bg:'#FFE6F2', ic:'var(--rose)',
+   detail:'Tidak ada kontak mata; tidak merespons nama; tidak menunjuk >12 bln; tidak bermain pura-pura >18 bln; sangat kaku pada rutinitas; meltdown ekstrem/tidak proporsional; tidak ada joint attention.'},
+  {label:'Sensoris', icon:'ti-eye', bg:'var(--amber-light)', ic:'var(--amber)',
+   detail:'Hipersensitif: panik pada suara/tekstur tertentu, menolak pakaian, tidak toleran cahaya. Hiposensitif: tidak merespons nyeri, menyentuh semua benda berlebihan, tidak sadar benturan/jatuh. Keduanya bisa jadi tanda disfungsi sensoris.'},
+  {label:'Sosial-Emosional', icon:'ti-heart', bg:'var(--rose-light)', ic:'var(--rose)',
+   detail:'Tidak tersenyum responsif >3 bln; tidak tertawa sosial >6 bln; tidak bermain cilukba; tidak menunjukkan separasi anxiety (tanda gangguan attachment); agresi ekstrem; tidak bisa bermain bersama sama sekali di usia 3 thn.'},
+  {label:'Kognitif', icon:'ti-puzzle', bg:'var(--teal-light)', ic:'var(--teal)',
+   detail:'Tidak bisa mengikuti instruksi 1 langkah >15 bln; tidak mengenali objek yang disembunyikan (object permanence) >12 bln; tidak bisa mencocokkan warna/bentuk >30 bln; tidak bisa bermain pura-pura sederhana >18 bln.'},
+  {label:'Nutrisi & Makan', icon:'ti-tools-kitchen-2', bg:'var(--amber-light)', ic:'var(--amber)',
+   detail:'Penolakan makan ekstrem dari semua kelompok makanan; tidak bisa makan tekstur tertentu usia >18 bln; berat badan terus turun; tanda defisiensi: pucat, rambut rontok, lesu. ARFID (Avoidant/Restrictive Food Intake Disorder) mulai bisa dideteksi di rentang ini.'}
+];
+function initDomain() {
+  const el = document.getElementById('domainGrid');
+  if (!el || el.children.length > 0) return;
+  el.innerHTML = domainData.map((d,i)=>
+    '<div class="factor-card" id="dc'+i+'" style="background:'+d.bg+'" onclick="toggleDomain('+i+')">' +
+    '<div class="factor-icon" style="background:rgba(255,255,255,.6)"><i class="ti '+d.icon+'" style="font-size:20px;color:'+d.ic+'"></i></div>' +
+    '<div class="factor-label">'+d.label+'</div>' +
+    '<div class="factor-detail" id="dd'+i+'">'+d.detail+'</div>' +
+    '<div class="factor-tap">Tap untuk detail</div>' +
+    '</div>'
+  ).join('');
+}
+function toggleDomain(i) {
+  const card = document.getElementById('dc'+i);
+  const det = document.getElementById('dd'+i);
+  card.classList.toggle('open');
+  det.classList.toggle('open');
+}
+
+/* ─── S6: URGENSI ACCORDION ──────────────────────────────── */
+const urgensiData = [
+  {
+    level: 1, label: '🚨 DARURAT — Segera IGD',
+    css: 'urgency-1',
+    items: [
+      'Kejang — pertama kali atau durasi >5 menit',
+      'Penurunan atau perubahan kesadaran tiba-tiba',
+      'Regresi dramatis tiba-tiba — kemampuan yang hilang dalam hitungan hari',
+      'Tidak bisa berjalan padahal sebelumnya bisa',
+      'Bicara/kata hilang tiba-tiba',
+      'Kepala terlalu besar/cepat membesar (suspek hidrosefalus)',
+      'Demam tinggi dengan kejang atau kaku leher'
+    ]
+  },
+  {
+    level: 2, label: '⚠️ SEGERA — Dalam 1–3 Hari',
+    css: 'urgency-2',
+    items: [
+      'Tidak berjalan mandiri di usia 18 bulan',
+      'Tidak ada kata bermakna di usia 16 bulan',
+      'Tidak ada kombinasi 2 kata di usia 24 bulan',
+      'Tidak merespons nama sama sekali (setelah gangguan pendengaran disingkirkan)',
+      'Tidak menunjuk/pointing di usia 12 bulan',
+      'BB tidak naik 2 kali kunjungan berturut-turut',
+      'Garis KMS turun memotong 2 persentil',
+      'Asimetri gerak — satu sisi tubuh lebih lemah'
+    ]
+  },
+  {
+    level: 3, label: '📋 JADWALKAN — Dalam 1–2 Minggu',
+    css: 'urgency-2',
+    items: [
+      'Bicara tidak dipahami >50% orang asing di usia 2 tahun',
+      'Keterlambatan bicara tapi masih di batas bawah milestone',
+      'Kecurigaan ASD (M-CHAT positif)',
+      'BB konsisten di bawah persentil 3 tapi tidak turun',
+      'Masalah makan ekstrem/ARFID',
+      'Hipersensitif atau hiposensitif sensoris signifikan',
+      'Belum toilet training sama sekali di usia 3 tahun'
+    ]
+  },
+  {
+    level: 4, label: '✅ PANTAU — Amati 4–8 Minggu',
+    css: 'urgency-3',
+    items: [
+      'Sedikit terlambat bicara tapi ada progress jelas',
+      'Berjalan sedikit terlambat (13–15 bln) tapi motorik lain normal',
+      'Makan sedikit selektif tapi BB terjaga dan ada variasi',
+      'Tantrum usia 18–30 bulan (fase normal "terrible two")',
+      'Bermain lebih banyak sendiri — tapi masih ada interaksi sosial'
+    ]
+  }
+];
+function initUrgensi() {
+  const el = document.getElementById('urgensiList');
+  if (!el || el.children.length > 0) return;
+  el.innerHTML = urgensiData.map((u,i)=>
+    '<div class="bahaya-card" id="uc'+i+'">' +
+    '<div class="bahaya-header" onclick="toggleUrgensi('+i+')">' +
+    '<div class="bahaya-title">'+u.label+'</div>' +
+    '<i class="ti ti-chevron-down bahaya-chevron"></i>' +
+    '</div>' +
+    '<div class="bahaya-detail">' +
+    '<ul class="bahaya-list '+(u.level===4?'bahaya-green-list':'')+'">'+
+    u.items.map(it=>'<li>'+it+'</li>').join('')+
+    '</ul></div></div>'
+  ).join('');
+}
+function toggleUrgensi(i) {
+  const card = document.getElementById('uc'+i);
+  card.classList.toggle('open');
+}
+
+/* ─── S7: FLIP CARDS ─────────────────────────────────────── */
+const flipData = [
+  {icon:'ti-walk', bg:'#DCFCE7', ic:'var(--green)', front:'Berjalan Jinjit', sub:'Sesekali', back:'Normal hingga usia 2–3 tahun. Jika SELALU jinjit tanpa pernah flat = evaluasi neurologis dan ASD.'},
+  {icon:'ti-rotate-clockwise', bg:'#FFF0E6', ic:'var(--warm)', front:'Muter-muter Sendiri', sub:'Berputar berulang', back:'Jika hanya kadang-kadang = normal eksplorasi sensoris. Jika ritualitik, sulit dihentikan, distress = red flag ASD.'},
+  {icon:'ti-device-mobile', bg:'var(--red-light)', ic:'var(--red)', front:'Obsesi Gadget', sub:'>1 jam/hari', back:'Bukan variasi normal — ini faktor risiko keterlambatan bicara dan sosial yang signifikan. Batasi sesuai panduan WHO.'},
+  {icon:'ti-ear', bg:'var(--purple-light)', ic:'var(--p)', front:'Tidak Merespons Nama', sub:'12–18 bulan', back:'Pertama: cek pendengaran. Jika pendengaran normal tapi masih tidak merespons = red flag ASD. Bukan "anak cuek".'},
+  {icon:'ti-mood-crazy-happy', bg:'#FFE6F2', ic:'var(--rose)', front:'Tantrum Keras', sub:'Usia 18–30 bln', back:'"Terrible two" adalah fase normal — anak belum bisa regulasi emosi. Perlu khawatir jika: >1 jam, menyakiti diri/orang, tidak bisa ditenangkan sama sekali.'},
+  {icon:'ti-line', bg:'var(--teal-light)', ic:'var(--teal)', front:'Jalan di Ujung Kaki', sub:'Setelah 3 tahun', back:'Jinjit persisten setelah usia 3 tahun — terutama jika dikombinasikan dengan kekakuan otot betis — perlu evaluasi ortopedi dan neuro.'}
+];
+function initFlip() {
+  const el = document.getElementById('flipGrid');
+  if (!el || el.children.length > 0) return;
+  el.innerHTML = flipData.map((f,i)=>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">' +
+    '<div class="flip-inner">' +
+    '<div class="flip-front" style="background:'+f.bg+'">' +
+    '<i class="ti '+f.icon+'" style="font-size:28px;color:'+f.ic+'"></i>' +
+    '<div class="flip-front-label">'+f.front+'</div>' +
+    '<div class="flip-front-sub">'+f.sub+'</div>' +
+    '</div>' +
+    '<div class="flip-back"><div class="flip-back-text">'+f.back+'</div></div>' +
+    '</div></div>'
+  ).join('');
+}
+
+/* ─── S8: DRAG & DROP ────────────────────────────────────── */
+const ddData = [
+  {id:'ddi0', label:'Tidak berjalan di 18 bln', answer:'segera'},
+  {id:'ddi1', label:'Tantrum usia 2 tahun', answer:'pantau'},
+  {id:'ddi2', label:'Kemampuan bicara hilang tiba-tiba', answer:'segera'},
+  {id:'ddi3', label:'Tidak ada kata di 16 bln', answer:'segera'},
+  {id:'ddi4', label:'Makan sedikit selektif, BB normal', answer:'pantau'},
+  {id:'ddi5', label:'Tidak merespons nama di 15 bln', answer:'segera'},
+  {id:'ddi6', label:'Berjalan terlambat tapi 14 bln sudah bisa', answer:'pantau'},
+  {id:'ddi7', label:'Kejang pertama kali', answer:'segera'}
+];
+let ddDragged = null;
+function buildDD() {
+  const container = document.getElementById('ddItems');
+  const pSegera = document.getElementById('placed-segera');
+  const pPantau = document.getElementById('placed-pantau');
+  if (!container) return;
+  container.innerHTML = ddData.map(d=>
+    '<div class="dd-item" id="'+d.id+'" draggable="true" ondragstart="ddStart(event,\''+d.id+'\')" ontouchstart="ddTouchStart(event,this)">'+d.label+'</div>'
+  ).join('');
+  if (pSegera) pSegera.innerHTML = '';
+  if (pPantau) pPantau.innerHTML = '';
+  document.getElementById('ddResult').style.display = 'none';
+}
+function ddStart(e, id) { ddDragged = id; e.dataTransfer.setData('text', id); }
+function ddAllowDrop(e) { e.preventDefault(); e.currentTarget.style.background = 'var(--purple-light)'; }
+function ddLeaveDrop(e) { e.currentTarget.style.background = ''; }
+function ddDrop(e) {
+  e.preventDefault();
+  const zone = e.currentTarget;
+  zone.style.background = '';
+  const id = e.dataTransfer.getData('text') || ddDragged;
+  const item = document.getElementById(id);
+  if (!item) return;
+  const placed = zone.querySelector('.dd-placed');
+  if (placed) placed.appendChild(item);
+  item.setAttribute('draggable', 'false');
+  item.style.cursor = 'default';
+}
+function ddTouchStart(e, el) {
+  ddDragged = el.id;
+}
+function checkDD() {
+  let correct = 0;
+  ddData.forEach(d => {
+    const item = document.getElementById(d.id);
+    if (!item) return;
+    const parent = item.parentElement;
+    const zoneId = parent ? parent.id.replace('placed-','') : null;
+    item.classList.remove('correct','wrong');
+    if (zoneId === d.answer) { item.classList.add('correct'); correct++; }
+    else if (zoneId) { item.classList.add('wrong'); }
+  });
+  const res = document.getElementById('ddResult');
+  if (res) {
+    res.style.display = 'block';
+    res.innerHTML = correct + ' dari ' + ddData.length + ' benar. ' +
+      (correct === ddData.length ? '🎉 Sempurna!' : 'Coba perhatikan yang merah.');
+  }
+}
+function resetDD() { buildDD(); }
+
+/* ─── S9: MITOS VS FAKTA ─────────────────────────────────── */
+const mythsData = [
+  {stmt: '"Anak laki-laki memang lebih lambat bicara — itu normal, tidak perlu khawatir."', isMitos: true, exp: 'MITOS. Memang rata-rata anak laki-laki sedikit lebih lambat, tapi ini tidak berarti keterlambatan signifikan bisa diabaikan. Batas milestone tetap berlaku dan perlu dievaluasi jika terlampaui.'},
+  {stmt: '"Jika anak belum bisa bicara tapi mengerti perintah, berarti tidak ada masalah."', isMitos: true, exp: 'MITOS. Bahasa ekspresif dan reseptif dinilai terpisah. Anak bisa punya bahasa reseptif baik tapi ekspresif terlambat — ini tetap perlu evaluasi dan sering kali bisa diintervensi.'},
+  {stmt: '"Deteksi ASD hanya bisa dilakukan oleh dokter spesialis, orang tua tidak bisa skrining sendiri."', isMitos: true, exp: 'MITOS. M-CHAT (Modified Checklist for Autism in Toddlers) adalah alat skrining valid yang bisa dilakukan orang tua di rumah. Tersedia gratis online dalam bahasa Indonesia.'},
+  {stmt: '"Regresi perkembangan — kemampuan yang dimiliki kemudian hilang — adalah tanda bahaya nyata yang perlu dievaluasi segera."', isMitos: false, exp: 'FAKTA. Regresi adalah salah satu tanda bahaya paling kuat, lebih dari sekadar keterlambatan. Anak yang kehilangan kemampuan yang sudah dimiliki harus dievaluasi tanpa menunggu.'},
+  {stmt: '"Jika anak aktif dan nakal, pasti tidak ada masalah perkembangan."', isMitos: true, exp: 'MITOS. Tingkat aktivitas tidak berkorelasi dengan normalitas perkembangan. Anak dengan ASD, ADHD, atau keterlambatan kognitif bisa sangat aktif. Pemantauan tetap diperlukan terlepas dari tingkat energi anak.'}
+];
+function initMyths() {
+  const el = document.getElementById('mythList');
+  if (!el || el.children.length > 0) return;
+  el.innerHTML = mythsData.map((m,i)=>
+    '<div class="myth-card">' +
+    '<div class="myth-statement">'+m.stmt+'</div>' +
+    '<div class="myth-btns">' +
+    '<button class="myth-btn" id="mb'+i+'_mitos" style="border-color:var(--red);color:var(--red)" onclick="checkMyth('+i+',true)">🚫 Mitos</button>' +
+    '<button class="myth-btn" id="mb'+i+'_fakta" style="border-color:var(--green);color:var(--green)" onclick="checkMyth('+i+',false)">✓ Fakta</button>' +
+    '</div>' +
+    '<div class="myth-exp" id="me'+i+'">'+m.exp+'</div>' +
+    '</div>'
+  ).join('');
+}
+function checkMyth(i, chosenMitos) {
+  const bMitos = document.getElementById('mb'+i+'_mitos');
+  const bFakta = document.getElementById('mb'+i+'_fakta');
+  if (!bMitos || bMitos.disabled) return;
+  bMitos.disabled = true;
+  bFakta.disabled = true;
+  const correct = (chosenMitos === mythsData[i].isMitos);
+  if (chosenMitos) {
+    bMitos.style.background = correct ? 'var(--green)' : 'var(--red)';
+    bMitos.style.color = 'white';
+    bMitos.style.borderColor = correct ? 'var(--green)' : 'var(--red)';
+    if (!correct) {
+      bFakta.style.background = 'var(--green)';
+      bFakta.style.color = 'white';
+      bFakta.style.borderColor = 'var(--green)';
+    }
+  } else {
+    bFakta.style.background = correct ? 'var(--green)' : 'var(--red)';
+    bFakta.style.color = 'white';
+    bFakta.style.borderColor = correct ? 'var(--green)' : 'var(--red)';
+    if (!correct) {
+      bMitos.style.background = 'var(--green)';
+      bMitos.style.color = 'white';
+      bMitos.style.borderColor = 'var(--green)';
+    }
+  }
+  document.getElementById('me'+i).classList.add('show');
+}
+
+/* ─── S10: USIA TABS ─────────────────────────────────────── */
+const usiaData = [
+  {
+    label: '12 Bulan', items: [
+      {dot:'red', text:'Tidak berdiri sendiri sama sekali', tag:'red', tagLabel:'Segera'},
+      {dot:'red', text:'Tidak ada kata bermakna (mama/papa yang benar)', tag:'red', tagLabel:'Segera'},
+      {dot:'red', text:'Tidak merespons namanya', tag:'red', tagLabel:'Evaluasi'},
+      {dot:'red', text:'Tidak menunjuk atau melambaikan tangan', tag:'red', tagLabel:'ASD Screen'},
+      {dot:'amber', text:'Tidak bisa jalan meski dengan berpegangan', tag:'amber', tagLabel:'Pantau'},
+      {dot:'green', text:'Bisa menggunakan 2 jari untuk menjepit ✓', tag:'green', tagLabel:'Normal'}
+    ]
+  },
+  {
+    label: '18 Bulan', items: [
+      {dot:'red', text:'Belum berjalan MANDIRI', tag:'red', tagLabel:'Segera'},
+      {dot:'red', text:'Kurang dari 10 kata berbeda', tag:'red', tagLabel:'Evaluasi'},
+      {dot:'red', text:'Tidak menunjuk untuk menunjukkan sesuatu', tag:'red', tagLabel:'ASD Screen'},
+      {dot:'amber', text:'Belum bisa bermain pura-pura sederhana', tag:'amber', tagLabel:'Pantau'},
+      {dot:'amber', text:'Sangat sensitif terhadap suara/tekstur', tag:'amber', tagLabel:'Sensoris'},
+      {dot:'green', text:'Berlari, naik tangga dengan bantuan ✓', tag:'green', tagLabel:'Normal'}
+    ]
+  },
+  {
+    label: '24 Bulan', items: [
+      {dot:'red', text:'Tidak ada kombinasi 2 kata bermakna', tag:'red', tagLabel:'Segera'},
+      {dot:'red', text:'Tidak mengikuti instruksi 2 langkah', tag:'red', tagLabel:'Evaluasi'},
+      {dot:'red', text:'Tidak bermain bersama anak lain sama sekali', tag:'red', tagLabel:'Sosial'},
+      {dot:'amber', text:'Bicara tidak dipahami 50%+ oleh orang asing', tag:'amber', tagLabel:'Wicara'},
+      {dot:'amber', text:'BB tidak naik 2 kali kontrol berturut-turut', tag:'amber', tagLabel:'Gizi'},
+      {dot:'green', text:'Berlari, memanjat, naik tangga ✓', tag:'green', tagLabel:'Normal'}
+    ]
+  },
+  {
+    label: '36 Bulan', items: [
+      {dot:'red', text:'Tidak bisa membuat kalimat 3+ kata', tag:'red', tagLabel:'Segera'},
+      {dot:'red', text:'Bicara tidak dipahami 75% oleh orang asing', tag:'red', tagLabel:'Wicara'},
+      {dot:'red', text:'Tidak bisa bermain bersama sama sekali', tag:'red', tagLabel:'Evaluasi'},
+      {dot:'amber', text:'Kaku pada rutinitas — meltdown jika berubah', tag:'amber', tagLabel:'Perilaku'},
+      {dot:'amber', text:'Belum toilet training siang hari sama sekali', tag:'amber', tagLabel:'Pantau'},
+      {dot:'green', text:'Melompat, naik tangga bergantian ✓', tag:'green', tagLabel:'Normal'}
+    ]
+  }
+];
+let usiaActive = 0;
+function initUsia() {
+  const tabsEl = document.getElementById('usiaTabs');
+  const contEl = document.getElementById('usiaContents');
+  if (!tabsEl || tabsEl.children.length > 0) return;
+  tabsEl.innerHTML = usiaData.map((u,i)=>
+    '<button class="usia-tab'+(i===0?' active':'')+'" id="ut'+i+'" onclick="switchUsia('+i+')">'+u.label+'</button>'
+  ).join('');
+  contEl.innerHTML = usiaData.map((u,i)=>
+    '<div class="usia-content'+(i===0?' active':'')+'" id="uc'+i+'">' +
+    u.items.map(it=>
+      '<div class="ms-item">' +
+      '<div class="ms-dot '+it.dot+'"></div>' +
+      '<div class="ms-text">'+it.text+'<br><span class="ms-tag '+it.dot+'">'+it.tagLabel+'</span></div>' +
+      '</div>'
+    ).join('') +
+    '</div>'
+  ).join('');
+}
+function switchUsia(i) {
+  document.querySelectorAll('.usia-tab').forEach((t,j)=>t.classList.toggle('active',j===i));
+  document.querySelectorAll('.usia-content').forEach((c,j)=>c.classList.toggle('active',j===i));
+  usiaActive = i;
+}
+
+/* ─── S12: DECISION TREE ─────────────────────────────────── */
+const dtRoot = {
+  q: 'Apa kekhawatiran utamamu tentang perkembangan anak?',
+  opts: [
+    {label: 'Keterlambatan bicara / bahasa'},
+    {label: 'Masalah motorik (jalan, gerak)'},
+    {label: 'Perilaku yang mengkhawatirkan'},
+    {label: 'Pertumbuhan fisik (BB/TB)'}
+  ],
+  children: [
+    // Bicara
+    {q: 'Berapa usia anak sekarang?', opts: [
+      {label: 'Kurang dari 16 bulan'},
+      {label: '16–24 bulan, belum ada kata'},
+      {label: '24–36 bulan, belum 2 kata'},
+      {label: 'Di atas 3 tahun, bicara tidak jelas'}
+    ], children: [
+      {result: 'amber', text: 'Belum melampaui batas waspada. Pantau dan stimulasi aktif: banyak berbicara, baca buku, nyanyikan lagu. Kunjungi dokter di jadwal kontrol berikutnya dan sampaikan kekhawatiran.'},
+      {result: 'red', text: '⚠️ SEGERA ke dokter anak dalam 1–3 hari. Tidak ada kata bermakna di 16 bulan adalah tanda bahaya. Dokter perlu mengevaluasi pendengaran dan perkembangan bahasa.'},
+      {result: 'red', text: '⚠️ SEGERA ke dokter. Tidak ada kombinasi 2 kata di usia 24 bulan adalah red flag signifikan. Evaluasi terapi wicara dan skrining ASD (M-CHAT).'},
+      {result: 'amber', text: 'Jadwalkan konsultasi terapi wicara. Di usia 3+ tahun, 75% ucapan harus dipahami orang asing. Jika tidak, evaluasi menyeluruh diperlukan.'}
+    ]},
+    // Motorik
+    {q: 'Masalah motorik yang kamu amati:', opts: [
+      {label: 'Belum berjalan di 15–18 bulan'},
+      {label: 'Satu sisi tubuh lebih lemah'},
+      {label: 'Selalu berjalan jinjit setelah 3 tahun'},
+      {label: 'Canggung, sering jatuh — tapi sudah bisa berjalan'}
+    ], children: [
+      {result: 'red', text: '⚠️ SEGERA. Tidak berjalan mandiri di 18 bulan perlu evaluasi neurologis dan ortopedi segera. Jangan tunggu.'},
+      {result: 'red', text: '🚨 SEGERA — ini bisa tanda cerebral palsy atau masalah neurologis. Asimetri gerak tidak pernah diabaikan. Bawa ke Sp.A atau Sp.A-KN.'},
+      {result: 'amber', text: 'Jadwalkan evaluasi ortopedi dan neurologi. Jinjit persisten setelah 3 tahun bisa tanda kekakuan otot atau ASD — perlu pemeriksaan fisik.'},
+      {result: 'green', text: 'Sering normal — koordinasi halus berkembang hingga usia 5–6 tahun. Perlu khawatir jika disertai tanda lain. Sampaikan di kontrol rutin berikutnya.'}
+    ]},
+    // Perilaku
+    {q: 'Perilaku yang paling mengkhawatirkan:', opts: [
+      {label: 'Tidak ada kontak mata / tidak respons nama'},
+      {label: 'Meltdown sangat ekstrem, sulit ditenangkan'},
+      {label: 'Gerakan repetitif berulang (flapping, spinning)'},
+      {label: 'Agresif: memukul, menggigit orang lain'}
+    ], children: [
+      {result: 'red', text: '⚠️ Lakukan M-CHAT segera (tersedia gratis online). Jika hasilnya risiko sedang-tinggi, konsultasi Sp.A untuk skrining ASD. Jangan tunda — intervensi dini sangat menentukan outcome.'},
+      {result: 'amber', text: 'Bedakan dari tantrum normal. Jika meltdown berlangsung >1 jam, menyakiti diri sendiri, atau tidak bisa ditenangkan oleh siapapun — konsultasi psikolog/psikiater anak.'},
+      {result: 'amber', text: 'Gerakan repetitif ringan bisa normal (self-stimulation). Perlu khawatir jika: sangat sering, ritualistik, tidak bisa dihentikan, atau disertai tanda ASD lain. Lakukan M-CHAT.'},
+      {result: 'amber', text: 'Agresi di usia 18–36 bulan sebagian normal karena regulasi emosi belum matang. Perlu evaluasi jika sangat sering dan intensitasnya tidak berkurang setelah usia 3 tahun.'}
+    ]},
+    // Pertumbuhan
+    {q: 'Masalah pertumbuhan yang kamu amati:', opts: [
+      {label: 'BB tidak naik 2 kali kunjungan berturut-turut'},
+      {label: 'Garis KMS turun memotong 2 persentil'},
+      {label: 'TB jauh di bawah rata-rata teman sebaya'},
+      {label: 'Selalu di persentil rendah tapi konsisten'}
+    ], children: [
+      {result: 'red', text: '⚠️ SEGERA ke dokter. Ini adalah tanda faltering growth (gagal tumbuh). Evaluasi nutrisi, penyakit kronis, dan masalah makan perlu dilakukan segera.'},
+      {result: 'red', text: '⚠️ SEGERA. Penurunan 2 persentil adalah tanda bahaya signifikan. Perlu evaluasi menyeluruh termasuk laboratorium untuk menyingkirkan penyebab organik.'},
+      {result: 'amber', text: 'Jadwalkan evaluasi pertumbuhan. TB rendah bisa karena genetik (pendek keluarga), nutrisi, atau masalah hormonal. Perlu foto rontgen tulang dan evaluasi dokter.'},
+      {result: 'green', text: 'Jika anak selalu di persentil rendah tapi KONSISTEN tumbuh mengikuti kurva — biasanya normal, terutama jika orang tua juga bertubuh kecil. Tetap pantau dan konsultasikan di kontrol rutin.'}
+    ]}
+  ]
+};
+let dtCurrent = dtRoot, dtPath = [];
+function renderDT() {
+  const cont = document.getElementById('dtContent');
+  const bread = document.getElementById('dtBreadcrumb');
+  if (!cont) return;
+  document.getElementById('dtReset').style.display = dtPath.length ? 'block' : 'none';
+  if (bread) {
+    if (dtPath.length === 0) { bread.innerHTML = ''; }
+    else {
+      bread.innerHTML = dtPath.map((p,i)=>
+        '<span style="color:var(--p);font-weight:500">'+p+'</span>' + (i < dtPath.length-1 ? ' › ' : '')
+      ).join('');
+    }
+  }
+  if (dtCurrent.result) {
+    const colors = {red:'#7F1D1D', amber:'#633806', green:'#14532D', purple:'#3B1DA8'};
+    cont.innerHTML = '<div class="dt-result '+dtCurrent.result+'">'+dtCurrent.text+'</div>';
+    return;
+  }
+  cont.innerHTML =
+    '<div class="dt-q">'+dtCurrent.q+'</div>' +
+    '<div class="dt-opts">' +
+    dtCurrent.opts.map((o,i)=>
+      '<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>'
+    ).join('') +
+    '</div>';
+}
+function chooseDT(i) {
+  dtPath.push(dtCurrent.opts[i].label);
+  dtCurrent = dtCurrent.children[i];
+  renderDT();
+  document.getElementById('dtReset').style.display = 'block';
+}
+function dtReset() {
+  dtCurrent = dtRoot; dtPath = [];
+  renderDT();
+  document.getElementById('dtReset').style.display = 'none';
+}
+
+/* ─── S13: KUIS ──────────────────────────────────────────── */
+const quizData = [
+  {q: 'Seorang anak berusia 18 bulan belum bisa berjalan mandiri. Tindakan yang tepat adalah:',
+   opts: ['Tunggu 3 bulan lagi — masih bisa normal', 'Segera bawa ke dokter untuk evaluasi neurologis', 'Cukup latih jalan lebih sering di rumah', 'Konsultasi ke dokter jika masih belum bisa di usia 24 bulan'],
+   ans: 1, exp: 'Berjalan mandiri di usia 18 bulan adalah batas waspada — bukan usia rata-rata. Jika belum bisa di usia ini, evaluasi segera diperlukan untuk menyingkirkan masalah neurologis atau ortopedi.'},
+  {q: 'Anak usia 20 bulan bisa bicara 8 kata tunggal tapi tidak bisa mengombinasikan kata. Yang paling tepat:',
+   opts: ['Masih normal, tunggu hingga 24 bulan', 'Evaluasi segera karena tidak ada kata sama sekali', 'Jadwalkan konsultasi terapi wicara dan pantau perkembangan', 'Tidak perlu khawatir jika anak aktif secara fisik'],
+   ans: 2, exp: 'Kombinasi 2 kata bermakna harus muncul sebelum usia 24 bulan. Di usia 20 bulan dengan 8 kata tunggal, masih ada waktu tapi jadwalkan evaluasi aktif — jangan hanya tunggu.'},
+  {q: 'Red flag TERKUAT yang membutuhkan evaluasi darurat adalah:',
+   opts: ['Anak belum bisa berlari di usia 18 bulan', 'Anak kehilangan kemampuan bicara yang sudah dimiliki dalam seminggu', 'Anak masih makan dengan jari di usia 2 tahun', 'Anak belum toilet trained di usia 2 tahun'],
+   ans: 1, exp: 'Regresi — kehilangan kemampuan yang sudah dimiliki — adalah tanda bahaya paling kuat. Ini bisa menandakan kondisi serius seperti epilepsi, gangguan metabolik, atau kondisi neurologis yang membutuhkan evaluasi segera.'},
+  {q: 'M-CHAT adalah alat skrining untuk:',
+   opts: ['Mengukur kecerdasan (IQ) anak balita', 'Mendeteksi risiko gangguan spektrum autisme (ASD)', 'Menilai status gizi anak', 'Mengukur perkembangan motorik kasar'],
+   ans: 1, exp: 'M-CHAT (Modified Checklist for Autism in Toddlers) adalah alat skrining yang valid untuk mendeteksi risiko ASD pada anak usia 16–30 bulan. Tersedia gratis dan bisa dilakukan orang tua secara mandiri.'},
+  {q: 'Rekomendasi WHO untuk screen time anak usia di bawah 18 bulan adalah:',
+   opts: ['Maksimal 2 jam per hari', 'Boleh bebas selama kontennya edukatif', 'Nol screen time, kecuali video call', 'Maksimal 30 menit per hari'],
+   ans: 2, exp: 'WHO dan AAP merekomendasikan nol screen time untuk anak di bawah 18 bulan, kecuali video call. Ini karena interaksi layar tidak dapat menggantikan interaksi manusia dalam perkembangan bahasa dan sosial.'},
+  {q: 'Anak usia 2 tahun yang ucapannya hanya bisa dipahami 30% oleh orang asing perlu:',
+   opts: ['Ditunggu hingga usia 3 tahun', 'Evaluasi segera karena di bawah 50%', 'Hanya perlu lebih banyak stimulasi di rumah', 'Pantau 6 bulan lagi'],
+   ans: 1, exp: 'Di usia 2 tahun, minimal 50% ucapan harus dipahami orang yang tidak kenal. Di usia 30% — jauh di bawah batas — perlu evaluasi terapi wicara dan bukan hanya stimulasi di rumah.'},
+  {q: 'Anak usia 3 tahun selalu berjalan dengan jinjit dan tidak pernah flat. Tindakan yang tepat:',
+   opts: ['Normal, tunggu hingga usia 5 tahun', 'Jadwalkan evaluasi ortopedi dan neurologi', 'Cukup beli sepatu khusus saja', 'Hanya perlu fisioterapi tanpa perlu konsultasi dokter'],
+   ans: 1, exp: 'Jinjit persisten setelah usia 3 tahun — terutama jika tidak pernah berjalan flat — perlu evaluasi untuk menyingkirkan kekakuan otot, cerebral palsy ringan, atau tanda ASD.'},
+  {q: 'Dalam pemantauan pertumbuhan menggunakan KMS, tanda bahaya yang perlu ditindaklanjuti segera adalah:',
+   opts: ['Anak selalu di persentil 10 tapi konsisten', 'Garis pertumbuhan turun memotong 2 persentil ke bawah', 'BB naik lebih lambat dari rata-rata teman sebaya', 'BB di bawah 10 kg pada usia 2 tahun'],
+   ans: 1, exp: 'Penurunan yang memotong 2 garis persentil menandakan faltering growth yang perlu evaluasi segera. Anak yang selalu di persentil rendah tapi konsisten tumbuh mengikuti kurva masih bisa normal.'},
+  {q: 'Anak usia 14 bulan belum bisa berjalan sama sekali. Yang paling tepat:',
+   opts: ['Segera ke dokter — ini tanda bahaya', 'Tunggu hingga 18 bulan — masih dalam batas normal', 'Segera fisioterapi tanpa perlu konsultasi dokter dulu', 'Normal hingga 24 bulan'],
+   ans: 1, exp: 'Batas normal berjalan adalah hingga 15 bulan. Di usia 14 bulan belum bisa sama sekali — termasuk dengan berpegangan — masih bisa dipantau, tapi harus ada evaluasi sebelum 15–18 bulan.'},
+  {q: 'Faktor risiko yang paling sering diabaikan untuk keterlambatan bicara adalah:',
+   opts: ['Riwayat keluarga terlambat bicara', 'Screen time berlebihan dan kurang interaksi langsung', 'Anak bilingual/multilingual', 'Anak introvert atau pemalu'],
+   ans: 1, exp: 'Screen time berlebihan mengurangi waktu interaksi manusia yang merupakan sumber utama pembelajaran bahasa. Penelitian menunjukkan korelasi kuat antara screen time >2 jam/hari dengan keterlambatan bahasa ekspresif.'}
+];
+let qCurr = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if (!container) return;
+  if (qCurr >= quizData.length) { showQuizResult(); return; }
+  const q = quizData[qCurr];
+  container.innerHTML =
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+
+    q.opts.map((o,i)=>'<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+
+    '</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+    (qCurr < quizData.length-1
+      ? '<button class="btn btn-purple" onclick="nextQuiz()">Soal Berikutnya →</button>'
+      : '<button class="btn btn-purple" onclick="showQuizResult()">Lihat Hasil →</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+function answerQuiz(chosen) {
+  if (qAnswered) return;
+  qAnswered = true;
+  const q = quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((btn,idx) => {
+    btn.disabled = true;
+    if (idx === q.ans) btn.classList.add('correct');
+    else if (idx === chosen) btn.classList.add('wrong');
+  });
+  if (chosen === q.ans) qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display = 'block';
+}
+function nextQuiz() { qCurr++; qAnswered = false; renderQuiz(); }
+function showQuizResult() {
+  const pct = Math.round((qScore / quizData.length) * 100);
+  let level, title, interp, strength, area;
+  if (pct < 50) {
+    level='low'; title='Pelajari Lagi — Ini Penting!';
+    interp='Masih banyak yang perlu diperdalam. Tanda bahaya perkembangan adalah informasi kritis yang harus dikuasai setiap orang tua.';
+    strength='Kamu sudah berani menghadapi topik yang berat dan tidak mudah — itu langkah awal terpenting.';
+    area='Fokus pada: batas waspada milestone, arti regresi, dan kapan harus segera ke dokter.';
+  } else if (pct < 80) {
+    level='mid'; title='Cukup Baik — Masih Ada Celah!';
+    interp='Pemahaman dasarmu sudah terbentuk. Beberapa detail penting masih perlu diperhatikan lebih teliti.';
+    strength='Kamu memahami konsep utama red flag dan urgensi tindakan yang tepat.';
+    area='Perdalam: penggunaan M-CHAT, rekomendasi screen time, dan interpretasi KMS.';
+  } else {
+    level='high'; title='Luar Biasa! Kamu Siap Memantau!';
+    interp='Pengetahuanmu tentang tanda bahaya perkembangan 1–3 tahun sudah solid. Kamu dapat membuat keputusan yang tepat.';
+    strength='Kamu menguasai semua aspek kritis: milestone, red flag, urgensi tindakan, dan tools skrining.';
+    area='Bagikan pengetahuan ini kepada pasangan dan pengasuh anak — semakin banyak yang tahu, semakin baik untuk si kecil.';
+  }
+  const bars = quizData.map((_,i)=>
+    '<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>').join('');
+  document.getElementById('quizContainer').innerHTML =
+    '<div class="insight-score-display">'+
+    '<span class="insight-score-num">'+qScore+'</span>'+
+    '<span class="insight-score-max"> / '+quizData.length+'</span>'+
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div>'+
+    '</div>'+
+    '<div class="insight-meter">'+bars+'</div>'+
+    '<div class="insight-block" style="background:#F8F7FF;border:.5px solid rgba(91,43,224,.1)">'+
+    '<div class="insight-block-label" style="color:var(--p)">'+title+'</div>'+
+    '<div class="insight-block-text" style="color:var(--muted)">'+interp+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--teal-light)">'+
+    '<div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div>'+
+    '<div class="insight-block-text" style="color:#085041">'+strength+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--amber-light)">'+
+    '<div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div>'+
+    '<div class="insight-block-text" style="color:#633806">'+area+'</div>'+
+    '</div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+    '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+    '<button class="btn btn-red" onclick="goTo(14)">Lanjutkan ke Refleksi →</button>'+
+    '</div>';
+}
+
+/* ─── REFLEKSI & ACTION ───────────────────────────────────── */
+function setRefl(btn) {
+  const pair = btn.closest('.refl-btns');
+  pair.querySelectorAll('.refl-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+function toggleAction(el) {
+  el.classList.toggle('checked');
+  const all = document.querySelectorAll('#s14 .action-item');
+  const done = document.querySelectorAll('#s14 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent = done + ' dari ' + all.length + ' selesai';
+}
+
+/* ─── INIT ───────────────────────────────────────────────── */
+window.addEventListener('DOMContentLoaded', () => {
+  buildDots();
+});
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peran Pasangan & Pendamping Persalinan — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--p),var(--pink));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+
+/* PAGE HEADER */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK */
+.hook-hero{background:linear-gradient(145deg,#FF5EA8 0%,#C75ECF 45%,#5B2BE0 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-hero::after{content:'';position:absolute;left:-16px;bottom:-32px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:22px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:var(--p);border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+.hook-btn:active{opacity:.85}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--purple-light);color:var(--p);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--p);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--purple-light);font-size:13px;font-weight:500;color:#534AB7;line-height:1.5;border-top:.5px solid rgba(91,43,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--p)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(91,43,224,.2);transition:all .2s}
+.card-dot.active{background:var(--p);width:16px;border-radius:3px}
+
+/* TIMELINE */
+.tl-item{display:flex;gap:14px;cursor:pointer}
+.tl-left{display:flex;flex-direction:column;align-items:center;min-width:36px}
+.tl-circle{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0;transition:all .3s;border:.5px solid rgba(91,43,224,.2);background:#F0EDFF;color:var(--muted)}
+.tl-circle.act{background:var(--p);color:white;border-color:var(--p)}
+.tl-line-v{flex:1;width:1.5px;background:rgba(91,43,224,.15);margin:4px 0;min-height:16px}
+.tl-content{padding-bottom:18px;flex:1}
+.tl-day{font-size:11px;color:var(--muted);margin-bottom:2px}
+.tl-event{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+.tl-desc{font-size:13px;color:var(--muted);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.tl-desc.open{max-height:200px}
+
+/* ROLE CARDS (tap-expand) */
+.role-list{display:flex;flex-direction:column;gap:10px}
+.role-card{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:14px;overflow:hidden;cursor:pointer}
+.role-card-header{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.role-card-icon{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.role-card-title{font-size:14px;font-weight:600;color:var(--text);flex:1}
+.role-card-arrow{font-size:18px;color:var(--muted);transition:transform .3s;flex-shrink:0}
+.role-card.open .role-card-arrow{transform:rotate(180deg)}
+.role-card-body{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;color:var(--muted);line-height:1.7;transition:max-height .4s ease,padding .4s ease;border-top:0 solid rgba(91,43,224,.08)}
+.role-card.open .role-card-body{max-height:280px;padding:12px 16px 16px;border-top-width:.5px}
+
+/* FLIP CARDS */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.flip-wrap{perspective:1000px;height:148px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;border-radius:14px}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front i{font-size:26px;margin-bottom:8px}
+.flip-front-title{font-size:12px;font-weight:600}
+.flip-hint{font-size:10px;margin-top:4px;opacity:.65}
+.flip-back-title{font-size:11px;font-weight:600;margin-bottom:5px}
+.flip-back-text{font-size:11px;line-height:1.5}
+
+/* DRAG DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:44px}
+.dd-item{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:grab;border:.5px solid rgba(91,43,224,.2);background:var(--card);color:var(--text);user-select:none;transition:all .15s}
+.dd-item.placed{opacity:.3;pointer-events:none}
+.dd-zones{display:flex;flex-direction:column;gap:10px}
+.dd-zone{border:.5px dashed rgba(91,43,224,.3);border-radius:12px;padding:10px 14px;min-height:56px;display:flex;flex-direction:column;gap:6px;background:#F8F7FF;transition:background .2s}
+.dd-zone.drag-over{background:#EDE6FF;border-color:var(--p)}
+.dd-zone-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.dd-placed{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:var(--card);border:.5px solid rgba(91,43,224,.2);display:inline-block;margin:2px}
+.dd-placed.correct{background:var(--teal-light);border-color:var(--teal);color:#085041}
+.dd-placed.wrong{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+
+/* MYTH */
+.myth-card{border-radius:14px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.myth-statement{padding:15px 16px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5;border-bottom:.5px solid rgba(91,43,224,.08)}
+.myth-btns{display:flex}
+.myth-btn{flex:1;padding:13px;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F8F7FF;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.myth-btn:first-child{border-right:.5px solid rgba(91,43,224,.08)}
+.myth-btn:hover:not(:disabled){background:#EDE6FF;color:var(--p)}
+.myth-btn.correct{background:var(--teal-light) !important;color:#085041 !important;font-weight:600}
+.myth-btn.wrong{background:#FCEBEB !important;color:#791F1F !important;font-weight:600}
+.myth-btn:disabled{cursor:default}
+.myth-exp{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;line-height:1.7;color:var(--muted);transition:max-height .35s ease,padding .35s ease;border-top:0 solid rgba(91,43,224,.08)}
+.myth-exp.show{max-height:200px;padding:13px 16px;border-top-width:.5px}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border-radius:16px;padding:20px;border:.5px solid rgba(91,43,224,.1);margin-bottom:14px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:10px}
+.dt-opt{border:1.5px solid rgba(91,43,224,.18);border-radius:12px;padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);background:var(--card);text-align:left;transition:all .2s;font-family:'Inter',sans-serif;line-height:1.45;width:100%}
+.dt-opt:hover{border-color:var(--p);background:#F8F5FF}
+.dt-opt:active{transform:scale(.98)}
+.dt-breadcrumb{font-size:11px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dt-crumb{padding:2px 8px;background:var(--purple-light);border-radius:100px;font-size:10px;color:#534AB7}
+.dt-result{border-radius:16px;padding:20px;margin-bottom:14px}
+.dt-result-icon{text-align:center;margin-bottom:10px}
+.dt-result-title{font-size:15px;font-weight:600;margin-bottom:7px}
+.dt-result-text{font-size:13px;line-height:1.65;color:var(--text)}
+
+/* QUIZ */
+.quiz-q-num{font-size:11px;color:var(--muted);margin-bottom:6px}
+.quiz-q-text{font-size:16px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(91,43,224,.15);font-size:14px;color:var(--text);cursor:pointer;background:var(--card);transition:all .2s;line-height:1.5;font-family:'Inter',sans-serif;text-align:left;width:100%}
+.quiz-opt:hover:not(:disabled){background:#F8F5FF;border-color:var(--p)}
+.quiz-opt.correct{background:var(--teal-light) !important;border-color:var(--teal) !important;color:#085041 !important;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB !important;border-color:#E24B4A !important;color:#791F1F !important;font-weight:500}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#F0EDFF;font-size:13px;color:#534AB7;line-height:1.7;display:none;border-left:3px solid var(--p)}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* STORY */
+.story-card{border-radius:16px;overflow:hidden;margin-bottom:16px;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.story-header{padding:16px 18px 12px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-name{font-weight:600;font-size:15px;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted)}
+.story-section{padding:10px 18px;border-top:.5px solid rgba(91,43,224,.08)}
+.story-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:4px}
+.story-text{font-size:14px;color:var(--muted);line-height:1.65}
+.story-lesson{margin:0 18px 18px;background:var(--teal-light);border-radius:10px;padding:12px;font-size:13px;color:#085041;line-height:1.6}
+
+/* REFLECTION */
+.refl-item{padding:14px 0;border-bottom:.5px solid rgba(91,43,224,.08);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.refl-item:last-child{border-bottom:none}
+.refl-q{font-size:14px;line-height:1.65;color:var(--text);flex:1}
+.refl-btns{display:flex;gap:6px;flex-shrink:0}
+.refl-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
+.refl-btn:hover{background:#F8F5FF;border-color:var(--p);color:var(--p)}
+.refl-btn.ya.sel{background:var(--teal-light);border-color:var(--teal);color:#0F6E56}
+.refl-btn.belum.sel{background:var(--amber-light);border-color:#EF9F27;color:#633806}
+
+/* ACTION PLAN */
+.action-cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;color:var(--muted)}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08);cursor:pointer;transition:opacity .15s}
+.action-item:last-child{border-bottom:none}
+.action-item:active{opacity:.7}
+.action-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(91,43,224,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;color:white;font-size:12px;margin-top:1px}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal)}
+.action-text{font-size:14px;color:var(--text);line-height:1.6;transition:all .15s}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-counter{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* INSIGHT */
+.insight-meter{display:flex;gap:3px;margin:8px 0 16px}
+.insight-bar{flex:1;height:6px;border-radius:3px;background:rgba(91,43,224,.1)}
+.insight-bar.fill-low{background:#E24B4A}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-score-display{text-align:center;margin-bottom:18px}
+.insight-score-num{font-size:48px;font-weight:600;color:var(--p)}
+.insight-score-max{font-size:20px;color:var(--muted)}
+.insight-block{border-radius:12px;padding:14px;margin-bottom:10px}
+.insight-block-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.insight-block-text{font-size:14px;line-height:1.65}
+
+/* INFO NOTE */
+.info-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--amber-light);border-radius:12px;font-size:13px;color:#633806;line-height:1.6;margin-bottom:12px}
+.info-note i{font-size:16px;flex-shrink:0;margin-top:1px;color:var(--amber)}
+.info-ok{background:var(--teal-light);color:#085041}
+.info-ok i{color:var(--teal)}
+.info-pink{background:#FFE6F2;color:#72243E}
+.info-pink i{color:var(--rose)}
+
+/* PHASE TABS */
+.phase-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.phase-tab{padding:7px 14px;border-radius:100px;font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid rgba(91,43,224,.18);color:var(--muted);background:var(--card);font-family:'Inter',sans-serif;transition:all .2s}
+.phase-tab.active{background:var(--p);color:white;border-color:var(--p)}
+.phase-content{display:none}
+.phase-content.active{display:block;animation:fadeIn .25s ease}
+
+/* SCRIPT CARDS (tap-reveal) */
+.script-card{border:.5px solid rgba(91,43,224,.1);border-radius:14px;overflow:hidden;margin-bottom:10px;cursor:pointer}
+.script-q{padding:15px 16px;display:flex;justify-content:space-between;align-items:flex-start;background:var(--card);gap:10px}
+.script-situation{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px}
+.script-phrase{font-size:14px;font-weight:500;color:var(--text);line-height:1.4}
+.script-arrow{font-size:18px;color:var(--muted);transition:transform .3s;flex-shrink:0;margin-top:2px}
+.script-card.open .script-arrow{transform:rotate(180deg)}
+.script-a{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;color:var(--muted);line-height:1.7;transition:max-height .35s ease,padding .35s ease;background:#F8F7FF;border-top:0 solid rgba(91,43,224,.08)}
+.script-card.open .script-a{max-height:220px;padding:13px 16px;border-top-width:.5px}
+
+/* CHECKLIST PREP */
+.prep-section{margin-bottom:4px}
+.prep-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:8px;margin-top:16px}
+.prep-item{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:.5px solid rgba(91,43,224,.06);cursor:pointer}
+.prep-item:last-child{border-bottom:none}
+.prep-item:active{opacity:.7}
+.prep-check{width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(91,43,224,.25);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;margin-top:1px}
+.prep-item.checked .prep-check{background:var(--teal);border-color:var(--teal)}
+.prep-item.checked .prep-check i{color:white}
+.prep-item .prep-check i{color:transparent;font-size:11px}
+.prep-text{font-size:13px;color:var(--text);line-height:1.55;transition:all .15s}
+.prep-item.checked .prep-text{text-decoration:line-through;color:var(--muted)}
+.prep-counter{font-size:12px;color:var(--muted);text-align:center;margin-bottom:12px}
+
+/* COMPLETION */
+.completion-hero{text-align:center;padding:28px 16px 20px}
+.completion-badge{font-size:64px;display:block;margin-bottom:12px}
+.completion-title{font-size:22px;font-weight:600;color:var(--p);margin-bottom:6px}
+.completion-sub{font-size:14px;color:var(--muted);line-height:1.6}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{font-size:20px;min-width:28px;text-align:center;margin-top:1px}
+.summary-text{font-size:14px;color:var(--muted);line-height:1.65}
+.summary-text strong{color:var(--text);font-weight:500}
+.next-card{background:var(--purple-light);border-radius:14px;padding:16px 18px;margin-top:8px}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#534AB7;margin-bottom:6px}
+.next-title{font-size:16px;font-weight:500;color:#3C3489;margin-bottom:4px}
+.next-desc{font-size:13px;color:#534AB7;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="module-wrap">
+
+  <div class="nav-bar">
+    <span class="nav-logo">Temanii</span>
+    <span class="nav-title" id="navTitle">Peran Pendamping Persalinan</span>
+    <span class="nav-step" id="navStep">1 / 14</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- ═══ S1: HOOK ════════════════════════════════════════════════ -->
+<div class="screen active" id="s1">
+  <div style="padding:16px">
+    <div class="hook-hero">
+      <div class="hook-icon"><i class="ti ti-heart-handshake" style="color:white;font-size:30px" aria-hidden="true"></i></div>
+      <h1 class="hook-title">Peran Pasangan &amp; Pendamping Persalinan</h1>
+      <div class="hook-fact">Penelitian menunjukkan bahwa ibu yang didampingi pendamping terlatih memiliki peluang <strong>25% lebih rendah</strong> untuk menjalani operasi caesar dan merasakan nyeri yang lebih terkontrol.</div>
+      <p class="hook-q">"Sudahkah kamu tahu apa yang bisa dilakukan untuk benar-benar membantu di momen terpenting ini?"</p>
+      <div class="hook-stats">
+        <div class="hook-stat"><div class="hook-stat-num">14</div><div class="hook-stat-label">Slide</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">±20</div><div class="hook-stat-label">Menit</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">6</div><div class="hook-stat-label">Interaktif</div></div>
+      </div>
+      <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S2: TUJUAN BELAJAR ══════════════════════════════════════ -->
+<div class="screen" id="s2">
+  <div class="ph">
+    <span class="chip chip-purple">Tujuan Belajar</span>
+    <h2 class="ph-title">Yang akan kamu pelajari</h2>
+    <p class="ph-sub">Selesaikan modul ini dan kamu siap untuk:</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Memahami mengapa peran pendamping sangat penting bagi ibu melahirkan</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Mengenali apa saja yang bisa dilakukan pendamping di setiap fase persalinan</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Mempraktikkan teknik dukungan fisik dan emosional yang efektif</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Mengetahui cara berkomunikasi dengan tenaga medis saat persalinan</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Menyusun rencana persiapan sebelum hari persalinan tiba</div></div>
+    </div>
+    <div class="info-note info-ok">
+      <i class="ti ti-shield-check" aria-hidden="true"></i>
+      Modul ini ditujukan untuk pasangan atau siapa saja yang berencana mendampingi persalinan. Selalu koordinasikan rencana dengan bidan atau dokter yang menangani.
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-purple" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- ═══ S3: KARTU BELAJAR ════════════════════════════════════════ -->
+<div class="screen" id="s3">
+  <div class="ph">
+    <span class="chip chip-teal">Kartu Belajar</span>
+    <h2 class="ph-title">Konsep Utama</h2>
+    <p class="ph-sub">Ketuk panah untuk baca satu per satu.</p>
+  </div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-heart-handshake" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Siapa Pendamping Persalinan?</div>
+          <div class="learn-card-body">Pendamping persalinan adalah orang yang dipilih ibu untuk menemani selama proses melahirkan — bisa pasangan, ibu, saudara, atau sahabat. Kehadirannya bukan sekadar menemani, melainkan memberikan dukungan aktif yang terbukti memengaruhi hasil persalinan secara positif.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-users" aria-hidden="true"></i><span>Bayangkan seorang pendamping sebagai "jangkar" — seseorang yang menjaga ibu tetap tenang, terasa aman, dan tidak sendirian menghadapi momen besar ini.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Pendamping yang siap = ibu yang lebih tenang = persalinan yang lebih baik.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-trophy" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Manfaat Nyata Pendampingan</div>
+          <div class="learn-card-body">Riset dari Cochrane Review menunjukkan: ibu yang didampingi lebih jarang membutuhkan obat pereda nyeri, lebih sedikit yang menjalani caesar, durasi persalinan cenderung lebih pendek, dan tingkat kepuasan ibu terhadap pengalaman melahirkan jauh lebih tinggi.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-chart-bar" aria-hidden="true"></i><span>Data dari lebih dari 15.000 ibu melahirkan di seluruh dunia: pendampingan terus-menerus adalah salah satu intervensi persalinan yang paling efektif.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Kehadiranmu sebagai pendamping adalah "intervensi" paling murah dan paling efektif.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-timeline" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Tiga Fase Persalinan</div>
+          <div class="learn-card-body">Persalinan terbagi menjadi tiga kala: Kala I (pembukaan serviks, fase terlama), Kala II (mengejan dan kelahiran bayi), dan Kala III (pelepasan plasenta). Setiap fase membutuhkan jenis dukungan yang berbeda dari pendamping.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-road" aria-hidden="true"></i><span>Seperti perjalanan panjang — setiap fase memiliki tantangannya sendiri. Pendamping perlu tahu kapan harus berbicara, kapan diam, kapan pijat, dan kapan cukup megenggam tangan.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Pahami setiap fase agar kamu tahu apa yang dibutuhkan ibu di setiap momen.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFF1E0"><i class="ti ti-hand" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Dukungan Fisik yang Bisa Diberikan</div>
+          <div class="learn-card-body">Pendamping bisa membantu secara fisik: pijat punggung bawah atau bahu saat kontraksi, membantu ibu menemukan posisi nyaman, menawarkan minum dan makan ringan, membantu ibu berjalan saat fase awal persalinan, dan mengompres hangat atau dingin di area yang nyeri.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-massage" aria-hidden="true"></i><span>Sentuhan yang tepat waktu bisa menurunkan persepsi nyeri secara signifikan. Tanyakan pada ibu apa yang terasa baik — setiap orang berbeda.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Selalu tanya sebelum menyentuh — kadang ibu ingin disentuh, kadang tidak.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-heart" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Dukungan Emosional yang Bermakna</div>
+          <div class="learn-card-body">Kehadiran emosional sama pentingnya dengan fisik: ucapkan kata-kata penguatan ("kamu luar biasa", "kamu bisa"), jaga kontak mata, tunjukkan ekspresi tenang meski kamu gugup, dengarkan tanpa menghakimi, dan validasi perasaannya — bukan mengabaikan atau meremehkan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-message-heart" aria-hidden="true"></i><span>Kata-kata sederhana seperti "aku di sini, aku tidak kemana-mana" bisa memberikan rasa aman yang luar biasa bagi ibu yang sedang merasakan nyeri intens.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Ekspresi wajahmu menular — tetap tenang dan yakin adalah dukungan terbesar.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-stethoscope" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Berkomunikasi dengan Tenaga Medis</div>
+          <div class="learn-card-body">Pendamping berperan sebagai jembatan antara ibu dan tenaga medis. Tugasmu: menyampaikan keinginan ibu sesuai birth plan, bertanya jika ada prosedur yang tidak dipahami, memastikan ibu mendapatkan informasi yang cukup sebelum mengambil keputusan, dan menjaga agar suara ibu tetap didengar.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-speakerphone" aria-hidden="true"></i><span>Gunakan kerangka BRAIN: Benefits, Risks, Alternatives, Intuition, Nothing — untuk mengevaluasi setiap saran atau prosedur yang diusulkan.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Kamu adalah advokat ibu — pastikan suaranya tetap didengar di ruang bersalin.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-mood-check" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Menjaga Kondisi Diri Sendiri</div>
+          <div class="learn-card-body">Pendamping juga perlu menjaga dirinya: makan dan minum cukup, istirahat sejenak saat ada kesempatan, siapkan mental untuk melihat proses yang mungkin intens, dan jangan ragu meminta bantuan perawat jika merasa kewalahan. Kamu tidak bisa menuangkan dari cangkir yang kosong.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-battery" aria-hidden="true"></i><span>Persalinan bisa berlangsung 6–24 jam. Pendamping yang kelelahan justru bisa menambah kecemasan ibu. Jaga energimu sama pentingnya.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Merawat dirimu sendiri adalah bagian dari merawat ibu yang kamu dampingi.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-checklist" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Persiapan Sebelum Hari H</div>
+          <div class="learn-card-body">Persiapan matang meningkatkan kepercayaan diri: pelajari teknik pernapasan dan relaksasi bersama, diskusikan birth plan dengan ibu dan tim medis, siapkan tas bersalin, kenali rute ke rumah sakit, dan pastikan kamu tahu siapa yang harus dihubungi dalam situasi darurat.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-clipboard-list" aria-hidden="true"></i><span>Seperti atlet yang berlatih sebelum pertandingan — persiapan bukan karena takut, tapi karena ingin hadir sepenuhnya di momen yang paling berarti.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Pendamping yang bersiap dengan baik = kepercayaan diri yang menular ke ibu.</div>
+      </div></div>
+
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Kembali</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Lanjut →</button>
+  </div>
+  <div class="btn-row" style="margin-top:4px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(2)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(4)">Selesai, Lanjut →</button>
+  </div>
+</div>
+
+<!-- ═══ S4: FASE PERSALINAN ══════════════════════════════════════ -->
+<div class="screen" id="s4">
+  <div class="ph">
+    <span class="chip chip-teal">Interaktif</span>
+    <h2 class="ph-title">Peran di Setiap Fase Persalinan</h2>
+    <p class="ph-sub">Pilih fase untuk melihat apa yang bisa kamu lakukan.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="phase-tabs">
+      <button class="phase-tab active" onclick="showPhaseTab(0)">Kala I Awal</button>
+      <button class="phase-tab" onclick="showPhaseTab(1)">Kala I Aktif</button>
+      <button class="phase-tab" onclick="showPhaseTab(2)">Transisi</button>
+      <button class="phase-tab" onclick="showPhaseTab(3)">Kala II</button>
+      <button class="phase-tab" onclick="showPhaseTab(4)">Kala III &amp; Pasca</button>
+    </div>
+
+    <div class="phase-content active" id="ptab0">
+      <div class="card" style="background:#F3EDFF;border-color:rgba(91,43,224,.15)">
+        <div style="font-size:12px;font-weight:600;color:var(--p);margin-bottom:4px">KALA I — FASE LATEN (Pembukaan 0–3 cm)</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:10px">Kontraksi setiap 5–20 menit, berlangsung 30–45 detik. Fase ini bisa berlangsung berjam-jam bahkan semalaman.</div>
+        <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px">Yang bisa kamu lakukan:</div>
+        <div class="role-list" id="phase0-roles"></div>
+      </div>
+    </div>
+
+    <div class="phase-content" id="ptab1">
+      <div class="card" style="background:#E6F1FB;border-color:rgba(12,68,124,.15)">
+        <div style="font-size:12px;font-weight:600;color:#0C447C;margin-bottom:4px">KALA I — FASE AKTIF (Pembukaan 4–7 cm)</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:10px">Kontraksi setiap 3–5 menit, berlangsung 45–60 detik. Intensitas meningkat, ibu mulai membutuhkan lebih banyak dukungan.</div>
+        <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px">Yang bisa kamu lakukan:</div>
+        <div class="role-list" id="phase1-roles"></div>
+      </div>
+    </div>
+
+    <div class="phase-content" id="ptab2">
+      <div class="card" style="background:#FFF1E0;border-color:rgba(186,117,23,.2)">
+        <div style="font-size:12px;font-weight:600;color:var(--amber);margin-bottom:4px">FASE TRANSISI (Pembukaan 8–10 cm)</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:10px">Fase terberat dan tersingkat. Kontraksi sangat intens, ibu mungkin marah, menangis, atau ingin menyerah. Ini normal dan tanda bahwa persalinan hampir selesai.</div>
+        <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px">Yang bisa kamu lakukan:</div>
+        <div class="role-list" id="phase2-roles"></div>
+      </div>
+    </div>
+
+    <div class="phase-content" id="ptab3">
+      <div class="card" style="background:#FFE6F2;border-color:rgba(212,83,126,.2)">
+        <div style="font-size:12px;font-weight:600;color:var(--rose);margin-bottom:4px">KALA II — MENGEJAN (Pembukaan 10 cm)</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:10px">Ibu mulai mengejan. Fase ini bisa berlangsung 20 menit hingga 2 jam pada persalinan pertama. Bayi akan segera lahir.</div>
+        <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px">Yang bisa kamu lakukan:</div>
+        <div class="role-list" id="phase3-roles"></div>
+      </div>
+    </div>
+
+    <div class="phase-content" id="ptab4">
+      <div class="card" style="background:#E1F5EE;border-color:rgba(29,158,117,.2)">
+        <div style="font-size:12px;font-weight:600;color:var(--teal);margin-bottom:4px">KALA III &amp; PASCA SALIN</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:10px">Plasenta lahir (5–30 menit setelah bayi). Ibu dan bayi mulai golden hour — waktu bonding pertama yang sangat berharga.</div>
+        <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px">Yang bisa kamu lakukan:</div>
+        <div class="role-list" id="phase4-roles"></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(3)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(5)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S5: TEKNIK DUKUNGAN FISIK ════════════════════════════════ -->
+<div class="screen" id="s5">
+  <div class="ph">
+    <span class="chip chip-orange">Teknik Praktis</span>
+    <h2 class="ph-title">Dukungan Fisik yang Bisa Dipraktikkan</h2>
+    <p class="ph-sub">Ketuk tiap kartu untuk cara melakukannya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="flip-grid" id="flipGrid"></div>
+    <div class="info-note info-pink">
+      <i class="ti ti-heart" aria-hidden="true"></i>
+      Selalu tanya preferensi ibu terlebih dahulu. Yang terasa nyaman saat latihan bisa berbeda saat persalinan berlangsung.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(4)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(6)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S6: SKRIP KOMUNIKASI ════════════════════════════════════ -->
+<div class="screen" id="s6">
+  <div class="ph">
+    <span class="chip chip-purple">Skrip Komunikasi</span>
+    <h2 class="ph-title">Kata-Kata yang Tepat di Momen yang Tepat</h2>
+    <p class="ph-sub">Ketuk situasi untuk melihat contoh kalimat yang bisa digunakan.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="scriptList"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(5)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(7)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S7: DRAG & DROP ══════════════════════════════════════════ -->
+<div class="screen" id="s7">
+  <div class="ph">
+    <span class="chip chip-purple">Latihan Interaktif</span>
+    <h2 class="ph-title">Drag &amp; Drop: Peran Pendamping</h2>
+    <p class="ph-sub">Seret tiap tindakan ke kategori yang tepat.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Manakah tugas pendamping, dan mana yang merupakan tugas tenaga medis?</div>
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-pendamping"
+        ondragover="ddAllowDrop(event,'pendamping')"
+        ondragleave="ddLeaveDrop('pendamping')"
+        ondrop="ddDrop(event,'pendamping')">
+        <div class="dd-zone-label"><i class="ti ti-heart-handshake" style="color:var(--p)" aria-hidden="true"></i>Tugas pendamping</div>
+      </div>
+      <div class="dd-zone" id="zone-medis"
+        ondragover="ddAllowDrop(event,'medis')"
+        ondragleave="ddLeaveDrop('medis')"
+        ondrop="ddDrop(event,'medis')">
+        <div class="dd-zone-label"><i class="ti ti-stethoscope" style="color:var(--teal)" aria-hidden="true"></i>Tugas tenaga medis</div>
+      </div>
+    </div>
+    <div id="ddResult"></div>
+    <div style="margin-top:12px">
+      <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(6)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(8)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S8: MITOS VS FAKTA ══════════════════════════════════════ -->
+<div class="screen" id="s8">
+  <div class="ph">
+    <span class="chip chip-pink">Mitos vs Fakta</span>
+    <h2 class="ph-title">Luruskan Miskonsepsi</h2>
+    <p class="ph-sub">Untuk setiap pernyataan, pilih: Mitos atau Fakta?</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="mythList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(7)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(9)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S9: STUDI KASUS ══════════════════════════════════════════ -->
+<div class="screen" id="s9">
+  <div class="ph">
+    <span class="chip chip-rose">Studi Kasus</span>
+    <h2 class="ph-title">Belajar dari Pengalaman Nyata</h2>
+    <p class="ph-sub">Dua kisah tentang peran pendamping yang memberikan perbedaan nyata.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#FFE6F2"><i class="ti ti-user-heart" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Arif &amp; Nadia</div><div class="story-age">Persalinan anak pertama · 14 jam</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Arif tidak tahu harus berbuat apa. Ia duduk diam di sudut ruangan sambil bermain ponsel, sesekali bertanya "masih sakit?" yang justru membuat Nadia semakin frustrasi.</div></div>
+      <div class="story-section"><div class="story-label">Titik balik</div><div class="story-text">Bidan menyarankan Arif untuk mencoba pijat punggung bawah Nadia saat kontraksi. Arif memberanikan diri, mendekat, dan mulai memijat. Nadia langsung menggenggam tangannya — dan tidak melepaskannya selama 8 jam berikutnya.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Kehadiran aktif jauh lebih bermakna dari sekadar hadir secara fisik. Tindakan sederhana yang tepat bisa mengubah segalanya.</div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#EDE6FF"><i class="ti ti-users" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Reni &amp; Ibu Sari</div><div class="story-age">Didampingi ibu kandung · Persalinan kedua</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Suami Reni tidak bisa hadir karena tugas. Ibu Sari memutuskan mendampingi meski belum pernah masuk ruang bersalin. Ia khawatir tidak berguna dan justru menambah beban.</div></div>
+      <div class="story-section"><div class="story-label">Yang terjadi</div><div class="story-text">Ibu Sari belajar teknik pernapasan bersama Reni seminggu sebelumnya. Saat persalinan, suaranya yang tenang membimbing Reni bernapas melalui setiap kontraksi. Ketika dokter mengusulkan induksi, Ibu Sari yang bertanya lebih detail sehingga Reni bisa membuat keputusan dengan tenang.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Persiapan membuat perbedaan besar. Pendamping yang berlatih — meski bukan pasangan — bisa memberikan dukungan yang luar biasa efektif.</div>
+    </div>
+
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(8)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(10)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S10: DECISION TREE ════════════════════════════════════════ -->
+<div class="screen" id="s10">
+  <div class="ph">
+    <span class="chip chip-rose">Panduan</span>
+    <h2 class="ph-title">Apa yang Harus Dilakukan Saat…</h2>
+    <p class="ph-sub">Ikuti panduan situasi yang mungkin terjadi saat persalinan.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="dtArea"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(9)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(11)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S11: CHECKLIST PERSIAPAN ════════════════════════════════ -->
+<div class="screen" id="s11">
+  <div class="ph">
+    <span class="chip chip-teal">Checklist</span>
+    <h2 class="ph-title">Persiapan Sebelum Hari H</h2>
+    <p class="ph-sub">Centang persiapan yang sudah kamu lakukan.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="prep-counter" id="prepCounter">0 dari 12 selesai</div>
+    <div class="card" style="padding:14px 16px">
+
+      <div class="prep-title">Pengetahuan &amp; Komunikasi</div>
+      <div class="prep-item" onclick="togglePrep(this)">
+        <div class="prep-check"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="prep-text">Pelajari tahapan persalinan dan tanda-tandanya bersama ibu</div>
+      </div>
+      <div class="prep-item" onclick="togglePrep(this)">
+        <div class="prep-check"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="prep-text">Baca dan diskusikan birth plan bersama-sama</div>
+      </div>
+      <div class="prep-item" onclick="togglePrep(this)">
+        <div class="prep-check"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="prep-text">Hadir dalam kelas persiapan persalinan atau konsultasi pra-salin</div>
+      </div>
+      <div class="prep-item" onclick="togglePrep(this)">
+        <div class="prep-check"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="prep-text">Catat nomor kontak bidan, dokter, dan rumah sakit</div>
+      </div>
+
+      <div class="prep-title">Latihan Teknik</div>
+      <div class="prep-item" onclick="togglePrep(this)">
+        <div class="prep-check"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="prep-text">Latih teknik pernapasan dan relaksasi bersama ibu</div>
+      </div>
+      <div class="prep-item" onclick="togglePrep(this)">
+        <div class="prep-check"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="prep-text">Pelajari teknik pijat yang disukai ibu (punggung, bahu, telapak kaki)</div>
+      </div>
+      <div class="prep-item" onclick="togglePrep(this)">
+        <div class="prep-check"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="prep-text">Diskusikan kata-kata atau frasa yang menenangkan ibu</div>
+      </div>
+
+      <div class="prep-title">Logistik &amp; Perlengkapan</div>
+      <div class="prep-item" onclick="togglePrep(this)">
+        <div class="prep-check"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="prep-text">Siapkan dan cek isi tas bersalin bersama</div>
+      </div>
+      <div class="prep-item" onclick="togglePrep(this)">
+        <div class="prep-check"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="prep-text">Kenali rute ke rumah sakit dan estimasi waktu tempuh</div>
+      </div>
+      <div class="prep-item" onclick="togglePrep(this)">
+        <div class="prep-check"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="prep-text">Rencanakan siapa yang menjaga anak atau rumah saat persalinan</div>
+      </div>
+      <div class="prep-item" onclick="togglePrep(this)">
+        <div class="prep-check"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="prep-text">Siapkan camilan dan minuman untuk dirimu sendiri selama mendampingi</div>
+      </div>
+      <div class="prep-item" onclick="togglePrep(this)">
+        <div class="prep-check"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="prep-text">Diskusikan ekspektasi dan ketakutan satu sama lain secara terbuka</div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(10)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(12)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S12: KUIS ════════════════════════════════════════════════ -->
+<div class="screen" id="s12">
+  <div class="ph">
+    <span class="chip chip-purple">Uji Pemahaman</span>
+    <h2 class="ph-title">Kuis: 10 Soal</h2>
+    <p class="ph-sub">Jawab setiap soal, ada penjelasan setelah menjawab.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<!-- ═══ S13: REFLEKSI ════════════════════════════════════════════ -->
+<div class="screen" id="s13">
+  <div class="ph">
+    <span class="chip chip-teal">Refleksi</span>
+    <h2 class="ph-title">Cek Kesiapanmu Sekarang</h2>
+    <p class="ph-sub">Jujurlah dengan dirimu — ini awal dari persiapan yang lebih baik.</p>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="refl-item">
+        <div class="refl-q">Saya sudah mendiskusikan birth plan dan harapan ibu dengan detail.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya sudah tahu teknik pijat atau pernapasan yang disukai ibu.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya merasa cukup siap secara mental untuk mendampingi persalinan.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya tahu cara menyampaikan keinginan ibu kepada tenaga medis.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px">Action plan — centang yang akan kamu lakukan</div>
+    <div class="action-counter" id="actionCounter">0 dari 8 selesai</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="action-cat">Segera lakukan</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Jadwalkan sesi ngobrol khusus dengan ibu tentang harapan dan ketakutannya</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Pelajari teknik pernapasan 4-7-8 atau teknik Lamaze bersama</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Baca birth plan ibu dan catat pertanyaan yang ingin kamu klarifikasi</div>
+      </div>
+      <div class="action-cat">Persiapan minggu ini</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Latih teknik pijat punggung bawah bersama ibu selama 10 menit</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Cek dan lengkapi tas bersalin bersama ibu</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Simpan nomor penting (bidan, dokter, rumah sakit) di kontak prioritas</div>
+      </div>
+      <div class="action-cat">Setelah persalinan</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Dukung proses IMD (Inisiasi Menyusu Dini) dan golden hour bersama bayi</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Tanyakan kondisi emosional ibu setiap hari di minggu pertama pasca salin</div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:8px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(12)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(14)">Selesai →</button>
+  </div>
+</div>
+
+<!-- ═══ S14: SELESAI ════════════════════════════════════════════ -->
+<div class="screen" id="s14">
+  <div class="completion-hero">
+    <span class="completion-badge">🤝</span>
+    <div class="completion-title">Modul Selesai!</div>
+    <div class="completion-sub">Kamu telah menyelesaikan modul Peran Pasangan &amp; Pendamping Persalinan. Pengetahuan ini adalah hadiah terbesar yang bisa kamu berikan kepada ibu yang kamu dampingi.</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-heart-handshake" style="color:var(--p)" aria-hidden="true"></i></div><div class="summary-text"><strong>Pendampingan aktif</strong> terbukti menurunkan risiko operasi caesar dan meningkatkan kepuasan ibu terhadap pengalaman melahirkan.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-timeline" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>Setiap fase persalinan</strong> membutuhkan jenis dukungan yang berbeda — dari menemani berjalan hingga memandu napas saat mengejan.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-hand" style="color:var(--rose)" aria-hidden="true"></i></div><div class="summary-text"><strong>Dukungan fisik dan emosional</strong> sama-sama penting — sentuhan, kata-kata, dan ekspresi wajahmu semuanya berpengaruh.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-speakerphone" style="color:var(--amber)" aria-hidden="true"></i></div><div class="summary-text"><strong>Kamu adalah advokat ibu</strong> — pastikan suaranya didengar dan keputusannya dihormati oleh tenaga medis.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-checklist" style="color:var(--p2)" aria-hidden="true"></i></div><div class="summary-text"><strong>Persiapan matang</strong> — berlatih teknik, mendiskusikan birth plan, dan menyiapkan logistik — membuat perbedaan besar.</div></div>
+    </div>
+    <div class="next-card">
+      <div class="next-label">Modul Berikutnya</div>
+      <div class="next-title">Pemulihan Pasca Salin &amp; Baby Blues</div>
+      <div class="next-desc">Pelajari bagaimana mendukung ibu di minggu-minggu pertama setelah melahirkan, termasuk mengenali tanda baby blues dan postpartum depression.</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-purple" onclick="restartModule()">Ulangi dari Awal</button></div>
+  </div>
+</div>
+
+</div><!-- /module-wrap -->
+<script>
+/* ─── NAVIGATION ──────────────────────────────────────────────── */
+const TOTAL = 14;
+const TITLES = {
+  1:'Pendamping Persalinan',2:'Tujuan Belajar',3:'Kartu Belajar',
+  4:'Fase Persalinan',5:'Dukungan Fisik',6:'Skrip Komunikasi',
+  7:'Drag & Drop',8:'Mitos vs Fakta',9:'Studi Kasus',
+  10:'Panduan Situasi',11:'Checklist Persiapan',12:'Kuis',
+  13:'Refleksi & Rencana',14:'Selesai'
+};
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent = TITLES[n] || '';
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progressFill').style.width = Math.round((n/TOTAL)*100) + '%';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function restartModule() {
+  qCurr = 0; qScore = 0; qAnswered = false;
+  dtCurrent = dtRoot; dtPath = [];
+  renderDT(); renderQuiz();
+  goTo(1);
+}
+
+/* ─── CAROUSEL ────────────────────────────────────────────────── */
+let cardIdx = 0;
+const TOTAL_CARDS = 8;
+(function initDots(){
+  const wrap = document.getElementById('cardDots');
+  for(let i = 0; i < TOTAL_CARDS; i++){
+    const d = document.createElement('div');
+    d.className = 'card-dot' + (i===0?' active':'');
+    wrap.appendChild(d);
+  }
+})();
+function moveCard(dir) {
+  cardIdx = Math.max(0, Math.min(TOTAL_CARDS-1, cardIdx + dir));
+  document.getElementById('cardsTrack').style.transform = 'translateX(-'+(cardIdx*100)+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i) => d.classList.toggle('active', i===cardIdx));
+  document.getElementById('cardPrev').disabled = cardIdx === 0;
+  document.getElementById('cardNext').disabled = cardIdx === TOTAL_CARDS-1;
+}
+
+/* ─── PHASE TABS ──────────────────────────────────────────────── */
+const phaseRoles = [
+  [ // Kala I Awal
+    {icon:'ti-walk',bg:'#EDE6FF',ic:'#5B2BE0',title:'Temani berjalan atau bergerak',detail:'Berjalan saat fase laten terbukti membantu kemajuan persalinan. Tawarkan untuk menemani ibu berjalan di koridor atau sekitar kamar. Pegang tangannya dan cocokkan langkahmu dengan langkahnya.'},
+    {icon:'ti-droplet',bg:'#E1F5EE',ic:'#085041',title:'Tawarkan minum dan makan ringan',detail:'Ibu membutuhkan energi. Tawarkan air, jus, atau makanan ringan setiap 30–60 menit. Gunting-gunting es batu jika ibu lebih suka itu. Jangan menunggu ibu meminta.'},
+    {icon:'ti-music',bg:'#FFF1E0',ic:'#633806',title:'Atur suasana yang nyaman',detail:'Mainkan playlist musik yang sudah disiapkan, redupkan lampu jika memungkinkan, atur suhu ruangan, dan kurangi gangguan. Lingkungan yang tenang membantu ibu rileks.'},
+    {icon:'ti-message-circle',bg:'#FFE6F2',ic:'#72243E',title:'Percakapan ringan di antara kontraksi',detail:'Saat tidak ada kontraksi, ajak ibu berbincang ringan — distraksi positif membantu waktu terasa lebih cepat. Hindari membicarakan hal yang menegangkan atau menambah kekhawatiran.'}
+  ],
+  [ // Kala I Aktif
+    {icon:'ti-massage',bg:'#FFE6F2',ic:'#72243E',title:'Pijat punggung bawah saat kontraksi',detail:'Tekanan kuat melingkar di punggung bawah sangat membantu. Gunakan kepalan tangan atau telapak. Tanyakan tekanan yang diinginkan — setiap orang berbeda. Lakukan hanya selama kontraksi, bukan di antara kontraksi.'},
+    {icon:'ti-lungs',bg:'#EDE6FF',ic:'#5B2BE0',title:'Pandu teknik pernapasan',detail:'Saat kontraksi dimulai, ingatkan ibu: "Tarik napas... dan hembuskan perlahan." Bernapas bersamanya membantu. Jika ibu mulai panik atau napasnya cepat, tatap matanya dan pandu kembali ke ritme yang tenang.'},
+    {icon:'ti-clock',bg:'#E1F5EE',ic:'#085041',title:'Catat waktu kontraksi',detail:'Gunakan aplikasi atau jam tangan untuk mencatat durasi dan jarak kontraksi. Informasi ini penting untuk tenaga medis. Beritahu ibu progresnya ("kontraksi tadi 50 detik, bagus sekali!").'},
+    {icon:'ti-hand-stop',bg:'#FFF1E0',ic:'#633806',title:'Beri ruang saat ibu membutuhkan',detail:'Kadang ibu ingin sendiri atau tidak disentuh. Itu normal dan tidak berarti kamu gagal. Tetap dekat, tawarkan kehadiranmu, tapi hormati jika ia butuh ruang.'}
+  ],
+  [ // Transisi
+    {icon:'ti-anchor',bg:'#EDE6FF',ic:'#5B2BE0',title:'Jadi jangkar — hadir penuh',detail:'Di fase ini ibu mungkin mengatakan "aku tidak kuat" atau "aku ingin menyerah." Jangan panik. Tatap matanya dan katakan: "Aku di sini. Kamu luar biasa. Sebentar lagi." Fase ini biasanya hanya berlangsung 15–60 menit.'},
+    {icon:'ti-focus',bg:'#FFE6F2',ic:'#72243E',title:'Bantu ibu fokus kontraksi per kontraksi',detail:'Jangan biarkan ibu berpikir tentang berapa lama lagi. Pecah menjadi "satu kontraksi sekarang." Katakan: "Kita hanya perlu melewati satu kontraksi ini. Tarik napas bersamaku."'},
+    {icon:'ti-temperature-minus',bg:'#E1F5EE',ic:'#085041',title:'Kompres dingin atau hangat',detail:'Di antara kontraksi, kompres dingin di dahi atau leher bisa sangat menyegarkan. Beberapa ibu lebih suka kompres hangat di punggung. Tanyakan mana yang lebih nyaman.'},
+    {icon:'ti-volume-off',bg:'#FFF1E0',ic:'#633806',title:'Minimalkan intervensi luar',detail:'Batasi tamu yang masuk, matikan notifikasi ponsel, dan komunikasikan ke tim medis bahwa ibu butuh ketenangan. Kamu adalah "penjaga gerbang" di fase ini.'}
+  ],
+  [ // Kala II
+    {icon:'ti-arrow-up',bg:'#FFE6F2',ic:'#72243E',title:'Dukung posisi mengejan',detail:'Bantu ibu memegang lututnya jika mengejan dalam posisi setengah duduk, atau pegang tangannya jika memilih posisi lain. Ikuti instruksi bidan atau dokter tentang posisi yang disarankan.'},
+    {icon:'ti-microphone',bg:'#EDE6FF',ic:'#5B2BE0',title:'Pandu hitungan saat mengejan',detail:'Bersama bidan, pandu ibu: "Tarik napas dalam, tahan, dan dorong... 1, 2, 3..." Suaramu yang tenang dan konsisten membantu ibu fokus dan tidak panik.'},
+    {icon:'ti-eye',bg:'#E1F5EE',ic:'#085041',title:'Infokan kemajuan yang positif',detail:'Jika kamu bisa melihat progresnya, beritahu ibu: "Sudah kelihatan rambutnya!" Motivasi berbasis realitas jauh lebih efektif dari pujian kosong. Tetap jujur tapi positif.'},
+    {icon:'ti-camera',bg:'#FFF1E0',ic:'#633806',title:'Dokumentasi (jika diminta)',detail:'Jika ibu ingin mendokumentasikan momen kelahiran, tanyakan sebelumnya apa yang boleh difoto/direkam. Jangan mengambil foto tanpa izin, terutama yang melibatkan privasi.'}
+  ],
+  [ // Kala III & Pasca
+    {icon:'ti-baby-carriage',bg:'#E1F5EE',ic:'#085041',title:'Dukung inisiasi menyusu dini (IMD)',detail:'Dukung proses IMD — bayi diletakkan di dada ibu segera setelah lahir minimal 1 jam. Ini golden hour yang sangat penting. Batasi gangguan, matikan ponsel, dan beri ruang bagi ketigamu.'},
+    {icon:'ti-heart',bg:'#FFE6F2',ic:'#72243E',title:'Sampaikan rasa syukur dan kagum',detail:'Setelah persalinan, luangkan waktu untuk menyampaikan betapa luar biasa yang telah ibu lakukan. Kata-kata ini akan diingat seumur hidup. Jangan lewatkan momen ini.'},
+    {icon:'ti-phone-call',bg:'#EDE6FF',ic:'#5B2BE0',title:'Informasikan ke keluarga',detail:'Sampaikan kabar bahagia ke keluarga yang menunggu. Batasi tamu yang masuk di jam pertama — ibu dan bayi butuh waktu pemulihan dan bonding tanpa gangguan.'},
+    {icon:'ti-clipboard-check',bg:'#FFF1E0',ic:'#633806',title:'Bantu proses administrasi',detail:'Tenangkan ibu dari urusan administrasi — kamu yang tangani dokumen, tanda tangan, dan koordinasi dengan rumah sakit. Biarkan ibu fokus pada bayinya.'}
+  ]
+];
+
+function buildPhaseRoles() {
+  phaseRoles.forEach((roles, pi) => {
+    const container = document.getElementById('phase'+pi+'-roles');
+    if(!container) return;
+    container.innerHTML = roles.map((r, ri) =>
+      '<div class="role-card" id="rc_'+pi+'_'+ri+'" onclick="toggleRole('+pi+','+ri+')">'+
+      '<div class="role-card-header">'+
+      '<div class="role-card-icon" style="background:'+r.bg+'"><i class="ti '+r.icon+'" style="color:'+r.ic+';font-size:20px" aria-hidden="true"></i></div>'+
+      '<div class="role-card-title">'+r.title+'</div>'+
+      '<i class="ti ti-chevron-down role-card-arrow" aria-hidden="true"></i>'+
+      '</div>'+
+      '<div class="role-card-body">'+r.detail+'</div>'+
+      '</div>'
+    ).join('');
+  });
+}
+buildPhaseRoles();
+
+function showPhaseTab(i) {
+  document.querySelectorAll('.phase-tab').forEach((t,idx) => t.classList.toggle('active', idx===i));
+  document.querySelectorAll('.phase-content').forEach((c,idx) => c.classList.toggle('active', idx===i));
+}
+function toggleRole(pi, ri) {
+  const el = document.getElementById('rc_'+pi+'_'+ri);
+  el.classList.toggle('open');
+}
+
+/* ─── FLIP CARDS ──────────────────────────────────────────────── */
+const flips = [
+  {icon:'ti-hand',fg:'#F3EDFF',bg:'#EDE6FF',ic:'#5B2BE0',title:'Pijat Punggung Bawah',bTitle:'Cara melakukannya',bText:'Gunakan kepalan atau telapak tangan. Tekan melingkar searah jarum jam di area sacrum (tulang ekor). Lakukan hanya saat kontraksi. Tanya intensitas tekanan yang diinginkan.'},
+  {icon:'ti-lungs',fg:'#E6F1FB',bg:'#E0EEF9',ic:'#0C447C',title:'Panduan Pernapasan',bTitle:'Teknik 4-7-8',bText:'Tarik napas 4 hitungan, tahan 7 hitungan, hembuskan 8 hitungan. Bernapas bersama ibu dan pertahankan kontak mata. Suaramu yang tenang adalah penuntunnya.'},
+  {icon:'ti-temperature',fg:'#FFF8F0',bg:'#FFF1E0',ic:'#C05000',title:'Kompres Hangat/Dingin',bTitle:'Kapan dan di mana',bText:'Kompres hangat: punggung bawah dan perineum — membantu relaksasi otot. Kompres dingin: dahi, leher, dan pergelangan tangan — menyegarkan dan menurunkan demam ringan.'},
+  {icon:'ti-arrows-move',fg:'#F0FFF9',bg:'#E1F5EE',ic:'#085041',title:'Posisi &amp; Mobilisasi',bTitle:'Posisi yang membantu',bText:'Berjalan, duduk di bola birth, merangkak, atau berdansi perlahan bersama — semua ini membantu kemajuan persalinan dan mengurangi nyeri. Ikuti kemauan tubuh ibu.'},
+  {icon:'ti-eye',fg:'#FFF0F7',bg:'#FFE6F2',ic:'#72243E',title:'Kontak Mata &amp; Grounding',bTitle:'Saat ibu panik',bText:'Duduk di depannya, tatap matanya, pegang wajahnya dengan lembut dan katakan: "Lihat aku. Kita lakukan ini bersama." Teknik grounding ini sangat efektif memutus siklus panik.'}
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML = flips.map(f =>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.fg+'">'+
+    '<i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:26px" aria-hidden="true"></i>'+
+    '<div class="flip-front-title" style="color:'+f.ic+'">'+f.title+'</div>'+
+    '<div class="flip-hint">Ketuk untuk cara</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.bg+'">'+
+    '<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'+
+    '<div class="flip-back-text" style="color:var(--text)">'+f.bText+'</div>'+
+    '</div></div></div>').join('');
+})();
+
+/* ─── SCRIPT CARDS ────────────────────────────────────────────── */
+const scripts = [
+  {situation:'Saat kontraksi intens',color:'#72243E',bg:'var(--rose-light)',phrase:'Ibu terlihat kesakitan dan napasnya cepat',
+   answer:'Tatap matanya dan katakan: "Lihat aku. Tarik napas bersamaku — satu... dua... tiga. Bagus sekali. Kamu luar biasa. Kita lewati satu kontraksi ini saja." Pegang tangannya atau pundaknya (jika ia mau).'},
+  {situation:'Saat ibu ingin menyerah',color:'#5B2BE0',bg:'var(--purple-light)',phrase:'"Aku tidak kuat lagi, aku mau operasi saja."',
+   answer:'Jangan panik dan jangan setuju langsung. Katakan: "Kamu sudah sangat luar biasa sejauh ini. Fase ini hampir selesai. Mau aku panggilkan bidan untuk kita bicara bersama?" Berikan informasi, bukan keputusan.'},
+  {situation:'Saat berbicara dengan dokter/bidan',color:'#085041',bg:'var(--teal-light)',phrase:'Dokter menyarankan prosedur yang tidak ada di birth plan',
+   answer:'Tanyakan dengan tenang: "Bisa dijelaskan manfaat dan risikonya untuk kondisi saat ini? Apakah ada alternatif lain? Kami butuh beberapa menit untuk mendiskusikannya." Kamu tidak perlu langsung menjawab.'},
+  {situation:'Setelah persalinan selesai',color:'#633806',bg:'var(--amber-light)',phrase:'Bayi baru lahir, ibu tampak kelelahan',
+   answer:'Katakan: "Kamu baru saja melakukan hal paling luar biasa yang pernah aku saksikan. Aku sangat bangga dan bersyukur. Istirahatlah — aku di sini mengurus semuanya." Kemudian benar-benar lakukan apa yang kamu katakan.'},
+  {situation:'Saat ibu marah atau tidak mau disentuh',color:'#791F1F',bg:'#FCEBEB',phrase:'"Jangan sentuh aku!" atau "Pergi!"',
+   answer:'Jangan tersinggung — ini reaksi normal terhadap nyeri intens. Mundur satu langkah, tetap dekat, dan katakan dengan tenang: "Aku tetap di sini. Beritahu aku kapan kamu mau aku kembali." Jangan pergi jauh.'},
+  {situation:'Saat kamu merasa kewalahan',color:'#0C447C',bg:'#E6F1FB',phrase:'Kamu sendiri mulai panik atau tidak tahu harus apa',
+   answer:'Tarik napas dalam diam-diam. Fokus pada satu hal yang bisa kamu lakukan sekarang — tawarkan air, pegang tangan, atau panggil perawat. Kamu tidak harus punya semua jawaban. Kehadiranmu sudah cukup.'}
+];
+(function buildScripts(){
+  document.getElementById('scriptList').innerHTML = scripts.map((s,i) =>
+    '<div class="script-card" id="sc'+i+'" onclick="toggleScript('+i+')">'+
+    '<div class="script-q" style="background:'+s.bg+'">'+
+    '<div style="flex:1">'+
+    '<div class="script-situation" style="color:'+s.color+'">'+s.situation+'</div>'+
+    '<div class="script-phrase">'+s.phrase+'</div>'+
+    '</div>'+
+    '<i class="ti ti-chevron-down script-arrow" style="color:'+s.color+'" aria-hidden="true"></i>'+
+    '</div>'+
+    '<div class="script-a">'+s.answer+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function toggleScript(i) {
+  document.getElementById('sc'+i).classList.toggle('open');
+}
+
+/* ─── DRAG & DROP ─────────────────────────────────────────────── */
+const ddData = [
+  {label:'Pijat punggung ibu',answer:'pendamping'},
+  {label:'Periksa pembukaan serviks',answer:'medis'},
+  {label:'Pandu teknik pernapasan',answer:'pendamping'},
+  {label:'Pasang infus atau jalur IV',answer:'medis'},
+  {label:'Sampaikan keinginan birth plan',answer:'pendamping'},
+  {label:'Memberi obat pereda nyeri',answer:'medis'},
+  {label:'Catat waktu kontraksi',answer:'pendamping'},
+  {label:'Memantau detak jantung bayi',answer:'medis'}
+];
+let ddDragSrc = null;
+function buildDD() {
+  ['pendamping','medis'].forEach(z => {
+    const zone = document.getElementById('zone-'+z);
+    const label = zone.querySelector('.dd-zone-label');
+    zone.innerHTML = '';
+    zone.appendChild(label);
+    zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult').innerHTML = '';
+  document.getElementById('ddItems').innerHTML = ddData.map((d,i) =>
+    '<div class="dd-item" draggable="true" id="ddi'+i+'" data-idx="'+i+'" data-answer="'+d.answer+'"'+
+    ' ondragstart="ddDragSrc=this" ondragend="ddDragSrc=null">'+d.label+'</div>'
+  ).join('');
+}
+function ddAllowDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.add('drag-over');
+}
+function ddLeaveDrop(zone) {
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+}
+function ddDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+  if(!ddDragSrc) return;
+  const answer = ddDragSrc.dataset.answer;
+  const correct = answer === zone;
+  const placed = document.createElement('div');
+  placed.className = 'dd-placed ' + (correct ? 'correct' : 'wrong');
+  placed.textContent = ddDragSrc.textContent;
+  placed.title = 'Klik untuk hapus dan coba lagi';
+  const srcEl = ddDragSrc;
+  placed.onclick = function() {
+    placed.remove();
+    srcEl.classList.remove('placed');
+    ddDragSrc = null;
+    document.getElementById('ddResult').innerHTML = '';
+  };
+  document.getElementById('zone-'+zone).appendChild(placed);
+  ddDragSrc.classList.add('placed');
+  ddDragSrc = null;
+  ddCheckAll();
+}
+function ddCheckAll() {
+  const all = document.querySelectorAll('#ddItems .dd-item');
+  const done = Array.from(all).every(el => el.classList.contains('placed'));
+  if(!done) return;
+  const correct = document.querySelectorAll('.dd-placed.correct').length;
+  document.getElementById('ddResult').innerHTML =
+    '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+(correct===8?'var(--teal-light)':'var(--amber-light)')+';color:'+(correct===8?'#085041':'#633806')+'">'+
+    (correct===8 ? 'Sempurna! Semua benar!' : correct+' dari 8 benar. Klik item yang salah untuk coba lagi.')+
+    '</div>';
+}
+function resetDD() { buildDD(); }
+buildDD();
+
+/* ─── MYTH VS FACT ────────────────────────────────────────────── */
+const myths = [
+  {stmt:'Kehadiran pendamping saat persalinan tidak memengaruhi hasil medis, hanya soal kenyamanan.',correct:'mitos',exp:'Riset Cochrane Review dengan lebih dari 15.000 subjek menunjukkan pendampingan terus-menerus secara signifikan mengurangi intervensi medis, operasi caesar, dan penggunaan obat nyeri — bukan hanya kenyamanan psikologis.'},
+  {stmt:'Jika ibu marah atau berteriak kepada pendamping saat persalinan, itu tanda pendamping melakukan sesuatu yang salah.',correct:'mitos',exp:'Reaksi emosional intens saat persalinan — termasuk kemarahan — adalah respons normal terhadap nyeri dan stres hormon. Bukan penilaian terhadap pendamping. Tetap tenang dan jangan tersinggung.'},
+  {stmt:'Pendamping harus selalu berkata positif dan tidak boleh menunjukkan kekhawatiran apapun kepada ibu.',correct:'mitos',exp:'Kepositifan yang dipaksakan justru bisa terasa tidak autentik dan menambah tekanan. Ibu butuh kejujuran yang tenang — bukan performa optimisme. "Aku juga nervous, tapi aku di sini dan kita bisa lewati ini" lebih efektif.'},
+  {stmt:'Pendamping perlu bertanya kepada tenaga medis sebelum prosedur apapun dilakukan pada ibu.',correct:'fakta',exp:'Benar. Pendamping berperan sebagai advokat ibu. Bertanya tentang manfaat, risiko, dan alternatif setiap prosedur adalah hak ibu — dan membantu ibu membuat keputusan yang lebih terinformasi.'},
+  {stmt:'Persalinan yang didampingi doula (pendamping profesional) selalu lebih baik daripada yang didampingi pasangan.',correct:'mitos',exp:'Studi menunjukkan keduanya efektif dengan cara yang berbeda. Doula lebih terlatih secara teknis, tapi pasangan memberikan kedekatan emosional yang tidak tergantikan. Kombinasi keduanya bahkan lebih baik, tapi bukan syarat mutlak.'}
+];
+(function buildMyths(){
+  document.getElementById('mythList').innerHTML = myths.map((m,i) =>
+    '<div class="myth-card" id="mc'+i+'">'+
+    '<div class="myth-statement">'+m.stmt+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'+
+    '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth(i, chosen) {
+  const correct = myths[i].correct;
+  const btnMitos = document.getElementById('mb'+i+'_mitos');
+  const btnFakta = document.getElementById('mb'+i+'_fakta');
+  btnMitos.disabled = true;
+  btnFakta.disabled = true;
+  if(chosen === 'mitos') btnMitos.classList.add(chosen===correct?'correct':'wrong');
+  else btnFakta.classList.add(chosen===correct?'correct':'wrong');
+  if(correct === 'mitos') btnMitos.classList.add('correct');
+  else btnFakta.classList.add('correct');
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ─── DECISION TREE ───────────────────────────────────────────── */
+const dtRoot = {
+  q:'Situasi apa yang sedang kamu hadapi?',
+  opts:[
+    {label:'Ibu menolak semua sentuhan dan ingin sendiri', next:{
+      q:'Sudah berapa lama situasi ini berlangsung?',
+      opts:[
+        {label:'Baru saja terjadi (< 30 menit)', next:{result:true,icon:'ti-hand-stop',bg:'#F3EDFF',tc:'#3C3489',title:'Berikan ruang, tetap hadir',text:'Ini normal — terutama di fase aktif atau transisi. Mundur satu langkah, tetap di dalam ruangan, dan katakan dengan tenang: "Aku di sini. Beritahu aku saat kamu butuh aku." Tawarkan kembali setiap 10–15 menit.'}},
+        {label:'Sudah lama dan ibu tampak sangat kesakitan', next:{result:true,icon:'ti-stethoscope',bg:'#FCEBEB',tc:'#791F1F',title:'Beritahu tenaga medis',text:'Jika ibu tampak tidak dapat mengatasi nyeri dan menolak semua bantuan untuk waktu yang lama, segera beritahu bidan atau perawat. Mungkin ada opsi manajemen nyeri yang bisa didiskusikan.'}}
+      ]
+    }},
+    {label:'Dokter menyarankan prosedur yang tidak ada di birth plan', next:{
+      q:'Apakah ini situasi darurat medis?',
+      opts:[
+        {label:'Ya, ada indikasi darurat (gawat janin, perdarahan, dll.)', next:{result:true,icon:'ti-alert-triangle',bg:'#FCEBEB',tc:'#791F1F',title:'Ikuti arahan medis, tetap damping',text:'Saat darurat, prioritas adalah keselamatan ibu dan bayi. Dukung ibu untuk menerima tindakan yang diperlukan. Kamu tetap bisa bertanya singkat: "Apa yang sedang terjadi?" agar ibu tahu situasinya.'}},
+        {label:'Tidak darurat, ini saran atau preferensi dokter', next:{result:true,icon:'ti-question-mark',bg:'#E1F5EE',tc:'#085041',title:'Gunakan kerangka BRAIN',text:'Tanyakan: Benefits (manfaatnya apa?), Risks (risikonya apa?), Alternatives (ada pilihan lain?), Intuition (apa kata hati ibu?), Nothing (apa yang terjadi jika tidak dilakukan sekarang?). Minta waktu untuk berdiskusi.'}}
+      ]
+    }},
+    {label:'Ibu tampak sangat panik dan napasnya tidak terkontrol', next:{
+      result:true,icon:'ti-focus',bg:'#FFF1E0',tc:'#633806',title:'Teknik grounding segera',
+      text:'Duduk di depannya, pegang kedua tangannya, tatap matanya dan katakan: "Lihat aku saja. Ikuti napas aku." Bernapas perlahan dan berlebihan — buat ibu mengikutimu. Jangan panik sendiri. Jika tidak membaik dalam 2–3 menit, panggil bidan.'
+    }},
+    {label:'Kamu sendiri merasa kewalahan dan tidak tahu harus apa', next:{
+      result:true,icon:'ti-heart',bg:'var(--purple-light)',tc:'#3C3489',title:'Reset dirimu dalam 60 detik',
+      text:'Tarik napas dalam 3 kali — diam-diam. Pilih SATU hal yang bisa kamu lakukan sekarang: tawarkan air, pegang tangan, atau panggil perawat. Kamu tidak harus punya semua jawaban. Kehadiranmu yang konsisten sudah berarti sangat besar bagi ibu.'
+    }}
+  ]
+};
+let dtCurrent = dtRoot, dtPath = [];
+function renderDT() {
+  const a = document.getElementById('dtArea');
+  if(!a) return;
+  if(dtCurrent.result) {
+    a.innerHTML =
+      (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '')+
+      '<div class="dt-result" style="background:'+dtCurrent.bg+'">'+
+      '<div class="dt-result-icon"><i class="ti '+dtCurrent.icon+'" style="color:'+dtCurrent.tc+';font-size:36px" aria-hidden="true"></i></div>'+
+      '<div class="dt-result-title" style="color:'+dtCurrent.tc+'">'+dtCurrent.title+'</div>'+
+      '<div class="dt-result-text">'+dtCurrent.text+'</div>'+
+      '</div>'+
+      '<div class="info-note info-ok" style="margin-top:4px"><i class="ti ti-shield-check" aria-hidden="true"></i>Ingat: kamu tidak harus sempurna. Yang terpenting adalah kamu hadir, berusaha, dan tidak menyerah.</div>'+
+      '<button class="btn btn-outline" style="margin-top:10px" onclick="dtCurrent=dtRoot;dtPath=[];renderDT()">Coba situasi lain</button>';
+    return;
+  }
+  a.innerHTML =
+    (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '')+
+    '<div class="dt-card"><div class="dt-q">'+dtCurrent.q+'</div>'+
+    '<div class="dt-opts">'+dtCurrent.opts.map((o,i)=>'<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>').join('')+'</div></div>';
+}
+function chooseDT(i) {
+  dtPath.push(dtCurrent.opts[i].label);
+  dtCurrent = dtCurrent.opts[i].next;
+  renderDT();
+}
+renderDT();
+
+/* ─── CHECKLIST PERSIAPAN ─────────────────────────────────────── */
+function togglePrep(el) {
+  el.classList.toggle('checked');
+  const all = document.querySelectorAll('#s11 .prep-item');
+  const done = document.querySelectorAll('#s11 .prep-item.checked').length;
+  document.getElementById('prepCounter').textContent = done + ' dari ' + all.length + ' selesai';
+}
+
+/* ─── QUIZ ────────────────────────────────────────────────────── */
+const quizData = [
+  {q:'Berdasarkan riset Cochrane Review, apa manfaat utama pendampingan terus-menerus saat persalinan?',
+   opts:['Mempercepat persalinan menjadi kurang dari 3 jam','Menurunkan kemungkinan operasi caesar dan penggunaan obat nyeri','Menggantikan peran bidan atau dokter','Memastikan ibu tidak merasakan nyeri sama sekali'],
+   ans:1,exp:'Riset dengan lebih dari 15.000 subjek menunjukkan pendampingan terus-menerus menurunkan risiko operasi caesar, penggunaan obat pereda nyeri, dan meningkatkan kepuasan ibu — tapi tidak menghilangkan nyeri sepenuhnya.'},
+  {q:'Saat ibu mengatakan "aku tidak kuat lagi" di fase transisi, respons pendamping yang paling tepat adalah…',
+   opts:['Langsung setuju dan minta dokter untuk tindakan caesar','Tatap matanya dan katakan "kamu hampir selesai, satu kontraksi lagi"','Tinggalkan sebentar untuk menenangkan diri sendiri','Hubungi keluarga untuk memberitahu situasi'],
+   ans:1,exp:'Fase transisi adalah fase terberat tapi terpendek (15–60 menit). Ibu butuh "jangkar" — seseorang yang membantu fokus pada satu kontraksi di depan, bukan keseluruhan proses. Tetap hadir dan pandu fokusnya.'},
+  {q:'Teknik BRAIN digunakan pendamping untuk…',
+   opts:['Menghitung kontraksi dengan lebih akurat','Mengevaluasi saran prosedur medis bersama ibu','Melatih teknik pernapasan','Memandu ibu mengejan'],
+   ans:1,exp:'BRAIN adalah kerangka untuk mengevaluasi prosedur medis: Benefits (manfaat), Risks (risiko), Alternatives (alternatif), Intuition (kata hati ibu), Nothing (apa yang terjadi jika tidak dilakukan). Membantu ibu membuat keputusan yang terinformasi.'},
+  {q:'Pada fase laten (pembukaan awal), dukungan paling tepat dari pendamping adalah…',
+   opts:['Memijat sekuat mungkin untuk mempercepat pembukaan','Meminta ibu berbaring diam agar hemat energi','Menemani berjalan, menawarkan minum, dan menciptakan suasana nyaman','Langsung memandu teknik mengejan'],
+   ans:2,exp:'Fase laten bisa berlangsung berjam-jam. Yang paling membantu adalah mobilisasi (berjalan membantu kemajuan persalinan), hidrasi, dan kenyamanan lingkungan. Mengejan baru dilakukan di Kala II saat pembukaan penuh.'},
+  {q:'Ibu tiba-tiba marah dan berteriak "jangan sentuh aku!" kepada pendamping. Respons yang benar adalah…',
+   opts:['Pergi keluar ruangan agar ibu bisa tenang sendiri','Mundur selangkah, tetap di ruangan, dan katakan "aku tetap di sini"','Minta penjelasan mengapa ibu marah','Segera panggil keluarga untuk menggantikanmu'],
+   ans:1,exp:'Kemarahan ibu saat persalinan adalah respons normal terhadap nyeri intens — bukan penilaian personal. Pendamping tidak boleh pergi jauh. Mundur satu langkah, tetap hadir, dan tawarkan kembali dalam beberapa menit.'},
+  {q:'Golden hour setelah bayi lahir adalah waktu untuk…',
+   opts:['Segera menghubungi semua keluarga dan merayakan','Mendukung Inisiasi Menyusu Dini dan bonding ibu-bayi tanpa gangguan','Mengurus administrasi rumah sakit sesegera mungkin','Memfoto sebanyak mungkin untuk media sosial'],
+   ans:1,exp:'Golden hour adalah 1–2 jam pertama setelah lahir yang sangat penting untuk bonding ibu-bayi dan keberhasilan IMD. Pendamping berperan menjaga agar proses ini tidak terganggu — termasuk membatasi tamu dan notifikasi ponsel.'},
+  {q:'Pijat punggung bawah paling efektif dilakukan…',
+   opts:['Terus-menerus sepanjang waktu agar nyeri berkurang','Hanya saat tidak ada kontraksi sebagai pencegahan','Saat kontraksi berlangsung, di area sacrum (tulang ekor)','Hanya di Kala II saat ibu sudah mulai mengejan'],
+   ans:2,exp:'Tekanan pada sacrum (tulang ekor) saat kontraksi dapat secara signifikan mengurangi nyeri persalinan. Dilakukan saat kontraksi berlangsung — di antara kontraksi, ibu biasanya tidak merasakan nyeri dan tidak membutuhkannya.'},
+  {q:'Apa yang sebaiknya dilakukan pendamping saat dirinya sendiri mulai panik atau kewalahan?',
+   opts:['Sembunyikan perasaan dan pura-pura tenang sepenuhnya','Beritahu ibu bahwa kamu juga ketakutan','Tarik napas dalam diam-diam, pilih satu tindakan kecil yang bisa dilakukan sekarang','Minta untuk digantikan pendamping lain'],
+   ans:2,exp:'Reset diri dalam diam: tarik napas dalam, fokus pada satu tindakan kecil yang konkret (tawarkan air, pegang tangan, panggil perawat). Kamu tidak perlu punya semua jawaban. Kehadiran yang konsisten jauh lebih berharga dari kesempurnaan.'},
+  {q:'Dalam situasi darurat medis saat persalinan (seperti gawat janin), pendamping sebaiknya…',
+   opts:['Menolak semua tindakan medis hingga ada penjelasan lengkap','Mendukung ibu menerima tindakan yang diperlukan sambil tetap memberikan informasi singkat','Mengambil alih semua komunikasi dengan dokter','Meminta ibu menandatangani semua dokumen sebelum tindakan'],
+   ans:1,exp:'Saat darurat, keselamatan ibu dan bayi adalah prioritas. Dukung ibu menerima tindakan yang diperlukan. Kamu tetap bisa bertanya singkat untuk memastikan ibu mengerti situasinya, tapi jangan menghambat tindakan medis darurat.'},
+  {q:'Mana pernyataan yang BENAR tentang peran pendamping persalinan?',
+   opts:['Pendamping hanya boleh masuk ruang bersalin jika sudah terlatih secara profesional','Kehadiran pasangan sebagai pendamping lebih efektif daripada doula terlatih','Pendamping berperan sebagai advokat ibu, jembatan komunikasi dengan tenaga medis','Tugas utama pendamping adalah mencatat semua prosedur medis yang dilakukan'],
+   ans:2,exp:'Peran inti pendamping adalah menjadi advokat ibu — memastikan suara dan keinginan ibu didengar, menyampaikan pertanyaan, dan membantu ibu membuat keputusan yang terinformasi. Tidak perlu terlatih profesional untuk melakukannya.'}
+];
+let qCurr = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if(!container) return;
+  if(qCurr >= quizData.length) { showQuizResult(); return; }
+  const q = quizData[qCurr];
+  container.innerHTML =
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+
+    q.opts.map((o,i)=>'<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+
+    '</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+    (qCurr < quizData.length-1
+      ? '<button class="btn btn-purple" onclick="nextQuiz()">Soal Berikutnya →</button>'
+      : '<button class="btn btn-purple" onclick="showQuizResult()">Lihat Hasil →</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+function answerQuiz(chosen) {
+  if(qAnswered) return;
+  qAnswered = true;
+  const q = quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((btn, idx) => {
+    btn.disabled = true;
+    if(idx === q.ans) btn.classList.add('correct');
+    else if(idx === chosen) btn.classList.add('wrong');
+  });
+  if(chosen === q.ans) qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display = 'block';
+}
+function nextQuiz() { qCurr++; qAnswered = false; renderQuiz(); }
+function showQuizResult() {
+  const pct = Math.round((qScore / quizData.length) * 100);
+  let level, title, interp, strength, area;
+  if(pct < 50) {
+    level='low'; title='Terus Belajar — Kamu Bisa!';
+    interp='Kamu masih membangun pemahaman tentang peran pendamping. Itu wajar — baca ulang materi dan coba lagi.';
+    strength='Kamu sudah berkomitmen untuk belajar dan mempersiapkan diri. Itu lebih dari yang dilakukan banyak orang.';
+    area='Fokus pada: teknik dukungan fisik, cara merespons situasi sulit, dan peran advokat ibu.';
+  } else if(pct < 80) {
+    level='mid'; title='Cukup Siap, Tinggal Dipraktikkan!';
+    interp='Pemahaman dasar sudah baik. Beberapa skenario situasional mungkin masih perlu diperdalam.';
+    strength='Kamu memahami peran inti pendamping dan pentingnya kehadiran aktif selama persalinan.';
+    area='Perdalam tentang komunikasi dengan tenaga medis dan cara merespons situasi darurat.';
+  } else {
+    level='high'; title='Siap Mendampingi dengan Percaya Diri!';
+    interp='Pemahaman tentang peran pendamping sangat baik. Kamu siap hadir sepenuhnya saat momen tiba.';
+    strength='Kamu memahami semua aspek — dari teknik fisik, dukungan emosional, hingga advokasi medis.';
+    area='Lanjutkan dengan latihan teknik bersama ibu dan diskusikan skenario yang mungkin terjadi.';
+  }
+  const bars = quizData.map((_,i) => '<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>').join('');
+  document.getElementById('quizContainer').innerHTML =
+    '<div class="insight-score-display">'+
+    '<span class="insight-score-num">'+qScore+'</span>'+
+    '<span class="insight-score-max"> / '+quizData.length+'</span>'+
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div>'+
+    '</div>'+
+    '<div class="insight-meter">'+bars+'</div>'+
+    '<div class="insight-block" style="background:#F8F7FF;border:.5px solid rgba(91,43,224,.1)">'+
+    '<div class="insight-block-label" style="color:var(--p)">'+title+'</div>'+
+    '<div class="insight-block-text" style="color:var(--muted)">'+interp+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--teal-light)">'+
+    '<div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div>'+
+    '<div class="insight-block-text" style="color:#085041">'+strength+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--amber-light)">'+
+    '<div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div>'+
+    '<div class="insight-block-text" style="color:#633806">'+area+'</div>'+
+    '</div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+    '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+    '<button class="btn btn-purple" onclick="goTo(13)">Lanjutkan ke Refleksi →</button>'+
+    '</div>';
+}
+renderQuiz();
+
+/* ─── REFLECTION ──────────────────────────────────────────────── */
+function setRefl(btn) {
+  const pair = btn.closest('.refl-btns');
+  pair.querySelectorAll('.refl-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+/* ─── ACTION PLAN ─────────────────────────────────────────────── */
+function toggleAction(el) {
+  el.classList.toggle('checked');
+  const all = document.querySelectorAll('#s13 .action-item');
+  const done = document.querySelectorAll('#s13 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent = done + ' dari ' + all.length + ' selesai';
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

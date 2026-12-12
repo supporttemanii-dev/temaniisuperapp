@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kapan Perlu Evaluasi Fertilitas — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--p),var(--pink));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+.chip-blue{background:#E6F1FB;color:#0C447C}
+
+/* PAGE HEADER */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK */
+.hook-hero{background:linear-gradient(145deg,#1D9E75 0%,#2BBFA0 55%,#5B2BE0 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-hero::after{content:'';position:absolute;left:-16px;bottom:-32px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:22px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:var(--p);border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+.hook-btn:active{opacity:.85}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--purple-light);color:var(--p);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--p);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--purple-light);font-size:13px;font-weight:500;color:#534AB7;line-height:1.5;border-top:.5px solid rgba(91,43,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--p)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(91,43,224,.2);transition:all .2s}
+.card-dot.active{background:var(--p);width:16px;border-radius:3px}
+
+/* TIMELINE */
+.tl-item{display:flex;gap:14px;cursor:pointer}
+.tl-left{display:flex;flex-direction:column;align-items:center;min-width:36px}
+.tl-circle{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0;transition:all .3s;border:.5px solid rgba(91,43,224,.2);background:#F0EDFF;color:var(--muted)}
+.tl-circle.act{background:var(--p);color:white;border-color:var(--p)}
+.tl-line-v{flex:1;width:1.5px;background:rgba(91,43,224,.15);margin:4px 0;min-height:16px}
+.tl-content{padding-bottom:18px;flex:1}
+.tl-day{font-size:11px;color:var(--muted);margin-bottom:2px}
+.tl-event{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+.tl-desc{font-size:13px;color:var(--muted);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.tl-desc.open{max-height:200px}
+
+/* CHECKLIST SIGNS */
+.sign-item{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.sign-item:last-child{border-bottom:none}
+.sign-icon{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.sign-content{flex:1}
+.sign-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.sign-desc{font-size:13px;color:var(--muted);line-height:1.55}
+
+/* ACCORDION */
+.acc-item{border:.5px solid rgba(91,43,224,.1);border-radius:14px;margin-bottom:10px;overflow:hidden;background:var(--card)}
+.acc-head{padding:15px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:12px}
+.acc-head-left{display:flex;align-items:center;gap:10px;flex:1}
+.acc-head-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.acc-head-title{font-size:14px;font-weight:500;color:var(--text);line-height:1.4}
+.acc-arrow{font-size:18px;color:var(--muted);transition:transform .3s;flex-shrink:0}
+.acc-item.open .acc-arrow{transform:rotate(180deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease;font-size:13px;color:var(--muted);line-height:1.7;padding:0 16px;border-top:0 solid rgba(91,43,224,.08)}
+.acc-item.open .acc-body{max-height:300px;padding:13px 16px;border-top-width:.5px}
+
+/* COMPARISON TABLE */
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px}
+.cmp-table th{background:var(--purple-light);color:#534AB7;padding:10px 12px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;text-align:left}
+.cmp-table th:first-child{border-radius:10px 0 0 0}
+.cmp-table th:last-child{border-radius:0 10px 0 0}
+.cmp-table td{padding:11px 12px;border-bottom:.5px solid rgba(91,43,224,.08);vertical-align:top;color:var(--muted);line-height:1.55}
+.cmp-table tr:last-child td{border-bottom:none}
+.cmp-table td:first-child{font-weight:500;color:var(--text)}
+.cmp-table td.ok{color:#085041}
+.cmp-table td.warn{color:#633806}
+.cmp-table td.bad{color:#791F1F}
+
+/* DRAG DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:44px}
+.dd-item{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:grab;border:.5px solid rgba(91,43,224,.2);background:var(--card);color:var(--text);user-select:none;transition:all .15s}
+.dd-item.placed{opacity:.3;pointer-events:none}
+.dd-zones{display:flex;flex-direction:column;gap:10px}
+.dd-zone{border:.5px dashed rgba(91,43,224,.3);border-radius:12px;padding:10px 14px;min-height:60px;display:flex;flex-direction:column;gap:6px;background:#F8F7FF;transition:background .2s}
+.dd-zone.drag-over{background:#EDE6FF;border-color:var(--p)}
+.dd-zone-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px;display:flex;align-items:center;gap:6px}
+.dd-placed{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;display:inline-block;margin:2px;border:.5px solid transparent}
+.dd-placed.correct{background:var(--teal-light);border-color:var(--teal);color:#085041}
+.dd-placed.wrong{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+
+/* MYTH */
+.myth-card{border-radius:14px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.myth-statement{padding:15px 16px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5;border-bottom:.5px solid rgba(91,43,224,.08)}
+.myth-btns{display:flex}
+.myth-btn{flex:1;padding:13px;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F8F7FF;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.myth-btn:first-child{border-right:.5px solid rgba(91,43,224,.08)}
+.myth-btn:hover:not(:disabled){background:#EDE6FF;color:var(--p)}
+.myth-btn.correct{background:var(--teal-light)!important;color:#085041!important;font-weight:600}
+.myth-btn.wrong{background:#FCEBEB!important;color:#791F1F!important;font-weight:600}
+.myth-btn:disabled{cursor:default}
+.myth-exp{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;line-height:1.7;color:var(--muted);transition:max-height .35s ease,padding .35s ease;border-top:0 solid rgba(91,43,224,.08)}
+.myth-exp.show{max-height:220px;padding:13px 16px;border-top-width:.5px}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border-radius:16px;padding:20px;border:.5px solid rgba(91,43,224,.1);margin-bottom:14px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:10px}
+.dt-opt{border:1.5px solid rgba(91,43,224,.18);border-radius:12px;padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);background:var(--card);text-align:left;transition:all .2s;font-family:'Inter',sans-serif;line-height:1.45;width:100%}
+.dt-opt:hover{border-color:var(--p);background:#F8F5FF}
+.dt-opt:active{transform:scale(.98)}
+.dt-breadcrumb{font-size:11px;color:var(--muted);margin-bottom:12px;line-height:1.6}
+.dt-crumb{display:inline;padding:2px 8px;background:var(--purple-light);border-radius:100px;font-size:10px;color:#534AB7;margin-right:4px}
+.dt-result{border-radius:16px;padding:20px;margin-bottom:14px}
+.dt-result-icon{text-align:center;margin-bottom:10px}
+.dt-result-title{font-size:15px;font-weight:600;margin-bottom:7px}
+.dt-result-text{font-size:13px;line-height:1.65;color:var(--text)}
+.dt-result ul{margin:10px 0 0 16px;display:flex;flex-direction:column;gap:5px}
+.dt-result ul li{font-size:13px;color:var(--muted);line-height:1.55}
+
+/* QUIZ */
+.quiz-q-num{font-size:11px;color:var(--muted);margin-bottom:6px}
+.quiz-q-text{font-size:16px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(91,43,224,.15);font-size:14px;color:var(--text);cursor:pointer;background:var(--card);transition:all .2s;line-height:1.5;font-family:'Inter',sans-serif;text-align:left;width:100%}
+.quiz-opt:hover:not(:disabled){background:#F8F5FF;border-color:var(--p)}
+.quiz-opt.correct{background:var(--teal-light)!important;border-color:var(--teal)!important;color:#085041!important;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB!important;border-color:#E24B4A!important;color:#791F1F!important;font-weight:500}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#F0EDFF;font-size:13px;color:#534AB7;line-height:1.7;display:none;border-left:3px solid var(--p)}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* STORY */
+.story-card{border-radius:16px;overflow:hidden;margin-bottom:16px;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.story-header{padding:16px 18px 12px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-name{font-weight:600;font-size:15px;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted)}
+.story-section{padding:10px 18px;border-top:.5px solid rgba(91,43,224,.08)}
+.story-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:4px}
+.story-text{font-size:14px;color:var(--muted);line-height:1.65}
+.story-lesson{margin:0 18px 18px;background:var(--teal-light);border-radius:10px;padding:12px;font-size:13px;color:#085041;line-height:1.6}
+
+/* FLIP CARDS */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.flip-wrap{perspective:1000px;height:148px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;border-radius:14px}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front i{font-size:26px;margin-bottom:8px}
+.flip-front-title{font-size:12px;font-weight:600}
+.flip-hint{font-size:10px;margin-top:4px;opacity:.65}
+.flip-back-title{font-size:11px;font-weight:600;margin-bottom:5px}
+.flip-back-text{font-size:11px;line-height:1.5}
+
+/* REFLECTION */
+.refl-item{padding:14px 0;border-bottom:.5px solid rgba(91,43,224,.08);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.refl-item:last-child{border-bottom:none}
+.refl-q{font-size:14px;line-height:1.65;color:var(--text);flex:1}
+.refl-btns{display:flex;gap:6px;flex-shrink:0}
+.refl-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
+.refl-btn:hover{background:#F8F5FF;border-color:var(--p);color:var(--p)}
+.refl-btn.ya.sel{background:var(--teal-light);border-color:var(--teal);color:#0F6E56}
+.refl-btn.belum.sel{background:var(--amber-light);border-color:#EF9F27;color:#633806}
+
+/* ACTION */
+.action-cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;color:var(--muted)}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08);cursor:pointer}
+.action-item:last-child{border-bottom:none}
+.action-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(91,43,224,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;color:white;font-size:12px;margin-top:1px}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal)}
+.action-text{font-size:14px;color:var(--text);line-height:1.6;transition:all .15s}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-counter{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* INSIGHT / RESULT */
+.insight-meter{display:flex;gap:3px;margin:8px 0 16px}
+.insight-bar{flex:1;height:6px;border-radius:3px;background:rgba(91,43,224,.1)}
+.insight-bar.fill-low{background:#E24B4A}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-score-display{text-align:center;margin-bottom:18px}
+.insight-score-num{font-size:48px;font-weight:600;color:var(--p)}
+.insight-score-max{font-size:20px;color:var(--muted)}
+.insight-block{border-radius:12px;padding:14px;margin-bottom:10px}
+.insight-block-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.insight-block-text{font-size:14px;line-height:1.65}
+
+/* INFO NOTES */
+.info-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--amber-light);border-radius:12px;font-size:13px;color:#633806;line-height:1.6;margin-bottom:12px}
+.info-note i{font-size:16px;flex-shrink:0;margin-top:1px;color:var(--amber)}
+.info-ok{background:var(--teal-light);color:#085041}
+.info-ok i{color:var(--teal)}
+.info-purple{background:var(--purple-light);color:#534AB7}
+.info-purple i{color:var(--p)}
+
+/* COMPLETION */
+.completion-hero{text-align:center;padding:28px 16px 20px}
+.completion-badge{font-size:64px;display:block;margin-bottom:12px}
+.completion-title{font-size:22px;font-weight:600;color:var(--p);margin-bottom:6px}
+.completion-sub{font-size:14px;color:var(--muted);line-height:1.6}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{font-size:20px;min-width:28px;text-align:center;margin-top:1px}
+.summary-text{font-size:14px;color:var(--muted);line-height:1.65}
+.summary-text strong{color:var(--text);font-weight:500}
+.next-card{background:var(--purple-light);border-radius:14px;padding:16px 18px;margin-top:8px}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#534AB7;margin-bottom:6px}
+.next-title{font-size:16px;font-weight:500;color:#3C3489;margin-bottom:4px}
+.next-desc{font-size:13px;color:#534AB7;line-height:1.5}
+
+/* BADGE ROW */
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:100px;font-size:12px;font-weight:500}
+.badge-red{background:#FCEBEB;color:#791F1F}
+.badge-orange{background:var(--amber-light);color:var(--amber)}
+.badge-teal{background:var(--teal-light);color:#085041}
+.badge-purple{background:var(--purple-light);color:#534AB7}
+
+/* STEP CARDS */
+.step-cards{display:flex;flex-direction:column;gap:10px}
+.step-card{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.step-num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--p2));color:white;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-content{flex:1}
+.step-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.step-desc{font-size:13px;color:var(--muted);line-height:1.55}
+</style>
+
+  
+
+
+
+
+  
+</head>
+<body>
+<div class="module-wrap">
+
+  <div class="nav-bar">
+    <span class="nav-logo">Temanii</span>
+    <span class="nav-title" id="navTitle">Evaluasi Fertilitas</span>
+    <span class="nav-step" id="navStep">1 / 14</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- ═══ S1: HOOK ═══════════════════════════════════════════════ -->
+<div class="screen active" id="s1">
+  <div style="padding:16px">
+    <div class="hook-hero">
+      <div class="hook-icon"><i class="ti ti-stethoscope" style="color:white;font-size:30px" aria-hidden="true"></i></div>
+      <h1 class="hook-title">Kapan Perlu Evaluasi Fertilitas?</h1>
+      <div class="hook-fact">Tahukah kamu? <strong>1 dari 6 pasangan</strong> di dunia mengalami kesulitan hamil — dan sebagian besar bisa terbantu dengan evaluasi yang tepat waktu.</div>
+      <p class="hook-q">"Sudah berapa lama kamu mencoba? Apakah ini saatnya melangkah lebih jauh?"</p>
+      <div class="hook-stats">
+        <div class="hook-stat"><div class="hook-stat-num">14</div><div class="hook-stat-label">Slide</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">±20</div><div class="hook-stat-label">Menit</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">6</div><div class="hook-stat-label">Interaktif</div></div>
+      </div>
+      <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S2: TUJUAN BELAJAR ══════════════════════════════════════ -->
+<div class="screen" id="s2">
+  <div class="ph">
+    <span class="chip chip-teal">Tujuan Belajar</span>
+    <h2 class="ph-title">Yang akan kamu pelajari</h2>
+    <p class="ph-sub">Selesaikan modul ini dan kamu bisa:</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Mengetahui kapan waktu yang tepat untuk memulai evaluasi fertilitas</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Memahami jenis-jenis pemeriksaan yang biasa dilakukan pada perempuan dan pria</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Mengenali kondisi medis yang paling sering menyebabkan kesulitan hamil</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Memahami pilihan penanganan lanjutan yang tersedia</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Menyusun langkah nyata untuk melanjutkan perjalanan promil dengan percaya diri</div></div>
+    </div>
+    <div class="info-note info-ok">
+      <i class="ti ti-shield-check" aria-hidden="true"></i>
+      Modul ini bersifat edukatif. Keputusan medis harus selalu dilakukan bersama dokter atau spesialis reproduksi yang menanganimu.
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-purple" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- ═══ S3: KARTU BELAJAR ════════════════════════════════════════ -->
+<div class="screen" id="s3">
+  <div class="ph">
+    <span class="chip chip-teal">Kartu Belajar</span>
+    <h2 class="ph-title">Konsep Utama</h2>
+    <p class="ph-sub">Ketuk panah untuk baca satu per satu.</p>
+  </div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-clock-question" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Apa Itu Evaluasi Fertilitas?</div>
+          <div class="learn-card-body">Evaluasi fertilitas adalah serangkaian pemeriksaan medis untuk mengetahui apakah ada hambatan biologis yang menyebabkan pasangan sulit hamil. Ini bukan vonis — ini adalah langkah untuk mendapatkan informasi agar bisa mengambil keputusan yang tepat.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-search" aria-hidden="true"></i><span>Bayangkan evaluasi seperti pemeriksaan mesin mobil — bukan karena mobilnya rusak, tapi untuk tahu persis kondisinya sebelum melanjutkan perjalanan panjang.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Evaluasi fertilitas adalah keberanian untuk tahu, bukan tanda kegagalan.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-calendar-x" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Panduan Waktu Konsultasi</div>
+          <div class="learn-card-body">Usia di bawah 35 tahun: konsultasi setelah 12 bulan mencoba tanpa hasil. Usia 35–39 tahun: setelah 6 bulan. Usia 40 tahun ke atas: segera konsultasi tanpa perlu menunggu. Namun jika ada kondisi medis yang diketahui, konsultasi lebih awal selalu lebih baik.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-timeline" aria-hidden="true"></i><span>Bayangkan "jam pasir": semakin bertambah usia, pasir mengalir semakin cepat. Menunggu terlalu lama mengurangi pilihan yang tersedia.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Waktu adalah faktor nyata — konsultasi lebih awal = lebih banyak pilihan.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-clipboard-list" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Pemeriksaan Dasar Perempuan</div>
+          <div class="learn-card-body">Meliputi: riwayat menstruasi dan siklus, pemeriksaan hormon (FSH, LH, AMH, estradiol, TSH), USG transvaginal untuk melihat ovarium dan rahim, dan Histerosalpingografi (HSG) untuk memeriksa kondisi tuba falopi.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-report-medical" aria-hidden="true"></i><span>Setiap pemeriksaan seperti sepotong puzzle — bersama-sama membentuk gambaran utuh tentang kesuburanmu. Tidak ada satu tes yang bisa menjawab semuanya.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Pemeriksaan hormon + USG adalah titik awal yang paling informatif.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E6F1FB"><i class="ti ti-microscope" style="color:#0C447C;font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Pemeriksaan Dasar Pria</div>
+          <div class="learn-card-body">Analisis sperma (spermiogram) adalah pemeriksaan utama: mengukur jumlah, motilitas (pergerakan), dan morfologi (bentuk) sperma. Juga mencakup pemeriksaan hormon pria (testosteron, FSH) dan pemeriksaan fisik skrotum untuk mendeteksi varikokel.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-flask" aria-hidden="true"></i><span>Analisis sperma dilakukan dari satu sampel — non-invasif dan informatif. Hasilnya bisa berubah dalam 3 bulan jika ada perubahan gaya hidup positif.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Evaluasi pria harus dilakukan bersamaan — bukan menunggu giliran setelah perempuan diperiksa.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-alert-circle" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Penyebab Umum Infertilitas</div>
+          <div class="learn-card-body">Faktor perempuan: PCOS (gangguan ovulasi), endometriosis, oklusi tuba falopi, miom, gangguan tiroid. Faktor pria: oligospermia (sperma sedikit), azoospermia (tidak ada sperma), varikokel. Faktor gabungan: sekitar 20% kasus tidak ditemukan penyebab spesifik (unexplained infertility).</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-puzzle" aria-hidden="true"></i><span>Mengetahui penyebab adalah kunci pemilihan penanganan yang tepat. Tanpa diagnosis yang jelas, penanganan bisa seperti mencari jarum di tumpukan jerami.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Setiap kondisi punya penanganannya — diagnosis yang benar membuka jalan yang tepat.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-dna" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Pilihan Penanganan Lanjutan</div>
+          <div class="learn-card-body">Tergantung diagnosis: perubahan gaya hidup intensif, obat penstimulasi ovulasi (Clomiphene, Letrozole), IUI (Intrauterine Insemination), IVF (In Vitro Fertilization), bedah laparoskopi untuk endometriosis atau miom, atau terapi hormon khusus.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-road" aria-hidden="true"></i><span>Pilihan penanganan ibarat tangga: dimulai dari yang paling sederhana, lalu naik ke yang lebih intensif jika diperlukan. Tidak semua pasangan perlu IVF.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Penanganan yang tepat ditentukan dari diagnosis — bukan dari pilihan yang "paling terkenal".</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-heart-handshake" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Memilih Dokter dan Fasilitas</div>
+          <div class="learn-card-body">Mulai dengan dokter kandungan (SpOG) untuk evaluasi awal. Jika diperlukan penanganan lanjutan, spesialis reproduksi (SpOG-KFER) atau klinik fertilitas adalah langkah berikutnya. Pastikan fasilitas memiliki laboratorium andrology yang terakreditasi untuk analisis sperma yang akurat.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-building-hospital" aria-hidden="true"></i><span>Tidak perlu langsung ke klinik IVF. Mulailah dengan SpOG umum — mereka akan merujuk ke spesialis jika memang diperlukan.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Mulai dari langkah pertama yang terdekat — jangan tunda hanya karena belum tahu harus ke mana.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-mood-heart" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Kesehatan Mental dalam Promil</div>
+          <div class="learn-card-body">Perjalanan evaluasi fertilitas bisa secara emosional sangat berat — kecemasan, rasa bersalah, stres, bahkan konflik pasangan adalah hal yang sangat umum. Stres tidak menyebabkan infertilitas secara langsung, tapi dapat memengaruhi kualitas hidup dan konsistensi pengobatan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-brain" aria-hidden="true"></i><span>Mencari dukungan psikologis atau bergabung dengan komunitas promil adalah bagian sah dari perjalanan ini — bukan tanda kelemahan.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Menjaga kesehatan mental adalah bagian dari strategi promil yang lengkap.</div>
+      </div></div>
+
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Kembali</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Lanjut →</button>
+  </div>
+  <div class="btn-row" style="margin-top:4px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(2)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(4)">Selesai, Lanjut →</button>
+  </div>
+</div>
+
+<!-- ═══ S4: TANDA PERLU EVALUASI ════════════════════════════════ -->
+<div class="screen" id="s4">
+  <div class="ph">
+    <span class="chip chip-orange">Kenali Tandanya</span>
+    <h2 class="ph-title">Tanda-Tanda Perlu Evaluasi Lebih Awal</h2>
+    <p class="ph-sub">Kondisi ini mengindikasikan konsultasi lebih cepat dari batas waktu standar.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="info-note">
+      <i class="ti ti-alert-triangle" aria-hidden="true"></i>
+      Jika kamu atau pasangan memiliki salah satu kondisi berikut, <strong>jangan tunggu 12 bulan</strong> — segera konsultasikan dengan dokter.
+    </div>
+    <div class="card" style="padding:14px 16px">
+      <div class="sign-item">
+        <div class="sign-icon" style="background:#FFE6F2"><i class="ti ti-calendar-off" style="color:var(--rose)" aria-hidden="true"></i></div>
+        <div class="sign-content">
+          <div class="sign-title">Siklus tidak teratur atau tidak haid</div>
+          <div class="sign-desc">Siklus &lt;21 hari, &gt;35 hari, atau sama sekali tidak haid (amenorea) mengindikasikan kemungkinan gangguan ovulasi seperti PCOS atau gangguan hormon.</div>
+        </div>
+      </div>
+      <div class="sign-item">
+        <div class="sign-icon" style="background:#FCEBEB"><i class="ti ti-heart-broken" style="color:#791F1F" aria-hidden="true"></i></div>
+        <div class="sign-content">
+          <div class="sign-title">Riwayat keguguran berulang</div>
+          <div class="sign-desc">Dua atau lebih keguguran berturut-turut memerlukan evaluasi mendalam untuk mencari penyebab genetik, struktural, atau imunologis.</div>
+        </div>
+      </div>
+      <div class="sign-item">
+        <div class="sign-icon" style="background:var(--amber-light)"><i class="ti ti-activity" style="color:var(--amber)" aria-hidden="true"></i></div>
+        <div class="sign-content">
+          <div class="sign-title">Nyeri haid yang berat (dismenore)</div>
+          <div class="sign-desc">Nyeri yang sangat mengganggu aktivitas sehari-hari bisa menjadi tanda endometriosis — kondisi yang memengaruhi kesuburan dan perlu diagnosis dini.</div>
+        </div>
+      </div>
+      <div class="sign-item">
+        <div class="sign-icon" style="background:#E6F1FB"><i class="ti ti-virus" style="color:#0C447C" aria-hidden="true"></i></div>
+        <div class="sign-content">
+          <div class="sign-title">Riwayat infeksi panggul atau PMS</div>
+          <div class="sign-desc">Infeksi yang pernah dialami dapat meninggalkan jaringan parut di tuba falopi, menghambat perjalanan sel telur atau sperma.</div>
+        </div>
+      </div>
+      <div class="sign-item">
+        <div class="sign-icon" style="background:#EDE6FF"><i class="ti ti-scissors" style="color:var(--p)" aria-hidden="true"></i></div>
+        <div class="sign-content">
+          <div class="sign-title">Riwayat operasi panggul atau rahim</div>
+          <div class="sign-desc">Operasi sebelumnya (miom, kista, usus buntu yang pecah) bisa menimbulkan perlengketan yang memengaruhi organ reproduksi.</div>
+        </div>
+      </div>
+      <div class="sign-item">
+        <div class="sign-icon" style="background:#E1F5EE"><i class="ti ti-user" style="color:var(--teal)" aria-hidden="true"></i></div>
+        <div class="sign-content">
+          <div class="sign-title">Masalah ereksi atau ejakulasi (pria)</div>
+          <div class="sign-desc">Disfungsi ereksi, ejakulasi retrograde, atau tidak ada ejakulasi sama sekali perlu dievaluasi oleh urolog atau androlog.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(3)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(5)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S5: TIMELINE EVALUASI ════════════════════════════════════ -->
+<div class="screen" id="s5">
+  <div class="ph">
+    <span class="chip chip-purple">Interaktif</span>
+    <h2 class="ph-title">Alur Evaluasi Fertilitas</h2>
+    <p class="ph-sub">Ketuk tiap tahap untuk memahami prosesnya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card" style="padding:14px 16px">
+      <div class="tl-item" onclick="toggleTL(0)">
+        <div class="tl-left"><div class="tl-circle" id="tlc0">1</div><div class="tl-line-v"></div></div>
+        <div class="tl-content">
+          <div class="tl-day">Kunjungan pertama</div>
+          <div class="tl-event">Konsultasi &amp; riwayat medis</div>
+          <div class="tl-desc" id="tld0">Dokter akan menggali riwayat menstruasi, siklus, riwayat penyakit, operasi, obat-obatan, dan gaya hidup kedua pasangan. Ini fondasi dari seluruh evaluasi — semakin jujur dan lengkap, semakin tepat arahnya.</div>
+        </div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(1)">
+        <div class="tl-left"><div class="tl-circle" id="tlc1">2</div><div class="tl-line-v"></div></div>
+        <div class="tl-content">
+          <div class="tl-day">Minggu 1–2</div>
+          <div class="tl-event">Pemeriksaan dasar perempuan</div>
+          <div class="tl-desc" id="tld1">USG transvaginal untuk memeriksa anatomi rahim, ovarium, dan jumlah folikel (AFC). Pemeriksaan darah hormon: FSH, LH, AMH, estradiol di hari ke-2 atau ke-3 siklus. Hasilnya memberi gambaran cadangan ovarium dan fungsi hormonal.</div>
+        </div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(2)">
+        <div class="tl-left"><div class="tl-circle" id="tlc2">3</div><div class="tl-line-v"></div></div>
+        <div class="tl-content">
+          <div class="tl-day">Bersamaan</div>
+          <div class="tl-event">Analisis sperma pria</div>
+          <div class="tl-desc" id="tld2">Dilakukan bersamaan dengan pemeriksaan perempuan — bukan setelahnya. Sampel dikumpulkan setelah 2–5 hari abstinen. Mengukur volume, konsentrasi, motilitas (pergerakan), dan morfologi (bentuk). Jika hasilnya borderline, diulang 4–6 minggu kemudian.</div>
+        </div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(3)">
+        <div class="tl-left"><div class="tl-circle" id="tlc3">4</div><div class="tl-line-v"></div></div>
+        <div class="tl-content">
+          <div class="tl-day">Minggu 3–4</div>
+          <div class="tl-event">Pemeriksaan lanjutan jika diperlukan</div>
+          <div class="tl-desc" id="tld3">HSG (Histerosalpingografi) untuk memeriksa apakah tuba falopi terbuka. Dilakukan di hari ke-7 sampai ke-10 siklus. Jika ada indikasi endometriosis atau miom, laparoskopi diagnostik bisa direkomendasikan.</div>
+        </div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(4)">
+        <div class="tl-left"><div class="tl-circle" id="tlc4">5</div></div>
+        <div class="tl-content" style="padding-bottom:0">
+          <div class="tl-day">Setelah hasil lengkap</div>
+          <div class="tl-event">Konsultasi hasil &amp; rencana penanganan</div>
+          <div class="tl-desc" id="tld4">Dokter menyampaikan temuan dari semua pemeriksaan dan mendiskusikan pilihan penanganan yang paling sesuai. Ini adalah momen untuk banyak bertanya — bawa daftar pertanyaan dan minta waktu yang cukup untuk diskusi.</div>
+        </div>
+      </div>
+    </div>
+    <div class="info-note info-purple">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      Seluruh proses evaluasi awal umumnya selesai dalam 4–6 minggu, tergantung jadwal klinik dan waktu siklus menstruasi.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(4)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(6)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S6: PEMERIKSAAN FLIP CARDS ══════════════════════════════ -->
+<div class="screen" id="s6">
+  <div class="ph">
+    <span class="chip chip-blue">Interaktif</span>
+    <h2 class="ph-title">Jenis-Jenis Pemeriksaan</h2>
+    <p class="ph-sub">Ketuk tiap kartu untuk tahu tujuan dan cara pemeriksaannya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="flip-grid" id="flipGrid"></div>
+    <div class="info-note info-ok">
+      <i class="ti ti-check-circle" aria-hidden="true"></i>
+      Tidak semua pemeriksaan perlu dilakukan. Dokter akan merekomendasikan yang paling relevan berdasarkan riwayat dan gejalamu.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(5)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(7)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S7: KONDISI UMUM ACCORDION ══════════════════════════════ -->
+<div class="screen" id="s7">
+  <div class="ph">
+    <span class="chip chip-orange">Kondisi Umum</span>
+    <h2 class="ph-title">Penyebab Paling Umum Kesulitan Hamil</h2>
+    <p class="ph-sub">Ketuk tiap kondisi untuk memahami gejalanya dan apa yang bisa dilakukan.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="accList"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(6)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(8)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S8: DRAG & DROP ══════════════════════════════════════════ -->
+<div class="screen" id="s8">
+  <div class="ph">
+    <span class="chip chip-purple">Latihan Interaktif</span>
+    <h2 class="ph-title">Drag &amp; Drop: Pemeriksaan untuk Siapa?</h2>
+    <p class="ph-sub">Seret tiap pemeriksaan ke kategori yang tepat.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Pemeriksaan yang perlu dikategorikan:</div>
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-perempuan"
+        ondragover="ddAllowDrop(event,'perempuan')"
+        ondragleave="ddLeaveDrop('perempuan')"
+        ondrop="ddDrop(event,'perempuan')">
+        <div class="dd-zone-label"><i class="ti ti-user-heart" style="color:var(--rose)" aria-hidden="true"></i>Pemeriksaan Perempuan</div>
+      </div>
+      <div class="dd-zone" id="zone-pria"
+        ondragover="ddAllowDrop(event,'pria')"
+        ondragleave="ddLeaveDrop('pria')"
+        ondrop="ddDrop(event,'pria')">
+        <div class="dd-zone-label"><i class="ti ti-user" style="color:var(--p)" aria-hidden="true"></i>Pemeriksaan Pria</div>
+      </div>
+      <div class="dd-zone" id="zone-keduanya"
+        ondragover="ddAllowDrop(event,'keduanya')"
+        ondragleave="ddLeaveDrop('keduanya')"
+        ondrop="ddDrop(event,'keduanya')">
+        <div class="dd-zone-label"><i class="ti ti-users" style="color:var(--teal)" aria-hidden="true"></i>Bisa untuk Keduanya</div>
+      </div>
+    </div>
+    <div id="ddResult"></div>
+    <div style="margin-top:12px">
+      <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(7)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(9)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S9: MITOS VS FAKTA ══════════════════════════════════════ -->
+<div class="screen" id="s9">
+  <div class="ph">
+    <span class="chip chip-pink">Mitos vs Fakta</span>
+    <h2 class="ph-title">Luruskan Miskonsepsi</h2>
+    <p class="ph-sub">Untuk setiap pernyataan, pilih: Mitos atau Fakta?</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="mythList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(8)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(10)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S10: STUDI KASUS ═════════════════════════════════════════ -->
+<div class="screen" id="s10">
+  <div class="ph">
+    <span class="chip chip-rose">Studi Kasus</span>
+    <h2 class="ph-title">Belajar dari Cerita Nyata</h2>
+    <p class="ph-sub">Dua pasangan dengan perjalanan evaluasi yang berbeda.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#FFE6F2"><i class="ti ti-users" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Rena &amp; Adi</div><div class="story-age">33 &amp; 35 tahun · 14 bulan mencoba</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Rena memiliki siklus yang sangat tidak teratur sejak remaja, tapi tidak pernah diperiksa karena dikira "normal". Setelah 14 bulan mencoba, mereka akhirnya ke dokter.</div></div>
+      <div class="story-section"><div class="story-label">Hasil evaluasi</div><div class="story-text">Rena didiagnosis PCOS dengan kadar AMH tinggi dan banyak folikel kecil. Adi memiliki motilitas sperma yang sedikit rendah. Dokter merekomendasikan stimulasi ovulasi ringan + IUI.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Siklus tidak teratur adalah tanda — bukan hal yang perlu "diterima begitu saja." Datang lebih awal bisa mempercepat proses. Setelah siklus kedua IUI, Rena positif hamil.</div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#EDE6FF"><i class="ti ti-users" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Tara &amp; Farid</div><div class="story-age">38 &amp; 40 tahun · langsung evaluasi</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Karena usia Tara sudah 38 tahun, mereka langsung ke spesialis reproduksi tanpa menunggu. Ini keputusan yang tepat.</div></div>
+      <div class="story-section"><div class="story-label">Hasil evaluasi</div><div class="story-text">AMH Tara rendah (cadangan ovarium menurun), tuba falopi kiri tersumbat. Farid memiliki analisis sperma yang baik. Dokter merekomendasikan IVF langsung karena keterbatasan waktu dan kondisi tuba.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Di usia 38+, evaluasi cepat = lebih banyak pilihan. Jika mereka menunggu 12 bulan standar, cadangan ovarium Tara bisa jauh lebih rendah. IVF pertama berhasil di percobaan kedua.</div>
+    </div>
+
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(9)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(11)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S11: PANDUAN KONSULTASI (DECISION TREE) ══════════════════ -->
+<div class="screen" id="s11">
+  <div class="ph">
+    <span class="chip chip-rose">Panduan Personal</span>
+    <h2 class="ph-title">Evaluasi Kondisimu</h2>
+    <p class="ph-sub">Jawab beberapa pertanyaan untuk panduan langkah berikutnya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="dtArea"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(10)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(12)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S12: KUIS ════════════════════════════════════════════════ -->
+<div class="screen" id="s12">
+  <div class="ph">
+    <span class="chip chip-purple">Uji Pemahaman</span>
+    <h2 class="ph-title">Kuis: 10 Soal</h2>
+    <p class="ph-sub">Jawab setiap soal, ada penjelasan setelah menjawab.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<!-- ═══ S13: REFLEKSI & RENCANA ═════════════════════════════════ -->
+<div class="screen" id="s13">
+  <div class="ph">
+    <span class="chip chip-teal">Refleksi</span>
+    <h2 class="ph-title">Langkah Nyata Untukmu</h2>
+    <p class="ph-sub">Jujurlah dengan kondisimu — ini untuk membantumu melangkah lebih siap.</p>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="refl-item">
+        <div class="refl-q">Saya sudah mengetahui batas waktu yang tepat untuk konsultasi berdasarkan usia saya.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya memiliki salah satu tanda yang mengindikasikan evaluasi lebih awal diperlukan.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Ya, ada</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Tidak ada</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya sudah mendiskusikan rencana evaluasi ini dengan pasangan.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya tahu dokter atau fasilitas mana yang akan saya tuju untuk evaluasi.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah tahu</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum tahu</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px">Action plan — centang yang akan kamu lakukan</div>
+    <div class="action-counter" id="actionCounter">0 dari 9 selesai</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="action-cat">Persiapan evaluasi</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Catat riwayat siklus menstruasi minimal 3 bulan terakhir sebelum ke dokter</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Buat daftar obat-obatan, suplemen, dan kondisi medis yang pernah dialami</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Siapkan pertanyaan untuk dokter sebelum kunjungan pertama</div>
+      </div>
+      <div class="action-cat">Langkah bersama pasangan</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Datang berdua ke kunjungan pertama — evaluasi menyangkut keduanya</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Diskusikan batasan emosional, finansial, dan medis sebelum memulai penanganan</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Pria: siap untuk melakukan analisis sperma bersamaan dengan pemeriksaan pasangan</div>
+      </div>
+      <div class="action-cat">Dukungan mental & informasi</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Bergabung dengan komunitas promil yang suportif untuk berbagi pengalaman</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Cari informasi tentang biaya dan cakupan asuransi untuk pemeriksaan fertilitas</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Tetap jaga kesehatan gaya hidup selama masa evaluasi berlangsung</div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:8px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(12)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(14)">Selesai →</button>
+  </div>
+</div>
+
+<!-- ═══ S14: SELESAI ════════════════════════════════════════════ -->
+<div class="screen" id="s14">
+  <div class="completion-hero">
+    <span class="completion-badge">🩺</span>
+    <div class="completion-title">Modul Selesai!</div>
+    <div class="completion-sub">Kamu telah menyelesaikan modul Kapan Perlu Evaluasi Fertilitas. Kamu sekarang punya gambaran yang jauh lebih jelas untuk melangkah maju.</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-clock" style="color:var(--p)" aria-hidden="true"></i></div><div class="summary-text"><strong>Waktu konsultasi:</strong> &lt;35 thn setelah 12 bln · 35–39 thn setelah 6 bln · 40+ thn segera konsultasi.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-alert-triangle" style="color:var(--orange)" aria-hidden="true"></i></div><div class="summary-text"><strong>Tanda awal:</strong> Siklus tidak teratur, nyeri haid berat, riwayat keguguran berulang, atau masalah pada pria — tidak perlu menunggu.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-users" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>Evaluasi berdua:</strong> Pemeriksaan perempuan dan analisis sperma pria harus dilakukan bersamaan.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-dna" style="color:var(--rose)" aria-hidden="true"></i></div><div class="summary-text"><strong>Pilihan penanganan</strong> dimulai dari yang paling sederhana — tidak semua kasus butuh IVF.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-mood-heart" style="color:var(--p2)" aria-hidden="true"></i></div><div class="summary-text"><strong>Kesehatan mental</strong> adalah bagian dari strategi promil — mencari dukungan itu sah dan penting.</div></div>
+    </div>
+    <div class="next-card">
+      <div class="next-label">Modul Berikutnya</div>
+      <div class="next-title">Memahami Prosedur IUI &amp; IVF</div>
+      <div class="next-desc">Pelajari perbedaan, proses, peluang keberhasilan, dan apa yang perlu dipersiapkan sebelum menjalani prosedur bantuan reproduksi.</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-purple" onclick="restartModule()">Ulangi dari Awal</button></div>
+  </div>
+</div>
+
+</div><!-- /module-wrap -->
+
+<script>
+/* ── NAVIGATION ─────────────────────────────────────────────── */
+const TOTAL = 14;
+const TITLES = {
+  1:'Evaluasi Fertilitas',2:'Tujuan Belajar',3:'Kartu Belajar',
+  4:'Tanda Perlu Evaluasi',5:'Alur Evaluasi',6:'Jenis Pemeriksaan',
+  7:'Kondisi Umum',8:'Drag & Drop',9:'Mitos vs Fakta',
+  10:'Studi Kasus',11:'Panduan Personal',12:'Kuis',
+  13:'Refleksi & Rencana',14:'Selesai'
+};
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent = TITLES[n] || '';
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progressFill').style.width = Math.round((n/TOTAL)*100) + '%';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function restartModule() {
+  qCurr = 0; qScore = 0; qAnswered = false;
+  dtCurrent = dtRoot; dtPath = [];
+  renderDT();
+  renderQuiz();
+  goTo(1);
+}
+
+/* ── CAROUSEL ───────────────────────────────────────────────── */
+let cardIdx = 0;
+const TOTAL_CARDS = 8;
+(function initDots(){
+  const wrap = document.getElementById('cardDots');
+  for(let i = 0; i < TOTAL_CARDS; i++){
+    const d = document.createElement('div');
+    d.className = 'card-dot' + (i===0?' active':'');
+    wrap.appendChild(d);
+  }
+})();
+function moveCard(dir) {
+  cardIdx = Math.max(0, Math.min(TOTAL_CARDS-1, cardIdx+dir));
+  document.getElementById('cardsTrack').style.transform = 'translateX(-'+(cardIdx*100)+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i) => d.classList.toggle('active', i===cardIdx));
+  document.getElementById('cardPrev').disabled = cardIdx === 0;
+  document.getElementById('cardNext').disabled = cardIdx === TOTAL_CARDS-1;
+}
+
+/* ── TIMELINE ───────────────────────────────────────────────── */
+function toggleTL(idx) {
+  for(let i = 0; i < 5; i++) {
+    const isOpen = document.getElementById('tld'+i).classList.contains('open');
+    const open = (i === idx) && !isOpen;
+    document.getElementById('tlc'+i).classList.toggle('act', open);
+    document.getElementById('tld'+i).classList.toggle('open', open);
+  }
+}
+
+/* ── FLIP CARDS ─────────────────────────────────────────────── */
+const flips = [
+  {icon:'ti-wave-sine',fg:'#F0EDFF',bg:'#EDE6FF',ic:'#5B2BE0',
+   title:'Tes Hormon (FSH, LH, AMH)',
+   bTitle:'Apa yang diukur?',
+   bText:'FSH & LH: fungsi kelenjar hipofisis & ovulasi. AMH: cadangan ovarium — semakin rendah, semakin sedikit sel telur tersisa. Dilakukan di hari ke-2 atau ke-3 siklus.'},
+  {icon:'ti-device-heart-monitor',fg:'#F0FFF9',bg:'#E1F5EE',ic:'#085041',
+   title:'USG Transvaginal',
+   bTitle:'Apa yang dilihat?',
+   bText:'Anatomi rahim (bentuk, ukuran, adanya miom atau polip), kondisi ovarium, jumlah folikel antral (AFC) sebagai indikator cadangan ovarium. Non-menyakitkan, informatif.'},
+  {icon:'ti-road',fg:'#FFF8F0',bg:'#FFF1E0',ic:'#C05000',
+   title:'HSG (Histerosalpingografi)',
+   bTitle:'Apa yang diperiksa?',
+   bText:'Kondisi rongga rahim dan apakah tuba falopi terbuka. Cairan kontras disuntikkan dan difoto rontgen. Dilakukan hari ke-7 sampai ke-10 siklus. Bisa sedikit tidak nyaman.'},
+  {icon:'ti-microscope',fg:'#E6F1FB',bg:'#D0E8F7',ic:'#0C447C',
+   title:'Analisis Sperma',
+   bTitle:'Parameter yang dinilai?',
+   bText:'Volume ejakulat, konsentrasi sperma, motilitas (% yang bergerak maju), morfologi (% bentuk normal). Dikumpulkan setelah 2–5 hari abstinen. Non-invasif dan informatif.'},
+  {icon:'ti-eye',fg:'#FFF0F7',bg:'#FFE6F2',ic:'#72243E',
+   title:'Laparoskopi Diagnostik',
+   bTitle:'Kapan dilakukan?',
+   bText:'Jika dicurigai endometriosis, perlengketan, atau kelainan yang tidak terlihat di USG. Prosedur bedah ringan dengan kamera kecil. Sekaligus bisa menjadi terapi.'},
+  {icon:'ti-dna',fg:'#F0EDFF',bg:'#EDE6FF',ic:'#3C3489',
+   title:'Pemeriksaan Genetik',
+   bTitle:'Kapan diperlukan?',
+   bText:'Direkomendasikan pada kasus keguguran berulang, azoospermia (tidak ada sperma), atau sebelum prosedur IVF. Mendeteksi kelainan kromosom yang dapat memengaruhi kehamilan.'}
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML = flips.map(f =>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.fg+'">'+
+    '<i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:24px" aria-hidden="true"></i>'+
+    '<div class="flip-front-title" style="color:'+f.ic+'">'+f.title+'</div>'+
+    '<div class="flip-hint">Ketuk untuk detail</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.bg+'">'+
+    '<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'+
+    '<div class="flip-back-text" style="color:var(--text)">'+f.bText+'</div>'+
+    '</div></div></div>').join('');
+})();
+
+/* ── ACCORDION (KONDISI UMUM) ───────────────────────────────── */
+const conditions = [
+  {icon:'ti-circle-dotted',bg:'#EDE6FF',ic:'#5B2BE0',title:'PCOS (Sindrom Ovarium Polikistik)',
+   body:'Kondisi hormonal paling umum pada perempuan usia subur. Menyebabkan ovulasi tidak teratur atau tidak terjadi sama sekali. Gejalanya: siklus tidak teratur, jerawat, pertumbuhan rambut berlebih, dan berat badan sulit turun. Penanganan: perubahan gaya hidup, obat penstimulasi ovulasi (Letrozole/Clomiphene), atau injeksi FSH.'},
+  {icon:'ti-flower',bg:'#FFE6F2',ic:'#72243E',title:'Endometriosis',
+   body:'Jaringan seperti lapisan rahim tumbuh di luar rahim — di ovarium, tuba falopi, atau organ panggul lain. Menyebabkan nyeri haid berat, nyeri saat berhubungan, dan infertilitas. Sulit terdeteksi tanpa laparoskopi. Penanganan: laparoskopi untuk mengangkat jaringan, dilanjutkan dengan IUI atau IVF jika perlu.'},
+  {icon:'ti-shield-off',bg:'#FCEBEB',ic:'#791F1F',title:'Oklusi Tuba Falopi',
+   body:'Penyumbatan pada satu atau kedua tuba falopi yang menghalangi pertemuan sperma dan sel telur. Penyebab: infeksi (PMS, klamidia), endometriosis, atau riwayat operasi. Terdeteksi melalui HSG. Penanganan: bedah hidrotubasi atau langsung IVF jika kedua tuba tersumbat.'},
+  {icon:'ti-building',bg:'#FFF1E0',ic:'#C05000',title:'Miom &amp; Polip Rahim',
+   body:'Miom adalah benjolan otot jinak di dinding rahim. Polip adalah pertumbuhan kecil di lapisan rahim. Keduanya bisa memengaruhi implantasi embrio tergantung ukuran dan lokasinya. Terdeteksi melalui USG. Penanganan: histeroskopi (polip) atau miomektomi (miom) jika diperlukan.'},
+  {icon:'ti-trending-down',bg:'#E6F1FB',ic:'#0C447C',title:'Cadangan Ovarium Rendah (DOR)',
+   body:'Jumlah dan kualitas sel telur yang tersedia lebih rendah dari normal untuk usia tertentu. Diindikasikan oleh AMH rendah dan AFC (jumlah folikel antral) yang sedikit. Tidak berarti tidak bisa hamil — tapi respons terhadap stimulasi hormon mungkin lebih rendah. IVF sering menjadi pilihan utama.'},
+  {icon:'ti-droplet-off',bg:'#F0FFF9',ic:'#085041',title:'Masalah Sperma (Pria)',
+   body:'Oligospermia: jumlah sperma kurang dari 15 juta/mL. Asthenospermia: motilitas sperma rendah (&lt;32%). Azoospermia: tidak ada sperma sama sekali (bisa obstruktif atau non-obstruktif). Teratospermia: morfologi abnormal. Masing-masing memiliki penanganan yang berbeda — dari perubahan gaya hidup hingga TESE (pengambilan sperma langsung dari testis).'},
+  {icon:'ti-question-mark',bg:'#F8F7FF',ic:'#6B7280',title:'Unexplained Infertility',
+   body:'Sekitar 15–20% pasangan tidak ditemukan penyebab spesifik meskipun sudah dievaluasi lengkap. Ini bukan berarti tidak ada masalah — bisa jadi ada faktor yang belum bisa terdeteksi. Penanganan biasanya dimulai dengan stimulasi ovulasi + IUI, lalu IVF jika tidak berhasil.'}
+];
+(function buildAcc(){
+  document.getElementById('accList').innerHTML = conditions.map((c,i) =>
+    '<div class="acc-item" id="acc'+i+'">'+
+    '<div class="acc-head" onclick="toggleAcc('+i+')">'+
+    '<div class="acc-head-left">'+
+    '<div class="acc-head-icon" style="background:'+c.bg+'"><i class="ti '+c.icon+'" style="color:'+c.ic+';font-size:16px" aria-hidden="true"></i></div>'+
+    '<div class="acc-head-title">'+c.title+'</div>'+
+    '</div>'+
+    '<i class="ti ti-chevron-down acc-arrow" aria-hidden="true"></i>'+
+    '</div>'+
+    '<div class="acc-body">'+c.body+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function toggleAcc(idx) {
+  const el = document.getElementById('acc'+idx);
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.acc-item').forEach(a => a.classList.remove('open'));
+  if(!wasOpen) el.classList.add('open');
+}
+
+/* ── DRAG & DROP ────────────────────────────────────────────── */
+const ddData = [
+  {label:'USG Transvaginal',answer:'perempuan'},
+  {label:'Analisis Sperma',answer:'pria'},
+  {label:'HSG',answer:'perempuan'},
+  {label:'Pemeriksaan Hormon FSH/LH',answer:'keduanya'},
+  {label:'Laparoskopi',answer:'perempuan'},
+  {label:'Pemeriksaan Testosteron',answer:'pria'},
+  {label:'Tes Genetik Kromosom',answer:'keduanya'},
+  {label:'Histeroskopi',answer:'perempuan'},
+  {label:'Analisis DNA Sperma',answer:'pria'},
+];
+let ddDragSrc = null;
+function buildDD() {
+  ['perempuan','pria','keduanya'].forEach(z => {
+    const zone = document.getElementById('zone-'+z);
+    const label = zone.querySelector('.dd-zone-label');
+    zone.innerHTML = '';
+    zone.appendChild(label);
+    zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult').innerHTML = '';
+  document.getElementById('ddItems').innerHTML = ddData.map((d,i) =>
+    '<div class="dd-item" draggable="true" id="ddi'+i+'" data-idx="'+i+'" data-answer="'+d.answer+'"'+
+    ' ondragstart="ddDragSrc=this" ondragend="ddDragSrc=null">'+d.label+'</div>'
+  ).join('');
+}
+function ddAllowDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.add('drag-over');
+}
+function ddLeaveDrop(zone) {
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+}
+function ddDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+  if(!ddDragSrc) return;
+  const answer = ddDragSrc.dataset.answer;
+  const correct = answer === zone;
+  const placed = document.createElement('div');
+  placed.className = 'dd-placed ' + (correct ? 'correct' : 'wrong');
+  placed.textContent = ddDragSrc.textContent;
+  placed.title = 'Klik untuk hapus dan coba lagi';
+  const srcEl = ddDragSrc;
+  placed.onclick = function() {
+    placed.remove();
+    srcEl.classList.remove('placed');
+    document.getElementById('ddResult').innerHTML = '';
+  };
+  document.getElementById('zone-'+zone).appendChild(placed);
+  ddDragSrc.classList.add('placed');
+  ddDragSrc = null;
+  ddCheckAll();
+}
+function ddCheckAll() {
+  const all = document.querySelectorAll('#ddItems .dd-item');
+  const done = Array.from(all).every(el => el.classList.contains('placed'));
+  if(!done) return;
+  const correct = document.querySelectorAll('.dd-placed.correct').length;
+  const total = all.length;
+  document.getElementById('ddResult').innerHTML =
+    '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+(correct===total?'var(--teal-light)':'var(--amber-light)')+';color:'+(correct===total?'#085041':'#633806')+'">'+
+    (correct===total ? 'Sempurna! Semua kategori benar!' : correct+' dari '+total+' benar. Klik item untuk coba lagi.')+
+    '</div>';
+}
+function resetDD() { buildDD(); }
+buildDD();
+
+/* ── MYTH VS FACT ───────────────────────────────────────────── */
+const myths = [
+  {stmt:'IVF adalah satu-satunya pilihan bagi pasangan yang mengalami kesulitan hamil.',
+   correct:'mitos',
+   exp:'IVF hanyalah salah satu dari banyak pilihan. Banyak pasangan berhasil dengan perubahan gaya hidup, obat stimulasi ovulasi, atau IUI. IVF direkomendasikan hanya jika metode yang lebih sederhana tidak berhasil atau kondisi medis memang mengharuskannya.'},
+  {stmt:'Jika perempuan sudah diperiksa dan hasilnya normal, masalah pasti ada pada pria.',
+   correct:'mitos',
+   exp:'Sekitar 15–20% kasus tidak ditemukan penyebab spesifik meskipun keduanya diperiksa dan hasilnya terlihat normal (unexplained infertility). Ini bukan berarti tidak ada masalah — ada faktor-faktor yang belum bisa terdeteksi oleh pemeriksaan standar.'},
+  {stmt:'Tes AMH bisa menunjukkan apakah seseorang masih bisa hamil atau tidak.',
+   correct:'mitos',
+   exp:'AMH mengukur cadangan ovarium (jumlah sel telur yang tersisa), bukan kualitasnya, dan bukan "kemampuan hamil." AMH rendah tidak berarti tidak bisa hamil — tapi respons terhadap stimulasi mungkin lebih terbatas. AMH tinggi pun tidak menjamin kehamilan.'},
+  {stmt:'Analisis sperma perlu dilakukan bersamaan dengan pemeriksaan perempuan, bukan setelah.',
+   correct:'fakta',
+   exp:'Benar sekali. Evaluasi fertilitas harus melibatkan keduanya secara bersamaan. Menunggu perempuan selesai diperiksa dulu sebelum pria memeriksakan diri hanya membuang waktu yang berharga.'},
+  {stmt:'Stres adalah penyebab utama infertilitas.',
+   correct:'mitos',
+   exp:'Stres bukan penyebab langsung infertilitas. Namun stres kronis dapat mengganggu siklus hormon dan memengaruhi perilaku (pola tidur, makan, motivasi pengobatan). Mengelola stres penting, tapi bukan pengganti evaluasi medis.'}
+];
+(function buildMyths(){
+  document.getElementById('mythList').innerHTML = myths.map((m,i) =>
+    '<div class="myth-card" id="mc'+i+'">'+
+    '<div class="myth-statement">'+m.stmt+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'+
+    '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth(i, chosen) {
+  const correct = myths[i].correct;
+  const btnM = document.getElementById('mb'+i+'_mitos');
+  const btnF = document.getElementById('mb'+i+'_fakta');
+  btnM.disabled = true;
+  btnF.disabled = true;
+  if(chosen === 'mitos') btnM.classList.add(chosen === correct ? 'correct' : 'wrong');
+  else btnF.classList.add(chosen === correct ? 'correct' : 'wrong');
+  if(correct === 'mitos') btnM.classList.add('correct');
+  else btnF.classList.add('correct');
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ── DECISION TREE ──────────────────────────────────────────── */
+const dtRoot = {
+  q:'Berapa lama kamu sudah aktif mencoba hamil?',
+  opts:[
+    {label:'Belum mencoba / baru memulai', next:{
+      q:'Apakah kamu atau pasangan memiliki kondisi medis berikut?',
+      opts:[
+        {label:'Ya — siklus tidak teratur, PCOS, riwayat operasi, dll.', next:{
+          result:true, icon:'ti-stethoscope', bg:'#EDE6FF', tc:'#3C3489',
+          title:'Konsultasi sejak awal sangat disarankan',
+          text:'Karena ada kondisi medis yang diketahui, konsultasi prekonepsi sebelum aktif mencoba adalah langkah terbaik. Dokter bisa membantumu memaksimalkan peluang sejak hari pertama.',
+          tips:['Jadwalkan konsultasi prekonepsi ke SpOG','Diskusikan kondisi medis yang ada dan pengaruhnya terhadap kesuburan','Minta rekomendasi suplemen (folat, vitamin D) sebelum memulai promil']
+        }},
+        {label:'Tidak ada kondisi medis khusus', next:{
+          result:true, icon:'ti-heart', bg:'#E1F5EE', tc:'#085041',
+          title:'Mulai dengan strategi yang tepat',
+          text:'Belum ada indikasi evaluasi medis sekarang. Fokuslah pada memahami siklus, masa subur, dan menjaga gaya hidup sehat berdua.',
+          tips:['Pelajari cara memantau masa subur (lendir, BBT, OPK)','Jaga gaya hidup sehat keduanya selama 3 bulan ke depan','Catat siklus menstruasi mulai sekarang']
+        }}
+      ]
+    }},
+    {label:'Kurang dari 6 bulan', next:{
+      q:'Berapa usiamu?',
+      opts:[
+        {label:'40 tahun atau lebih', next:{
+          result:true, icon:'ti-stethoscope', bg:'#FCEBEB', tc:'#791F1F',
+          title:'Konsultasi segera — tanpa menunggu',
+          text:'Di usia 40+, waktu sangat berharga. Setiap bulan yang berlalu berarti cadangan ovarium berkurang. Jangan tunggu sampai 6 atau 12 bulan.',
+          tips:['Segera buat janji dengan SpOG atau spesialis reproduksi','Minta pemeriksaan AMH dan AFC untuk mengetahui cadangan ovarium','Diskusikan pilihan — dari stimulasi ovulasi hingga IVF']
+        }},
+        {label:'35–39 tahun', next:{
+          result:true, icon:'ti-clock', bg:'#FFF1E0', tc:'#633806',
+          title:'Pantau ketat, siap konsultasi di bulan ke-6',
+          text:'Kamu masih dalam batas wajar untuk menunggu 6 bulan, tapi mulailah memantau masa subur dengan serius dan bersiap untuk evaluasi jika belum berhasil di bulan ke-6.',
+          tips:['Gunakan OPK + pantau BBT setiap siklus','Catat kapan berhubungan relatif terhadap masa subur','Jadwalkan konsultasi di bulan ke-6 jika belum berhasil']
+        }},
+        {label:'Di bawah 35 tahun', next:{
+          result:true, icon:'ti-heart', bg:'#E1F5EE', tc:'#085041',
+          title:'Lanjutkan dengan strategi, pantau hingga 12 bulan',
+          text:'Masih terlalu awal untuk evaluasi medis. Pastikan strategi promilmu sudah benar — banyak pasangan tidak berhasil karena timing yang kurang tepat, bukan karena masalah medis.',
+          tips:['Pastikan berhubungan di masa subur yang tepat (5 hari sebelum + hari ovulasi)','Pantau tanda masa subur: lendir serviks, OPK, atau BBT','Jadwalkan evaluasi jika belum berhasil di bulan ke-12']
+        }}
+      ]
+    }},
+    {label:'6–12 bulan', next:{
+      q:'Apakah ada tanda-tanda berikut?',
+      opts:[
+        {label:'Ada: siklus tidak teratur, nyeri berat, riwayat keguguran, masalah pria', next:{
+          result:true, icon:'ti-stethoscope', bg:'#FCEBEB', tc:'#791F1F',
+          title:'Saatnya evaluasi sekarang',
+          text:'Dengan adanya tanda-tanda tersebut plus sudah 6–12 bulan mencoba, evaluasi medis tidak perlu ditunda lagi. Kondisi yang mendasarinya perlu diidentifikasi.',
+          tips:['Buat janji dengan SpOG secepatnya','Keduanya datang bersama untuk evaluasi awal','Siapkan catatan siklus dan riwayat medis lengkap']
+        }},
+        {label:'Tidak ada tanda khusus', next:{
+          q:'Berapa usiamu?',
+          opts:[
+            {label:'35 tahun atau lebih', next:{
+              result:true, icon:'ti-stethoscope', bg:'#FCEBEB', tc:'#791F1F',
+              title:'Waktunya evaluasi',
+              text:'Usia 35+ dengan 6 bulan mencoba tanpa hasil sudah memenuhi kriteria evaluasi medis, meskipun tidak ada tanda khusus.',
+              tips:['Jadwalkan konsultasi SpOG atau spesialis reproduksi','Minta pemeriksaan lengkap: hormon, USG, analisis sperma','Diskusikan langkah selanjutnya berdasarkan hasil']
+            }},
+            {label:'Di bawah 35 tahun', next:{
+              result:true, icon:'ti-clock', bg:'#FFF1E0', tc:'#633806',
+              title:'Hampir waktunya evaluasi',
+              text:'Kamu masih dalam periode 6–12 bulan. Jika sudah mendekati 12 bulan, mulailah bersiap untuk konsultasi. Pastikan strategimu sudah optimal dulu.',
+              tips:['Verifikasi timing: apakah berhubungan benar-benar di masa subur?','Mulai siapkan catatan siklus untuk dibawa ke dokter','Targetkan evaluasi jika belum berhasil di bulan ke-12']
+            }}
+          ]
+        }}
+      ]
+    }},
+    {label:'Lebih dari 12 bulan', next:{
+      result:true, icon:'ti-alert-circle', bg:'#FCEBEB', tc:'#791F1F',
+      title:'Evaluasi medis sudah harus dilakukan',
+      text:'Sudah lebih dari 12 bulan — ini adalah waktu yang jelas untuk evaluasi fertilitas lengkap. Semakin lama menunda, semakin sempit jendela pilihan yang tersedia.',
+      tips:['Buat janji dengan SpOG atau spesialis reproduksi segera','Keduanya datang untuk evaluasi bersamaan','Minta pemeriksaan lengkap: hormon perempuan, AMH, USG, analisis sperma pria','Tanyakan tentang pilihan penanganan yang tersedia setelah hasil keluar']
+    }}
+  ]
+};
+let dtCurrent = dtRoot, dtPath = [];
+function renderDT() {
+  const a = document.getElementById('dtArea');
+  if(dtCurrent.result) {
+    const tipsHtml = dtCurrent.tips
+      ? '<ul style="margin:12px 0 0 16px;display:flex;flex-direction:column;gap:6px">'+
+        dtCurrent.tips.map(t=>'<li style="font-size:13px;color:var(--muted);line-height:1.55">'+t+'</li>').join('')+
+        '</ul>' : '';
+    a.innerHTML =
+      (dtPath.length ? '<div class="dt-breadcrumb">'+
+        dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+
+        '</div>' : '') +
+      '<div class="dt-result" style="background:'+dtCurrent.bg+'">'+
+      '<div class="dt-result-icon"><i class="ti '+dtCurrent.icon+'" style="color:'+dtCurrent.tc+';font-size:36px" aria-hidden="true"></i></div>'+
+      '<div class="dt-result-title" style="color:'+dtCurrent.tc+'">'+dtCurrent.title+'</div>'+
+      '<div class="dt-result-text">'+dtCurrent.text+tipsHtml+'</div>'+
+      '</div>'+
+      '<div class="info-note info-ok" style="margin-top:4px"><i class="ti ti-heart" aria-hidden="true"></i>Konsultasi lebih awal selalu lebih baik dari terlambat — dan ini bukan tanda kegagalan.</div>'+
+      '<button class="btn btn-outline" style="margin-top:10px" onclick="dtCurrent=dtRoot;dtPath=[];renderDT()">Mulai ulang panduan</button>';
+    return;
+  }
+  a.innerHTML =
+    (dtPath.length ? '<div class="dt-breadcrumb">'+
+      dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+
+      '</div>' : '') +
+    '<div class="dt-card">'+
+    '<div class="dt-q">'+dtCurrent.q+'</div>'+
+    '<div class="dt-opts">'+
+    dtCurrent.opts.map((o,i)=>'<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>').join('')+
+    '</div></div>';
+}
+function chooseDT(i) {
+  dtPath.push(dtCurrent.opts[i].label);
+  dtCurrent = dtCurrent.opts[i].next;
+  renderDT();
+}
+renderDT();
+
+/* ── QUIZ ───────────────────────────────────────────────────── */
+const quizData = [
+  {q:'Pasangan berusia 37 tahun disarankan konsultasi ke dokter setelah mencoba hamil selama…',
+   opts:['3 bulan','6 bulan','12 bulan','24 bulan'],
+   ans:1,
+   exp:'Untuk usia 35–39 tahun, panduan medis menyarankan evaluasi setelah 6 bulan mencoba tanpa hasil. Usia di bawah 35 tahun: 12 bulan. Usia 40+: segera konsultasi tanpa menunggu.'},
+  {q:'Pemeriksaan apa yang mengukur cadangan ovarium perempuan?',
+   opts:['FSH saja','LH dan estradiol','AMH (Anti-Müllerian Hormone)','Progesteron'],
+   ans:2,
+   exp:'AMH adalah penanda terbaik untuk cadangan ovarium — mengukur jumlah folikel yang masih tersedia. FSH dan LH mengukur fungsi kelenjar hipofisis, sementara progesteron mengkonfirmasi ovulasi sudah terjadi.'},
+  {q:'Kapan waktu terbaik untuk mengambil sampel analisis sperma?',
+   opts:['Segera setelah berhubungan seksual','Setelah 2–5 hari abstinen','Setelah 10–14 hari abstinen','Kapan saja, tidak ada syarat'],
+   ans:1,
+   exp:'Abstinen 2–5 hari sebelum pengambilan sampel memberikan hasil yang paling representatif. Terlalu pendek (kurang dari 2 hari) bisa memberikan volume yang rendah; terlalu lama dapat menurunkan motilitas sperma.'},
+  {q:'Kondisi berikut yang TIDAK perlu menunggu 12 bulan untuk evaluasi adalah…',
+   opts:['Pasangan berusia 28 tahun tanpa riwayat kondisi medis','Pasangan berusia 33 tahun dengan siklus teratur','Pasangan berusia 32 tahun dengan riwayat 2 kali keguguran','Pasangan berusia 30 tahun yang baru 3 bulan mencoba'],
+   ans:2,
+   exp:'Riwayat 2 atau lebih keguguran berturut-turut adalah indikasi untuk evaluasi lebih awal, tanpa perlu menunggu 12 bulan. Keguguran berulang memerlukan investigasi khusus: genetik, anatomi, dan imunologi.'},
+  {q:'HSG (Histerosalpingografi) digunakan untuk memeriksa…',
+   opts:['Cadangan ovarium','Kadar hormon dalam darah','Kondisi tuba falopi apakah terbuka','Kualitas sel telur'],
+   ans:2,
+   exp:'HSG menggunakan cairan kontras yang disuntikkan ke rahim dan difoto dengan rontgen untuk melihat apakah tuba falopi terbuka. Ini penting karena tuba tersumbat menghambat pertemuan sperma dan sel telur.'},
+  {q:'Berapa persen kasus infertilitas yang tidak ditemukan penyebab spesifik (unexplained infertility)?',
+   opts:['Kurang dari 5%','5–10%','15–20%','Lebih dari 40%'],
+   ans:2,
+   exp:'Sekitar 15–20% pasangan yang sudah menjalani evaluasi lengkap tidak ditemukan penyebab spesifik. Ini disebut "unexplained infertility." Ini bukan berarti normal — kemungkinan ada faktor yang belum bisa terdeteksi oleh pemeriksaan standar.'},
+  {q:'Mana pernyataan yang BENAR tentang analisis sperma?',
+   opts:['Hanya perlu dilakukan jika perempuan sudah diperiksa terlebih dahulu','Harus dilakukan bersamaan dengan pemeriksaan perempuan','Tidak perlu jika pria terlihat sehat secara fisik','Cukup dilakukan sekali seumur hidup'],
+   ans:1,
+   exp:'Evaluasi fertilitas harus melibatkan keduanya secara bersamaan. Menunggu hasil pemeriksaan perempuan dulu sebelum pria diperiksa hanya membuang waktu. Analisis sperma adalah pemeriksaan pertama dan paling mudah untuk pria.'},
+  {q:'Gejala mana yang paling sering dikaitkan dengan endometriosis?',
+   opts:['Jerawat dan pertumbuhan rambut berlebih','Nyeri haid yang sangat berat dan nyeri saat berhubungan','Tidak haid sama sekali','Kadar gula darah tinggi'],
+   ans:1,
+   exp:'Nyeri haid berat (dismenore parah) dan nyeri saat berhubungan adalah gejala klasik endometriosis. Namun banyak perempuan dengan endometriosis tidak memiliki gejala yang jelas, sehingga butuh laparoskopi untuk diagnosis pasti.'},
+  {q:'AMH rendah pada perempuan berarti…',
+   opts:['Tidak bisa hamil sama sekali','Cadangan ovarium lebih sedikit dari normal untuk usianya','Ovulasi tidak terjadi','Hormon progesteron rendah'],
+   ans:1,
+   exp:'AMH rendah berarti cadangan ovarium (jumlah sel telur yang tersisa) lebih sedikit, bukan berarti tidak bisa hamil. Kualitas sel telur tidak diukur oleh AMH. Namun respons terhadap stimulasi hormon mungkin lebih terbatas, sehingga dokter perlu menyesuaikan pendekatan pengobatan.'},
+  {q:'Pilihan penanganan pertama yang paling umum untuk PCOS dengan infertilitas adalah…',
+   opts:['Langsung IVF','Obat stimulasi ovulasi (Letrozole atau Clomiphene)','Operasi laparoskopi','Tidak perlu penanganan, tunggu saja'],
+   ans:1,
+   exp:'Untuk PCOS dengan masalah ovulasi, langkah pertama yang direkomendasikan adalah perubahan gaya hidup diikuti obat penstimulasi ovulasi seperti Letrozole (pilihan utama) atau Clomiphene. IVF dipertimbangkan jika metode lebih sederhana tidak berhasil.'}
+];
+let qCurr = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if(!container) return;
+  if(qCurr >= quizData.length) { showQuizResult(); return; }
+  const q = quizData[qCurr];
+  container.innerHTML =
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+
+    q.opts.map((o,i)=>'<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+
+    '</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+    (qCurr < quizData.length-1
+      ? '<button class="btn btn-purple" onclick="nextQuiz()">Soal Berikutnya →</button>'
+      : '<button class="btn btn-purple" onclick="showQuizResult()">Lihat Hasil →</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+function answerQuiz(chosen) {
+  if(qAnswered) return;
+  qAnswered = true;
+  const q = quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((btn, idx) => {
+    btn.disabled = true;
+    if(idx === q.ans) btn.classList.add('correct');
+    else if(idx === chosen) btn.classList.add('wrong');
+  });
+  if(chosen === q.ans) qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display = 'block';
+}
+function nextQuiz() { qCurr++; qAnswered = false; renderQuiz(); }
+function showQuizResult() {
+  const pct = Math.round((qScore / quizData.length) * 100);
+  let level, title, interp, strength, area;
+  if(pct < 50) {
+    level='low'; title='Terus Belajar, Kamu Bisa!';
+    interp='Masih banyak konsep yang perlu dipahami. Coba baca ulang kartu belajar dan ulangi kuis.';
+    strength='Kamu sudah mau mencari tahu — itu langkah pertama yang paling penting.';
+    area='Fokus pada: kapan waktu evaluasi, jenis pemeriksaan, dan tanda-tanda perlu konsultasi lebih awal.';
+  } else if(pct < 80) {
+    level='mid'; title='Sudah Paham, Tinggal Diterapkan!';
+    interp='Pemahaman cukup baik. Beberapa detail teknis mungkin masih perlu diperdalam.';
+    strength='Kamu memahami konsep dasar evaluasi fertilitas dan alurnya.';
+    area='Perdalam pemahaman tentang jenis pemeriksaan spesifik dan kondisi medis yang umum.';
+  } else {
+    level='high'; title='Luar Biasa! Kamu Sangat Siap!';
+    interp='Pemahaman tentang evaluasi fertilitas sangat baik. Kamu siap menghadapi proses ini dengan lebih percaya diri.';
+    strength='Kamu memahami seluruh alur evaluasi — dari kapan mulai hingga pilihan penanganan.';
+    area='Lanjutkan ke modul berikutnya untuk memahami prosedur IUI dan IVF secara lebih mendalam.';
+  }
+  const bars = quizData.map((_,i) =>
+    '<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>'
+  ).join('');
+  document.getElementById('quizContainer').innerHTML =
+    '<div class="insight-score-display">'+
+    '<span class="insight-score-num">'+qScore+'</span>'+
+    '<span class="insight-score-max"> / '+quizData.length+'</span>'+
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div>'+
+    '</div>'+
+    '<div class="insight-meter">'+bars+'</div>'+
+    '<div class="insight-block" style="background:#F8F7FF;border:.5px solid rgba(91,43,224,.1)">'+
+    '<div class="insight-block-label" style="color:var(--p)">'+title+'</div>'+
+    '<div class="insight-block-text" style="color:var(--muted)">'+interp+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--teal-light)">'+
+    '<div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div>'+
+    '<div class="insight-block-text" style="color:#085041">'+strength+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--amber-light)">'+
+    '<div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div>'+
+    '<div class="insight-block-text" style="color:#633806">'+area+'</div>'+
+    '</div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+    '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+    '<button class="btn btn-purple" onclick="goTo(13)">Lanjutkan ke Refleksi →</button>'+
+    '</div>';
+}
+renderQuiz();
+
+/* ── REFLECTION ─────────────────────────────────────────────── */
+function setRefl(btn) {
+  const pair = btn.closest('.refl-btns');
+  pair.querySelectorAll('.refl-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+/* ── ACTION PLAN ────────────────────────────────────────────── */
+function toggleAction(el) {
+  el.classList.toggle('checked');
+  const all = document.querySelectorAll('#s13 .action-item');
+  const done = document.querySelectorAll('#s13 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent = done + ' dari ' + all.length + ' selesai';
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

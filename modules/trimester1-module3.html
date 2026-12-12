@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perubahan Tubuh & Hormon Trimester Pertama — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--p),var(--pink));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+
+/* PAGE HEADER */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK */
+.hook-hero{background:linear-gradient(145deg,#FF5EA8 0%,#7B4CFF 50%,#5B2BE0 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-hero::after{content:'';position:absolute;left:-16px;bottom:-32px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:22px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:var(--p);border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+.hook-btn:active{opacity:.85}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--purple-light);color:var(--p);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--p);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--purple-light);font-size:13px;font-weight:500;color:#534AB7;line-height:1.5;border-top:.5px solid rgba(91,43,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--p)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(91,43,224,.2);transition:all .2s}
+.card-dot.active{background:var(--p);width:16px;border-radius:3px}
+
+/* TIMELINE */
+.tl-item{display:flex;gap:14px;cursor:pointer}
+.tl-left{display:flex;flex-direction:column;align-items:center;min-width:36px}
+.tl-circle{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0;transition:all .3s;border:.5px solid rgba(91,43,224,.2);background:#F0EDFF;color:var(--muted)}
+.tl-circle.act{background:var(--p);color:white;border-color:var(--p)}
+.tl-line-v{flex:1;width:1.5px;background:rgba(91,43,224,.15);margin:4px 0;min-height:16px}
+.tl-content{padding-bottom:18px;flex:1}
+.tl-day{font-size:11px;color:var(--muted);margin-bottom:2px}
+.tl-event{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+.tl-desc{font-size:13px;color:var(--muted);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.tl-desc.open{max-height:200px}
+
+/* HORMONE CARDS (pengganti factor-grid) */
+.hormone-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hormone-card{border-radius:14px;padding:14px;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.hormone-card.open{border-color:var(--p);box-shadow:0 0 0 3px rgba(91,43,224,.08)}
+.hormone-icon-wrap{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;background:rgba(255,255,255,.55)}
+.hormone-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+.hormone-role{font-size:10px;font-weight:500;padding:2px 8px;border-radius:100px;display:inline-block}
+.hormone-detail{font-size:11px;color:var(--muted);line-height:1.55;margin-top:8px;display:none}
+.hormone-card.open .hormone-detail{display:block}
+
+/* BODY MAP (interaktif tubuh) */
+.body-map-wrap{position:relative;background:#F8F7FF;border-radius:14px;padding:16px;margin-bottom:12px}
+.body-map-btns{display:flex;flex-direction:column;gap:8px}
+.body-area-btn{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--card);border:1.5px solid rgba(91,43,224,.12);cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;text-align:left;width:100%}
+.body-area-btn:hover{border-color:var(--p);background:#F8F5FF}
+.body-area-btn.active{border-color:var(--p);background:var(--purple-light)}
+.body-area-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.body-area-label{font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px}
+.body-area-sub{font-size:11px;color:var(--muted);line-height:1.4}
+.body-area-detail{background:var(--card);border-radius:14px;padding:14px;margin-top:10px;border:.5px solid rgba(91,43,224,.12);display:none}
+.body-area-detail.show{display:block}
+.body-area-detail-title{font-size:13px;font-weight:600;color:var(--p);margin-bottom:6px}
+.body-area-detail-text{font-size:13px;color:var(--muted);line-height:1.65}
+.body-area-tip{margin-top:8px;padding:8px 10px;background:var(--teal-light);border-radius:8px;font-size:12px;color:#085041;line-height:1.5}
+
+/* FLIP */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.flip-wrap{perspective:1000px;height:138px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;border-radius:14px}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front i{font-size:26px;margin-bottom:8px}
+.flip-front-title{font-size:12px;font-weight:600}
+.flip-hint{font-size:10px;margin-top:4px;opacity:.65}
+.flip-back-title{font-size:11px;font-weight:600;margin-bottom:5px}
+.flip-back-text{font-size:11px;line-height:1.5}
+
+/* DRAG DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:44px}
+.dd-item{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:grab;border:.5px solid rgba(91,43,224,.2);background:var(--card);color:var(--text);user-select:none;transition:all .15s}
+.dd-item.placed{opacity:.3;pointer-events:none}
+.dd-zones{display:flex;flex-direction:column;gap:10px}
+.dd-zone{border:.5px dashed rgba(91,43,224,.3);border-radius:12px;padding:10px 14px;min-height:56px;display:flex;flex-direction:column;gap:6px;background:#F8F7FF;transition:background .2s}
+.dd-zone.drag-over{background:#EDE6FF;border-color:var(--p)}
+.dd-zone-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.dd-placed{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:var(--card);border:.5px solid rgba(91,43,224,.2);display:inline-block;margin:2px}
+.dd-placed.correct{background:var(--teal-light);border-color:var(--teal);color:#085041}
+.dd-placed.wrong{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+
+/* MYTH */
+.myth-card{border-radius:14px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.myth-statement{padding:15px 16px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5;border-bottom:.5px solid rgba(91,43,224,.08)}
+.myth-btns{display:flex}
+.myth-btn{flex:1;padding:13px;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F8F7FF;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.myth-btn:first-child{border-right:.5px solid rgba(91,43,224,.08)}
+.myth-btn:hover:not(:disabled){background:#EDE6FF;color:var(--p)}
+.myth-btn.correct{background:var(--teal-light) !important;color:#085041 !important;font-weight:600}
+.myth-btn.wrong{background:#FCEBEB !important;color:#791F1F !important;font-weight:600}
+.myth-btn:disabled{cursor:default}
+.myth-exp{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;line-height:1.7;color:var(--muted);transition:max-height .35s ease,padding .35s ease;border-top:0 solid rgba(91,43,224,.08)}
+.myth-exp.show{max-height:220px;padding:13px 16px;border-top-width:.5px}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border-radius:16px;padding:20px;border:.5px solid rgba(91,43,224,.1);margin-bottom:14px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:10px}
+.dt-opt{border:1.5px solid rgba(91,43,224,.18);border-radius:12px;padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);background:var(--card);text-align:left;transition:all .2s;font-family:'Inter',sans-serif;line-height:1.45;width:100%}
+.dt-opt:hover{border-color:var(--p);background:#F8F5FF}
+.dt-opt:active{transform:scale(.98)}
+.dt-breadcrumb{font-size:11px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dt-crumb{padding:2px 8px;background:var(--purple-light);border-radius:100px;font-size:10px;color:#534AB7}
+.dt-result{border-radius:16px;padding:20px;margin-bottom:14px}
+.dt-result-icon{text-align:center;margin-bottom:10px}
+.dt-result-title{font-size:15px;font-weight:600;margin-bottom:7px}
+.dt-result-text{font-size:13px;line-height:1.65;color:var(--text)}
+
+/* QUIZ */
+.quiz-q-num{font-size:11px;color:var(--muted);margin-bottom:6px}
+.quiz-q-text{font-size:16px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(91,43,224,.15);font-size:14px;color:var(--text);cursor:pointer;background:var(--card);transition:all .2s;line-height:1.5;font-family:'Inter',sans-serif;text-align:left;width:100%}
+.quiz-opt:hover:not(:disabled){background:#F8F5FF;border-color:var(--p)}
+.quiz-opt.correct{background:var(--teal-light) !important;border-color:var(--teal) !important;color:#085041 !important;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB !important;border-color:#E24B4A !important;color:#791F1F !important;font-weight:500}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#F0EDFF;font-size:13px;color:#534AB7;line-height:1.7;display:none;border-left:3px solid var(--p)}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* STORY */
+.story-card{border-radius:16px;overflow:hidden;margin-bottom:16px;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.story-header{padding:16px 18px 12px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-name{font-weight:600;font-size:15px;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted)}
+.story-section{padding:10px 18px;border-top:.5px solid rgba(91,43,224,.08)}
+.story-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:4px}
+.story-text{font-size:14px;color:var(--muted);line-height:1.65}
+.story-lesson{margin:0 18px 18px;background:var(--teal-light);border-radius:10px;padding:12px;font-size:13px;color:#085041;line-height:1.6}
+
+/* REFLECTION */
+.refl-item{padding:14px 0;border-bottom:.5px solid rgba(91,43,224,.08);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.refl-item:last-child{border-bottom:none}
+.refl-q{font-size:14px;line-height:1.65;color:var(--text);flex:1}
+.refl-btns{display:flex;gap:6px;flex-shrink:0}
+.refl-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
+.refl-btn:hover{background:#F8F5FF;border-color:var(--p);color:var(--p)}
+.refl-btn.ya.sel{background:var(--teal-light);border-color:var(--teal);color:#0F6E56}
+.refl-btn.belum.sel{background:var(--amber-light);border-color:#EF9F27;color:#633806}
+
+/* ACTION */
+.action-cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;color:var(--muted)}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08);cursor:pointer;transition:opacity .15s}
+.action-item:last-child{border-bottom:none}
+.action-item:active{opacity:.7}
+.action-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(91,43,224,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;color:white;font-size:12px;margin-top:1px}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal)}
+.action-text{font-size:14px;color:var(--text);line-height:1.6;transition:all .15s}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-counter{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* INSIGHT */
+.insight-meter{display:flex;gap:3px;margin:8px 0 16px}
+.insight-bar{flex:1;height:6px;border-radius:3px;background:rgba(91,43,224,.1)}
+.insight-bar.fill-low{background:#E24B4A}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-score-display{text-align:center;margin-bottom:18px}
+.insight-score-num{font-size:48px;font-weight:600;color:var(--p)}
+.insight-score-max{font-size:20px;color:var(--muted)}
+.insight-block{border-radius:12px;padding:14px;margin-bottom:10px}
+.insight-block-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.insight-block-text{font-size:14px;line-height:1.65}
+
+/* INFO NOTE */
+.info-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--amber-light);border-radius:12px;font-size:13px;color:#633806;line-height:1.6;margin-bottom:12px}
+.info-note i{font-size:16px;flex-shrink:0;margin-top:1px;color:var(--amber)}
+.info-ok{background:var(--teal-light);color:#085041}
+.info-ok i{color:var(--teal)}
+.info-pink{background:#FFE6F2;color:#72243E}
+.info-pink i{color:var(--rose)}
+
+/* WEEK TRACKER */
+.week-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;margin-bottom:14px}
+.week-tabs::-webkit-scrollbar{display:none}
+.week-tab{flex-shrink:0;padding:7px 16px;border-radius:100px;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid rgba(91,43,224,.18);background:var(--card);color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.week-tab.active{background:var(--p);color:white;border-color:var(--p)}
+.week-content{display:none;animation:fadeIn .25s ease}
+.week-content.show{display:block}
+.week-card{border-radius:14px;padding:16px;margin-bottom:10px}
+.week-card-label{font-size:10px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;margin-bottom:6px}
+.week-card-text{font-size:13px;line-height:1.65}
+
+/* COMPLETION */
+.completion-hero{text-align:center;padding:28px 16px 20px}
+.completion-badge{font-size:64px;display:block;margin-bottom:12px}
+.completion-title{font-size:22px;font-weight:600;color:var(--p);margin-bottom:6px}
+.completion-sub{font-size:14px;color:var(--muted);line-height:1.6}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{font-size:20px;min-width:28px;text-align:center;margin-top:1px}
+.summary-text{font-size:14px;color:var(--muted);line-height:1.65}
+.summary-text strong{color:var(--text);font-weight:500}
+.next-card{background:var(--purple-light);border-radius:14px;padding:16px 18px;margin-top:8px}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#534AB7;margin-bottom:6px}
+.next-title{font-size:16px;font-weight:500;color:#3C3489;margin-bottom:4px}
+.next-desc{font-size:13px;color:#534AB7;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="module-wrap">
+
+  <div class="nav-bar">
+    <span class="nav-logo">Temanii</span>
+    <span class="nav-title" id="navTitle">Trimester Pertama</span>
+    <span class="nav-step" id="navStep">1 / 14</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- ═══ S1: HOOK ════════════════════════════════════════════════ -->
+<div class="screen active" id="s1">
+  <div style="padding:16px">
+    <div class="hook-hero">
+      <div class="hook-icon"><i class="ti ti-heart" style="color:white;font-size:30px" aria-hidden="true"></i></div>
+      <h1 class="hook-title">Perubahan Tubuh &amp; Hormon Ibu di Trimester Pertama</h1>
+      <div class="hook-fact">Tahukah kamu? Dalam <strong>12 minggu pertama</strong> kehamilan, tubuh ibu mengalami lebih banyak perubahan hormonal dibanding waktu mana pun dalam hidupnya — semuanya dirancang untuk melindungi dan menumbuhkan si kecil.</div>
+      <p class="hook-q">"Apakah kamu sudah memahami mengapa tubuhmu terasa berbeda di awal kehamilan?"</p>
+      <div class="hook-stats">
+        <div class="hook-stat"><div class="hook-stat-num">14</div><div class="hook-stat-label">Layar</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">±20</div><div class="hook-stat-label">Menit</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">6</div><div class="hook-stat-label">Interaktif</div></div>
+      </div>
+      <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S2: TUJUAN BELAJAR ══════════════════════════════════════ -->
+<div class="screen" id="s2">
+  <div class="ph">
+    <span class="chip chip-pink">Tujuan Belajar</span>
+    <h2 class="ph-title">Yang akan kamu pelajari</h2>
+    <p class="ph-sub">Selesaikan modul ini dan kamu bisa:</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Menjelaskan hormon-hormon utama yang bekerja selama trimester pertama dan fungsinya</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Memahami mengapa gejala awal kehamilan seperti mual dan kelelahan terjadi</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Mengenali perubahan tubuh per minggu dari minggu 1 hingga minggu 12</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Membedakan gejala yang normal dari yang perlu diwaspadai</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Menerapkan cara merespons perubahan tubuh dengan tepat selama trimester pertama</div></div>
+    </div>
+    <div class="info-note info-ok">
+      <i class="ti ti-shield-check" aria-hidden="true"></i>
+      Informasi dalam modul ini bersifat edukatif. Untuk kondisi medis spesifik atau kekhawatiran selama kehamilan, selalu konsultasikan dengan dokter atau bidan.
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-purple" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- ═══ S3: KARTU BELAJAR ════════════════════════════════════════ -->
+<div class="screen" id="s3">
+  <div class="ph">
+    <span class="chip chip-teal">Kartu Belajar</span>
+    <h2 class="ph-title">Konsep Utama</h2>
+    <p class="ph-sub">Ketuk panah untuk baca satu per satu.</p>
+  </div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-calendar-heart" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Apa itu Trimester Pertama?</div>
+          <div class="learn-card-body">Trimester pertama adalah periode 12 minggu pertama kehamilan, dihitung dari hari pertama haid terakhir (HPHT). Ini adalah fase paling kritis dalam perkembangan janin — semua organ utama mulai terbentuk. Bagi ibu, ini juga saat perubahan hormonal paling dramatis terjadi.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-calendar" aria-hidden="true"></i><span>Bayangkan 12 minggu seperti fondasi sebuah bangunan. Semua yang dibangun setelahnya bergantung pada betapa kuatnya fondasi ini.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Trimester pertama adalah fase terpenting — perubahan yang terasa kecil di luar, sebenarnya luar biasa di dalam.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-test-pipe" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">HCG: Hormon Kehamilan Pertama</div>
+          <div class="learn-card-body">Human Chorionic Gonadotropin (HCG) adalah hormon pertama yang melonjak drastis saat kehamilan dimulai. HCG diproduksi oleh sel-sel yang akan menjadi plasenta, dan kadarnya menggandakan diri setiap 48–72 jam di awal kehamilan. HCG inilah yang terdeteksi oleh test pack.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-trending-up" aria-hidden="true"></i><span>Bayangkan HCG seperti sinyal alarm yang memberi tahu seluruh tubuh: "Ada kehidupan baru! Semua sistem, bersiap!" Kadar HCG puncak terjadi sekitar minggu ke-10.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>HCG yang tinggi adalah tanda kehamilan yang sehat — dan juga penyebab utama mual pagi hari.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-moon" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Progesteron: Hormon Penjaga Kehamilan</div>
+          <div class="learn-card-body">Progesteron melonjak tinggi untuk mencegah kontraksi rahim dan mempertahankan kehamilan. Hormon ini juga mengendurkan otot-otot polos di seluruh tubuh, yang menyebabkan rasa kembung, sembelit, dan heartburn. Progesteron juga membuat ibu merasa sangat mengantuk.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-shield" aria-hidden="true"></i><span>Bayangkan progesteron seperti "penjaga gerbang" rahim — ia memastikan lingkungan di dalam rahim tetap hangat, aman, dan stabil untuk janin yang sedang tumbuh.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Rasa kantuk dan kembung di trimester pertama bukan kelemahan — itu tanda progesteron sedang bekerja keras.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFF1E0"><i class="ti ti-ripple" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Estrogen: Hormon Pertumbuhan</div>
+          <div class="learn-card-body">Estrogen meningkat pesat untuk mendukung pertumbuhan rahim dan perkembangan janin. Estrogen juga merangsang pertumbuhan jaringan payudara (menyebabkan payudara terasa nyeri dan membesar) serta meningkatkan aliran darah ke seluruh tubuh, termasuk ke kulit — ini yang menyebabkan "pregnancy glow".</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-plant-2" aria-hidden="true"></i><span>Estrogen adalah "pupuk" pertumbuhan kehamilan. Ia memperbesar rahim, mengembangkan kelenjar susu, dan mempersiapkan tubuh untuk menyusui jauh sebelum bayi lahir.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Payudara nyeri dan kulit bercahaya di awal kehamilan? Itu kerja keras estrogen untukmu dan bayimu.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-mood-sick" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Mual &amp; Morning Sickness</div>
+          <div class="learn-card-body">Mual adalah gejala paling umum trimester pertama, dialami oleh 70–80% ibu hamil. Penyebab utamanya adalah lonjakan HCG dan estrogen yang sensitif pada reseptor di lambung dan otak. Meski disebut "morning sickness", mual bisa terjadi kapan saja — pagi, siang, bahkan malam.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-clock" aria-hidden="true"></i><span>Mual biasanya dimulai di minggu 6, memuncak di minggu 8–10, dan mereda di minggu 12–14. Bagi sebagian ibu, mual adalah tanda bahwa kehamilan berjalan baik.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Mual di trimester pertama adalah tanda normal — bukan penyakit. Tapi jika tidak bisa makan sama sekali, segera konsultasi.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-battery-charging" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Kelelahan Ekstrem (Fatigue)</div>
+          <div class="learn-card-body">Rasa lelah yang sangat intens di trimester pertama bukan sekadar kelelahan biasa. Tubuh sedang bekerja keras membangun plasenta, meningkatkan volume darah 50%, dan memproduksi lebih banyak sel darah merah. Semua proses ini membutuhkan energi sangat besar, bahkan saat ibu hanya beristirahat.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-cpu" aria-hidden="true"></i><span>Bayangkan komputer yang menjalankan software baru yang sangat berat di latar belakang — prosesornya bekerja penuh meski layarnya tampak diam. Begitulah tubuh ibu di trimester pertama.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Kelelahan di trimester pertama adalah tanda tubuh bekerja keras membangun kehidupan baru. Istirahat bukan pilihan — ini keharusan.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-droplets" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Perubahan Volume Darah &amp; Sirkulasi</div>
+          <div class="learn-card-body">Volume darah ibu meningkat hingga 50% selama kehamilan, dan prosesnya sudah dimulai di trimester pertama. Peningkatan ini menyebabkan jantung bekerja lebih keras, tekanan darah cenderung turun di awal kehamilan (menyebabkan pusing), dan pembuluh darah melebar sehingga kulit terasa lebih hangat.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-heart-rate-monitor" aria-hidden="true"></i><span>Tubuh ibu hamil di trimester pertama seperti pabrik yang baru membuka jalur produksi baru — mesin bekerja lebih keras, lebih panas, dan butuh lebih banyak bahan baku.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Pusing saat berdiri tiba-tiba di trimester pertama adalah normal — berdiri perlahan dan minum air cukup dapat membantu.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-mood-smile" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Perubahan Emosi &amp; Mood</div>
+          <div class="learn-card-body">Perubahan suasana hati yang drastis di trimester pertama disebabkan oleh fluktuasi hormon yang cepat, kelelahan, dan kekhawatiran alami tentang kehamilan. Perasaan bahagia, cemas, sedih, atau mudah menangis dalam satu hari adalah hal yang normal dan sangat umum.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-wave-square" aria-hidden="true"></i><span>Perubahan emosi saat hamil seperti gelombang laut yang naik-turun. Tidak perlu melawan gelombangnya — cukup belajar berenang bersamanya dengan dukungan orang terdekat.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Mood swing di awal kehamilan adalah respon hormonal yang normal — bukan kelemahan emosi. Dukungan pasangan sangat berarti di fase ini.</div>
+      </div></div>
+
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Kembali</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Lanjut →</button>
+  </div>
+  <div class="btn-row" style="margin-top:4px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(2)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(4)">Selesai, Lanjut →</button>
+  </div>
+</div>
+
+<!-- ═══ S4: HORMON UTAMA ═════════════════════════════════════════ -->
+<div class="screen" id="s4">
+  <div class="ph">
+    <span class="chip chip-purple">Interaktif</span>
+    <h2 class="ph-title">Hormon-Hormon Trimester Pertama</h2>
+    <p class="ph-sub">Ketuk tiap hormon untuk melihat fungsi dan efeknya pada tubuh.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="hormone-grid" id="hormoneGrid"></div>
+    <div class="info-note" style="margin-top:4px">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      Semua hormon ini bekerja secara bersamaan dan saling berinteraksi. Efek yang kamu rasakan adalah hasil dari orkestra hormonal yang kompleks.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(3)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(5)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S5: PERUBAHAN PER MINGGU ════════════════════════════════ -->
+<div class="screen" id="s5">
+  <div class="ph">
+    <span class="chip chip-teal">Interaktif</span>
+    <h2 class="ph-title">Perubahan Minggu per Minggu</h2>
+    <p class="ph-sub">Pilih minggu untuk melihat perubahan tubuh dan perkembangan janin.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="week-tabs" id="weekTabs">
+      <button class="week-tab active" onclick="showWeek(1)">Mg 1–2</button>
+      <button class="week-tab" onclick="showWeek(2)">Mg 3–4</button>
+      <button class="week-tab" onclick="showWeek(3)">Mg 5–6</button>
+      <button class="week-tab" onclick="showWeek(4)">Mg 7–8</button>
+      <button class="week-tab" onclick="showWeek(5)">Mg 9–10</button>
+      <button class="week-tab" onclick="showWeek(6)">Mg 11–12</button>
+    </div>
+    <div id="weekContent"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(4)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(6)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S6: PETA TUBUH INTERAKTIF ═══════════════════════════════ -->
+<div class="screen" id="s6">
+  <div class="ph">
+    <span class="chip chip-rose">Interaktif</span>
+    <h2 class="ph-title">Perubahan Fisik Tubuh Ibu</h2>
+    <p class="ph-sub">Ketuk area tubuh untuk melihat perubahan yang terjadi dan tips mengatasinya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="body-map-btns" id="bodyMapBtns"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(5)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(7)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S7: FLIP CARDS GEJALA ════════════════════════════════════ -->
+<div class="screen" id="s7">
+  <div class="ph">
+    <span class="chip chip-orange">Interaktif</span>
+    <h2 class="ph-title">Gejala Umum &amp; Cara Mengatasinya</h2>
+    <p class="ph-sub">Ketuk tiap kartu untuk melihat tips praktis mengatasi gejala.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="flip-grid" id="flipGrid"></div>
+    <div class="info-note">
+      <i class="ti ti-alert-circle" aria-hidden="true"></i>
+      Tips ini bersifat umum. Jika gejala terasa berat atau mengganggu aktivitas harian, konsultasikan dengan dokter atau bidan.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(6)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(8)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S8: DRAG & DROP ══════════════════════════════════════════ -->
+<div class="screen" id="s8">
+  <div class="ph">
+    <span class="chip chip-purple">Latihan Interaktif</span>
+    <h2 class="ph-title">Normal atau Perlu Diwaspadai?</h2>
+    <p class="ph-sub">Seret tiap gejala ke kategori yang tepat.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Gejala yang perlu dikategorikan:</div>
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-normal"
+        ondragover="ddAllowDrop(event,'normal')"
+        ondragleave="ddLeaveDrop('normal')"
+        ondrop="ddDrop(event,'normal')">
+        <div class="dd-zone-label"><i class="ti ti-circle-check" style="color:var(--teal)" aria-hidden="true"></i>Normal di trimester pertama</div>
+      </div>
+      <div class="dd-zone" id="zone-waspadai"
+        ondragover="ddAllowDrop(event,'waspadai')"
+        ondragleave="ddLeaveDrop('waspadai')"
+        ondrop="ddDrop(event,'waspadai')">
+        <div class="dd-zone-label"><i class="ti ti-alert-triangle" style="color:#E24B4A" aria-hidden="true"></i>Perlu segera ke dokter</div>
+      </div>
+    </div>
+    <div id="ddResult"></div>
+    <div style="margin-top:12px">
+      <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(7)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(9)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S9: MITOS VS FAKTA ══════════════════════════════════════ -->
+<div class="screen" id="s9">
+  <div class="ph">
+    <span class="chip chip-pink">Mitos vs Fakta</span>
+    <h2 class="ph-title">Luruskan Miskonsepsi</h2>
+    <p class="ph-sub">Untuk setiap pernyataan, pilih: Mitos atau Fakta?</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="mythList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(8)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(10)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S10: STUDI KASUS ═════════════════════════════════════════ -->
+<div class="screen" id="s10">
+  <div class="ph">
+    <span class="chip chip-rose">Studi Kasus</span>
+    <h2 class="ph-title">Belajar dari Cerita Nyata</h2>
+    <p class="ph-sub">Dua kisah ibu yang menghadapi trimester pertama dengan cara berbeda.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#FFE6F2"><i class="ti ti-user-heart" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Dinda, 28 tahun</div><div class="story-age">Kehamilan pertama · Minggu ke-7</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Dinda mengalami mual hebat setiap pagi dan sore. Ia panik karena tidak bisa makan banyak dan khawatir bayinya tidak mendapat nutrisi cukup. Suaminya bingung dan tidak tahu harus berbuat apa.</div></div>
+      <div class="story-section"><div class="story-label">Yang dilakukan</div><div class="story-text">Setelah berkonsultasi dengan bidan, Dinda belajar bahwa mual adalah tanda HCG yang sehat. Ia mulai makan dalam porsi kecil tapi sering, menghindari bau yang memicu mual, dan memilih makanan dingin yang tidak berbau menyengat. Suaminya mulai membantu menyiapkan makanan.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Mual di trimester pertama adalah normal dan bisa dikelola. Komunikasi dengan pasangan dan tenaga kesehatan adalah kuncinya.</div>
+    </div>
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#EDE6FF"><i class="ti ti-user" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Ratna, 32 tahun</div><div class="story-age">Kehamilan kedua · Minggu ke-9</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Ratna merasa bersalah karena terlalu sering tidur dan tidak bisa produktif seperti biasa. Ia memaksakan diri bekerja hingga malam, lalu merasa sangat kewalahan. Di minggu ke-9, ia mengalami pusing hebat saat berdiri.</div></div>
+      <div class="story-section"><div class="story-label">Yang berubah</div><div class="story-text">Dokter menjelaskan bahwa kelelahan dan pusing adalah respons normal dari peningkatan volume darah. Ratna mulai memberi izin pada dirinya untuk beristirahat lebih banyak, berdiri pelan-pelan, dan minum air 2 liter per hari.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Memaksakan diri saat tubuh meminta istirahat justru berbahaya. Mendengarkan tubuh di trimester pertama adalah bentuk perlindungan untuk bayi.</div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(9)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(11)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S11: KAPAN KE DOKTER ═════════════════════════════════════ -->
+<div class="screen" id="s11">
+  <div class="ph">
+    <span class="chip chip-rose">Panduan</span>
+    <h2 class="ph-title">Kapan Harus Segera ke Dokter?</h2>
+    <p class="ph-sub">Ikuti panduan ini untuk menilai kondisimu.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="dtArea"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(10)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(12)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S12: KUIS ════════════════════════════════════════════════ -->
+<div class="screen" id="s12">
+  <div class="ph">
+    <span class="chip chip-purple">Uji Pemahaman</span>
+    <h2 class="ph-title">Kuis: 10 Soal</h2>
+    <p class="ph-sub">Jawab setiap soal, ada penjelasan setelah menjawab.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<!-- ═══ S13: REFLEKSI & RENCANA ══════════════════════════════════ -->
+<div class="screen" id="s13">
+  <div class="ph">
+    <span class="chip chip-teal">Refleksi</span>
+    <h2 class="ph-title">Cek Dirimu Sekarang</h2>
+    <p class="ph-sub">Jujurlah dengan dirimu — tidak ada jawaban yang salah.</p>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="refl-item">
+        <div class="refl-q">Saya sudah memahami mengapa mual dan kelelahan terjadi di trimester pertama.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya tahu gejala mana yang normal dan mana yang perlu segera ke dokter.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya (atau pasangan) sudah tahu cara mendukung ibu di trimester pertama.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya sudah menjadwalkan kunjungan antenatal pertama ke dokter atau bidan.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px">Action plan — centang yang akan kamu lakukan</div>
+    <div class="action-counter" id="actionCounter">0 dari 8 selesai</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="action-cat">Nutrisi &amp; Hidrasi</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Konsumsi asam folat 400–800mcg setiap hari (disarankan mulai sebelum hamil)</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Makan dalam porsi kecil 5–6 kali sehari untuk mengurangi mual</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Minum minimal 8 gelas air per hari untuk mendukung peningkatan volume darah</div>
+      </div>
+      <div class="action-cat">Istirahat &amp; Aktivitas</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Beri diri izin untuk tidur lebih banyak — kelelahan di trimester pertama adalah normal</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Berdiri secara perlahan untuk menghindari pusing akibat perubahan tekanan darah</div>
+      </div>
+      <div class="action-cat">Kunjungan &amp; Pemantauan</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Jadwalkan kunjungan antenatal pertama sebelum atau pada minggu ke-10</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Catat gejala yang dirasakan setiap minggu untuk disampaikan ke dokter atau bidan</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Diskusikan perubahan emosi dengan pasangan secara terbuka</div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:8px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(12)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(14)">Selesai →</button>
+  </div>
+</div>
+
+<!-- ═══ S14: SELESAI ════════════════════════════════════════════ -->
+<div class="screen" id="s14">
+  <div class="completion-hero">
+    <span class="completion-badge">🌸</span>
+    <div class="completion-title">Modul Selesai!</div>
+    <div class="completion-sub">Kamu telah menyelesaikan modul Perubahan Tubuh &amp; Hormon Trimester Pertama. Pemahaman ini akan membantumu lebih percaya diri menjalani 12 minggu pertama yang luar biasa ini.</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-test-pipe" style="color:var(--p)" aria-hidden="true"></i></div><div class="summary-text"><strong>HCG, progesteron, dan estrogen</strong> adalah tiga hormon utama yang mengendalikan perubahan dramatis di trimester pertama.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-mood-sick" style="color:var(--rose)" aria-hidden="true"></i></div><div class="summary-text"><strong>Mual dan kelelahan</strong> adalah gejala normal — tanda bahwa hormon dan tubuh bekerja dengan benar.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-calendar" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>Setiap dua minggu</strong> di trimester pertama membawa perubahan signifikan pada janin dan tubuh ibu.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-alert-triangle" style="color:var(--orange)" aria-hidden="true"></i></div><div class="summary-text"><strong>Perdarahan, nyeri perut hebat, dan demam tinggi</strong> adalah tanda bahaya yang perlu segera ditangani dokter.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-heart" style="color:var(--pink)" aria-hidden="true"></i></div><div class="summary-text"><strong>Istirahat cukup, nutrisi baik, dan dukungan pasangan</strong> adalah tiga pilar melewati trimester pertama dengan sehat.</div></div>
+    </div>
+    <div class="next-card">
+      <div class="next-label">Modul Berikutnya</div>
+      <div class="next-title">Nutrisi &amp; Gizi Ibu Hamil Trimester Pertama</div>
+      <div class="next-desc">Pelajari kebutuhan nutrisi spesifik di trimester pertama, makanan yang dianjurkan dan dihindari, serta cara mengatasi mual sambil tetap terpenuhi gizinya.</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-purple" onclick="restartModule()">Ulangi dari Awal</button></div>
+  </div>
+</div>
+
+</div><!-- /module-wrap -->
+
+<script>
+/* ─── NAVIGATION ──────────────────────────────────────────────── */
+const TOTAL = 14;
+const TITLES = {
+  1:'Trimester Pertama',2:'Tujuan Belajar',3:'Kartu Belajar',
+  4:'Hormon Utama',5:'Perubahan per Minggu',6:'Perubahan Fisik Tubuh',
+  7:'Gejala & Cara Mengatasinya',8:'Normal atau Waspada?',9:'Mitos vs Fakta',
+  10:'Studi Kasus',11:'Kapan ke Dokter?',12:'Kuis',
+  13:'Refleksi & Rencana',14:'Selesai'
+};
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent = TITLES[n] || '';
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progressFill').style.width = Math.round((n/TOTAL)*100) + '%';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function restartModule() {
+  qCurr = 0; qScore = 0; qAnswered = false;
+  dtCurrent = dtRoot; dtPath = [];
+  renderDT(); renderQuiz();
+  goTo(1);
+}
+
+/* ─── CAROUSEL ────────────────────────────────────────────────── */
+let cardIdx = 0;
+const TOTAL_CARDS = 8;
+(function initDots(){
+  const wrap = document.getElementById('cardDots');
+  for(let i = 0; i < TOTAL_CARDS; i++){
+    const d = document.createElement('div');
+    d.className = 'card-dot' + (i===0?' active':'');
+    wrap.appendChild(d);
+  }
+})();
+function moveCard(dir) {
+  cardIdx = Math.max(0, Math.min(TOTAL_CARDS-1, cardIdx + dir));
+  document.getElementById('cardsTrack').style.transform = 'translateX(-'+(cardIdx*100)+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i) => d.classList.toggle('active', i===cardIdx));
+  document.getElementById('cardPrev').disabled = cardIdx === 0;
+  document.getElementById('cardNext').disabled = cardIdx === TOTAL_CARDS-1;
+}
+
+/* ─── HORMONE GRID ────────────────────────────────────────────── */
+const hormones = [
+  {icon:'ti-test-pipe',bg:'#EDE6FF',ic:'#5B2BE0',name:'HCG',role:'Penjaga awal kehamilan',rc:'#791F1F',rb:'#FCEBEB',detail:'Melonjak sejak implantasi, menggandakan diri tiap 48–72 jam. Mempertahankan korpus luteum agar progesteron tetap diproduksi. Penyebab utama mual pagi hari dan terdeteksi test pack.'},
+  {icon:'ti-shield',bg:'#E1F5EE',ic:'#085041',name:'Progesteron',role:'Pelindung kehamilan',rc:'#085041',rb:'#E1F5EE',detail:'Mencegah kontraksi rahim dini, menebalkan dinding rahim. Efek samping: kantuk ekstrem, sembelit, kembung, dan mood yang mudah berubah.'},
+  {icon:'ti-ripple',bg:'#FFF1E0',ic:'#C05000',name:'Estrogen',role:'Pendorong pertumbuhan',rc:'#633806',rb:'#FFF1E0',detail:'Mendukung pertumbuhan rahim dan janin, merangsang perkembangan payudara, meningkatkan sirkulasi darah. Penyebab payudara nyeri dan "pregnancy glow".'},
+  {icon:'ti-activity',bg:'#FFE6F2',ic:'#72243E',name:'Relaksin',role:'Pelemas sendi & ligamen',rc:'#72243E',rb:'#FFE6F2',detail:'Melonggarkan ligamen dan sendi untuk mempersiapkan tubuh menghadapi pertumbuhan janin dan persalinan. Bisa menyebabkan nyeri punggung bawah di trimester pertama.'},
+  {icon:'ti-droplet',bg:'#EDE6FF',ic:'#3C3489',name:'Prolaktin',role:'Persiapan menyusui',rc:'#534AB7',rb:'#EDE6FF',detail:'Mulai meningkat di trimester pertama untuk merangsang perkembangan kelenjar susu. Berkontribusi pada pembengkakan dan nyeri payudara.'},
+  {icon:'ti-moon',bg:'var(--amber-light)',ic:'var(--amber)',name:'Tiroid (T3/T4)',role:'Metabolisme & energi',rc:'#633806',rb:'#FFF1E0',detail:'Kebutuhan hormon tiroid meningkat 50% saat hamil. Tiroid yang tidak optimal dapat menyebabkan kelelahan berlebih, sembelit, dan risiko keguguran. Penting diperiksa di awal kehamilan.'},
+  {icon:'ti-heart-rate-monitor',bg:'#FCEBEB',ic:'#791F1F',name:'Kortisol',role:'Respons stres',rc:'#791F1F',rb:'#FCEBEB',detail:'Kadar kortisol meningkat secara alami selama kehamilan untuk mendukung perkembangan janin. Stres berlebihan meningkatkan kortisol terlalu tinggi, yang dapat memengaruhi perkembangan bayi.'},
+  {icon:'ti-sun',bg:'#EAF3DE',ic:'#27500A',name:'Vitamin D & Kalsium',role:'Pembentukan tulang janin',rc:'#085041',rb:'#E1F5EE',detail:'Bukan hormon dalam arti ketat, tapi berperan seperti hormon dalam regulasi kalsium. Penting untuk pembentukan tulang dan gigi janin sejak trimester pertama.'}
+];
+(function buildHormones(){
+  document.getElementById('hormoneGrid').innerHTML = hormones.map(h =>
+    '<div class="hormone-card" style="background:'+h.bg+'" onclick="this.classList.toggle(\'open\')">'+
+    '<div class="hormone-icon-wrap"><i class="ti '+h.icon+'" style="color:'+h.ic+';font-size:19px" aria-hidden="true"></i></div>'+
+    '<div class="hormone-name">'+h.name+'</div>'+
+    '<span class="hormone-role" style="background:'+h.rb+';color:'+h.rc+'">'+h.role+'</span>'+
+    '<div class="hormone-detail">'+h.detail+'</div>'+
+    '</div>'
+  ).join('');
+})();
+
+/* ─── WEEK TRACKER ────────────────────────────────────────────── */
+const weekData = [
+  {
+    weeks:'Minggu 1–2',
+    ibu:[{label:'Kondisi Ibu', color:'#EDE6FF', tc:'#534AB7', text:'Secara teknis, minggu 1–2 adalah saat menstruasi dan ovulasi terjadi. Kehamilan belum terjadi, tapi ini dihitung karena HPHT digunakan sebagai patokan. Tubuh sedang mempersiapkan sel telur untuk dilepaskan.'},
+         {label:'Yang Dirasakan', color:'#F8F7FF', tc:'var(--muted)', text:'Tidak ada gejala kehamilan. Mungkin ada sedikit kram dan lendir ovulasi. Ini masih siklus menstruasi normal.'}],
+    janin:'Pada minggu ke-2, ovulasi terjadi. Sel telur siap dibuahi. Janin belum ada — pembuahan baru akan terjadi di penghujung minggu ke-2.'
+  },
+  {
+    weeks:'Minggu 3–4',
+    ibu:[{label:'Kondisi Ibu', color:'#FFE6F2', tc:'#72243E', text:'Pembuahan terjadi di minggu ke-3. Zigot bergerak menuju rahim dan menempel (implantasi) di akhir minggu ke-3 atau awal minggu ke-4. HCG mulai diproduksi — test pack mungkin sudah bisa positif di minggu ke-4.'},
+         {label:'Yang Dirasakan', color:'#F8F7FF', tc:'var(--muted)', text:'Beberapa ibu merasakan implantation spotting (flek ringan), payudara mulai sensitif, dan sedikit kram mirip PMS. Sebagian besar ibu belum menyadari kehamilannya.'}],
+    janin:'Embrio seukuran biji wijen. Sel-sel sudah mulai membelah dan berdiferensiasi. Lapisan dasar cikal bakal organ mulai terbentuk.'
+  },
+  {
+    weeks:'Minggu 5–6',
+    ibu:[{label:'Kondisi Ibu', color:'#FFF1E0', tc:'#633806', text:'HCG melonjak drastis — mual pagi hari biasanya dimulai di minggu ke-6. Payudara terasa penuh dan nyeri. Kelelahan mulai signifikan. Sering buang air kecil karena rahim mulai menekan kandung kemih.'},
+         {label:'Yang Dirasakan', color:'#E1F5EE', tc:'#085041', text:'Mual (bisa kapan saja, bukan hanya pagi), sangat mengantuk, sensitif terhadap bau, sering buang air kecil, dan emosi yang mudah berubah.'}],
+    janin:'Embrio seukuran kacang polong (4–6mm). Detak jantung sudah bisa terdeteksi di USG! Cikal bakal otak, tulang belakang, dan organ utama mulai terbentuk.'
+  },
+  {
+    weeks:'Minggu 7–8',
+    ibu:[{label:'Kondisi Ibu', color:'#FFE6F2', tc:'#72243E', text:'Mual biasanya memuncak di periode ini. Rahim sudah sebesar jeruk kecil. Beberapa ibu mulai mengalami heartburn karena progesteron mengendurkan katup esofagus. Aliran darah ke pelvis meningkat, mungkin ada rasa berat di panggul.'},
+         {label:'Yang Dirasakan', color:'#F8F7FF', tc:'var(--muted)', text:'Mual paling intens, kembung, heartburn, sering lapar tapi langsung mual, kulit berminyak atau justru kering, dan peningkatan air liur (hypersalivation).'}],
+    janin:'Janin seukuran raspberry (1,6 cm). Jari-jari tangan mulai terbentuk. Otak berkembang sangat cepat. Mata, hidung, dan bibir mulai terlihat.'
+  },
+  {
+    weeks:'Minggu 9–10',
+    ibu:[{label:'Kondisi Ibu', color:'#EDE6FF', tc:'#534AB7', text:'HCG mencapai puncaknya sekitar minggu ke-10, lalu mulai menurun — ini yang akan membuat mual perlahan berkurang. Plasenta mulai mengambil alih produksi hormon dari korpus luteum. Volume darah terus meningkat, jantung bekerja lebih keras.'},
+         {label:'Yang Dirasakan', color:'#E1F5EE', tc:'#085041', text:'Mual mulai sedikit berkurang bagi sebagian ibu. Pusing saat berdiri mungkin lebih sering. Perut belum besar tapi mungkin terasa kencang. Sembelit bisa mulai mengganggu.'}],
+    janin:'Janin seukuran buah ara (3,1 cm) — secara teknis sudah disebut "janin", bukan embrino. Semua organ vital sudah terbentuk dan mulai berfungsi. Gerakan kecil sudah terjadi tapi belum terasa.'
+  },
+  {
+    weeks:'Minggu 11–12',
+    ibu:[{label:'Kondisi Ibu', color:'#E1F5EE', tc:'#085041', text:'Kadar HCG mulai turun, kebanyakan ibu mulai merasakan mual berkurang. Plasenta sudah hampir sepenuhnya mengambil alih produksi hormon. Risiko keguguran menurun signifikan setelah minggu ke-12. Ini penanda akhir trimester pertama.'},
+         {label:'Yang Dirasakan', color:'#FFF1E0', tc:'#633806', text:'Energi mulai sedikit kembali. Mual mereda bagi banyak ibu. Perut mungkin mulai sedikit terlihat membesar. Kepala pusing masih bisa terjadi. Sembelit perlu terus diatasi.'}],
+    janin:'Janin seukuran buah plum (5,4 cm). Wajah sudah terbentuk sempurna. Ginjal mulai memproduksi urin. Refleks mengisap sudah ada. Sidik jari unik mulai terbentuk.'
+  }
+];
+
+let activeWeek = 1;
+function showWeek(n) {
+  activeWeek = n;
+  document.querySelectorAll('.week-tab').forEach((t,i) => t.classList.toggle('active', i===n-1));
+  const d = weekData[n-1];
+  document.getElementById('weekContent').innerHTML =
+    d.ibu.map(item =>
+      '<div class="week-card" style="background:'+item.color+';margin-bottom:10px">'+
+      '<div class="week-card-label" style="color:'+item.tc+'">'+item.label+'</div>'+
+      '<div class="week-card-text" style="color:var(--text)">'+item.text+'</div>'+
+      '</div>'
+    ).join('') +
+    '<div class="week-card" style="background:var(--purple-light);margin-bottom:0">'+
+    '<div class="week-card-label" style="color:#534AB7">Perkembangan Janin</div>'+
+    '<div class="week-card-text" style="color:#3C3489">'+d.janin+'</div>'+
+    '</div>';
+}
+showWeek(1);
+
+/* ─── BODY MAP ────────────────────────────────────────────────── */
+const bodyAreas = [
+  {icon:'ti-brain',bg:'#EDE6FF',ic:'#5B2BE0',label:'Otak & Emosi',sub:'Mood swing, kabut pikiran, sakit kepala',detail:'Fluktuasi HCG dan progesteron langsung memengaruhi neurotransmitter di otak, menyebabkan mood swing, brain fog, dan mudah menangis.',tip:'Ceritakan perasaanmu pada pasangan. Validasi emosi lebih penting dari solusi.'},
+  {icon:'ti-lungs',bg:'#FFE6F2',ic:'#72243E',label:'Payudara',sub:'Nyeri, membesar, puting sensitif',detail:'Estrogen dan prolaktin merangsang pertumbuhan kelenjar susu dan saluran ASI. Payudara bisa meningkat 1–2 ukuran bra di trimester pertama.',tip:'Gunakan bra yang lebih longgar dan supportif. Hindari kawat bra yang menekan.'},
+  {icon:'ti-heart',bg:'#FCEBEB',ic:'#791F1F',label:'Jantung & Darah',sub:'Pusing, jantung berdebar, lebih cepat lelah',detail:'Volume darah meningkat 50%, jantung bekerja lebih keras memompa darah ke plasenta yang sedang terbentuk. Tekanan darah sering turun di awal kehamilan.',tip:'Berdiri secara perlahan. Minum 8 gelas air sehari. Hindari berdiri terlalu lama.'},
+  {icon:'ti-storm',bg:'#FFF1E0',ic:'#C05000',label:'Lambung & Pencernaan',sub:'Mual, heartburn, kembung, sembelit',detail:'Progesteron mengendurkan otot-otot polos termasuk katup esofagus dan usus. Akibatnya pencernaan melambat, menyebabkan sembelit dan heartburn.',tip:'Makan porsi kecil sering. Hindari makanan pedas, berlemak, dan berbau tajam. Perbanyak serat dan air.'},
+  {icon:'ti-droplet',bg:'#E1F5EE',ic:'#085041',label:'Ginjal & Kandung Kemih',sub:'Sering buang air kecil',detail:'Peningkatan volume darah menyebabkan ginjal memfilter lebih banyak cairan. Rahim yang membesar juga mulai menekan kandung kemih, meskipun belum terlihat dari luar.',tip:'Jangan menahan buang air kecil. Tetap minum cukup air — mengurangi minum justru memperburuk masalah.'},
+  {icon:'ti-bone',bg:'var(--amber-light)',ic:'var(--amber)',label:'Otot & Sendi',sub:'Nyeri panggul, pinggang, pegal seluruh tubuh',detail:'Relaksin melonggarkan ligamen dan sendi di seluruh tubuh untuk mempersiapkan ekspansi rahim. Ini bisa menyebabkan nyeri panggul bawah dan pinggang yang terasa pegal.',tip:'Peregangan ringan, kompres hangat di punggung bawah, dan pastikan postur duduk yang baik.'},
+  {icon:'ti-sparkles',bg:'#F5F0FF',ic:'#534AB7',label:'Kulit',sub:'Kulit bercahaya, berjerawat, atau hiperpigmentasi',detail:'Estrogen meningkatkan aliran darah ke kulit, menciptakan "pregnancy glow". Namun peningkatan hormon juga bisa memicu produksi sebum berlebih dan jerawat hormonal.',tip:'Gunakan skincare yang aman untuk kehamilan. Hindari retinol dan salicylic acid. Tabir surya tetap wajib.'}
+];
+let activeBodyArea = null;
+(function buildBodyMap(){
+  document.getElementById('bodyMapBtns').innerHTML = bodyAreas.map((a,i) =>
+    '<button class="body-area-btn" id="bab'+i+'" onclick="toggleBodyArea('+i+')">'+
+    '<div class="body-area-icon" style="background:'+a.bg+'"><i class="ti '+a.icon+'" style="color:'+a.ic+'" aria-hidden="true"></i></div>'+
+    '<div>'+
+    '<div class="body-area-label">'+a.label+'</div>'+
+    '<div class="body-area-sub">'+a.sub+'</div>'+
+    '</div>'+
+    '</button>'+
+    '<div class="body-area-detail" id="bad'+i+'">'+
+    '<div class="body-area-detail-title">'+a.label+'</div>'+
+    '<div class="body-area-detail-text">'+a.detail+'</div>'+
+    '<div class="body-area-tip"><i class="ti ti-bulb" style="font-size:13px;margin-right:5px" aria-hidden="true"></i>'+a.tip+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function toggleBodyArea(i) {
+  const btn = document.getElementById('bab'+i);
+  const det = document.getElementById('bad'+i);
+  const isOpen = det.classList.contains('show');
+  // close all
+  bodyAreas.forEach((_,j) => {
+    document.getElementById('bab'+j).classList.remove('active');
+    document.getElementById('bad'+j).classList.remove('show');
+  });
+  if(!isOpen) {
+    btn.classList.add('active');
+    det.classList.add('show');
+  }
+}
+
+/* ─── FLIP CARDS ──────────────────────────────────────────────── */
+const flips = [
+  {icon:'ti-mood-sick',fg:'#FFE6F2',bg:'#FCEBEB',ic:'#72243E',title:'Mual & Muntah',bTitle:'Tips mengatasinya',bText:'Makan biskuit kering sebelum bangun tidur. Hindari bau menyengat. Makan sedikit-sedikit tapi sering. Jahe teh atau permen jahe bisa membantu.'},
+  {icon:'ti-zzz',fg:'#EDE6FF',bg:'#F0EDFF',ic:'#5B2BE0',title:'Kelelahan Ekstrem',bTitle:'Tips mengatasinya',bText:'Tidur siang 20–30 menit jika bisa. Jangan memaksakan diri produktif seperti biasa. Minta bantuan untuk tugas-tugas berat. Tidur malam 8–9 jam.'},
+  {icon:'ti-flame',fg:'#FFF8F0',bg:'#FFF1E0',ic:'#C05000',title:'Heartburn',bTitle:'Tips mengatasinya',bText:'Makan dalam porsi kecil. Jangan langsung berbaring setelah makan. Hindari makanan pedas, asam, dan berlemak. Tidur dengan kepala sedikit ditinggikan.'},
+  {icon:'ti-mood-empty',fg:'#F5F0FF',bg:'#EDE6FF',ic:'#3C3489',title:'Mood Swing',bTitle:'Tips mengatasinya',bText:'Komunikasikan perasaanmu — jangan simpan sendiri. Lakukan aktivitas yang menyenangkan. Meditasi atau pernapasan dalam. Ingat: ini hormonal, bukan kelemahanmu.'},
+  {icon:'ti-droplets',fg:'#E6F1FB',bg:'#D9EAFB',ic:'#0C447C',title:'Sering Buang Air Kecil',bTitle:'Tips mengatasinya',bText:'Jangan mengurangi minum air — ini berbahaya. Kurangi kafein. Kencing sebelum tidur. Ini normal dan tidak bisa dihindari sepenuhnya di trimester pertama.'}
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML = flips.map(f =>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.fg+'">'+
+    '<i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:26px" aria-hidden="true"></i>'+
+    '<div class="flip-front-title" style="color:'+f.ic+'">'+f.title+'</div>'+
+    '<div class="flip-hint">Ketuk untuk tips</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.bg+'">'+
+    '<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'+
+    '<div class="flip-back-text" style="color:var(--text)">'+f.bText+'</div>'+
+    '</div></div></div>'
+  ).join('');
+})();
+
+/* ─── DRAG & DROP ─────────────────────────────────────────────── */
+const ddData = [
+  {label:'Mual di pagi hari',answer:'normal'},
+  {label:'Perdarahan banyak seperti haid',answer:'waspadai'},
+  {label:'Kelelahan dan mudah mengantuk',answer:'normal'},
+  {label:'Demam di atas 38°C',answer:'waspadai'},
+  {label:'Payudara nyeri dan membesar',answer:'normal'},
+  {label:'Nyeri perut hebat dan kram kuat',answer:'waspadai'},
+  {label:'Sering buang air kecil',answer:'normal'},
+  {label:'Sakit kepala hebat yang tak kunjung reda',answer:'waspadai'}
+];
+let ddDragSrc = null;
+function buildDD() {
+  ['normal','waspadai'].forEach(z => {
+    const zone = document.getElementById('zone-'+z);
+    const label = zone.querySelector('.dd-zone-label');
+    zone.innerHTML = '';
+    zone.appendChild(label);
+    zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult').innerHTML = '';
+  document.getElementById('ddItems').innerHTML = ddData.map((d,i) =>
+    '<div class="dd-item" draggable="true" id="ddi'+i+'" data-idx="'+i+'" data-answer="'+d.answer+'"'+
+    ' ondragstart="ddDragSrc=this" ondragend="ddDragSrc=null">'+d.label+'</div>'
+  ).join('');
+}
+function ddAllowDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.add('drag-over');
+}
+function ddLeaveDrop(zone) {
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+}
+function ddDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+  if(!ddDragSrc) return;
+  const correct = ddDragSrc.dataset.answer === zone;
+  const placed = document.createElement('div');
+  placed.className = 'dd-placed ' + (correct ? 'correct' : 'wrong');
+  placed.textContent = ddDragSrc.textContent;
+  placed.title = 'Klik untuk hapus dan coba lagi';
+  const srcEl = ddDragSrc;
+  placed.onclick = function() {
+    placed.remove();
+    srcEl.classList.remove('placed');
+    document.getElementById('ddResult').innerHTML = '';
+  };
+  document.getElementById('zone-'+zone).appendChild(placed);
+  ddDragSrc.classList.add('placed');
+  ddDragSrc = null;
+  ddCheckAll();
+}
+function ddCheckAll() {
+  const all = document.querySelectorAll('#ddItems .dd-item');
+  const done = Array.from(all).every(el => el.classList.contains('placed'));
+  if(!done) return;
+  const correct = document.querySelectorAll('.dd-placed.correct').length;
+  document.getElementById('ddResult').innerHTML =
+    '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+(correct===8?'var(--teal-light)':'var(--amber-light)')+';color:'+(correct===8?'#085041':'#633806')+'">'+
+    (correct===8 ? 'Sempurna! Kamu memahami tanda bahaya dengan baik!' : correct+' dari 8 benar. Klik item untuk coba lagi.')+
+    '</div>';
+}
+function resetDD() { buildDD(); }
+buildDD();
+
+/* ─── MYTH VS FACT ────────────────────────────────────────────── */
+const myths = [
+  {stmt:'Morning sickness hanya terjadi di pagi hari.',correct:'mitos',exp:'Mual di kehamilan bisa terjadi kapan saja — pagi, siang, sore, atau malam. Nama "morning sickness" adalah miskonsepsi. Penyebabnya adalah fluktuasi HCG dan estrogen yang terjadi sepanjang hari.'},
+  {stmt:'Jika tidak mual, berarti kehamilannya tidak sehat.',correct:'mitos',exp:'Sekitar 20–30% ibu hamil tidak mengalami mual sama sekali dan memiliki kehamilan yang sehat. Tidak adanya mual bukan tanda masalah. Keparahan gejala sangat bervariasi antar individu.'},
+  {stmt:'Volume darah ibu hamil meningkat hingga 50% selama kehamilan.',correct:'fakta',exp:'Benar! Peningkatan volume darah ini dimulai sejak trimester pertama dan mencapai puncaknya di trimester ketiga. Ini adalah adaptasi luar biasa tubuh untuk memenuhi kebutuhan plasenta dan janin yang terus berkembang.'},
+  {stmt:'Olahraga harus dihentikan sepenuhnya di trimester pertama.',correct:'mitos',exp:'Olahraga ringan seperti jalan kaki dan berenang justru dianjurkan selama kehamilan yang sehat. Hentikan olahraga intens atau olahraga yang berisiko jatuh, dan selalu konsultasikan dengan dokter sebelum memulai rutinitas baru.'},
+  {stmt:'Perdarahan ringan (flek) di trimester pertama selalu menandakan keguguran.',correct:'mitos',exp:'Flek ringan di awal kehamilan bisa merupakan implantation bleeding yang normal, terjadi saat embrio menempel di dinding rahim. Namun, perdarahan yang banyak atau disertai nyeri hebat harus segera ditangani dokter.'}
+];
+(function buildMyths(){
+  document.getElementById('mythList').innerHTML = myths.map((m,i) =>
+    '<div class="myth-card" id="mc'+i+'">'+
+    '<div class="myth-statement">'+m.stmt+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'+
+    '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth(i, chosen) {
+  const correct = myths[i].correct;
+  const bM = document.getElementById('mb'+i+'_mitos');
+  const bF = document.getElementById('mb'+i+'_fakta');
+  bM.disabled = true; bF.disabled = true;
+  if(chosen === 'mitos') bM.classList.add(chosen === correct ? 'correct' : 'wrong');
+  else bF.classList.add(chosen === correct ? 'correct' : 'wrong');
+  if(correct === 'mitos') bM.classList.add('correct');
+  else bF.classList.add('correct');
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ─── DECISION TREE ───────────────────────────────────────────── */
+const dtRoot = {
+  q:'Gejala apa yang sedang kamu alami di trimester pertama?',
+  opts:[
+    {label:'Mual, kelelahan, payudara nyeri, sering buang air kecil', next:{
+      q:'Seberapa parah mualnya?',
+      opts:[
+        {label:'Mual biasa, masih bisa makan dan minum', next:{result:true,icon:'ti-circle-check',bg:'#E1F5EE',tc:'#085041',title:'Normal — ini gejala trimester pertama yang sehat',text:'Mual, kelelahan, dan gejala yang kamu alami adalah tanda hormonal yang bekerja dengan baik. Makan sedikit-sedikit tapi sering, istirahat cukup, dan tetap terhidrasi. Gejala ini umumnya mereda di minggu ke-12–14.'}},
+        {label:'Mual hebat, tidak bisa makan/minum sama sekali', next:{result:true,icon:'ti-stethoscope',bg:'#FCEBEB',tc:'#791F1F',title:'Segera konsultasi — bisa jadi Hyperemesis Gravidarum',text:'Ketidakmampuan makan dan minum bisa menyebabkan dehidrasi dan kekurangan nutrisi yang berbahaya. Kondisi ini disebut Hyperemesis Gravidarum dan memerlukan penanganan medis, termasuk kemungkinan infus cairan.'}}
+      ]
+    }},
+    {label:'Perdarahan atau flek', next:{
+      q:'Seberapa banyak perdarahannya?',
+      opts:[
+        {label:'Flek sangat ringan (seperti noda kecil), tanpa nyeri', next:{result:true,icon:'ti-info-circle',bg:'#FFF1E0',tc:'#633806',title:'Mungkin normal — tapi pantau terus',text:'Flek ringan tanpa nyeri bisa merupakan implantation bleeding yang normal. Namun, tetap hubungi dokter atau bidan untuk konfirmasi, terutama jika flek berlanjut lebih dari 2–3 hari atau bertambah banyak.'}},
+        {label:'Perdarahan cukup banyak atau disertai nyeri kram', next:{result:true,icon:'ti-alert-circle',bg:'#FCEBEB',tc:'#791F1F',title:'Segera ke dokter atau UGD',text:'Perdarahan signifikan dengan nyeri kram bisa menjadi tanda keguguran (miscarriage) atau kehamilan ektopik — kondisi darurat yang memerlukan penanganan segera. Jangan tunda.'}}
+      ]
+    }},
+    {label:'Nyeri perut atau panggul hebat', next:{result:true,icon:'ti-alert-circle',bg:'#FCEBEB',tc:'#791F1F',title:'Segera ke dokter atau UGD',text:'Nyeri perut atau panggul yang hebat di trimester pertama bisa menjadi tanda kehamilan ektopik (kehamilan di luar rahim) atau ancaman keguguran. Ini adalah keadaan darurat — segera ke dokter atau UGD terdekat.'}},
+    {label:'Demam tinggi (di atas 38°C)', next:{result:true,icon:'ti-thermometer',bg:'#FCEBEB',tc:'#791F1F',title:'Hubungi dokter hari ini',text:'Demam tinggi saat hamil tidak boleh diabaikan. Beberapa infeksi yang menyebabkan demam bisa berbahaya bagi perkembangan janin. Hubungi dokter atau bidan untuk mendapat arahan penanganan yang tepat dan aman untuk kehamilan.'}}
+  ]
+};
+let dtCurrent = dtRoot, dtPath = [];
+function renderDT() {
+  const a = document.getElementById('dtArea');
+  if(!a) return;
+  if(dtCurrent.result) {
+    a.innerHTML =
+      (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '') +
+      '<div class="dt-result" style="background:'+dtCurrent.bg+'">'+
+      '<div class="dt-result-icon"><i class="ti '+dtCurrent.icon+'" style="color:'+dtCurrent.tc+';font-size:36px" aria-hidden="true"></i></div>'+
+      '<div class="dt-result-title" style="color:'+dtCurrent.tc+'">'+dtCurrent.title+'</div>'+
+      '<div class="dt-result-text">'+dtCurrent.text+'</div>'+
+      '</div>'+
+      '<div class="info-note info-ok" style="margin-top:12px"><i class="ti ti-heart" aria-hidden="true"></i>Selalu lebih baik berkonsultasi daripada menunggu. Dokter dan bidan ada untuk membantumu.</div>'+
+      '<button class="btn btn-outline" style="margin-top:10px" onclick="dtCurrent=dtRoot;dtPath=[];renderDT()">Mulai ulang panduan</button>';
+    return;
+  }
+  a.innerHTML =
+    (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '') +
+    '<div class="dt-card"><div class="dt-q">'+dtCurrent.q+'</div><div class="dt-opts">'+
+    dtCurrent.opts.map((o,i)=>'<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>').join('')+
+    '</div></div>';
+}
+function chooseDT(i) { dtPath.push(dtCurrent.opts[i].label); dtCurrent = dtCurrent.opts[i].next; renderDT(); }
+renderDT();
+
+/* ─── QUIZ ────────────────────────────────────────────────────── */
+const quizData = [
+  {q:'Hormon apa yang pertama kali melonjak drastis saat kehamilan dimulai dan terdeteksi oleh test pack?',opts:['Progesteron','Estrogen','HCG (Human Chorionic Gonadotropin)','Relaksin'],ans:2,exp:'HCG diproduksi oleh sel-sel calon plasenta sejak implantasi. Kadarnya menggandakan diri setiap 48–72 jam di awal kehamilan dan mencapai puncak sekitar minggu ke-10.'},
+  {q:'Mengapa progesteron tinggi menyebabkan sembelit pada ibu hamil trimester pertama?',opts:['Progesteron mengurangi nafsu makan','Progesteron mengendurkan otot-otot polos termasuk usus, sehingga pencernaan melambat','Progesteron meningkatkan produksi asam lambung','Progesteron menyempitkan pembuluh darah di usus'],ans:1,exp:'Progesteron mengendurkan semua otot polos di tubuh untuk mencegah kontraksi rahim. Sayangnya, usus juga terdiri dari otot polos, sehingga gerakannya melambat dan menyebabkan sembelit.'},
+  {q:'Kapan mual (morning sickness) biasanya mencapai puncaknya?',opts:['Minggu 2–4','Minggu 4–6','Minggu 8–10','Minggu 12–14'],ans:2,exp:'Mual biasanya dimulai di minggu ke-6, memuncak di minggu ke-8–10 (bersamaan dengan puncak kadar HCG), lalu mereda di minggu ke-12–14 saat HCG mulai turun.'},
+  {q:'Berapa persen volume darah ibu meningkat selama kehamilan?',opts:['Sekitar 10–20%','Sekitar 30–40%','Hingga 50%','Hingga 100%'],ans:2,exp:'Volume darah ibu meningkat hingga 50% selama kehamilan. Proses ini dimulai di trimester pertama untuk memenuhi kebutuhan plasenta dan janin yang terus berkembang.'},
+  {q:'Apa yang menyebabkan payudara ibu hamil terasa nyeri dan membesar di trimester pertama?',opts:['Peningkatan berat badan','Estrogen dan prolaktin yang merangsang pertumbuhan kelenjar susu','Penumpukan lemak akibat perubahan pola makan','Tekanan dari rahim yang membesar'],ans:1,exp:'Estrogen merangsang pertumbuhan saluran ASI, sementara prolaktin merangsang kelenjar susu itu sendiri. Keduanya mulai meningkat sejak trimester pertama sebagai persiapan menyusui.'},
+  {q:'Hormon apa yang menyebabkan ligamen dan sendi ibu hamil menjadi lebih longgar?',opts:['Estrogen','Progesteron','HCG','Relaksin'],ans:3,exp:'Relaksin melonggarkan ligamen dan sendi untuk mempersiapkan tubuh menghadapi ekspansi rahim dan persalinan. Efek sampingnya bisa berupa nyeri panggul dan punggung bawah di trimester pertama.'},
+  {q:'Mana dari gejala berikut ini yang PERLU segera mendapat perhatian dokter?',opts:['Mual setiap pagi','Kelelahan dan mudah mengantuk','Payudara terasa penuh','Perdarahan banyak disertai nyeri kram'],ans:3,exp:'Perdarahan yang banyak disertai nyeri kram bisa menjadi tanda keguguran atau kehamilan ektopik — keduanya adalah kondisi darurat. Mual, kelelahan, dan payudara penuh adalah gejala normal trimester pertama.'},
+  {q:'Mengapa ibu hamil trimester pertama sering merasa pusing terutama saat berdiri tiba-tiba?',opts:['Kurang tidur','Kadar gula darah yang selalu rendah','Tekanan darah yang cenderung turun akibat pembuluh darah melebar','Rahim yang menekan saraf kepala'],ans:2,exp:'Peningkatan volume darah dan pelebaran pembuluh darah menyebabkan tekanan darah cenderung turun di trimester pertama. Berdiri tiba-tiba membuat darah belum sempat terdistribusi ke otak, sehingga terasa pusing.'},
+  {q:'Flek ringan tanpa nyeri di awal kehamilan (sebelum 8 minggu) paling mungkin disebabkan oleh…',opts:['Keguguran','Implantation bleeding (perdarahan implantasi) yang normal','Infeksi saluran kemih','Kehamilan ektopik'],ans:1,exp:'Implantation bleeding terjadi saat embrio menempel di dinding rahim, biasanya sekitar hari ke-6–12 setelah pembuahan. Ini berupa flek ringan dan sangat singkat — berbeda dengan perdarahan keguguran yang lebih banyak dan disertai nyeri.'},
+  {q:'Di minggu keberapakah trimester pertama berakhir, dan apa yang biasanya terjadi dengan gejala mual?',opts:['Minggu ke-8, mual langsung hilang','Minggu ke-12, mual mulai mereda bagi sebagian besar ibu','Minggu ke-16, gejala belum berubah','Minggu ke-20, semua gejala menghilang'],ans:1,exp:'Trimester pertama berakhir di minggu ke-12. Saat itu, kadar HCG mulai turun dan plasenta sudah mengambil alih produksi hormon. Bagi sebagian besar ibu, mual mulai mereda — meskipun sebagian tetap mengalaminya hingga minggu ke-14 atau lebih.'}
+];
+let qCurr = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if(!container) return;
+  if(qCurr >= quizData.length) { showQuizResult(); return; }
+  const q = quizData[qCurr];
+  container.innerHTML =
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+
+    q.opts.map((o,i)=>'<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+
+    '</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+    (qCurr < quizData.length-1
+      ? '<button class="btn btn-purple" onclick="nextQuiz()">Soal Berikutnya →</button>'
+      : '<button class="btn btn-purple" onclick="showQuizResult()">Lihat Hasil →</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+function answerQuiz(chosen) {
+  if(qAnswered) return;
+  qAnswered = true;
+  const q = quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((btn, idx) => {
+    btn.disabled = true;
+    if(idx === q.ans) btn.classList.add('correct');
+    else if(idx === chosen) btn.classList.add('wrong');
+  });
+  if(chosen === q.ans) qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display = 'block';
+}
+function nextQuiz() { qCurr++; qAnswered = false; renderQuiz(); }
+function showQuizResult() {
+  const pct = Math.round((qScore/quizData.length)*100);
+  let level, title, interp, strength, area;
+  if(pct < 50) {
+    level='low'; title='Terus Belajar, Kamu Bisa!';
+    interp='Masih ada beberapa konsep yang perlu diperdalam. Coba baca ulang kartu belajar dan ulangi kuis.';
+    strength='Kamu sudah berani belajar tentang perubahan tubuh di trimester pertama — langkah pertama yang penting.';
+    area='Fokus kembali pada: fungsi hormon HCG dan progesteron, serta tanda-tanda yang perlu diwaspadai.';
+  } else if(pct < 80) {
+    level='mid'; title='Sudah Paham, Tinggal Diperdalam!';
+    interp='Pemahaman dasar sudah baik. Beberapa detail hormonal atau tanda bahaya mungkin masih perlu dipelajari.';
+    strength='Kamu memahami gejala umum trimester pertama dan mengapa gejala itu terjadi.';
+    area='Perdalam pemahaman tentang kapan gejala memerlukan perhatian medis segera.';
+  } else {
+    level='high'; title='Luar Biasa! Kamu Siap Melewati Trimester Pertama!';
+    interp='Pemahamanmu tentang hormon dan perubahan tubuh trimester pertama sangat baik.';
+    strength='Kamu memahami hubungan antara hormon, gejala, dan perkembangan janin secara komprehensif.';
+    area='Lanjutkan ke modul nutrisi trimester pertama untuk melengkapi pengetahuanmu.';
+  }
+  const bars = quizData.map((_,i) => '<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>').join('');
+  document.getElementById('quizContainer').innerHTML =
+    '<div class="insight-score-display">'+
+    '<span class="insight-score-num">'+qScore+'</span><span class="insight-score-max"> / '+quizData.length+'</span>'+
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div>'+
+    '</div>'+
+    '<div class="insight-meter">'+bars+'</div>'+
+    '<div class="insight-block" style="background:#F8F7FF;border:.5px solid rgba(91,43,224,.1)">'+
+    '<div class="insight-block-label" style="color:var(--p)">'+title+'</div>'+
+    '<div class="insight-block-text" style="color:var(--muted)">'+interp+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--teal-light)">'+
+    '<div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div>'+
+    '<div class="insight-block-text" style="color:#085041">'+strength+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--amber-light)">'+
+    '<div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div>'+
+    '<div class="insight-block-text" style="color:#633806">'+area+'</div>'+
+    '</div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+    '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+    '<button class="btn btn-purple" onclick="goTo(13)">Lanjutkan ke Refleksi →</button>'+
+    '</div>';
+}
+renderQuiz();
+
+/* ─── REFLECTION ──────────────────────────────────────────────── */
+function setRefl(btn) {
+  const pair = btn.closest('.refl-btns');
+  pair.querySelectorAll('.refl-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+/* ─── ACTION PLAN ─────────────────────────────────────────────── */
+function toggleAction(el) {
+  el.classList.toggle('checked');
+  const all = document.querySelectorAll('#s13 .action-item');
+  const done = document.querySelectorAll('#s13 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent = done + ' dari ' + all.length + ' selesai';
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kebutuhan Nutrisi Bayi 6–12 Bulan — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+  --warm:#F97316;--warm-light:#FFF0E6;
+  --green:#16A34A;--green-light:#DCFCE7;
+  --lime:#65A30D;--lime-light:#F7FEE7;
+  --sky:#0284C7;--sky-light:#E0F2FE;
+  --indigo:#4338CA;--indigo-light:#E0E7FF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--sky),var(--teal));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+.chip-warm{background:var(--warm-light);color:#C2410C}
+.chip-green{background:var(--green-light);color:#14532D}
+.chip-sky{background:var(--sky-light);color:#0369A1}
+.chip-indigo{background:var(--indigo-light);color:var(--indigo)}
+
+/* LAYOUT */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTON */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-sky{background:linear-gradient(135deg,var(--sky),var(--teal));color:white}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK — sky-to-teal gradient */
+.hook-hero{background:linear-gradient(145deg,#0369A1 0%,var(--sky) 45%,var(--teal) 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-hero::after{content:'';position:absolute;left:-16px;bottom:-32px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:21px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:#0369A1;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--sky-light);color:var(--sky);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--sky);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--sky-light);font-size:13px;font-weight:500;color:#0369A1;line-height:1.5;border-top:.5px solid rgba(2,132,199,.12);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--sky)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(2,132,199,.2);transition:all .2s}
+.card-dot.active{background:var(--sky);width:16px;border-radius:3px}
+
+/* NUTRISI PLATE (S4) — interactive food plate */
+.plate-wrap{position:relative;width:240px;height:240px;margin:0 auto 20px}
+.plate-bg{width:240px;height:240px;border-radius:50%;background:#F3F4F6;border:3px solid #E5E7EB;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.plate-segment{position:absolute;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;font-size:22px}
+.plate-center{width:72px;height:72px;border-radius:50%;background:white;border:2px solid #E5E7EB;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:5;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.nutrisi-detail{background:var(--card);border-radius:14px;border:.5px solid rgba(91,43,224,.12);padding:16px;min-height:90px;transition:all .3s}
+.nutrisi-detail-name{font-size:16px;font-weight:600;color:var(--text);margin-bottom:4px}
+.nutrisi-detail-role{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:8px}
+.nutrisi-detail-source{font-size:12px;font-weight:500;color:var(--sky);background:var(--sky-light);padding:6px 10px;border-radius:8px;display:inline-block}
+/* Nut group cards alternative */
+.nut-tabs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 8px;-webkit-overflow-scrolling:touch}
+.nut-tabs::-webkit-scrollbar{display:none}
+.nut-tab{flex-shrink:0;padding:8px 14px;border-radius:22px;font-size:13px;font-weight:500;border:1.5px solid transparent;cursor:pointer;background:var(--card);border-color:rgba(91,43,224,.15);color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.nut-tab.active{color:white}
+.nut-content{display:none;padding:0 16px}
+.nut-content.active{display:block}
+.nut-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:.5px solid rgba(0,0,0,.05)}
+.nut-row:last-child{border-bottom:none}
+.nut-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nut-info{flex:1}
+.nut-name{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
+.nut-desc{font-size:13px;color:var(--muted);line-height:1.55}
+.nut-badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;float:right;margin-left:8px}
+
+/* FAKTOR GRID */
+.factor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.factor-card{border-radius:14px;padding:14px;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.factor-card.open{border-color:rgba(2,132,199,.25);box-shadow:0 2px 12px rgba(2,132,199,.1)}
+.factor-icon-wrap{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;background:rgba(255,255,255,.6)}
+.factor-name{font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px}
+.factor-impact{font-size:11px;font-weight:500;padding:2px 8px;border-radius:8px;display:inline-block;margin-bottom:6px}
+.factor-detail{font-size:13px;color:var(--muted);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .35s ease;display:none}
+.factor-card.open .factor-detail{max-height:200px;display:block}
+
+/* ACCORDION KELOMPOK MAKANAN */
+.mkn-card{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:14px;margin-bottom:10px;overflow:hidden;cursor:pointer}
+.mkn-header{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.mkn-emoji{font-size:22px;flex-shrink:0}
+.mkn-info{flex:1}
+.mkn-name{font-size:15px;font-weight:600;color:var(--text)}
+.mkn-sub{font-size:12px;color:var(--muted);margin-top:1px}
+.mkn-chevron{font-size:16px;color:var(--muted);transition:transform .3s;flex-shrink:0}
+.mkn-card.open .mkn-chevron{transform:rotate(180deg)}
+.mkn-detail{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.mkn-card.open .mkn-detail{max-height:400px}
+.mkn-detail-inner{padding:0 16px 16px}
+.mkn-desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:10px}
+.mkn-examples{display:flex;flex-wrap:wrap;gap:6px}
+.mkn-pill{font-size:12px;font-weight:500;padding:4px 10px;border-radius:20px;background:var(--green-light);color:#14532D}
+.mkn-tip{font-size:12px;padding:8px 10px;border-radius:8px;background:var(--sky-light);color:#0369A1;line-height:1.5;margin-top:8px;font-weight:500}
+
+/* FLIP CARDS */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.flip-wrap{height:130px;cursor:pointer;perspective:600px}
+.flip-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .5s}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;border-radius:14px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front-icon{font-size:28px;margin-bottom:6px}
+.flip-front-name{font-size:13px;font-weight:600;color:var(--text)}
+.flip-front-tap{font-size:10px;color:var(--muted);margin-top:3px}
+.flip-back-title{font-size:13px;font-weight:600;margin-bottom:4px}
+.flip-back-text{font-size:12px;line-height:1.55;opacity:.9}
+
+/* DRAG & DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;padding:14px;background:var(--bg);border-radius:12px;margin-bottom:12px;min-height:48px}
+.dd-item{padding:8px 12px;border-radius:10px;background:var(--card);border:1.5px solid rgba(91,43,224,.2);font-size:13px;font-weight:500;cursor:grab;color:var(--text)}
+.dd-item:active{cursor:grabbing;opacity:.7}
+.dd-zones{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dd-zone{min-height:80px;border-radius:14px;padding:12px;border:1.5px dashed rgba(0,0,0,.15)}
+.dd-zone-title{font-size:12px;font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.dd-placed{padding:6px 10px;border-radius:8px;font-size:12px;font-weight:500;margin-bottom:4px;transition:all .3s}
+.dd-placed.correct{background:var(--green-light);color:#14532D}
+.dd-placed.wrong{background:#FFE4E4;color:#991B1B}
+
+/* MITOS VS FAKTA */
+.myth-card{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:14px;padding:16px;margin-bottom:10px}
+.myth-statement{font-size:14px;font-weight:500;color:var(--text);margin-bottom:12px;line-height:1.55}
+.myth-btns{display:flex;gap:8px}
+.myth-btn{flex:1;padding:10px;border-radius:10px;font-size:13px;font-weight:500;border:1.5px solid transparent;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s}
+.myth-btn-mitos{background:#FFF5F5;border-color:#FECACA;color:#991B1B}
+.myth-btn-fakta{background:var(--green-light);border-color:#86EFAC;color:#14532D}
+.myth-btn.correct{outline:2.5px solid var(--green);background:var(--green-light)}
+.myth-btn.wrong{outline:2.5px solid #EF4444;background:#FFE4E4}
+.myth-exp{font-size:13px;color:var(--muted);background:var(--bg);border-radius:8px;padding:10px 12px;margin-top:10px;line-height:1.65;display:none;border-left:3px solid var(--sky)}
+.myth-exp.show{display:block}
+
+/* INFO TABS (S10) */
+.age-tabs{display:flex;gap:6px;padding:0 16px 8px;overflow-x:auto}
+.age-tabs::-webkit-scrollbar{display:none}
+.age-tab{flex-shrink:0;padding:8px 16px;border-radius:22px;font-size:13px;font-weight:500;border:1.5px solid rgba(91,43,224,.15);cursor:pointer;background:var(--card);color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.age-tab.active{background:var(--sky);color:white;border-color:var(--sky)}
+.age-content{display:none;padding:0 16px}
+.age-content.active{display:block}
+.age-section{background:var(--card);border-radius:14px;padding:16px;margin-bottom:10px;border:.5px solid rgba(91,43,224,.1)}
+.age-section-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.age-row{font-size:13px;color:var(--muted);line-height:1.7;padding:4px 0;border-bottom:.5px solid rgba(0,0,0,.05)}
+.age-row:last-child{border-bottom:none}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:20px;margin:0 16px}
+.dt-q{font-size:16px;font-weight:600;color:var(--text);margin-bottom:14px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:8px}
+.dt-opt{padding:12px 16px;border-radius:12px;background:var(--sky-light);color:#0369A1;font-size:14px;font-weight:500;cursor:pointer;border:1.5px solid rgba(2,132,199,.2);text-align:left;font-family:'Inter',sans-serif;transition:all .15s}
+.dt-opt:active{opacity:.8}
+.dt-result{font-size:14px;color:var(--text);line-height:1.65}
+.dt-result-box{background:var(--green-light);border-radius:12px;padding:14px;color:#14532D;font-size:14px;line-height:1.65;margin-top:4px}
+.dt-result-warn{background:var(--amber-light);border-radius:12px;padding:14px;color:var(--amber);font-size:14px;line-height:1.65;margin-top:4px}
+.dt-result-alert{background:#FFE4E4;border-radius:12px;padding:14px;color:#991B1B;font-size:14px;line-height:1.65;margin-top:4px}
+.dt-breadcrumb{font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.5}
+.dt-back{font-size:13px;color:var(--sky);cursor:pointer;margin-top:12px;display:inline-flex;align-items:center;gap:4px;background:none;border:none;font-family:'Inter',sans-serif}
+
+/* STORY CARDS */
+.story-card{background:var(--card);border-radius:16px;border:.5px solid rgba(91,43,224,.12);overflow:hidden;margin-bottom:12px}
+.story-header{padding:16px;display:flex;align-items:center;gap:12px}
+.story-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.story-name{font-size:15px;font-weight:600;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted);margin-top:1px}
+.story-section{padding:0 16px 10px;font-size:14px;color:var(--muted);line-height:1.65}
+.story-label{font-size:11px;font-weight:600;color:var(--sky);text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px;margin-top:12px}
+.story-lesson{padding:12px 16px;background:var(--sky-light);font-size:13px;font-weight:500;color:#0369A1;line-height:1.55;display:flex;gap:8px;align-items:flex-start}
+
+/* QUIZ */
+.quiz-q-text{font-size:15px;font-weight:600;color:var(--text);line-height:1.55;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:8px}
+.quiz-opt{padding:13px 16px;border-radius:12px;background:var(--card);border:1.5px solid rgba(91,43,224,.15);font-size:14px;cursor:pointer;text-align:left;font-family:'Inter',sans-serif;color:var(--text);transition:all .15s;line-height:1.4}
+.quiz-opt.correct{background:var(--green-light);border-color:var(--green);color:#14532D}
+.quiz-opt.wrong{background:#FFE4E4;border-color:#EF4444;color:#991B1B}
+.quiz-exp{font-size:13px;color:var(--muted);background:var(--bg);border-left:3px solid var(--sky);padding:10px 12px;border-radius:0 8px 8px 0;margin-top:10px;line-height:1.65;display:none}
+.quiz-exp.show{display:block}
+.quiz-progress{font-size:13px;color:var(--muted);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.quiz-score-bar{height:4px;background:#E5E7EB;border-radius:2px;margin-bottom:16px}
+.quiz-score-fill{height:4px;background:linear-gradient(90deg,var(--sky),var(--teal));border-radius:2px;transition:width .4s}
+
+/* REFLECTION */
+.refl-item{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:14px;padding:16px;margin-bottom:10px}
+.refl-q{font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px;line-height:1.5}
+.refl-btns{display:flex;gap:8px}
+.refl-btn{flex:1;padding:10px;border-radius:10px;font-size:13px;font-weight:500;border:1.5px solid transparent;cursor:pointer;font-family:'Inter',sans-serif}
+.refl-btn.ya{background:var(--green-light);border-color:#86EFAC;color:#14532D}
+.refl-btn.belum{background:var(--amber-light);border-color:#FDE68A;color:var(--amber)}
+.refl-btn.sel{outline:2.5px solid var(--p);outline-offset:1px}
+
+/* ACTION PLAN */
+.action-cat{font-size:11px;font-weight:600;color:var(--sky);text-transform:uppercase;letter-spacing:.7px;padding:10px 0 4px;margin-top:4px}
+.action-item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;cursor:pointer;transition:all .2s;margin-bottom:4px}
+.action-item.checked{background:var(--green-light)}
+.action-check{width:22px;height:22px;border-radius:6px;border:1.5px solid rgba(2,132,199,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.action-item.checked .action-check{background:var(--green);border-color:var(--green)}
+.action-item.checked .action-check i{color:white}
+.action-item.checked .action-check i{color:white!important}
+.action-text{font-size:14px;color:var(--text);line-height:1.55}
+.action-counter{font-size:13px;color:var(--muted);margin-top:4px;margin-bottom:12px}
+
+/* COMPLETION */
+.completion-hero{text-align:center;padding:24px 0 16px}
+.completion-badge{font-size:52px}
+.completion-title{font-size:20px;font-weight:600;color:var(--text);margin-top:8px}
+.completion-sub{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.65;padding:0 8px}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{width:30px;height:30px;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.summary-text{font-size:13px;color:var(--muted);line-height:1.6}
+.summary-text strong{color:var(--text)}
+.next-card{background:linear-gradient(135deg,var(--sky),var(--teal));border-radius:16px;padding:20px;color:white;margin:0 0 12px}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;opacity:.8;margin-bottom:6px}
+.next-title{font-size:17px;font-weight:600;margin-bottom:6px}
+.next-desc{font-size:13px;opacity:.85;line-height:1.6}
+
+/* INFO BOXES */
+.info-note{font-size:13px;padding:12px 14px;border-radius:10px;line-height:1.6;margin-bottom:10px;display:flex;gap:8px;align-items:flex-start}
+.info-ok{background:var(--green-light);color:#14532D}
+.info-red{background:#FFE4E4;color:#991B1B}
+.info-purple{background:var(--purple-light);color:#534AB7}
+.info-warm{background:var(--warm-light);color:#C2410C}
+.info-sky{background:var(--sky-light);color:#0369A1}
+.info-amber{background:var(--amber-light);color:var(--amber)}
+
+/* NUTRISI VISUAL — Plate Segments */
+.plate-container{position:relative;width:220px;height:220px;margin:0 auto 16px}
+.seg-btn{position:absolute;width:70px;height:70px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-size:11px;font-weight:600;text-align:center;gap:2px;transition:all .2s;border:2px solid white}
+.seg-btn.sel{transform:scale(1.12);box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.seg-label{font-size:9px;line-height:1.2;text-align:center}
+.plate-ring{width:220px;height:220px;border-radius:50%;border:3px solid #E5E7EB;background:#F9FAFB;position:relative}
+</style>
+
+  
+
+
+
+  
+</head>
+<body>
+<div class="module-wrap">
+
+<!-- NAV -->
+<div class="nav-bar">
+  <span class="nav-logo">temanii</span>
+  <span class="nav-title" id="navTitle">Nutrisi Bayi 6–12 Bln</span>
+  <span class="nav-step nav-step" id="navStep">1 / 14</span>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- S1: HOOK -->
+<div class="screen active" id="s1">
+  <div class="hook-hero">
+    <div class="hook-icon"><i class="ti ti-apple" style="font-size:30px;color:white" aria-hidden="true"></i></div>
+    <div class="hook-title">Nutrisi Tepat di 6 Bulan Pertama MPASI</div>
+    <div class="hook-fact">
+      <strong>Tahukah kamu?</strong> Usia 6–12 bulan adalah periode kritis di mana kebutuhan zat besi bayi melonjak 4× lipat — namun ASI saja tidak lagi cukup memenuhinya. Pilihan makanan di fase ini membentuk pola makan seumur hidup.
+    </div>
+    <div class="hook-stats">
+      <div class="hook-stat"><div class="hook-stat-num">11mg</div><div class="hook-stat-label">Kebutuhan zat besi/hari</div></div>
+      <div class="hook-stat"><div class="hook-stat-num">3×</div><div class="hook-stat-label">Frekuensi makan usia 9–11 bln</div></div>
+      <div class="hook-stat"><div class="hook-stat-num">80%</div><div class="hook-stat-label">Otak berkembang di 2 tahun pertama</div></div>
+    </div>
+    <div class="hook-q">"Apakah aku sudah memberi bayi semua yang ia butuhkan untuk tumbuh optimal?"</div>
+    <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+  </div>
+</div>
+
+<!-- S2: TUJUAN BELAJAR -->
+<div class="screen" id="s2">
+  <div class="ph"><span class="chip chip-sky">Tujuan Belajar</span>
+    <div class="ph-title">Yang Akan Kamu Kuasai</div>
+    <div class="ph-sub">6 kompetensi nutrisi yang wajib dikuasai orang tua bayi 6–12 bulan.</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Memahami <strong>kebutuhan makronutrien dan mikronutrien</strong> kritis di usia 6–12 bulan</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Mengenali <strong>kelompok makanan sumber zat besi, zinc, dan omega-3</strong> untuk bayi</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Memahami prinsip <strong>diet seimbang dan eat the rainbow</strong> dalam porsi bayi</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Mengetahui <strong>makanan yang harus dihindari</strong> dan alasan ilmiahnya</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Mampu <strong>merencanakan menu harian</strong> yang memenuhi kebutuhan nutrisi per usia</div></div>
+      <div class="obj-item"><div class="obj-num">6</div><div class="obj-text">Mengenali <strong>tanda defisiensi nutrisi</strong> dan kapan perlu konsultasi dokter</div></div>
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(1)">← Kembali</button><button class="btn btn-sky" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- S3: KARTU BELAJAR -->
+<div class="screen" id="s3">
+  <div class="ph"><span class="chip chip-sky">Kartu Belajar</span>
+    <div class="ph-title">Konsep Dasar Nutrisi Bayi</div>
+    <div class="ph-sub">8 kartu — geser untuk lanjut.</div>
+  </div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E0F2FE"><i class="ti ti-droplet-half-2" style="color:var(--sky);font-size:20px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">ASI + MPASI: Tim Terbaik</div>
+          <div class="learn-card-body">Setelah usia 6 bulan, ASI masih memberikan sekitar 50% kebutuhan kalori bayi. Namun zat besi, zinc, dan vitamin D dari ASI sudah tidak mencukupi kebutuhan yang meningkat pesat. MPASI bukan pengganti ASI — keduanya bekerja bersama.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i>Bayi usia 6–8 bulan masih mendapat 70–80% kalori dari ASI. Di usia 12 bulan, proporsi bergeser menjadi 50:50.</div>
+        <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i>Teruskan ASI sambil menambahkan MPASI kaya nutrisi — keduanya tidak saling menggantikan.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FCEBEB"><i class="ti ti-meat" style="color:#B91C1C;font-size:20px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Zat Besi: Prioritas Pertama</div>
+          <div class="learn-card-body">Bayi lahir dengan cadangan zat besi yang habis sekitar usia 6 bulan. Kebutuhan melonjak menjadi 11 mg/hari — lebih tinggi dari orang dewasa. Defisiensi besi berdampak permanen pada perkembangan kognitif dan motorik.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-alert-triangle" style="color:var(--warm)" aria-hidden="true"></i>Hati ayam (100g) mengandung ±12 mg zat besi heme — bentuk yang paling mudah diserap tubuh bayi.</div>
+        <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i>Berikan sumber zat besi heme (daging, hati, ikan) setiap hari sejak MPASI dimulai — ini tidak bisa ditunda.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-brain" style="color:var(--teal);font-size:20px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Lemak & DHA: Bahan Bakar Otak</div>
+          <div class="learn-card-body">Otak bayi tumbuh paling pesat di 2 tahun pertama. DHA (Omega-3) adalah komponen utama membran sel otak. Bayi usia 6–12 bulan membutuhkan 40–50% kalori dari lemak — jangan batasi lemak sehat di usia ini.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-fish" style="color:var(--teal)" aria-hidden="true"></i>Salmon, sarden, tenggiri adalah sumber DHA terbaik. Kuning telur juga mengandung DHA dan mudah dipreparasi untuk bayi.</div>
+        <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i>Berikan ikan 2–3× seminggu dan kuning telur 3–4× seminggu untuk mendukung perkembangan otak optimal.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--green-light)"><i class="ti ti-plant" style="color:var(--green);font-size:20px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Sayur & Buah: Lebih dari Vitamin</div>
+          <div class="learn-card-body">Sayuran dan buah menyediakan vitamin C (meningkatkan penyerapan zat besi), folat, kalium, dan serat. Prinsip "eat the rainbow" memastikan bayi mendapat berbagai fitokimia dan antioksidan yang mendukung sistem imun.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-info-circle" style="color:var(--green)" aria-hidden="true"></i>Vitamin C dari brokoli atau paprika meningkatkan penyerapan zat besi non-heme (nabati) hingga 3× lipat.</div>
+        <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i>Pasangkan sumber zat besi nabati (bayam, tempe) dengan sumber vitamin C untuk penyerapan maksimal.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-grain" style="color:var(--amber);font-size:20px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Karbohidrat: Energi yang Tepat</div>
+          <div class="learn-card-body">Karbohidrat menyediakan energi untuk aktivitas dan pertumbuhan. Pilih karbohidrat kompleks (nasi, ubi, kentang, oat) yang juga mengandung vitamin B dan mineral. Hindari gula tambahan dan tepung olahan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-info-circle" style="color:var(--amber)" aria-hidden="true"></i>Ubi kuning/ungu kaya beta-karoten (pro-vitamin A) sekaligus menyediakan energi — double benefit untuk bayi.</div>
+        <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i>Variasikan sumber karbohidrat — ubi, kentang, oat, nasi — agar bayi terbiasa dengan berbagai cita rasa dan tekstur.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--purple-light)"><i class="ti ti-egg" style="color:var(--p);font-size:20px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Protein: Blok Bangunan Tubuh</div>
+          <div class="learn-card-body">Protein dibutuhkan untuk pertumbuhan otot, organ, dan produksi enzim serta hormon. Bayi 6–12 bulan membutuhkan sekitar 11–14g protein/hari. Sumber hewani memberikan semua asam amino esensial dalam satu porsi.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-info-circle" style="color:var(--p)" aria-hidden="true"></i>1 butir telur mengandung ±6g protein lengkap. Setengah dada ayam (50g) memberikan ±15g protein untuk hari yang sibuk.</div>
+        <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i>Kombinasikan protein hewani dan nabati (tempe, tahu) untuk variasi dan keseimbangan asam amino.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--sky-light)"><i class="ti ti-droplets" style="color:var(--sky);font-size:20px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Hidrasi: Peran Air di MPASI</div>
+          <div class="learn-card-body">Bayi yang masih menyusu mendapat cairan cukup dari ASI. Namun saat MPASI mulai dan proporsi ASI turun, tambahkan air putih kecil-kecilan — cukup 30–60 ml/hari di usia 6–8 bulan, meningkat seiring usia.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-alert-triangle" style="color:var(--warm)" aria-hidden="true"></i>Hindari jus buah di bawah 1 tahun — mengandung gula tinggi dan tidak memberikan serat dari buah utuh.</div>
+        <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i>Air putih adalah pilihan minuman terbaik selain ASI. Sajikan dalam gelas/sippy cup, bukan botol dengan dot.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--rose-light)"><i class="ti ti-heart-rate-monitor" style="color:var(--rose);font-size:20px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Memantau Kecukupan Nutrisi</div>
+          <div class="learn-card-body">Tidak ada cara instan untuk tahu apakah nutrisi bayi cukup. Indikator terbaik adalah kurva pertumbuhan (BB, TB, lingkar kepala), milestone perkembangan, dan tingkat energi/keaktifan bayi sehari-hari.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-info-circle" style="color:var(--rose)" aria-hidden="true"></i>Bayi yang tumbuh mengikuti persentil kurvanya (bukan harus di atas rata-rata) adalah tanda nutrisi tercukupi.</div>
+        <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i>Kunjungi posyandu/dokter anak rutin setiap bulan untuk memantau kurva pertumbuhan — ini adalah data objektif terbaik.</div>
+      </div></div>
+
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Sebelumnya</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Berikutnya →</button>
+  </div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(2)">← Kembali</button><button class="btn btn-sky" onclick="goTo(4)">Lanjutkan →</button></div>
+</div>
+
+<!-- S4: NUTRISI TABS — Makronutrien & Mikronutrien -->
+<div class="screen" id="s4">
+  <div class="ph"><span class="chip chip-sky">Nutrisi Kritis</span>
+    <div class="ph-title">Apa yang Dibutuhkan Bayi Setiap Hari?</div>
+    <div class="ph-sub">Pilih kategori untuk melihat detail nutrisi penting.</div>
+  </div>
+  <div class="nut-tabs">
+    <button class="nut-tab active" style="background:var(--sky);color:white;border-color:var(--sky)" onclick="switchNut(this,'makro')">Makronutrien</button>
+    <button class="nut-tab" onclick="switchNut(this,'mikro')">Mikronutrien Kritis</button>
+    <button class="nut-tab" onclick="switchNut(this,'avoid')">Yang Dihindari</button>
+  </div>
+
+  <div class="nut-content active" id="nut-makro">
+    <div class="nut-row">
+      <div class="nut-icon" style="background:var(--sky-light)"><i class="ti ti-meat" style="color:var(--sky);font-size:16px" aria-hidden="true"></i></div>
+      <div class="nut-info">
+        <div class="nut-name">Protein <span class="nut-badge" style="background:var(--sky-light);color:var(--sky)">11–14g/hari</span></div>
+        <div class="nut-desc">Membangun otot, organ, enzim, dan antibodi. Sumber: daging, ikan, telur, tempe, tahu, kacang-kacangan.</div>
+      </div>
+    </div>
+    <div class="nut-row">
+      <div class="nut-icon" style="background:var(--amber-light)"><i class="ti ti-grain" style="color:var(--amber);font-size:16px" aria-hidden="true"></i></div>
+      <div class="nut-info">
+        <div class="nut-name">Karbohidrat <span class="nut-badge" style="background:var(--amber-light);color:var(--amber)">95g/hari</span></div>
+        <div class="nut-desc">Sumber energi utama. Pilih kompleks: nasi, ubi, kentang, oat, bubur gandum. Hindari gula tambahan.</div>
+      </div>
+    </div>
+    <div class="nut-row">
+      <div class="nut-icon" style="background:var(--green-light)"><i class="ti ti-droplet" style="color:var(--green);font-size:16px" aria-hidden="true"></i></div>
+      <div class="nut-info">
+        <div class="nut-name">Lemak <span class="nut-badge" style="background:var(--green-light);color:var(--green)">40–50% kalori</span></div>
+        <div class="nut-desc">Bahan bakar otak dan penyerapan vitamin A,D,E,K. Sumber: ASI, ikan, kuning telur, alpukat, minyak zaitun.</div>
+      </div>
+    </div>
+    <div class="nut-row">
+      <div class="nut-icon" style="background:var(--purple-light)"><i class="ti ti-brain" style="color:var(--p);font-size:16px" aria-hidden="true"></i></div>
+      <div class="nut-info">
+        <div class="nut-name">DHA/Omega-3 <span class="nut-badge" style="background:var(--purple-light);color:var(--p)">100mg/hari</span></div>
+        <div class="nut-desc">Komponen membran sel otak dan retina. Sumber terbaik: ikan laut berlemak (salmon, sarden, tenggiri), kuning telur.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nut-content" id="nut-mikro">
+    <div class="nut-row">
+      <div class="nut-icon" style="background:#FCEBEB"><i class="ti ti-droplet-filled" style="color:#B91C1C;font-size:16px" aria-hidden="true"></i></div>
+      <div class="nut-info">
+        <div class="nut-name">Zat Besi <span class="nut-badge" style="background:#FCEBEB;color:#B91C1C">11mg/hari ⚠️</span></div>
+        <div class="nut-desc">Paling kritis. Heme iron (daging, hati) 2–3× lebih mudah diserap. Defisiensi merusak kognitif permanen.</div>
+      </div>
+    </div>
+    <div class="nut-row">
+      <div class="nut-icon" style="background:var(--amber-light)"><i class="ti ti-hexagon-letter-z" style="color:var(--amber);font-size:16px" aria-hidden="true"></i></div>
+      <div class="nut-info">
+        <div class="nut-name">Zinc <span class="nut-badge" style="background:var(--amber-light);color:var(--amber)">3mg/hari</span></div>
+        <div class="nut-desc">Sistem imun, pertumbuhan, dan penyembuhan luka. Sumber: daging merah, ayam, kacang polong, biji labu.</div>
+      </div>
+    </div>
+    <div class="nut-row">
+      <div class="nut-icon" style="background:var(--sky-light)"><i class="ti ti-sun" style="color:var(--sky);font-size:16px" aria-hidden="true"></i></div>
+      <div class="nut-info">
+        <div class="nut-name">Vitamin D <span class="nut-badge" style="background:var(--sky-light);color:var(--sky)">400 IU/hari</span></div>
+        <div class="nut-desc">Penyerapan kalsium, kekuatan tulang, imunitas. ASI saja tidak cukup — suplemen vitamin D direkomendasikan WHO.</div>
+      </div>
+    </div>
+    <div class="nut-row">
+      <div class="nut-icon" style="background:var(--warm-light)"><i class="ti ti-eye" style="color:var(--warm);font-size:16px" aria-hidden="true"></i></div>
+      <div class="nut-info">
+        <div class="nut-name">Vitamin A <span class="nut-badge" style="background:var(--warm-light);color:var(--warm)">500mcg/hari</span></div>
+        <div class="nut-desc">Penglihatan, imunitas, pertumbuhan sel. Sumber: hati, kuning telur, wortel, ubi kuning, labu kuning.</div>
+      </div>
+    </div>
+    <div class="nut-row">
+      <div class="nut-icon" style="background:var(--green-light)"><i class="ti ti-bone" style="color:var(--green);font-size:16px" aria-hidden="true"></i></div>
+      <div class="nut-info">
+        <div class="nut-name">Kalsium <span class="nut-badge" style="background:var(--green-light);color:var(--green)">260mg/hari</span></div>
+        <div class="nut-desc">Tulang, gigi, fungsi otot dan saraf. ASI adalah sumber utama. Tambahan dari: tahu, tempe, sayuran hijau.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nut-content" id="nut-avoid">
+    <div class="info-note info-red"><i class="ti ti-x" style="font-size:15px;flex-shrink:0;margin-top:1px" aria-hidden="true"></i><span><strong>Madu</strong> — risiko botulisme pada bayi &lt;1 tahun. Spora Clostridium botulinum bisa fatal.</span></div>
+    <div class="info-note info-red"><i class="ti ti-x" style="font-size:15px;flex-shrink:0;margin-top:1px" aria-hidden="true"></i><span><strong>Garam & MSG</strong> — ginjal bayi belum matang untuk memproses sodium berlebih. Masak tanpa garam sampai usia 1 tahun.</span></div>
+    <div class="info-note info-red"><i class="ti ti-x" style="font-size:15px;flex-shrink:0;margin-top:1px" aria-hidden="true"></i><span><strong>Gula tambahan</strong> — merusak preferensi rasa alami dan meningkatkan risiko karies gigi pertama.</span></div>
+    <div class="info-note info-red"><i class="ti ti-x" style="font-size:15px;flex-shrink:0;margin-top:1px" aria-hidden="true"></i><span><strong>Susu sapi murni</strong> — protein kasein dan whey terlalu berat untuk ginjal bayi &lt;1 tahun. Boleh digunakan dalam masakan.</span></div>
+    <div class="info-note info-red"><i class="ti ti-x" style="font-size:15px;flex-shrink:0;margin-top:1px" aria-hidden="true"></i><span><strong>Jus buah</strong> — tinggi gula, rendah serat, dapat mengurangi nafsu makan untuk makanan bergizi.</span></div>
+    <div class="info-note info-amber"><i class="ti ti-alert-triangle" style="font-size:15px;flex-shrink:0;margin-top:1px" aria-hidden="true"></i><span><strong>Ikan predator besar</strong> (hiu, tuna sirip biru, king mackerel) — kadar merkuri tinggi. Batasi tuna kalengan maksimal 1–2× seminggu.</span></div>
+    <div class="info-note info-amber"><i class="ti ti-alert-triangle" style="font-size:15px;flex-shrink:0;margin-top:1px" aria-hidden="true"></i><span><strong>Makanan keras bulat</strong> (anggur utuh, kacang, popcorn) — risiko tersedak tinggi. Selalu potong kecil atau hancurkan.</span></div>
+  </div>
+
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(3)">← Kembali</button><button class="btn btn-sky" onclick="goTo(5)">Lanjutkan →</button></div>
+</div>
+
+<!-- S5: FAKTOR GRID — 8 Kelompok Makanan -->
+<div class="screen" id="s5">
+  <div class="ph"><span class="chip chip-green">Kelompok Makanan</span>
+    <div class="ph-title">8 Kelompok Penting dalam MPASI</div>
+    <div class="ph-sub">Tap kartu untuk melihat mengapa kelompok ini penting.</div>
+  </div>
+  <div class="factor-grid px" id="factorGrid5"></div>
+  <div class="btn-row" style="margin-top:12px"><button class="btn btn-outline" onclick="goTo(4)">← Kembali</button><button class="btn btn-sky" onclick="goTo(6)">Lanjutkan →</button></div>
+</div>
+
+<!-- S6: ACCORDION KELOMPOK MAKANAN PER USIA -->
+<div class="screen" id="s6">
+  <div class="ph"><span class="chip chip-sky">Menu Per Usia</span>
+    <div class="ph-title">Pilihan Makanan Sesuai Tahapan</div>
+    <div class="ph-sub">Tap untuk melihat contoh, cara saji, dan tips nutrisi per kelompok.</div>
+  </div>
+  <div class="px" id="mknGrid"></div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(5)">← Kembali</button><button class="btn btn-sky" onclick="goTo(7)">Lanjutkan →</button></div>
+</div>
+
+<!-- S7: FLIP CARDS — Superfood Bayi -->
+<div class="screen" id="s7">
+  <div class="ph"><span class="chip chip-purple">Superfood</span>
+    <div class="ph-title">6 Superfood untuk Bayi 6–12 Bln</div>
+    <div class="ph-sub">Tap kartu untuk tahu manfaat utamanya.</div>
+  </div>
+  <div class="flip-grid" id="flipGrid"></div>
+  <div class="btn-row" style="margin-top:16px"><button class="btn btn-outline" onclick="goTo(6)">← Kembali</button><button class="btn btn-sky" onclick="goTo(8)">Lanjutkan →</button></div>
+</div>
+
+<!-- S8: DRAG & DROP -->
+<div class="screen" id="s8">
+  <div class="ph"><span class="chip chip-sky">Drag & Drop</span>
+    <div class="ph-title">Boleh vs Tunda vs Hindari</div>
+    <div class="ph-sub">Seret setiap makanan ke kategori yang tepat.</div>
+  </div>
+  <div class="px">
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-boleh" style="background:var(--green-light);border-color:#86EFAC" ondrop="ddDrop(event)" ondragover="ddAllowDrop(event)" ondragleave="ddLeaveDrop(event)">
+        <div class="dd-zone-title" style="color:#14532D">✅ Boleh</div>
+      </div>
+      <div class="dd-zone" id="zone-hindari" style="background:#FFE4E4;border-color:#FECACA" ondrop="ddDrop(event)" ondragover="ddAllowDrop(event)" ondragleave="ddLeaveDrop(event)">
+        <div class="dd-zone-title" style="color:#991B1B">🚫 Hindari</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px">
+      <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset</button>
+      <button class="btn btn-sky btn-sm" onclick="checkDD()">Cek Jawaban</button>
+    </div>
+    <div id="ddResult" style="margin-top:10px;font-size:13px;color:var(--muted);display:none"></div>
+  </div>
+  <div class="btn-row" style="margin-top:8px"><button class="btn btn-outline" onclick="goTo(7)">← Kembali</button><button class="btn btn-sky" onclick="goTo(9)">Lanjutkan →</button></div>
+</div>
+
+<!-- S9: MITOS VS FAKTA -->
+<div class="screen" id="s9">
+  <div class="ph"><span class="chip chip-rose">Mitos vs Fakta</span>
+    <div class="ph-title">Apa yang Benar tentang Nutrisi Bayi?</div>
+    <div class="ph-sub">Pilih jawabanmu, lalu lihat penjelasannya.</div>
+  </div>
+  <div class="px" id="mythContainer"></div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(8)">← Kembali</button><button class="btn btn-sky" onclick="goTo(10)">Lanjutkan →</button></div>
+</div>
+
+<!-- S10: MENU PER USIA TABS -->
+<div class="screen" id="s10">
+  <div class="ph"><span class="chip chip-sky">Panduan Porsi</span>
+    <div class="ph-title">Kebutuhan per Usia</div>
+    <div class="ph-sub">Pilih usia untuk melihat panduan porsi dan frekuensi makan.</div>
+  </div>
+  <div class="age-tabs">
+    <button class="age-tab active" onclick="switchAge(this,'a6')">6–8 Bulan</button>
+    <button class="age-tab" onclick="switchAge(this,'a9')">9–11 Bulan</button>
+    <button class="age-tab" onclick="switchAge(this,'a12')">12+ Bulan</button>
+  </div>
+  <div class="age-content active" id="age-a6">
+    <div class="age-section">
+      <div class="age-section-title"><i class="ti ti-clock" style="color:var(--sky)" aria-hidden="true"></i>Frekuensi & Porsi</div>
+      <div class="age-row">🍽️ <strong>2–3x makan utama</strong> + ASI on demand</div>
+      <div class="age-row">📏 Mulai 2–3 sendok makan, meningkat bertahap</div>
+      <div class="age-row">🥣 Tekstur: puree halus hingga semi-halus</div>
+    </div>
+    <div class="age-section">
+      <div class="age-section-title"><i class="ti ti-checklist" style="color:var(--green)" aria-hidden="true"></i>Prioritas Nutrisi</div>
+      <div class="age-row">🩸 Zat besi dari hati/daging: setiap hari</div>
+      <div class="age-row">🐟 Ikan: 2–3× seminggu</div>
+      <div class="age-row">🥚 Kuning telur: bisa mulai dari usia 6 bulan</div>
+      <div class="age-row">🥦 Sayur hijau: setiap hari, haluskan</div>
+    </div>
+    <div class="age-section">
+      <div class="age-section-title"><i class="ti ti-calendar" style="color:var(--amber)" aria-hidden="true"></i>Contoh Menu Hari Ini</div>
+      <div class="age-row">Pagi: Bubur beras + hati ayam kukus + wortel puree</div>
+      <div class="age-row">Siang: Bubur oat + salmon + brokoli halus</div>
+      <div class="age-row">Sore: Puree ubi + kuning telur + bayam</div>
+    </div>
+  </div>
+  <div class="age-content" id="age-a9">
+    <div class="age-section">
+      <div class="age-section-title"><i class="ti ti-clock" style="color:var(--sky)" aria-hidden="true"></i>Frekuensi & Porsi</div>
+      <div class="age-row">🍽️ <strong>3x makan utama + 1–2 snack</strong></div>
+      <div class="age-row">📏 Porsi ½–¾ mangkuk kecil (125–175ml)</div>
+      <div class="age-row">🥣 Tekstur: minced, cincang kasar, finger food lunak</div>
+    </div>
+    <div class="age-section">
+      <div class="age-section-title"><i class="ti ti-checklist" style="color:var(--green)" aria-hidden="true"></i>Prioritas Nutrisi</div>
+      <div class="age-row">🩸 Daging merah/hati: 4–5× seminggu</div>
+      <div class="age-row">🐟 Ikan: 3× seminggu</div>
+      <div class="age-row">🥚 Telur utuh: setiap hari sudah bisa</div>
+      <div class="age-row">🫘 Kacang-kacangan: perkenalkan bertahap</div>
+    </div>
+    <div class="age-section">
+      <div class="age-section-title"><i class="ti ti-calendar" style="color:var(--amber)" aria-hidden="true"></i>Contoh Menu Hari Ini</div>
+      <div class="age-row">Pagi: Nasi tim + ayam suwir + bayam cincang</div>
+      <div class="age-row">Snack: Banana mash + potongan avocado</div>
+      <div class="age-row">Siang: Bubur + daging sapi + tempe cincang + wortel</div>
+      <div class="age-row">Malam: Nasi lembek + ikan tenggiri + tahu + brokoli</div>
+    </div>
+  </div>
+  <div class="age-content" id="age-a12">
+    <div class="age-section">
+      <div class="age-section-title"><i class="ti ti-clock" style="color:var(--sky)" aria-hidden="true"></i>Frekuensi & Porsi</div>
+      <div class="age-row">🍽️ <strong>3x makan utama + 2 snack bergizi</strong></div>
+      <div class="age-row">📏 Porsi ¾–1 mangkuk (175–250ml)</div>
+      <div class="age-row">🥣 Tekstur: makanan keluarga yang dipotong kecil</div>
+    </div>
+    <div class="age-section">
+      <div class="age-section-title"><i class="ti ti-checklist" style="color:var(--green)" aria-hidden="true"></i>Transisi Menuju Makanan Keluarga</div>
+      <div class="age-row">🧂 Masih tanpa garam/gula berlebih sampai 2 tahun</div>
+      <div class="age-row">🥛 Susu sapi bisa diperkenalkan sebagai minuman</div>
+      <div class="age-row">🌈 Eat the rainbow: 5+ warna sayur/buah per hari</div>
+      <div class="age-row">🫶 Makan bersama keluarga bangun kebiasaan sehat</div>
+    </div>
+    <div class="age-section">
+      <div class="age-section-title"><i class="ti ti-calendar" style="color:var(--amber)" aria-hidden="true"></i>Contoh Menu Hari Ini</div>
+      <div class="age-row">Pagi: Oatmeal + pisang + susu sapi full-fat</div>
+      <div class="age-row">Snack: Telur rebus + potongan papaya</div>
+      <div class="age-row">Siang: Nasi + daging ayam + sayur bayam + tahu</div>
+      <div class="age-row">Malam: Nasi + ikan goreng + tumis kangkung + tempe</div>
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(9)">← Kembali</button><button class="btn btn-sky" onclick="goTo(11)">Lanjutkan →</button></div>
+</div>
+
+<!-- S11: STUDI KASUS -->
+<div class="screen" id="s11">
+  <div class="ph"><span class="chip chip-rose">Studi Kasus</span>
+    <div class="ph-title">Belajar dari Pengalaman Nyata</div>
+    <div class="ph-sub">Dua skenario yang sering terjadi di lapangan.</div>
+  </div>
+  <div class="px">
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#FCEBEB">👶</div>
+        <div><div class="story-name">Razka, 9 bulan</div><div class="story-age">Berat badan tidak naik optimal, tampak pucat, mudah lelah</div></div>
+      </div>
+      <div class="story-section">
+        <div class="story-label">Situasi</div>
+        Ibu Razka memberi makan 3x sehari dengan menu utama bubur beras + sayuran. Protein hewani hanya 2–3× seminggu karena ibu khawatir alergi. Razka tampak lesu dan tidak seaktif teman sebayanya.
+        <div class="story-label">Temuan Dokter</div>
+        Hb 9,2 g/dL (normal >11) — anemia defisiensi besi. Berat badan turun dari persentil 25 ke persentil 10 dalam 2 bulan.
+        <div class="story-label">Intervensi</div>
+        Tambah hati ayam 3× seminggu + daging sapi 2×/minggu. Suplemen zat besi 3mg/kgBB/hari selama 3 bulan. Pasangkan vitamin C (brokoli, jeruk) di setiap makan.
+      </div>
+      <div class="story-lesson"><i class="ti ti-bulb" style="font-size:14px;flex-shrink:0" aria-hidden="true"></i>Protein hewani bukan faktor risiko alergi utama — justru menunda pemberian meningkatkan risiko defisiensi besi yang merusak otak secara permanen.</div>
+    </div>
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:var(--green-light)">🌟</div>
+        <div><div class="story-name">Aluna, 8 bulan</div><div class="story-age">Tumbuh optimal, aktif, dan antusias makan</div></div>
+      </div>
+      <div class="story-section">
+        <div class="story-label">Situasi</div>
+        Orang tua Aluna menerapkan prinsip "food first" — setiap makan selalu ada sumber protein hewani, sayuran hijau, dan karbohidrat kompleks. Menu bervariasi setiap hari, tekstur ditingkatkan sesuai perkembangan.
+        <div class="story-label">Hasil Pantauan</div>
+        Berat dan tinggi badan konsisten di persentil 50–75. Hb 12,1 g/dL. Aluna sudah bisa self-feeding finger food dengan koordinasi baik di usia 8 bulan.
+        <div class="story-label">Kunci Keberhasilan</div>
+        Konsistensi + variasi + tekstur yang tepat. Tidak ada "makanan ajaib" — yang bekerja adalah pola makan seimbang yang dipertahankan setiap hari.
+      </div>
+      <div class="story-lesson"><i class="ti ti-bulb" style="font-size:14px;flex-shrink:0" aria-hidden="true"></i>Nutrisi optimal bukan soal makanan mahal atau suplemen — tapi konsistensi memberikan protein hewani, sayuran berwarna, dan karbohidrat kompleks setiap hari.</div>
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(10)">← Kembali</button><button class="btn btn-sky" onclick="goTo(12)">Lanjutkan →</button></div>
+</div>
+
+<!-- S12: DECISION TREE -->
+<div class="screen" id="s12">
+  <div class="ph"><span class="chip chip-sky">Panduan Keputusan</span>
+    <div class="ph-title">Apa yang Harus Dilakukan?</div>
+    <div class="ph-sub">Pilih situasi yang paling sesuai kondisi bayimu.</div>
+  </div>
+  <div class="dt-card">
+    <div class="dt-breadcrumb" id="dtBreadcrumb" style="display:none"></div>
+    <div class="dt-q" id="dtQuestion"></div>
+    <div class="dt-opts" id="dtOpts"></div>
+    <div id="dtResult" style="display:none"></div>
+    <button class="dt-back" id="dtBack" onclick="dtGoBack()" style="display:none"><i class="ti ti-arrow-left" style="font-size:13px" aria-hidden="true"></i> Kembali ke pilihan sebelumnya</button>
+  </div>
+  <div class="btn-row" style="margin-top:12px"><button class="btn btn-outline" onclick="goTo(11)">← Kembali</button><button class="btn btn-sky" onclick="goTo(13)">Lanjutkan →</button></div>
+</div>
+
+<!-- S13: KUIS -->
+<div class="screen" id="s13">
+  <div class="ph"><span class="chip chip-sky">Kuis</span>
+    <div class="ph-title">Uji Pemahamanmu</div>
+    <div class="ph-sub">10 soal tentang nutrisi bayi 6–12 bulan.</div>
+  </div>
+  <div class="px" id="quizArea"></div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goTo(12)">← Kembali</button></div>
+</div>
+
+<!-- S14: REFLEKSI & RENCANA -->
+<div class="screen" id="s14">
+  <div class="ph"><span class="chip chip-sky">Refleksi</span>
+    <div class="ph-title">Rencana Aksi Nutrisi Bayiku</div>
+    <div class="ph-sub">Jujurlah pada dirimu sendiri — ini langkah pertama menuju perubahan nyata.</div>
+  </div>
+  <div class="px" id="reflArea">
+    <div class="refl-item">
+      <div class="refl-q">Apakah menu bayi saya sudah selalu ada protein hewani setiap hari?</div>
+      <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Sudah ✓</button><button class="refl-btn belum" onclick="setRefl(this)">Belum, perlu ditingkatkan</button></div>
+    </div>
+    <div class="refl-item">
+      <div class="refl-q">Apakah saya sudah memberikan 5+ warna sayur/buah setiap minggunya?</div>
+      <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Sudah ✓</button><button class="refl-btn belum" onclick="setRefl(this)">Belum, baru 1–2 jenis</button></div>
+    </div>
+    <div class="refl-item">
+      <div class="refl-q">Apakah saya pernah menambahkan garam/gula/kecap ke makanan bayi?</div>
+      <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Pernah, akan dihentikan</button><button class="refl-btn belum" onclick="setRefl(this)">Tidak pernah ✓</button></div>
+    </div>
+    <div class="refl-item">
+      <div class="refl-q">Apakah saya rutin memantau kurva pertumbuhan bayi di posyandu/dokter?</div>
+      <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Rutin setiap bulan ✓</button><button class="refl-btn belum" onclick="setRefl(this)">Belum rutin</button></div>
+    </div>
+  </div>
+
+  <div class="px" style="margin-top:4px">
+    <div class="card">
+      <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:8px">Rencana Aksi Minggu Ini</div>
+      <div class="action-counter" id="s14Counter">0 dari 9 aksi dicentang</div>
+      <div class="action-cat">Mulai hari ini</div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Pastikan setiap makan ada protein hewani (hati/daging/ikan/telur)</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Hentikan penggunaan garam, gula, dan kecap pada masakan bayi</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Rencanakan menu mingguan dengan minimal 5 warna sayuran/buah</div></div>
+      <div class="action-cat">Minggu ini</div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Beli hati ayam dan masukkan ke menu 3× dalam seminggu</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Berikan ikan (salmon/sarden/tenggiri) minimal 2× dalam seminggu</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Cek buku KIA dan lihat kurva pertumbuhan bayi terakhir</div></div>
+      <div class="action-cat">Untuk jangka panjang</div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Jadwalkan kontrol rutin tiap bulan ke posyandu atau dokter anak</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Tanyakan suplemen vitamin D ke dokter jika bayi jarang terpapar sinar matahari</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Biasakan makan bersama keluarga tanpa gadget — bayi belajar dari menonton orang tua makan</div></div>
+    </div>
+  </div>
+
+  <div class="completion-hero" style="padding:20px 0 8px">
+    <span class="completion-badge">🍎</span>
+    <div class="completion-title">Modul Selesai!</div>
+    <div class="completion-sub">Kamu telah menyelesaikan modul Kebutuhan Nutrisi Bayi 6–12 Bulan. Pengetahuan ini adalah fondasi untuk tumbuh kembang optimal si kecil.</div>
+  </div>
+
+  <div class="px">
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-droplet-filled" style="color:#B91C1C" aria-hidden="true"></i></div><div class="summary-text"><strong>Zat besi 11mg/hari</strong> — kebutuhan paling kritis yang harus dipenuhi dari protein hewani setiap hari.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-brain" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>DHA dari ikan</strong> 2–3× seminggu dan kuning telur adalah investasi terbaik untuk perkembangan otak.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-rainbow" style="color:var(--p)" aria-hidden="true"></i></div><div class="summary-text"><strong>Eat the rainbow</strong> — 5+ warna sayur/buah per minggu memastikan variasi vitamin dan mineral.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-x" style="color:#B91C1C" aria-hidden="true"></i></div><div class="summary-text"><strong>Nol garam, nol gula, nol madu</strong> sampai usia 1 tahun — tanpa pengecualian.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-chart-line" style="color:var(--amber)" aria-hidden="true"></i></div><div class="summary-text"><strong>Kurva pertumbuhan</strong> adalah data objektif terbaik — pantau setiap bulan, bukan perkiraan visual.</div></div>
+    </div>
+    <div class="next-card">
+      <div class="next-label">Modul Berikutnya</div>
+      <div class="next-title">Memahami Dunia Bayi Baru Lahir</div>
+      <div class="next-desc">Pelajari refleks primitif, pola tidur, komunikasi bayi, dan cara membaca sinyal bayi baru lahir untuk respons yang lebih tepat.</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-sky" onclick="restartModule()">Ulangi dari Awal</button></div>
+  </div>
+</div>
+
+</div><!-- /module-wrap -->
+
+<script>
+/* ─── NAVIGATION ──────────────────────────────────────────────── */
+const TOTAL = 14;
+const TITLES = {
+  1:'Nutrisi Bayi 6–12 Bln', 2:'Tujuan Belajar', 3:'Kartu Belajar',
+  4:'Nutrisi Kritis', 5:'Kelompok Makanan', 6:'Menu Per Usia',
+  7:'Superfood Bayi', 8:'Drag & Drop', 9:'Mitos vs Fakta',
+  10:'Panduan Porsi', 11:'Studi Kasus', 12:'Panduan Keputusan',
+  13:'Kuis', 14:'Refleksi & Rencana'
+};
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent = TITLES[n] || '';
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progressFill').style.width = Math.round((n/TOTAL)*100) + '%';
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(n === 13) renderQuiz();
+}
+function restartModule() {
+  qCurr = 0; qScore = 0; qAnswered = false;
+  dtCurrent = dtRoot; dtPath = [];
+  goTo(1);
+}
+
+/* ─── CAROUSEL ────────────────────────────────────────────────── */
+let cardIdx = 0;
+const TOTAL_CARDS = 8;
+(function initDots(){
+  const wrap = document.getElementById('cardDots');
+  for(let i = 0; i < TOTAL_CARDS; i++){
+    const d = document.createElement('div');
+    d.className = 'card-dot' + (i===0?' active':'');
+    wrap.appendChild(d);
+  }
+})();
+function moveCard(dir) {
+  cardIdx = Math.max(0, Math.min(TOTAL_CARDS-1, cardIdx + dir));
+  document.getElementById('cardsTrack').style.transform = 'translateX(-'+(cardIdx*100)+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i) => d.classList.toggle('active', i===cardIdx));
+  document.getElementById('cardPrev').disabled = cardIdx === 0;
+  document.getElementById('cardNext').disabled = cardIdx === TOTAL_CARDS-1;
+}
+
+/* ─── NUT TABS (S4) ───────────────────────────────────────────── */
+function switchNut(btn, id) {
+  document.querySelectorAll('.nut-tab').forEach(t => {
+    t.style.background = ''; t.style.color = ''; t.style.borderColor = '';
+    t.classList.remove('active');
+  });
+  btn.style.background = 'var(--sky)'; btn.style.color = 'white'; btn.style.borderColor = 'var(--sky)';
+  document.querySelectorAll('.nut-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('nut-'+id).classList.add('active');
+}
+
+/* ─── FACTOR GRID (S5) ───────────────────────────────────────── */
+const factors5 = [
+  {icon:'ti-meat',bg:'#FCEBEB',ic:'#B91C1C',name:'Protein Hewani',tag:'Prioritas utama',tc:'#B91C1C',tb:'#FCEBEB',
+   detail:'Menyediakan semua asam amino esensial + zat besi heme yang mudah diserap. Termasuk: daging, hati, ikan, telur. Berikan setiap hari.'},
+  {icon:'ti-fish',bg:'var(--teal-light)',ic:'#085041',name:'Ikan & DHA',tag:'Otak & mata',tc:'#085041',tb:'var(--teal-light)',
+   detail:'Sumber DHA terbaik untuk perkembangan otak dan retina. Pilih ikan kecil (sarden, kembung, tenggiri) — rendah merkuri, tinggi omega-3. 2–3× seminggu.'},
+  {icon:'ti-plant',bg:'var(--green-light)',ic:'#14532D',name:'Sayuran Hijau',tag:'Vitamin & mineral',tc:'#14532D',tb:'var(--green-light)',
+   detail:'Bayam, brokoli, kangkung: kaya zat besi non-heme, folat, vitamin K, dan vitamin C. Pasangkan dengan sumber vitamin C untuk penyerapan optimal.'},
+  {icon:'ti-apple',bg:'var(--amber-light)',ic:'var(--amber)',name:'Sayuran Oranye',tag:'Vitamin A & beta-karoten',tc:'var(--amber)',tb:'var(--amber-light)',
+   detail:'Wortel, labu, ubi kuning: kaya beta-karoten (pro-vitamin A) untuk penglihatan dan imunitas. Masak dengan sedikit minyak untuk penyerapan lebih baik.'},
+  {icon:'ti-egg',bg:'var(--purple-light)',ic:'var(--p)',name:'Telur',tag:'Nutrisi lengkap',tc:'#3C3489',tb:'var(--purple-light)',
+   detail:'Protein lengkap, DHA, vitamin B12, kolin (perkembangan otak), zat besi, vitamin D — semua dalam satu bahan murah. Bisa diberikan sejak usia 6 bulan.'},
+  {icon:'ti-tools-kitchen-2',bg:'#F0EDFF',ic:'#3C3489',name:'Tempe & Tahu',tag:'Protein nabati',tc:'#3C3489',tb:'#F0EDFF',
+   detail:'Sumber protein, kalsium, dan zat besi nabati yang terjangkau. Tempe fermentasi lebih mudah dicerna dan mengandung probiotik alami. Variasikan dengan produk hewani.'},
+  {icon:'ti-grain',bg:'var(--warm-light)',ic:'#C2410C',name:'Karbohidrat Kompleks',tag:'Energi berkelanjutan',tc:'#C2410C',tb:'var(--warm-light)',
+   detail:'Nasi, ubi, kentang, oat: energi tahan lama + vitamin B kompleks. Ubi kuning bonus vitamin A. Hindari nasi putih sebagai satu-satunya sumber karbohidrat.'},
+  {icon:'ti-droplet-half-2',bg:'var(--sky-light)',ic:'#0369A1',name:'Sumber Kalsium',tag:'Tulang & gigi',tc:'#0369A1',tb:'var(--sky-light)',
+   detail:'ASI adalah sumber kalsium utama. Tambahan dari: tahu (set dengan kalsium sulfat), bayam kukus, brokoli, dan ikan dengan tulang lunak (sarden kalengan).'}
+];
+(function buildFactors5(){
+  document.getElementById('factorGrid5').innerHTML = factors5.map(f =>
+    '<div class="factor-card" style="background:'+f.bg+'" onclick="toggleFactor(this)">'+
+    '<div class="factor-icon-wrap"><i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:19px" aria-hidden="true"></i></div>'+
+    '<div class="factor-name">'+f.name+'</div>'+
+    '<span class="factor-impact" style="background:'+f.tb+';color:'+f.tc+'">'+f.tag+'</span>'+
+    '<div class="factor-detail">'+f.detail+'</div>'+
+    '</div>').join('');
+})();
+function toggleFactor(el) { el.classList.toggle('open'); }
+
+/* ─── ACCORDION MAKANAN (S6) ─────────────────────────────────── */
+const mknData = [
+  {emoji:'🥩',name:'Protein Hewani',sub:'Wajib setiap hari',
+   desc:'Sumber zat besi heme, zinc, vitamin B12, dan asam amino esensial lengkap. Prioritas tertinggi dalam menu bayi.',
+   examples:['Hati ayam','Daging sapi','Ayam kampung','Ikan tenggiri','Ikan sarden','Telur ayam'],
+   tip:'Mulai dengan hati ayam kukus — lembut, kaya nutrisi, dan murah. Haluskan sesuai tekstur usia.'},
+  {emoji:'🐟',name:'Ikan Berlemak',sub:'2–3× seminggu untuk DHA',
+   desc:'Sumber DHA dan EPA terbaik untuk perkembangan otak dan retina. Pilih ikan kecil untuk menghindari paparan merkuri.',
+   examples:['Salmon','Sarden','Kembung','Tenggiri','Kakap merah','Lele'],
+   tip:'Kukus atau tim — jangan goreng. Buang duri dengan teliti. Sarden kalengan dalam air (bukan garam) bisa jadi shortcut.'},
+  {emoji:'🥦',name:'Sayuran Hijau',sub:'Setiap hari',
+   desc:'Zat besi non-heme, folat, vitamin K, vitamin C, dan klorofil. Pasangkan selalu dengan sumber vitamin C untuk penyerapan zat besi 3× lipat.',
+   examples:['Bayam','Brokoli','Kangkung','Daun katuk','Kacang polong','Buncis'],
+   tip:'Vitamin C dari brokoli atau paprika hijau yang sama porsinya membantu penyerapan zat besi bayam secara dramatis.'},
+  {emoji:'🍠',name:'Sayuran Berwarna',sub:'Setiap hari, variasikan warna',
+   desc:'Beta-karoten, vitamin C, kalium, dan antioksidan. Prinsip "eat the rainbow" dimulai dari variasi warna sayuran.',
+   examples:['Wortel','Labu kuning','Ubi ungu','Ubi kuning','Paprika merah','Tomat'],
+   tip:'Masak dengan setetes minyak zaitun/kelapa — beta-karoten adalah vitamin larut lemak, butuh sedikit lemak untuk diserap.'},
+  {emoji:'🌾',name:'Karbohidrat Kompleks',sub:'Di setiap makan utama',
+   desc:'Energi berkelanjutan dan sumber vitamin B. Variasikan sumber untuk eksposur tekstur dan rasa yang berbeda.',
+   examples:['Nasi putih','Ubi kuning','Kentang','Oat','Jagung','Labu siam'],
+   tip:'Oat mengandung beta-glukan (serat larut) yang mendukung kesehatan usus — baik untuk bakteri baik di saluran cerna bayi.'},
+  {emoji:'🫘',name:'Kacang-kacangan & Tahu/Tempe',sub:'3–4× seminggu',
+   desc:'Protein nabati, kalsium, zat besi non-heme, dan serat. Tempe fermentasi mengandung probiotik alami dan lebih mudah dicerna.',
+   examples:['Tempe','Tahu','Kacang merah','Edamame','Kacang hijau','Lentil'],
+   tip:'Tempe kukus empuk lebih baik dari tempe goreng. Hancurkan atau haluskan sesuai usia — bayi 9+ bulan bisa makan potongan kecil tempe kukus.'}
+];
+(function buildMkn(){
+  document.getElementById('mknGrid').innerHTML = mknData.map((m,i) =>
+    '<div class="mkn-card" id="mkn'+i+'" onclick="toggleMkn('+i+')">'+
+    '<div class="mkn-header">'+
+    '<div class="mkn-emoji">'+m.emoji+'</div>'+
+    '<div class="mkn-info"><div class="mkn-name">'+m.name+'</div><div class="mkn-sub">'+m.sub+'</div></div>'+
+    '<i class="ti ti-chevron-down mkn-chevron" aria-hidden="true"></i>'+
+    '</div>'+
+    '<div class="mkn-detail"><div class="mkn-detail-inner">'+
+    '<div class="mkn-desc">'+m.desc+'</div>'+
+    '<div class="mkn-examples">'+m.examples.map(e=>'<span class="mkn-pill">'+e+'</span>').join('')+'</div>'+
+    '<div class="mkn-tip"><i class="ti ti-bulb" style="font-size:13px;margin-right:4px" aria-hidden="true"></i>'+m.tip+'</div>'+
+    '</div></div>'+
+    '</div>'
+  ).join('');
+})();
+function toggleMkn(idx) {
+  document.querySelectorAll('.mkn-card').forEach((c,i) => {
+    if(i===idx) c.classList.toggle('open');
+    else c.classList.remove('open');
+  });
+}
+
+/* ─── FLIP CARDS (S7) ───────────────────────────────────────── */
+const flips = [
+  {emoji:'🫀',name:'Hati Ayam',bg:'#FCEBEB',backBg:'#B91C1C',
+   title:'Zat Besi Raja',text:'12mg zat besi heme per 100g + vitamin A, B12, folat. Satu porsi kecil memenuhi kebutuhan besi harian bayi.'},
+  {emoji:'🐟',name:'Salmon / Sarden',bg:'var(--teal-light)',backBg:'var(--teal)',
+   title:'DHA Terbaik',text:'800–1800mg DHA per 100g. Mendukung mielinasi saraf otak dan ketajaman penglihatan. 2× seminggu cukup.'},
+  {emoji:'🥚',name:'Kuning Telur',bg:'var(--amber-light)',backBg:'var(--amber)',
+   title:'Nutrisi Lengkap',text:'DHA + kolin + vitamin D + protein + zat besi + vitamin B12 — semua dalam satu kuning telur. Berikan 4–5× seminggu.'},
+  {emoji:'🥦',name:'Brokoli',bg:'var(--green-light)',backBg:'var(--green)',
+   title:'Vitamin C + Besi',text:'Vitamin C tinggi yang meningkatkan penyerapan zat besi 3× lipat. Juga mengandung folat dan sulforaphane (antioksidan).'},
+  {emoji:'🍠',name:'Ubi Kuning',bg:'var(--warm-light)',backBg:'var(--warm)',
+   title:'Beta-karoten + Energi',text:'1 ubi sedang memberikan 150%+ kebutuhan vitamin A harian bayi. Plus energi kompleks yang tahan lama.'},
+  {emoji:'🫘',name:'Tempe',bg:'var(--purple-light)',backBg:'var(--p)',
+   title:'Protein + Probiotik',text:'Fermentasi meningkatkan bioavailabilitas protein dan mineral. Mengandung vitamin B12 nabati alami — langka di sumber nabati.'}
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML = flips.map((f,i) =>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.bg+';border:.5px solid rgba(0,0,0,.08)">'+
+    '<div class="flip-front-icon">'+f.emoji+'</div>'+
+    '<div class="flip-front-name">'+f.name+'</div>'+
+    '<div class="flip-front-tap">Tap untuk info →</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.backBg+';color:white">'+
+    '<div class="flip-back-title">'+f.title+'</div>'+
+    '<div class="flip-back-text">'+f.text+'</div>'+
+    '</div>'+
+    '</div></div>'
+  ).join('');
+})();
+
+/* ─── DRAG & DROP (S8) ──────────────────────────────────────── */
+const ddData = [
+  {label:'Hati ayam kukus',answer:'boleh'},
+  {label:'Madu',answer:'hindari'},
+  {label:'Kuning telur matang',answer:'boleh'},
+  {label:'Garam dapur',answer:'hindari'},
+  {label:'Tempe kukus',answer:'boleh'},
+  {label:'Jus buah kemasan',answer:'hindari'},
+  {label:'Sarden kukus',answer:'boleh'},
+  {label:'Susu kental manis',answer:'hindari'}
+];
+function buildDD() {
+  const pool = document.getElementById('ddItems');
+  pool.innerHTML = '';
+  ['boleh','hindari'].forEach(z => {
+    const zone = document.getElementById('zone-'+z);
+    zone.querySelectorAll('.dd-placed').forEach(p => p.remove());
+  });
+  ddData.forEach((d,i) => {
+    const el = document.createElement('div');
+    el.className = 'dd-item';
+    el.draggable = true;
+    el.id = 'ddi'+i;
+    el.dataset.answer = d.answer;
+    el.textContent = d.label;
+    el.addEventListener('dragstart', e => {
+      e.dataTransfer.setData('text', el.id);
+      setTimeout(() => el.style.opacity = '0.4', 0);
+    });
+    el.addEventListener('dragend', () => el.style.opacity = '1');
+    el.addEventListener('touchstart', touchStart, {passive:true});
+    el.addEventListener('touchmove', touchMove, {passive:false});
+    el.addEventListener('touchend', touchEnd);
+    pool.appendChild(el);
+  });
+  document.getElementById('ddResult').style.display = 'none';
+}
+let touchEl = null, touchClone = null;
+function touchStart(e) {
+  touchEl = e.currentTarget;
+  touchClone = touchEl.cloneNode(true);
+  touchClone.style.cssText = 'position:fixed;opacity:.8;pointer-events:none;z-index:9999;padding:8px 12px;border-radius:10px;background:white;border:1.5px solid rgba(91,43,224,.3);font-size:13px;font-weight:500';
+  document.body.appendChild(touchClone);
+}
+function touchMove(e) {
+  e.preventDefault();
+  const t = e.touches[0];
+  if(touchClone){touchClone.style.left=(t.clientX-40)+'px';touchClone.style.top=(t.clientY-20)+'px';}
+}
+function touchEnd(e) {
+  if(touchClone){document.body.removeChild(touchClone);touchClone=null;}
+  const t = e.changedTouches[0];
+  const el2 = document.elementFromPoint(t.clientX, t.clientY);
+  const zone = el2 && (el2.classList.contains('dd-zone') ? el2 : el2.closest('.dd-zone'));
+  if(zone && touchEl) dropItem(touchEl, zone.id.replace('zone-',''));
+  touchEl = null;
+}
+function dropItem(itemEl, zoneId) {
+  const zone = document.getElementById('zone-'+zoneId);
+  const placed = document.createElement('div');
+  placed.className = 'dd-placed';
+  placed.dataset.itemId = itemEl.id;
+  placed.dataset.itemAnswer = itemEl.dataset.answer;
+  placed.dataset.droppedZone = zoneId;
+  placed.textContent = itemEl.textContent;
+  zone.appendChild(placed);
+  itemEl.remove();
+}
+function ddAllowDrop(e) { e.preventDefault(); e.currentTarget.style.borderStyle='solid'; }
+function ddLeaveDrop(e) { e.currentTarget.style.borderStyle='dashed'; }
+function ddDrop(e) {
+  e.preventDefault();
+  e.currentTarget.style.borderStyle = 'dashed';
+  const id = e.dataTransfer.getData('text');
+  const itemEl = document.getElementById(id);
+  if(!itemEl) return;
+  const zoneId = e.currentTarget.id.replace('zone-','');
+  dropItem(itemEl, zoneId);
+}
+function checkDD() {
+  let correct = 0, total = 0;
+  document.querySelectorAll('.dd-placed').forEach(p => {
+    total++;
+    const ok = p.dataset.itemAnswer === p.dataset.droppedZone;
+    p.classList.toggle('correct', ok);
+    p.classList.toggle('wrong', !ok);
+    if(ok) correct++;
+  });
+  const res = document.getElementById('ddResult');
+  res.style.display = 'block';
+  res.innerHTML = correct === total && total === ddData.length
+    ? '<div class="info-note info-ok"><i class="ti ti-check" style="font-size:14px;flex-shrink:0" aria-hidden="true"></i><span>Sempurna! Semua '+total+' item benar. Kamu paham mana yang aman untuk bayi.</span></div>'
+    : '<div class="info-note info-amber"><i class="ti ti-alert-triangle" style="font-size:14px;flex-shrink:0" aria-hidden="true"></i><span>'+correct+' dari '+total+' benar. Item merah berarti salah kategori. Reset dan coba lagi.</span></div>';
+}
+function resetDD() { buildDD(); }
+buildDD();
+
+/* ─── MITOS VS FAKTA (S9) ──────────────────────────────────── */
+const myths = [
+  {stmt:'Bayi tidak boleh diberi kuning telur sebelum usia 1 tahun karena risiko alergi.',
+   ans:'mitos',
+   exp:'Rekomendasi terkini WHO dan AAP justru mendorong pengenalan telur dini (mulai 6 bulan) untuk mencegah alergi. Menunda paparan alergen sebenarnya meningkatkan risiko alergi.'},
+  {stmt:'Sayuran dan buah saja sudah cukup untuk memenuhi kebutuhan zat besi bayi.',
+   ans:'mitos',
+   exp:'Zat besi non-heme dari nabati hanya diserap 2–8% vs zat besi heme dari hewani yang diserap 15–35%. Protein hewani setiap hari adalah satu-satunya cara memenuhi kebutuhan 11mg zat besi bayi.'},
+  {stmt:'Menambahkan sedikit garam ke masakan bayi membuatnya lebih nafsu makan.',
+   ans:'mitos',
+   exp:'Ginjal bayi belum matang untuk memproses sodium. Garam juga membentuk preferensi rasa asin yang merusak pola makan jangka panjang. Masak tanpa garam sampai usia 1 tahun — bayi tidak memerlukan rasa yang kuat.'},
+  {stmt:'Bayi yang tumbuh di persentil 25 bisa jadi sehat asalkan kurva mengikuti lintasannya.',
+   ans:'fakta',
+   exp:'Persentil bukan ranking prestasi! Bayi sehat bisa tumbuh di persentil 10 atau 90 — yang penting kurva mengikuti lintasan yang konsisten, tidak turun lintas 2 persentil ke bawah dalam waktu singkat.'},
+  {stmt:'Suplemen zat besi harus diberikan ke semua bayi yang minum ASI setelah usia 6 bulan.',
+   ans:'mitos',
+   exp:'Suplemen diperlukan hanya jika bayi tidak mendapat cukup protein hewani dari MPASI, atau ada indikasi anemia dari pemeriksaan darah. Prioritas adalah food first — perbaiki menu sebelum suplemen.'}
+];
+(function buildMyths(){
+  document.getElementById('mythContainer').innerHTML = myths.map((m,i) =>
+    '<div class="myth-card">'+
+    '<div class="myth-statement">'+m.stmt+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn myth-btn-mitos" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">🚫 Mitos</button>'+
+    '<button class="myth-btn myth-btn-fakta" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">✅ Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth(i, chosen) {
+  const correct = myths[i].ans;
+  const mBtn = document.getElementById('mb'+i+'_mitos');
+  const fBtn = document.getElementById('mb'+i+'_fakta');
+  mBtn.disabled = true; fBtn.disabled = true;
+  if(chosen === 'mitos') {
+    mBtn.classList.add(correct==='mitos'?'correct':'wrong');
+    if(correct==='fakta') fBtn.classList.add('correct');
+  } else {
+    fBtn.classList.add(correct==='fakta'?'correct':'wrong');
+    if(correct==='mitos') mBtn.classList.add('correct');
+  }
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ─── AGE TABS (S10) ─────────────────────────────────────────── */
+function switchAge(btn, id) {
+  document.querySelectorAll('.age-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.age-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('age-'+id).classList.add('active');
+}
+
+/* ─── DECISION TREE (S12) ────────────────────────────────────── */
+const dtRoot = {
+  q: 'Apa yang sedang kamu hadapi terkait nutrisi bayimu?',
+  opts: [
+    {label:'Bayi tidak mau makan / GTM', next:{
+      q:'Sudah berapa lama GTM berlangsung?',
+      opts:[
+        {label:'1–3 hari', result:'normal',
+         msg:'GTM 1–3 hari adalah fase normal, terutama saat tumbuh gigi, sakit, atau setelah makanan baru. Tetap tawarkan, jangan paksa. Pastikan ASI tetap diberikan.'},
+        {label:'>1 minggu + berat tidak naik', result:'warn',
+         msg:'Ini perlu perhatian. Pantau berat badan dan konsultasikan ke dokter atau ahli gizi anak. Cek apakah ada faktor lain: tekstur tidak sesuai, posisi makan, atau kondisi medis.'},
+        {label:'Disertai muntah atau demam', result:'alert',
+         msg:'Segera konsultasi ke dokter. Muntah berulang + GTM bisa tanda infeksi saluran cerna atau kondisi lain yang butuh penanganan medis.'}
+      ]
+    }},
+    {label:'Khawatir kekurangan zat besi', next:{
+      q:'Apakah menu bayi sudah mengandung protein hewani setiap hari?',
+      opts:[
+        {label:'Belum — baru 1–2x seminggu', result:'warn',
+         msg:'Ini kemungkinan penyebab utama. Tingkatkan hati ayam / daging / ikan ke setiap hari. Pasangkan dengan sayuran kaya vitamin C. Setelah 2 minggu konsisten, evaluasi energi dan pucat bayi.'},
+        {label:'Sudah setiap hari, tapi bayi tampak pucat dan lesu', result:'alert',
+         msg:'Segera periksa darah lengkap (Hb, ferritin) ke dokter. Anemia defisiensi besi bisa terjadi meski diet cukup — mungkin ada masalah penyerapan atau kondisi lain.'},
+        {label:'Tidak yakin / ingin panduan memulai', result:'normal',
+         msg:'Mulai dengan: hati ayam kukus 3× seminggu, daging sapi/ayam 2× seminggu, ikan 2× seminggu, kuning telur 4–5× seminggu. Tambahkan brokoli atau paprika di setiap porsi untuk vitamin C.'}
+      ]
+    }},
+    {label:'Bayi alergi / reaksi setelah makan', next:{
+      q:'Seperti apa reaksi yang muncul?',
+      opts:[
+        {label:'Ruam kecil lokal, tidak sesak napas', result:'warn',
+         msg:'Hentikan makanan tersebut dan catat. Tunggu 2–4 minggu lalu coba lagi satu bahan satu per satu. Konsultasikan ke dokter sebelum mencoba ulang jika ruam berulang.'},
+        {label:'Sesak napas, wajah bengkak, atau muntah hebat', result:'alert',
+         msg:'DARURAT — segera ke IGD atau hubungi 119. Ini tanda anafilaksis yang butuh penanganan segera. Jangan tunggu untuk minum antihistamin saja.'},
+        {label:'Hanya lebih rewel / kentut banyak', result:'normal',
+         msg:'Kemungkinan bukan alergi — bisa karena adaptasi usus terhadap makanan baru atau gas dari sayuran tertentu. Ini normal di minggu pertama perkenalan makanan baru.'}
+      ]
+    }},
+    {label:'Berat badan tidak naik optimal', next:{
+      q:'Seberapa sering bayi makan per hari?',
+      opts:[
+        {label:'1–2x sehari, porsi kecil', result:'warn',
+         msg:'Tingkatkan frekuensi sesuai usia: 6–8 bln (2–3x), 9–11 bln (3x + 2 snack). Pastikan setiap porsi ada protein hewani + karbohidrat + lemak sehat. Pantau kurva di bulan berikutnya.'},
+        {label:'3x sehari + snack tapi BB tidak naik', result:'alert',
+         msg:'Konsultasi ke dokter anak atau ahli gizi. Mungkin perlu evaluasi: apakah kalori cukup, ada malabsorpsi, atau kondisi medis yang menghambat pertumbuhan.'},
+        {label:'Turun persentil 2 tingkat dalam 2 bulan', result:'alert',
+         msg:'Ini tanda faltering growth yang perlu penanganan segera. Segera rujuk ke dokter anak — mungkin perlu pemeriksaan lebih lanjut dan intervensi gizi intensif.'}
+      ]
+    }}
+  ]
+};
+let dtCurrent = dtRoot;
+let dtPath = [];
+function renderDT() {
+  document.getElementById('dtQuestion').textContent = dtCurrent.q;
+  const optsEl = document.getElementById('dtOpts');
+  const resEl = document.getElementById('dtResult');
+  const backEl = document.getElementById('dtBack');
+  const bcEl = document.getElementById('dtBreadcrumb');
+  optsEl.style.display = 'flex';
+  resEl.style.display = 'none';
+  backEl.style.display = dtPath.length > 0 ? 'inline-flex' : 'none';
+  bcEl.style.display = dtPath.length > 0 ? 'block' : 'none';
+  bcEl.textContent = dtPath.map(p=>p.label).join(' → ');
+  optsEl.innerHTML = dtCurrent.opts.map((o,i)=>
+    '<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>'
+  ).join('');
+}
+function chooseDT(i) {
+  const opt = dtCurrent.opts[i];
+  dtPath.push({label:opt.label, node:dtCurrent});
+  if(opt.next) {
+    dtCurrent = opt.next;
+    renderDT();
+  } else {
+    document.getElementById('dtOpts').style.display = 'none';
+    document.getElementById('dtBack').style.display = 'inline-flex';
+    const bcEl = document.getElementById('dtBreadcrumb');
+    bcEl.style.display = 'block';
+    bcEl.textContent = dtPath.map(p=>p.label).join(' → ');
+    const boxClass = opt.result==='alert'?'dt-result-alert':opt.result==='warn'?'dt-result-warn':'dt-result-box';
+    const icon = opt.result==='alert'?'ti-alert-circle':opt.result==='warn'?'ti-alert-triangle':'ti-check';
+    const resEl = document.getElementById('dtResult');
+    resEl.style.display = 'block';
+    resEl.innerHTML = '<div class="'+boxClass+'"><i class="ti '+icon+'" style="font-size:14px;margin-right:6px" aria-hidden="true"></i>'+opt.msg+'</div>';
+  }
+}
+function dtGoBack() {
+  if(dtPath.length === 0) return;
+  const prev = dtPath.pop();
+  dtCurrent = prev.node;
+  renderDT();
+}
+renderDT();
+
+/* ─── QUIZ (S13) ─────────────────────────────────────────────── */
+const quizData = [
+  {q:'Mengapa zat besi sangat kritis di usia 6 bulan?',
+   opts:['Karena bayi mulai gigi dan butuh kalsium','Karena cadangan zat besi lahir habis dan otak tumbuh pesat','Karena ASI tidak mengandung zat besi sama sekali','Karena bayi mulai aktif bergerak'],
+   ans:1,exp:'Bayi lahir dengan cadangan zat besi yang cukup untuk 4–6 bulan. Setelah itu, kebutuhan melonjak (11mg/hari) untuk mendukung pertumbuhan otak pesat. Defisiensi zat besi di fase ini merusak kognitif secara permanen.'},
+  {q:'Berapa persen penyerapan zat besi heme (dari hewani) dibanding non-heme (nabati)?',
+   opts:['Keduanya sama sekitar 5–8%','Heme 15–35%, non-heme 2–8%','Non-heme lebih tinggi karena nabati lebih banyak','Heme 50%, non-heme 25%'],
+   ans:1,exp:'Zat besi heme dari daging/hati/ikan diserap 15–35%, sedangkan non-heme dari nabati hanya 2–8%. Ini mengapa protein hewani setiap hari adalah kunci, bukan opsional.'},
+  {q:'Apa yang terjadi jika vitamin C dikonsumsi bersamaan dengan sumber zat besi nabati?',
+   opts:['Vitamin C mengurangi penyerapan besi','Tidak ada efek signifikan','Penyerapan zat besi meningkat hingga 3× lipat','Vitamin C menghambat enzim pencernaan'],
+   ans:2,exp:'Vitamin C mengubah zat besi ferri (Fe3+) menjadi ferro (Fe2+) yang lebih mudah diserap usus. Ini adalah strategi paling sederhana untuk meningkatkan penyerapan zat besi nabati secara dramatis.'},
+  {q:'Makanan mana yang HARUS dihindari untuk bayi di bawah 1 tahun?',
+   opts:['Ikan salmon karena merkuri tinggi','Madu karena risiko botulisme','Kuning telur karena kolesterol tinggi','Tempe karena terlalu berat dicerna'],
+   ans:1,exp:'Madu mengandung spora Clostridium botulinum yang dapat berkembang biak di usus bayi dan menghasilkan racun yang fatal. Salmon aman (merkuri rendah). Kuning telur direkomendasikan. Tempe baik untuk bayi.'},
+  {q:'Berapa frekuensi ideal pemberian ikan untuk bayi 9–11 bulan?',
+   opts:['1× sebulan sudah cukup','2–3× seminggu','Setiap hari sebagai sumber DHA utama','Ikan tidak direkomendasikan karena alergi'],
+   ans:1,exp:'2–3× seminggu memberikan DHA cukup untuk perkembangan otak tanpa risiko paparan merkuri berlebih. Pilih ikan kecil (sarden, kembung, tenggiri) yang lebih aman dari ikan predator besar.'},
+  {q:'Prinsip "eat the rainbow" dalam MPASI berarti:',
+   opts:['Memberi makanan berwarna artifisial','Mewarnai makanan bayi agar menarik','Memvariasikan warna sayuran/buah untuk memastikan berbagai fitokimia','Hanya memberi buah-buahan berwarna cerah'],
+   ans:2,exp:'Setiap warna sayuran/buah mengandung fitokimia berbeda. Merah (likopen), oranye (beta-karoten), hijau (klorofil, folat), ungu (antosianin), putih (allicin). Variasi warna = variasi nutrisi.'},
+  {q:'Pada usia berapa susu sapi murni boleh diberikan sebagai minuman utama?',
+   opts:['6 bulan','9 bulan','12 bulan ke atas','2 tahun ke atas'],
+   ans:2,exp:'Susu sapi murni sebagai minuman utama baru boleh setelah usia 12 bulan karena protein kasein dan whey-nya terlalu berat untuk ginjal bayi muda. Namun boleh digunakan dalam masakan (sup, bubur) sebelum usia 1 tahun.'},
+  {q:'Apa tanda terbaik bahwa nutrisi bayi tercukupi?',
+   opts:['Bayi tidak pernah menangis','Berat badan selalu di atas persentil 50','Kurva pertumbuhan mengikuti lintasan yang konsisten','Bayi tidur lebih dari 12 jam sehari'],
+   ans:2,exp:'Persentil bukan ranking — bayi sehat bisa di persentil 10 atau 90. Yang penting adalah konsistensi lintasan kurva. Penurunan 2 persentil ke bawah dalam 2 bulan adalah tanda faltering growth.'},
+  {q:'Lemak dalam MPASI seharusnya:',
+   opts:['Dibatasi agar bayi tidak gemuk','Dihindari dari sumber hewani','Mencakup 40–50% total kalori dari sumber sehat','Hanya diberikan dari suplemen DHA'],
+   ans:2,exp:'Otak bayi yang sedang tumbuh pesat butuh lemak sebagai bahan bakar dan komponen membran sel. 40–50% kalori dari lemak adalah kebutuhan normal di usia ini. Pembatasan lemak di bawah 2 tahun justru merugikan perkembangan otak.'},
+  {q:'Mengapa jus buah tidak direkomendasikan untuk bayi di bawah 1 tahun?',
+   opts:['Terlalu mahal dan tidak praktis','Rasa asamnya merusak email gigi','Tinggi gula, rendah serat, dan mengurangi nafsu makan untuk makanan bergizi','Buah tidak aman untuk bayi di bawah 1 tahun'],
+   ans:2,exp:'Jus memisahkan gula buah dari seratnya — hasilnya adalah konsentrasi gula tinggi tanpa manfaat serat. Ini mengurangi nafsu makan, meningkatkan risiko karies gigi, dan menggeser konsumsi makanan bergizi. Berikan buah utuh yang dihaluskan/dipotong kecil.'}
+];
+let qCurr = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  qCurr = 0; qScore = 0; qAnswered = false;
+  showQuestion();
+}
+function showQuestion() {
+  const q = quizData[qCurr];
+  const area = document.getElementById('quizArea');
+  const fillPct = Math.round((qCurr/quizData.length)*100);
+  area.innerHTML =
+    '<div class="quiz-progress"><span>Soal '+(qCurr+1)+' dari '+quizData.length+'</span><span>Skor: '+qScore+'</span></div>'+
+    '<div class="quiz-score-bar"><div class="quiz-score-fill" style="width:'+fillPct+'%"></div></div>'+
+    '<div class="card"><div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+
+    q.opts.map((o,i)=>'<button class="quiz-opt" id="qopt'+i+'" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+
+    '</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div></div>';
+  qAnswered = false;
+}
+function answerQuiz(chosen) {
+  if(qAnswered) return;
+  qAnswered = true;
+  const q = quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((b,i) => {
+    b.disabled = true;
+    if(i===q.ans) b.classList.add('correct');
+    else if(i===chosen) b.classList.add('wrong');
+  });
+  if(chosen===q.ans) qScore++;
+  document.getElementById('qexp').classList.add('show');
+  setTimeout(() => {
+    qCurr++;
+    if(qCurr < quizData.length) showQuestion();
+    else showQuizResult();
+  }, 1800);
+}
+function showQuizResult() {
+  const pct = Math.round((qScore/quizData.length)*100);
+  const grade = pct>=80?'🏆 Luar Biasa!':pct>=60?'👍 Bagus!':'📚 Pelajari Lagi';
+  const color = pct>=80?'var(--green)':pct>=60?'var(--sky)':'var(--warm)';
+  document.getElementById('quizArea').innerHTML =
+    '<div class="card" style="text-align:center;padding:28px 20px">'+
+    '<div style="font-size:44px;margin-bottom:12px">'+grade.split(' ')[0]+'</div>'+
+    '<div style="font-size:20px;font-weight:600;color:var(--text);margin-bottom:6px">'+grade.split(' ').slice(1).join(' ')+'</div>'+
+    '<div style="font-size:32px;font-weight:600;color:'+color+';margin:12px 0">'+qScore+' / '+quizData.length+'</div>'+
+    '<div style="font-size:14px;color:var(--muted);margin-bottom:20px">'+pct+'% jawaban benar</div>'+
+    (pct<80?'<div style="font-size:13px;color:var(--muted);background:var(--bg);border-radius:10px;padding:12px;margin-bottom:16px;line-height:1.6">Kembali ke materi untuk memperkuat pemahamanmu, terutama tentang zat besi dan makanan yang harus dihindari.</div>':'')+
+    '<button class="btn btn-sky" onclick="goTo(14)">Lanjutkan ke Refleksi →</button>'+
+    '<button class="btn btn-outline" style="margin-top:8px" onclick="renderQuiz()">Ulangi Kuis</button>'+
+    '</div>';
+}
+
+/* ─── REFLECTION (S14) ──────────────────────────────────────── */
+function setRefl(btn) {
+  btn.closest('.refl-btns').querySelectorAll('.refl-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+/* ─── ACTION PLAN (S14) ─────────────────────────────────────── */
+function toggleAction(el) {
+  el.classList.toggle('checked');
+  const all = document.querySelectorAll('#s14 .action-item');
+  const checked = document.querySelectorAll('#s14 .action-item.checked').length;
+  document.getElementById('s14Counter').textContent = checked + ' dari ' + all.length + ' aksi dicentang';
+}
+
+goTo(1);
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perilaku Toddler: Tantrum, Emosi & Kemandirian — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+  --warm:#F97316;--warm-light:#FFF0E6;
+  --green:#16A34A;--green-light:#DCFCE7;
+  --blue:#2563EB;--blue-light:#DBEAFE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--p),var(--pink));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+.chip-warm{background:var(--warm-light);color:#C2410C}
+.chip-blue{background:var(--blue-light);color:#1D4ED8}
+.chip-green{background:var(--green-light);color:#15803D}
+
+/* LAYOUT */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTON */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-blue{background:linear-gradient(135deg,#1E40AF,var(--blue));color:white}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK — biru-indigo gradient (unik untuk modul toddler) */
+.hook-hero{background:linear-gradient(145deg,#1E3A8A 0%,#3B82F6 50%,#8B5CF6 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-hero::after{content:'';position:absolute;left:-16px;bottom:-32px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:21px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:#1E3A8A;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--purple-light);color:var(--p);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--p);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--purple-light);font-size:13px;font-weight:500;color:#534AB7;line-height:1.5;border-top:.5px solid rgba(91,43,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--p)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(91,43,224,.2);transition:all .2s}
+.card-dot.active{background:var(--p);width:16px;border-radius:3px}
+
+/* TANTRUM TIMELINE (S4) — unik toddler */
+.tt-timeline{display:flex;flex-direction:column;gap:0}
+.tt-step{display:flex;gap:14px;cursor:pointer}
+.tt-left{display:flex;flex-direction:column;align-items:center;min-width:42px}
+.tt-circle{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0;transition:all .3s;border:1.5px solid rgba(37,99,235,.25);background:var(--blue-light);color:var(--blue)}
+.tt-circle.act{background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+.tt-vline{flex:1;width:1.5px;background:rgba(37,99,235,.15);margin:4px 0;min-height:16px}
+.tt-content{padding-bottom:18px;flex:1}
+.tt-phase{font-size:11px;color:var(--blue);font-weight:600;margin-bottom:2px;text-transform:uppercase;letter-spacing:.5px}
+.tt-event{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.tt-desc{font-size:13px;color:var(--muted);line-height:1.65;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.tt-desc.open{max-height:240px}
+.tt-tip{font-size:12px;padding:8px 10px;border-radius:8px;margin-top:6px;background:var(--blue-light);color:#1D4ED8;line-height:1.5;font-weight:500}
+
+/* FACTOR GRID */
+.factor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.factor-card{border-radius:14px;padding:14px;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.factor-card.open{border-color:rgba(91,43,224,.2)}
+.factor-icon-wrap{margin-bottom:8px}
+.factor-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
+.factor-impact{font-size:10px;font-weight:500;padding:3px 8px;border-radius:20px;display:inline-block}
+.factor-detail{font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px;display:none}
+.factor-card.open .factor-detail{display:block}
+
+/* EMOSI ACCORDION (S6) */
+.emosi-card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:14px;margin-bottom:10px;overflow:hidden;cursor:pointer}
+.emosi-header{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.emosi-badge{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.emosi-name{font-size:14px;font-weight:600;color:var(--text);flex:1}
+.emosi-tag{font-size:10px;font-weight:500;padding:3px 8px;border-radius:20px}
+.emosi-chevron{font-size:16px;color:var(--muted);transition:transform .25s;flex-shrink:0}
+.emosi-card.open .emosi-chevron{transform:rotate(180deg)}
+.emosi-detail{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.emosi-card.open .emosi-detail{max-height:300px}
+.emosi-detail-inner{padding:0 16px 14px;font-size:13px;color:var(--muted);line-height:1.7;border-top:.5px solid rgba(91,43,224,.08)}
+.emosi-strat{font-size:12px;padding:8px 10px;border-radius:8px;margin-top:8px;background:var(--purple-light);color:#534AB7;line-height:1.5;font-weight:500}
+
+/* FLIP CARDS */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.flip-wrap{height:140px;cursor:pointer;perspective:800px}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;border-radius:14px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;gap:6px}
+.flip-back{transform:rotateY(180deg)}
+.flip-front-title{font-size:13px;font-weight:600;line-height:1.3}
+.flip-hint{font-size:10px;opacity:.6}
+.flip-back-title{font-size:11px;font-weight:600;line-height:1.3;margin-bottom:2px}
+.flip-back-text{font-size:11px;line-height:1.5;opacity:.85}
+
+/* DRAG & DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;min-height:60px;background:rgba(91,43,224,.03);border-radius:12px;border:.5px dashed rgba(91,43,224,.2)}
+.dd-item{background:var(--card);border:.5px solid rgba(91,43,224,.2);border-radius:8px;padding:8px 12px;font-size:13px;cursor:grab;user-select:none;touch-action:none}
+.dd-item:active{cursor:grabbing;opacity:.7}
+.dd-zones{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px;margin-top:12px}
+.dd-zone{border-radius:14px;padding:12px;min-height:110px;border:2px dashed transparent;transition:all .2s}
+.dd-zone.drag-over{border-color:var(--p);background:var(--purple-light)}
+.dd-zone-label{font-size:12px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.dd-placed{border-radius:8px;padding:7px 10px;font-size:12px;margin-bottom:5px;font-weight:500}
+.dd-placed.correct{background:var(--green-light);color:#15803D}
+.dd-placed.wrong{background:#FEE2E2;color:#991B1B}
+
+/* MITOS VS FAKTA */
+.myth-card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+.myth-statement{font-size:15px;font-weight:500;color:var(--text);margin-bottom:14px;line-height:1.5}
+.myth-btns{display:flex;gap:10px}
+.myth-btn{flex:1;padding:10px;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;border:.5px solid rgba(91,43,224,.2);background:transparent;font-family:'Inter',sans-serif;transition:all .15s}
+.myth-btn:disabled{cursor:default}
+.myth-exp{font-size:13px;color:var(--muted);line-height:1.65;margin-top:12px;display:none;border-left:3px solid var(--p);padding-left:12px}
+.myth-exp.show{display:block}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:20px;margin:0 16px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.5}
+.dt-opts{display:flex;flex-direction:column;gap:8px}
+.dt-opt{padding:13px 16px;border-radius:12px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:14px;text-align:left;cursor:pointer;font-family:'Inter',sans-serif;color:var(--text);transition:all .15s}
+.dt-opt:hover{background:var(--purple-light);border-color:var(--p)}
+.dt-result{border-left:3px solid var(--teal);padding-left:14px;margin-top:16px;display:none}
+.dt-result.show{display:block}
+.dt-result-label{font-size:11px;font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.dt-result-text{font-size:14px;color:var(--text);line-height:1.65}
+.dt-breadcrumb{font-size:12px;color:var(--muted);margin-bottom:14px;min-height:16px}
+
+/* QUIZ */
+.quiz-q-text{font-size:15px;font-weight:500;color:var(--text);line-height:1.55;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:14px;text-align:left;cursor:pointer;font-family:'Inter',sans-serif;color:var(--text);transition:all .15s;line-height:1.4}
+.quiz-opt.correct{background:var(--green-light);border-color:var(--green);color:#15803D;font-weight:500}
+.quiz-opt.wrong{background:#FEE2E2;border-color:#EF4444;color:#991B1B}
+.quiz-exp{font-size:13px;color:var(--muted);line-height:1.65;margin-top:12px;display:none;border-left:3px solid var(--p);padding-left:12px}
+.quiz-exp.show{display:block}
+
+/* STORY CARDS */
+.story-card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.story-header{padding:16px 18px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.story-name{font-size:14px;font-weight:600;color:var(--text)}
+.story-sub{font-size:12px;color:var(--muted);margin-top:1px}
+.story-section{padding:0 18px 14px}
+.story-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;margin-top:12px}
+.story-text{font-size:13px;color:var(--text);line-height:1.7}
+.story-lesson{margin:14px 18px;background:var(--purple-light);border-radius:12px;padding:12px 14px;font-size:13px;font-weight:500;color:#534AB7;line-height:1.55;display:flex;gap:8px;align-items:flex-start}
+
+/* REFLECTION & ACTION */
+.refl-item{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:14px;padding:16px;margin-bottom:10px}
+.refl-q{font-size:14px;font-weight:500;color:var(--text);margin-bottom:12px;line-height:1.5}
+.refl-btns{display:flex;gap:8px}
+.refl-btn{flex:1;padding:10px;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;border:.5px solid rgba(91,43,224,.2);background:transparent;font-family:'Inter',sans-serif;transition:all .15s}
+.refl-btn.ya.sel{background:var(--green-light);border-color:var(--green);color:#15803D}
+.refl-btn.belum.sel{background:var(--blue-light);border-color:var(--blue);color:#1D4ED8}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:12px;margin-bottom:8px;cursor:pointer;transition:all .15s}
+.action-item.checked{background:var(--green-light);border-color:var(--green)}
+.action-check{width:22px;height:22px;border-radius:6px;border:1.5px solid rgba(91,43,224,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;margin-top:1px}
+.action-item.checked .action-check{background:var(--green);border-color:var(--green)}
+.action-text{font-size:13px;color:var(--text);line-height:1.55}
+.action-counter{font-size:13px;color:var(--muted);margin-bottom:10px}
+.summary-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-dot{width:8px;height:8px;border-radius:50%;background:var(--p);flex-shrink:0;margin-top:6px}
+.summary-text{font-size:13px;color:var(--text);line-height:1.6}
+.completion-hero{background:linear-gradient(145deg,#1E3A8A,#3B82F6,#8B5CF6);border-radius:20px;padding:28px 20px;margin:16px;text-align:center;color:white}
+.next-card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin:0 16px;display:flex;gap:14px;align-items:center}
+.next-icon{width:48px;height:48px;border-radius:14px;background:var(--purple-light);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.info-note{font-size:13px;border-radius:10px;padding:10px 13px;margin-bottom:10px;display:flex;gap:8px;align-items:flex-start;line-height:1.55}
+.info-purple{background:var(--purple-light);color:#534AB7}
+.info-blue{background:var(--blue-light);color:#1D4ED8}
+.info-green{background:var(--green-light);color:#15803D}
+.info-warm{background:var(--warm-light);color:#C2410C}
+.info-rose{background:var(--rose-light);color:var(--rose)}
+.info-ok{background:var(--green-light);color:#15803D}
+.info-red{background:#FEE2E2;color:#991B1B}
+
+/* AGE TABS (S10) */
+.age-tabs{display:flex;gap:6px;padding:0 16px;margin-bottom:14px;overflow-x:auto}
+.age-tab{padding:8px 16px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;border:.5px solid rgba(91,43,224,.2);background:transparent;white-space:nowrap;font-family:'Inter',sans-serif;color:var(--muted);transition:all .2s;flex-shrink:0}
+.age-tab.active{background:var(--p);color:white;border-color:var(--p)}
+.age-content{display:none;padding:0 16px}
+.age-content.active{display:block}
+.age-item{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:12px;padding:14px;margin-bottom:8px;display:flex;gap:12px;align-items:flex-start}
+.age-icon{font-size:20px;flex-shrink:0}
+.age-item-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px}
+.age-item-desc{font-size:12px;color:var(--muted);line-height:1.55}
+</style>
+</head>
+<body>
+<div class="module-wrap">
+  <div class="nav-bar">
+    <span class="nav-logo">Temanii</span>
+    <span class="nav-title" id="navTitle">Toddler & Emosi</span>
+    <span class="nav-step" id="navStep">1 / 14</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7.14%"></div></div>
+
+  <!-- S1: HOOK -->
+  <div class="screen active" id="s1">
+    <div class="hook-hero">
+      <div class="hook-hero::before"></div>
+      <div class="hook-icon"><i class="ti ti-mood-crazy-happy" style="font-size:30px;color:white" aria-hidden="true"></i></div>
+      <div class="hook-title">Tantrum Bukan Kenakalan — Ini Ilmunya</div>
+      <div class="hook-fact"><strong>Fakta mengejutkan:</strong> 87% orang tua merasa bersalah setelah menangani tantrum. Padahal, tantrum adalah tanda perkembangan otak yang <em>normal</em> — bukan kegagalan pengasuhan.</div>
+      <div class="hook-stats">
+        <div class="hook-stat"><div class="hook-stat-num">18–36</div><div class="hook-stat-label">Bulan: puncak tantrum</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">3–4×</div><div class="hook-stat-label">Rata-rata tantrum per hari</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">2–15</div><div class="hook-stat-label">Menit durasi rata-rata</div></div>
+      </div>
+      <div class="hook-q">"Kenapa anak saya menangis histeris hanya karena biskuitnya patah?"</div>
+      <button class="hook-btn" onclick="goTo(2)">Pahami Ilmunya →</button>
+    </div>
+  </div>
+
+  <!-- S2: TUJUAN BELAJAR -->
+  <div class="screen" id="s2">
+    <div class="ph"><span class="chip chip-blue">Tujuan Belajar</span>
+      <div class="ph-title">Yang Akan Kamu Kuasai</div>
+      <div class="ph-sub">5 kompetensi kunci untuk menavigasi fase toddler dengan lebih tenang.</div>
+    </div>
+    <div class="px">
+      <div class="card">
+        <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Memahami mengapa tantrum terjadi dari perspektif perkembangan otak</div></div>
+        <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Mengenali 5 emosi utama toddler dan cara merespons setiap jenisnya</div></div>
+        <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Menerapkan teknik co-regulation yang terbukti efektif menurunkan intensitas tantrum</div></div>
+        <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Mendorong kemandirian tanpa memaksakan autonomi terlalu dini</div></div>
+        <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Membedakan perilaku toddler normal vs tanda yang perlu evaluasi profesional</div></div>
+      </div>
+    </div>
+    <div class="btn-row"><button class="btn btn-outline" onclick="goTo(1)">← Kembali</button><button class="btn btn-purple" onclick="goTo(3)">Lanjutkan →</button></div>
+  </div>
+
+  <!-- S3: KARTU BELAJAR -->
+  <div class="screen" id="s3">
+    <div class="ph"><span class="chip chip-blue">Kartu Belajar</span>
+      <div class="ph-title">8 Konsep Kunci</div>
+      <div class="ph-sub">Ketuk panah untuk navigasi. Semua konsep penting di satu tempat.</div>
+    </div>
+    <div class="cards-carousel" id="carousel3">
+      <div class="cards-track" id="track3">
+
+        <div class="learn-card"><div class="learn-card-inner">
+          <div class="learn-card-header">
+            <div class="learn-card-icon" style="background:#DBEAFE"><i class="ti ti-brain" style="color:#1D4ED8;font-size:20px" aria-hidden="true"></i></div>
+            <div class="learn-card-title">Otak Toddler Secara Neurologis</div>
+            <div class="learn-card-body">Korteks prefrontal — bagian otak yang mengatur emosi, logika, dan kontrol diri — baru matang sempurna di usia 25 tahun. Pada toddler usia 1–3 tahun, bagian ini hampir tidak berfungsi. Yang aktif adalah amigdala: pusat respons emosi primitif "fight or flight".</div>
+          </div>
+          <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Toddler secara harfiah tidak mampu "berpikir sebelum bertindak" — bukan karena nakal, tapi karena perangkat otaknya belum tersedia.</span></div>
+          <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Takehome: Hukuman dan logika tidak efektif saat tantrum karena bagian otak yang memproses keduanya sedang offline.</span></div>
+        </div></div>
+
+        <div class="learn-card"><div class="learn-card-inner">
+          <div class="learn-card-header">
+            <div class="learn-card-icon" style="background:#FEE2E2"><i class="ti ti-flame" style="color:#DC2626;font-size:20px" aria-hidden="true"></i></div>
+            <div class="learn-card-title">Apa Itu Tantrum Sebenarnya?</div>
+            <div class="learn-card-body">Tantrum adalah ledakan emosi yang terjadi ketika toddler merasa overwhelmed — oleh frustrasi, kelelahan, lapar, atau stimulasi berlebih — dan tidak punya kemampuan bahasa maupun regulasi emosi yang cukup untuk mengekspresikannya secara berbeda. Ini adalah krisis emosi, bukan manipulasi.</div>
+          </div>
+          <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Studi menunjukkan tantrum memuncak antara 18–24 bulan dan mulai berkurang setelah usia 3,5 tahun seiring perkembangan bahasa.</span></div>
+          <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Takehome: Anak yang semakin banyak kosakata emosinya akan semakin jarang tantrum — bahasa adalah outlet yang lebih efisien dari ledakan fisik.</span></div>
+        </div></div>
+
+        <div class="learn-card"><div class="learn-card-inner">
+          <div class="learn-card-header">
+            <div class="learn-card-icon" style="background:#DCFCE7"><i class="ti ti-refresh" style="color:#15803D;font-size:20px" aria-hidden="true"></i></div>
+            <div class="learn-card-title">Co-Regulation: Kunci Utamanya</div>
+            <div class="learn-card-body">Toddler tidak bisa self-regulate (mengatur emosi sendiri) — mereka butuh co-regulation: pinjam sistem saraf orang tua yang tenang untuk menenangkan diri. Saat orang tua tetap calm, otak toddler "meniru" ketenangan itu melalui neuron cermin.</div>
+          </div>
+          <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Co-regulation bukan berarti memanjakan — ini adalah scaffolding emosional yang secara bertahap mengajarkan otak toddler cara mengatur diri sendiri.</span></div>
+          <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Takehome: Caramu merespons tantrum lebih penting dari isi tantrum itu sendiri.</span></div>
+        </div></div>
+
+        <div class="learn-card"><div class="learn-card-inner">
+          <div class="learn-card-header">
+            <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-mood-smile" style="color:var(--p);font-size:20px" aria-hidden="true"></i></div>
+            <div class="learn-card-title">Emotional Labeling</div>
+            <div class="learn-card-body">Memberi nama pada emosi ("Kamu marah karena mainannya diambil") secara harfiah menurunkan aktivitas amigdala. Ini disebut "name it to tame it" — proses yang mengaktifkan korteks prefrontal dan membantu toddler belajar mengenal emosinya sendiri.</div>
+          </div>
+          <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Penelitian UCLA oleh Dr. Matthew Lieberman menunjukkan pelabelan emosi mengurangi respons amigdala secara signifikan bahkan pada otak yang belum matang.</span></div>
+          <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Takehome: Ucapkan emosi anak sebelum mencoba solusi — ini mempercepat kembalinya ketenangan.</span></div>
+        </div></div>
+
+        <div class="learn-card"><div class="learn-card-inner">
+          <div class="learn-card-header">
+            <div class="learn-card-icon" style="background:#FFF0E6"><i class="ti ti-arrows-maximize" style="color:var(--warm);font-size:20px" aria-hidden="true"></i></div>
+            <div class="learn-card-title">Autonomy vs Keamanan</div>
+            <div class="learn-card-body">Toddler sedang dalam fase individuasi — secara naluriah mencari otonomi dan identitas diri. "Tidak!" dan "Aku mau sendiri!" adalah sinyal sehat, bukan pemberontakan. Tantangan orang tua: beri ruang eksplorasi seluas mungkin dalam batas yang aman dan tidak negosiable.</div>
+          </div>
+          <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Memberikan pilihan terbatas ("Mau pakai baju merah atau biru?") memberi rasa kontrol tanpa membebani toddler dengan terlalu banyak opsi.</span></div>
+          <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Takehome: Pilih pertempuranmu — tidak semua hal harus jadi aturan. Fleksibilitas di area kecil mengurangi konflik besar.</span></div>
+        </div></div>
+
+        <div class="learn-card"><div class="learn-card-inner">
+          <div class="learn-card-header">
+            <div class="learn-card-icon" style="background:#FBEAF0"><i class="ti ti-hierarchy" style="color:var(--rose);font-size:20px" aria-hidden="true"></i></div>
+            <div class="learn-card-title">Disiplin Positif vs Hukuman</div>
+            <div class="learn-card-body">Hukuman (ancaman, teriak, time-out panjang) mengaktifkan respons stres kortisol yang justru memperburuk kemampuan regulasi otak. Disiplin positif — konsekuensi logis, redirect, dan natural consequence — mengajarkan sambil mempertahankan koneksi.</div>
+          </div>
+          <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Time-out efektif hanya ketika dipakai untuk "cooling down" bersama, bukan sebagai hukuman isolasi — dan hanya pada anak di atas 3 tahun yang sudah bisa bicara.</span></div>
+          <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Takehome: Konsekuensi yang masuk akal dan bisa diprediksi mengajarkan lebih efektif dari marah-marah.</span></div>
+        </div></div>
+
+        <div class="learn-card"><div class="learn-card-inner">
+          <div class="learn-card-header">
+            <div class="learn-card-icon" style="background:#F7FEE7"><i class="ti ti-plant" style="color:#65A30D;font-size:20px" aria-hidden="true"></i></div>
+            <div class="learn-card-title">Kemandirian Bertahap</div>
+            <div class="learn-card-body">Kemandirian bukan tentang membiarkan anak melakukan segalanya sendiri — tapi tentang memberi kesempatan mencoba dalam lingkungan yang supportif. Konsep "scaffolding": orang tua memberi bantuan minimal yang dibutuhkan, lalu secara bertahap mengurangi bantuan seiring kemampuan anak tumbuh.</div>
+          </div>
+          <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Anak yang terlalu banyak dibantu (helicopter) dan terlalu sedikit dibantu (permissive) keduanya kesulitan membangun kepercayaan diri yang sehat.</span></div>
+          <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Takehome: "Kamu bisa melakukannya — dan aku di sini jika kamu butuh bantuan" adalah kalimat scaffolding yang sempurna.</span></div>
+        </div></div>
+
+        <div class="learn-card"><div class="learn-card-inner">
+          <div class="learn-card-header">
+            <div class="learn-card-icon" style="background:#DBEAFE"><i class="ti ti-alert-triangle" style="color:#1D4ED8;font-size:20px" aria-hidden="true"></i></div>
+            <div class="learn-card-title">Kapan Harus Khawatir?</div>
+            <div class="learn-card-body">Tanda tantrum yang perlu evaluasi profesional: berlangsung >25 menit, terjadi >5 kali per hari, ada cedera diri atau orang lain, tidak ada improvement setelah usia 4 tahun, disertai regresi perkembangan signifikan, atau sulit ditenangkan sama sekali.</div>
+          </div>
+          <div class="learn-card-illus"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Tantrum yang sangat sering dan intens bisa jadi indikator sensory processing issues, anxiety, atau kondisi perkembangan lain yang butuh asesmen.</span></div>
+          <div class="learn-card-takehome"><i class="ti ti-star" aria-hidden="true"></i><span>Takehome: Percaya insting orang tua — jika merasa ada yang berbeda dari anak lain seusianya, konsultasi tidak pernah salah.</span></div>
+        </div></div>
+
+      </div>
+    </div>
+    <div class="card-nav">
+      <button class="card-nav-btn" id="prevBtn3" onclick="moveCard('prev',3)" disabled>‹ Prev</button>
+      <div class="card-dots" id="dots3"></div>
+      <button class="card-nav-btn" id="nextBtn3" onclick="moveCard('next',3)">Next ›</button>
+    </div>
+    <div class="btn-row"><button class="btn btn-outline" onclick="goTo(2)">← Kembali</button><button class="btn btn-purple" onclick="goTo(4)">Lanjutkan →</button></div>
+  </div>
+
+  <!-- S4: TANTRUM TIMELINE -->
+  <div class="screen" id="s4">
+    <div class="ph"><span class="chip chip-blue">Interaktif</span>
+      <div class="ph-title">Fase-Fase Tantrum</div>
+      <div class="ph-sub">Ketuk tiap fase untuk memahami apa yang terjadi dan cara terbaik merespons.</div>
+    </div>
+    <div class="px">
+      <div class="info-note info-blue"><i class="ti ti-hand-click" style="font-size:14px;flex-shrink:0" aria-hidden="true"></i><span>Ketuk tiap fase untuk membuka detail & tips respons</span></div>
+      <div class="tt-timeline" id="ttTimeline"></div>
+    </div>
+    <div class="btn-row"><button class="btn btn-outline" onclick="goTo(3)">← Kembali</button><button class="btn btn-purple" onclick="goTo(5)">Lanjutkan →</button></div>
+  </div>
+
+  <!-- S5: FAKTOR PEMICU -->
+  <div class="screen" id="s5">
+    <div class="ph"><span class="chip chip-blue">Interaktif</span>
+      <div class="ph-title">8 Pemicu Utama Tantrum</div>
+      <div class="ph-sub">Ketuk tiap kartu untuk melihat detail dan strategi penanganan.</div>
+    </div>
+    <div class="px">
+      <div class="factor-grid" id="factorGrid5"></div>
+    </div>
+    <div class="btn-row" style="margin-top:12px"><button class="btn btn-outline" onclick="goTo(4)">← Kembali</button><button class="btn btn-purple" onclick="goTo(6)">Lanjutkan →</button></div>
+  </div>
+
+  <!-- S6: EMOSI ACCORDION -->
+  <div class="screen" id="s6">
+    <div class="ph"><span class="chip chip-blue">Panduan Emosi</span>
+      <div class="ph-title">5 Emosi Utama Toddler</div>
+      <div class="ph-sub">Setiap emosi butuh respons berbeda. Ketuk untuk membuka panduan.</div>
+    </div>
+    <div class="px" id="emosiGrid"></div>
+    <div class="btn-row"><button class="btn btn-outline" onclick="goTo(5)">← Kembali</button><button class="btn btn-purple" onclick="goTo(7)">Lanjutkan →</button></div>
+  </div>
+
+  <!-- S7: FLIP CARDS -->
+  <div class="screen" id="s7">
+    <div class="ph"><span class="chip chip-blue">Flip Cards</span>
+      <div class="ph-title">Teknik Co-Regulation</div>
+      <div class="ph-sub">Ketuk kartu untuk melihat cara melakukannya.</div>
+    </div>
+    <div class="flip-grid" id="flipGrid7"></div>
+    <div style="height:12px"></div>
+    <div class="btn-row"><button class="btn btn-outline" onclick="goTo(6)">← Kembali</button><button class="btn btn-purple" onclick="goTo(8)">Lanjutkan →</button></div>
+  </div>
+
+  <!-- S8: DRAG & DROP -->
+  <div class="screen" id="s8">
+    <div class="ph"><span class="chip chip-blue">Drag & Drop</span>
+      <div class="ph-title">Respons: Efektif vs Tidak Efektif</div>
+      <div class="ph-sub">Seret tiap respons ke kategori yang tepat saat menghadapi tantrum.</div>
+    </div>
+    <div class="info-note info-purple" style="margin:0 16px 10px"><i class="ti ti-info-circle" style="font-size:14px;flex-shrink:0" aria-hidden="true"></i><span>Seret item ke zona yang sesuai</span></div>
+    <div class="dd-items" id="ddItems8" style="margin:0 16px 4px"></div>
+    <div class="dd-zones" id="ddZones8">
+      <div class="dd-zone" id="zone8-efektif"
+        ondragover="ddAllowDrop(event)" ondragleave="ddLeaveDrop(event)" ondrop="ddDrop(event,'8')">
+        <div class="dd-zone-label" style="color:#15803D"><i class="ti ti-check" aria-hidden="true"></i> Efektif</div>
+      </div>
+      <div class="dd-zone" id="zone8-tidak"
+        ondragover="ddAllowDrop(event)" ondragleave="ddLeaveDrop(event)" ondrop="ddDrop(event,'8')">
+        <div class="dd-zone-label" style="color:#991B1B"><i class="ti ti-x" aria-hidden="true"></i> Tidak Efektif</div>
+      </div>
+    </div>
+    <div id="ddResult8" style="padding:0 16px;margin-top:8px"></div>
+    <div style="padding:0 16px;margin-top:6px"><button class="btn btn-outline btn-sm" onclick="buildDD8()">🔄 Reset</button></div>
+    <div class="btn-row" style="margin-top:12px"><button class="btn btn-outline" onclick="goTo(7)">← Kembali</button><button class="btn btn-purple" onclick="goTo(9)">Lanjutkan →</button></div>
+  </div>
+
+  <!-- S9: MITOS VS FAKTA -->
+  <div class="screen" id="s9">
+    <div class="ph"><span class="chip chip-blue">Mitos vs Fakta</span>
+      <div class="ph-title">Seberapa Besar Kamu Tahu?</div>
+      <div class="ph-sub">Pilih Mitos atau Fakta untuk setiap pernyataan.</div>
+    </div>
+    <div class="px" id="mythContainer9"></div>
+    <div class="btn-row"><button class="btn btn-outline" onclick="goTo(8)">← Kembali</button><button class="btn btn-purple" onclick="goTo(10)">Lanjutkan →</button></div>
+  </div>
+
+  <!-- S10: AGE TABS -->
+  <div class="screen" id="s10">
+    <div class="ph"><span class="chip chip-blue">Per Usia</span>
+      <div class="ph-title">Ekspektasi Sesuai Usia</div>
+      <div class="ph-sub">Perilaku toddler sangat berbeda tiap rentang usia. Pilih usia anakmu.</div>
+    </div>
+    <div class="age-tabs">
+      <button class="age-tab active" onclick="switchAge('a',this)">12–18 bln</button>
+      <button class="age-tab" onclick="switchAge('b',this)">18–24 bln</button>
+      <button class="age-tab" onclick="switchAge('c',this)">2–3 tahun</button>
+      <button class="age-tab" onclick="switchAge('d',this)">3–4 tahun</button>
+    </div>
+    <div class="age-content active" id="age-a">
+      <div class="age-item"><div class="age-icon">😤</div><div><div class="age-item-title">Frustrasi fisik dominan</div><div class="age-item-desc">Bahasa belum cukup — menangis, memukul, dan melempar adalah satu-satunya cara berkomunikasi kebutuhan.</div></div></div>
+      <div class="age-item"><div class="age-icon">👆</div><div><div class="age-item-title">Eksplorasi tanpa batas</div><div class="age-item-desc">Tidak paham bahaya. Tugas orang tua adalah childproof lingkungan, bukan melarang eksplorasi.</div></div></div>
+      <div class="age-item"><div class="age-icon">😰</div><div><div class="age-item-title">Separation anxiety memuncak</div><div class="age-item-desc">Tangisan saat orang tua pergi adalah normal — bukan manipulasi. Perpisahan singkat tapi konsisten membantu.</div></div></div>
+      <div class="info-note info-blue"><i class="ti ti-bulb" style="font-size:14px;flex-shrink:0" aria-hidden="true"></i><span>Fokus usia ini: keamanan fisik + koneksi emosional. Belum waktunya banyak aturan.</span></div>
+    </div>
+    <div class="age-content" id="age-b">
+      <div class="age-item"><div class="age-icon">🌋</div><div><div class="age-item-title">Puncak tantrum</div><div class="age-item-desc">18–24 bulan adalah periode terpanas. Otonomi meledak tapi kemampuan bahasa dan regulasi masih sangat terbatas.</div></div></div>
+      <div class="age-item"><div class="age-icon">🚫</div><div><div class="age-item-title">"Tidak!" adalah kata favorit</div><div class="age-item-desc">Ini bukan pemberontakan — ini uji batas yang sehat. Respons konsisten lebih efektif dari melarang kata "tidak".</div></div></div>
+      <div class="age-item"><div class="age-icon">🪞</div><div><div class="age-item-title">Egosentris penuh</div><div class="age-item-desc">Belum bisa memahami perspektif orang lain. Berbagi masih sangat sulit secara neurologis — bukan pilihan, tapi keterbatasan.</div></div></div>
+      <div class="info-note info-warm"><i class="ti ti-bulb" style="font-size:14px;flex-shrink:0" aria-hidden="true"></i><span>Strategi terbaik: pilihan terbatas, rutinitas konsisten, dan banyak validasi emosi.</span></div>
+    </div>
+    <div class="age-content" id="age-c">
+      <div class="age-item"><div class="age-icon">💬</div><div><div class="age-item-title">Bahasa mulai membantu</div><div class="age-item-desc">Kosakata emosi mulai bisa dipakai. Anak mulai bisa bilang "aku marah" sebagai pengganti memukul — dukung dan validasi ini.</div></div></div>
+      <div class="age-item"><div class="age-icon">🤝</div><div><div class="age-item-title">Bermain paralel ke kooperatif</div><div class="age-item-desc">Mulai bisa bermain dengan anak lain meski masih sering konflik soal giliran dan kepemilikan.</div></div></div>
+      <div class="age-item"><div class="age-icon">🎭</div><div><div class="age-item-title">Bermain pura-pura kompleks</div><div class="age-item-desc">Imaginative play menjadi cara memproses emosi. Dukung role play dan jangan selalu "menang" dalam permainan bersama anak.</div></div></div>
+      <div class="info-note info-green"><i class="ti ti-bulb" style="font-size:14px;flex-shrink:0" aria-hidden="true"></i><span>Ini waktu terbaik mulai ajarkan kosakata emosi secara eksplisit melalui buku dan bermain.</span></div>
+    </div>
+    <div class="age-content" id="age-d">
+      <div class="age-item"><div class="age-icon">🧠</div><div><div class="age-item-title">Regulasi emosi mulai berkembang</div><div class="age-item-desc">Anak mulai bisa "mengingat" aturan saat emosi tidak terlalu tinggi. Konsekuensi logis mulai bisa dipahami.</div></div></div>
+      <div class="age-item"><div class="age-icon">👫</div><div><div class="age-item-title">Empati mulai muncul</div><div class="age-item-desc">Anak mulai peduli jika temannya menangis. Ini adalah jendela emas untuk mengajarkan empati secara eksplisit.</div></div></div>
+      <div class="age-item"><div class="age-icon">⚖️</div><div><div class="age-item-title">Negosiasi dan bargaining</div><div class="age-item-desc">"Tapi kenapa?" yang tak henti-henti adalah tanda kognitif positif. Jelaskan alasan aturan — anak usia ini sudah bisa memproses.</div></div></div>
+      <div class="info-note info-purple"><i class="ti ti-bulb" style="font-size:14px;flex-shrink:0" aria-hidden="true"></i><span>Jika tantrum masih sangat sering dan intens di usia ini, pertimbangkan evaluasi profesional.</span></div>
+    </div>
+    <div class="btn-row" style="margin-top:12px"><button class="btn btn-outline" onclick="goTo(9)">← Kembali</button><button class="btn btn-purple" onclick="goTo(11)">Lanjutkan →</button></div>
+  </div>
+
+  <!-- S11: STUDI KASUS -->
+  <div class="screen" id="s11">
+    <div class="ph"><span class="chip chip-blue">Studi Kasus</span>
+      <div class="ph-title">Dari Kehidupan Nyata</div>
+      <div class="ph-sub">Dua skenario berbeda, dua pendekatan berbeda — dan apa yang bisa dipelajari.</div>
+    </div>
+    <div class="px">
+      <div class="story-card">
+        <div class="story-header">
+          <div class="story-avatar" style="background:#DBEAFE">👩</div>
+          <div><div class="story-name">Mama Rara, ibu dari Kenzie (2,5 tahun)</div><div class="story-sub">Tantrum di supermarket</div></div>
+        </div>
+        <div class="story-section">
+          <div class="story-label">Situasi</div>
+          <div class="story-text">Kenzie tiba-tiba terjatuh ke lantai supermarket menangis histeris karena tidak boleh ambil permen. Mama Rara langsung merasa malu karena semua orang melihat.</div>
+          <div class="story-label">Respons Pertama (Tidak Efektif)</div>
+          <div class="story-text">Mama Rara berbisik keras "Malu-maluin! Berhenti!" sambil menarik tangan Kenzie berdiri. Kenzie semakin histeris dan memukul-mukul lantai.</div>
+          <div class="story-label">Yang Dipelajari & Diubah</div>
+          <div class="story-text">Setelah belajar co-regulation, Mama Rara turun ke lantai, duduk di samping Kenzie dengan tenang, dan berbisik pelan: "Mama tahu kamu sangat ingin permennya. Itu bikin kamu sedih banget ya." Kenzie berhenti menangis dalam 90 detik.</div>
+        </div>
+        <div class="story-lesson"><i class="ti ti-bulb" style="font-size:15px;flex-shrink:0;margin-top:1px" aria-hidden="true"></i><span>Validasi emosi tanpa menyerah pada tuntutan adalah kunci. Turun ke level anak secara fisik pun membantu.</span></div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-header">
+          <div class="story-avatar" style="background:#DCFCE7">👨</div>
+          <div><div class="story-name">Papa Dito, ayah dari Nara (3 tahun)</div><div class="story-sub">Kemandirian makan</div></div>
+        </div>
+        <div class="story-section">
+          <div class="story-label">Situasi</div>
+          <div class="story-text">Nara selalu minta makan sendiri tapi makanan selalu berserakan. Papa Dito sering mengambil alih sendok karena frustrasi dengan kekacauan.</div>
+          <div class="story-label">Dampak Pengambilalihan</div>
+          <div class="story-text">Nara mulai malas makan, sering menolak duduk di kursi makan, dan kepercayaan dirinya menurun. Papa Dito baru sadar saat guru PAUD bilang Nara tidak mau memegang sendok.</div>
+          <div class="story-label">Pendekatan Baru</div>
+          <div class="story-text">Papa Dito menyiapkan taplak anti-bocor, memberi sendok yang mudah digenggam, dan membiarkan Nara makan sendiri meski lambat dan berantakan. Dalam 3 minggu, Nara sudah bisa makan hampir tanpa tumpah dan antusias banget saat makan.</div>
+        </div>
+        <div class="story-lesson"><i class="ti ti-bulb" style="font-size:15px;flex-shrink:0;margin-top:1px" aria-hidden="true"></i><span>Kekacauan yang diizinkan adalah investasi pada kemandirian jangka panjang. Siapkan lingkungannya, bukan kendalikan anaknya.</span></div>
+      </div>
+    </div>
+    <div class="btn-row"><button class="btn btn-outline" onclick="goTo(10)">← Kembali</button><button class="btn btn-purple" onclick="goTo(12)">Lanjutkan →</button></div>
+  </div>
+
+  <!-- S12: DECISION TREE -->
+  <div class="screen" id="s12">
+    <div class="ph"><span class="chip chip-blue">Decision Tree</span>
+      <div class="ph-title">Apa yang Harus Aku Lakukan?</div>
+      <div class="ph-sub">Jawab pertanyaan untuk mendapat panduan situasional.</div>
+    </div>
+    <div class="dt-card">
+      <div class="dt-breadcrumb" id="dtBreadcrumb12"></div>
+      <div class="dt-q" id="dtQ12"></div>
+      <div class="dt-opts" id="dtOpts12"></div>
+      <div class="dt-result" id="dtResult12">
+        <div class="dt-result-label">Rekomendasi</div>
+        <div class="dt-result-text" id="dtResultText12"></div>
+      </div>
+    </div>
+    <div style="padding:0 16px;margin-top:10px"><button class="btn btn-outline btn-sm" onclick="resetDT12()">↩ Mulai Ulang</button></div>
+    <div class="btn-row" style="margin-top:10px"><button class="btn btn-outline" onclick="goTo(11)">← Kembali</button><button class="btn btn-purple" onclick="goTo(13)">Lanjutkan →</button></div>
+  </div>
+
+  <!-- S13: KUIS -->
+  <div class="screen" id="s13">
+    <div class="ph"><span class="chip chip-blue">Kuis</span>
+      <div class="ph-title">Uji Pemahamanmu</div>
+      <div class="ph-sub">10 soal. Tidak ada batas waktu — pikirkan baik-baik.</div>
+    </div>
+    <div class="px" id="quizContainer13"></div>
+    <div class="btn-row"><button class="btn btn-outline" onclick="goTo(12)">← Kembali</button></div>
+  </div>
+
+  <!-- S14: REFLEKSI + AKSI + RINGKASAN -->
+  <div class="screen" id="s14">
+    <div class="completion-hero">
+      <div style="font-size:40px;margin-bottom:10px">🎉</div>
+      <div style="font-size:20px;font-weight:600;margin-bottom:6px">Modul Selesai!</div>
+      <div style="font-size:14px;opacity:.85">Kamu sudah memahami ilmu di balik perilaku toddler</div>
+    </div>
+
+    <div class="ph"><span class="chip chip-blue">Refleksi</span>
+      <div class="ph-title">Jujur Sama Diri Sendiri</div>
+    </div>
+    <div class="px" id="reflContainer14"></div>
+
+    <div class="ph" style="padding-top:10px"><span class="chip chip-green">Action Plan</span>
+      <div class="ph-title">Komitmen Minggu Ini</div>
+      <div class="action-counter" id="actionCounter14">0 dari 9 dilakukan</div>
+    </div>
+    <div class="px" id="actionContainer14"></div>
+
+    <div class="ph" style="padding-top:10px"><span class="chip chip-purple">Ringkasan</span>
+      <div class="ph-title">5 Insight Utama</div>
+    </div>
+    <div class="px"><div class="card" id="summaryCard14"></div></div>
+
+    <div class="ph" style="padding-top:4px"><span class="chip chip-teal">Selanjutnya</span></div>
+    <div class="next-card">
+      <div class="next-icon"><i class="ti ti-school" style="font-size:22px;color:var(--p)" aria-hidden="true"></i></div>
+      <div>
+        <div style="font-size:14px;font-weight:600;color:var(--text)">Stimulasi & Tumbuh Kembang Optimal</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px">Aktivitas bermain yang mendukung perkembangan kognitif, bahasa, dan sosial-emosional toddler</div>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:14px">
+      <button class="btn btn-outline" onclick="goTo(13)">← Kembali</button>
+      <button class="btn btn-blue" onclick="restartModule()">Ulangi Modul</button>
+    </div>
+  </div>
+
+</div><!-- end module-wrap -->
+
+<script>
+/* ─── NAVIGATION ───────────────────────────────────────────────── */
+const TOTAL = 14;
+const screenTitles = ['','Intro','Tujuan Belajar','Kartu Belajar','Fase Tantrum','Pemicu Tantrum','Emosi Toddler','Co-Regulation','Drag & Drop','Mitos vs Fakta','Per Usia','Studi Kasus','Decision Tree','Kuis','Refleksi & Aksi'];
+let currentScreen = 1;
+function goTo(n) {
+  document.getElementById('s'+currentScreen).classList.remove('active');
+  document.getElementById('s'+n).classList.add('active');
+  currentScreen = n;
+  document.getElementById('navTitle').textContent = screenTitles[n];
+  document.getElementById('navStep').textContent = n+' / '+TOTAL;
+  document.getElementById('progressFill').style.width = (n/TOTAL*100).toFixed(2)+'%';
+  window.scrollTo(0,0);
+  if(n===13) renderQuiz13();
+}
+function restartModule() {
+  qCurr=0; qScore=0; qAnswered=false;
+  dtCurrent=dtRoot12; dtPath12=[];
+  document.getElementById('dtBreadcrumb12').textContent='';
+  document.getElementById('dtResult12').classList.remove('show');
+  renderDT12();
+  goTo(1);
+}
+
+/* ─── CAROUSEL ─────────────────────────────────────────────────── */
+const carouselState={3:{curr:0,total:8}};
+(function initCarousels(){
+  Object.keys(carouselState).forEach(id=>{
+    const s=carouselState[id]; const total=s.total;
+    const dotsEl=document.getElementById('dots'+id);
+    dotsEl.innerHTML=Array.from({length:total},(_,i)=>'<div class="card-dot'+(i===0?' active':'')+'"></div>').join('');
+  });
+})();
+function moveCard(dir,id){
+  const s=carouselState[id];
+  if(dir==='next'&&s.curr<s.total-1)s.curr++;
+  else if(dir==='prev'&&s.curr>0)s.curr--;
+  document.getElementById('track'+id).style.transform='translateX(-'+s.curr+'00%)';
+  document.querySelectorAll('#dots'+id+' .card-dot').forEach((d,i)=>d.classList.toggle('active',i===s.curr));
+  document.getElementById('prevBtn'+id).disabled=s.curr===0;
+  document.getElementById('nextBtn'+id).disabled=s.curr===s.total-1;
+}
+
+/* ─── TANTRUM TIMELINE (S4) ────────────────────────────────────── */
+const ttSteps = [
+  {phase:'Fase Pembangun',event:'Tension Building',
+   desc:'Anak mulai menunjukkan tanda stres kecil: rewel, sensitif, tidak sabaran. Ini adalah jendela emas — intervensi di sini paling efektif. Tanda: menggosok mata, merengek, menempel ke orang tua.',
+   tip:'Tawarkan pelukan, snack, atau aktivitas tenang. Ubah lingkungan atau jadwal. Jangan tunggu sampai meledak.'},
+  {phase:'Titik Penyulut',event:'Trigger Event',
+   desc:'Ada satu kejadian yang "menyulut": permintaan ditolak, mainan direbut, rutinitas berubah, atau terlalu lelah. Trigger sering tampak sepele — tapi otak toddler sudah dalam kondisi overwhelmed sebelumnya.',
+   tip:'Identifikasi pola trigger anak. Banyak tantrum bisa dicegah dengan menghindari trigger di saat anak sudah lelah atau lapar.'},
+  {phase:'Ledakan Penuh',event:'Full Tantrum',
+   desc:'Amigdala mengambil alih sepenuhnya. Menangis, berteriak, memukul, melempar, atau terjatuh ke lantai. Pada titik ini, logika dan negosiasi tidak akan berhasil — otak "berpikir" sudah offline.',
+   tip:'Pastikan keamanan fisik. Tetap tenang, jangan ikut berteriak. Duduk di dekat anak tanpa memaksa kontak. Katakan sedikit saja — "Mama di sini."'},
+  {phase:'Puncak Intensitas',event:'Peak Intensity',
+   desc:'Intensitas tertinggi — biasanya berlangsung 1–3 menit. Anak mungkin sampai tersedak karena menangis. Pernapasan cepat dan tidak teratur. Ini adalah fase terberat untuk orang tua karena terasa tidak ada yang bisa dilakukan.',
+   tip:'Ini memang waktunya menunggu dengan tenang. Kehadiran orang tua yang tidak reaktif adalah intervensi terbaik saat ini.'},
+  {phase:'Penurunan Intensitas',event:'Recovery Phase',
+   desc:'Anak mulai dapat kembali mengontrol napas. Menangis mulai mereda menjadi isak-isak. Mungkin masih menolak kontak fisik atau justru tiba-tiba minta pelukan. Kedua respons adalah normal.',
+   tip:'Ikuti sinyal anak. Jika minta pelukan, beri tanpa syarat. Jika masih butuh ruang, beri sambil tetap hadir. Jangan tanya "Kenapa kamu nangis?" belum.'},
+  {phase:'Rekonneksi',event:'Reconnection',
+   desc:'Korteks prefrontal mulai online kembali. Anak mungkin terlihat lelah, bingung, atau bahkan malu. Ini adalah momen paling penting: reconnect dulu sebelum bicara tentang perilaku. Pelukan panjang, kontak mata, dan kata-kata hangat.',
+   tip:'"Kamu sudah melewati perasaan yang sangat besar. Mama/Papa selalu di sini." — Setelah tenang dan terhubung, baru boleh bicara singkat soal apa yang terjadi.'}
+];
+(function buildTT(){
+  document.getElementById('ttTimeline').innerHTML = ttSteps.map((s,i)=>
+    '<div class="tt-step" onclick="toggleTT('+i+')">'+
+    '<div class="tt-left">'+
+    '<div class="tt-circle" id="ttc'+i+'">'+(i+1)+'</div>'+
+    (i<ttSteps.length-1?'<div class="tt-vline"></div>':'')+
+    '</div>'+
+    '<div class="tt-content">'+
+    '<div class="tt-phase">'+s.phase+'</div>'+
+    '<div class="tt-event">'+s.event+'</div>'+
+    '<div class="tt-desc" id="ttd'+i+'">'+s.desc+
+    '<div class="tt-tip"><i class="ti ti-bulb" style="font-size:13px;margin-right:4px" aria-hidden="true"></i>'+s.tip+'</div>'+
+    '</div></div></div>'
+  ).join('');
+})();
+function toggleTT(idx){
+  for(let i=0;i<ttSteps.length;i++){
+    const isOpen=i===idx&&!document.getElementById('ttd'+i).classList.contains('open');
+    document.getElementById('ttc'+i).classList.toggle('act',isOpen);
+    document.getElementById('ttd'+i).classList.toggle('open',isOpen);
+  }
+}
+
+/* ─── FACTOR GRID (S5) ─────────────────────────────────────────── */
+const factors5=[
+  {icon:'ti-moon',bg:'#DBEAFE',ic:'#1D4ED8',name:'Kelelahan',tag:'Pemicu #1',tc:'#1D4ED8',tb:'#DBEAFE',detail:'Toddler yang kurang tidur memiliki ambang frustrasi yang jauh lebih rendah. Jadwal tidur konsisten adalah investasi terbaik untuk mengurangi tantrum.'},
+  {icon:'ti-bread',bg:'#FFF0E6',ic:'#C2410C',name:'Lapar / Haus',tag:'Pemicu Fisik',tc:'#C2410C',tb:'#FFF0E6',detail:'Gula darah rendah drastis mempengaruhi regulasi emosi. Snack sehat sebelum aktivitas panjang bisa mencegah banyak tantrum.'},
+  {icon:'ti-ban',bg:'#FEE2E2',ic:'#991B1B',name:'Permintaan Ditolak',tag:'Pemicu Sosial',tc:'#991B1B',tb:'#FEE2E2',detail:'Toddler belum bisa menunda kepuasan. Cara menolak sangat penting — selalu sertakan alternatif dan validasi perasaannya.'},
+  {icon:'ti-refresh-alert',bg:'#FBEAF0',ic:'#D4537E',name:'Perubahan Rutinitas',tag:'Pemicu Lingkungan',tc:'#72243E',tb:'#FBEAF0',detail:'Toddler sangat bergantung pada prediktabilitas. Persiapkan perubahan dengan transisi verbal: "10 menit lagi kita pulang."'},
+  {icon:'ti-volume',bg:'#DCFCE7',ic:'#15803D',name:'Stimulasi Berlebih',tag:'Pemicu Lingkungan',tc:'#15803D',tb:'#DCFCE7',detail:'Mall, pesta, atau tempat ramai dengan banyak input sensoris bisa dengan cepat membuat toddler overwhelmed. Bawa "quiet corner" portabel.'},
+  {icon:'ti-puzzle',bg:'#EDE6FF',ic:'#5B2BE0',name:'Frustrasi Tugas',tag:'Pemicu Kognitif',tc:'#534AB7',tb:'#EDE6FF',detail:'Toddler ingin bisa melakukan sesuatu tapi kemampuan motoriknya belum sampai. Turunkan ekspektasi atau sederhanakan tugas untuk mengurangi frustrasi.'},
+  {icon:'ti-user-minus',bg:'#F7FEE7',ic:'#65A30D',name:'Kurang Perhatian',tag:'Pemicu Sosial',tc:'#65A30D',tb:'#F7FEE7',detail:'Anak yang merasa tidak mendapat perhatian cukup akan "mencari" perhatian lewat perilaku — positif atau negatif. 10 menit fokus penuh per hari sangat membantu.'},
+  {icon:'ti-arrows-maximize',bg:'#F0EDFF',ic:'#3C3489',name:'Kebutuhan Otonomi',tag:'Pemicu Perkembangan',tc:'#3C3489',tb:'#F0EDFF',detail:'Toddler secara naluriah butuh kontrol. Terlalu banyak larangan membangun tekanan yang akhirnya meledak. Beri pilihan nyata kapan pun memungkinkan.'}
+];
+(function buildFactors5(){
+  document.getElementById('factorGrid5').innerHTML=factors5.map(f=>
+    '<div class="factor-card" style="background:'+f.bg+'" onclick="toggleFactor(this)">'+
+    '<div class="factor-icon-wrap"><i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:19px" aria-hidden="true"></i></div>'+
+    '<div class="factor-name">'+f.name+'</div>'+
+    '<span class="factor-impact" style="background:'+f.tb+';color:'+f.tc+'">'+f.tag+'</span>'+
+    '<div class="factor-detail">'+f.detail+'</div>'+
+    '</div>').join('');
+})();
+function toggleFactor(el){el.classList.toggle('open');}
+
+/* ─── EMOSI ACCORDION (S6) ─────────────────────────────────────── */
+const emosiData=[
+  {emoji:'😡',name:'Marah',tag:'Paling sering',tc:'#991B1B',tb:'#FEE2E2',
+   detail:'Marah pada toddler adalah respons neurologis terhadap frustrasi — bukan pilihan atau manipulasi. Otak belum punya rem yang cukup untuk menahan impuls. Marah sering muncul saat ada hambatan antara anak dan keinginannya.',
+   strat:'Validasi dulu: "Kamu marah karena mainnya harus berhenti." Lalu tawarkan outlet fisik yang aman: "Kamu boleh injak-injak bantal ini kalau mau." Jangan tuntut anak "berhenti marah" — itu tidak mungkin secara neurologis.'},
+  {emoji:'😨',name:'Takut',tag:'Sering disalahpahami',tc:'#1D4ED8',tb:'#DBEAFE',
+   detail:'Ketakutan toddler sering tampak tidak rasional bagi orang dewasa (takut pengering rambut, takut toilet menyiram) tapi sangat nyata bagi mereka. Otak yang belum matang tidak bisa membedakan ancaman nyata vs persepsi ancaman.',
+   strat:'Jangan meremehkan: hindari "Ah, lebay. Nggak ada yang bahaya." Validasi dan ekspos bertahap: "Kamu takut suaranya ya. Kita lihat dari jauh dulu." Exposure pelan-pelan jauh lebih efektif dari pemaksaan.'},
+  {emoji:'😔',name:'Sedih',tag:'Sering dikekang',tc:'#5B2BE0',tb:'#EDE6FF',
+   detail:'Banyak orang tua tanpa sadar mengekang kesedihan — terutama pada anak laki-laki ("Anak laki tidak nangis"). Padahal kesedihan yang divalidasi memproses lebih cepat daripada yang ditekan. Kesedihan yang ditekan bisa muncul sebagai perilaku bermasalah.',
+   strat:'"Sedih itu boleh. Kamu boleh nangis." Duduk bersama dalam keheningan juga powerful. Jangan langsung berikan solusi atau distraksi — beri waktu untuk merasakan dan melepaskan.'},
+  {emoji:'😰',name:'Cemas',tag:'Sering tidak terdeteksi',tc:'#C2410C',tb:'#FFF0E6',
+   detail:'Kecemasan pada toddler sering muncul sebagai perilaku klinging berlebihan, penolakan tidur sendiri, atau tantrum saat berpisah. Anak belum bisa mengidentifikasi ini sebagai "kecemasan" — mereka hanya tahu ada sesuatu yang tidak nyaman.',
+   strat:'Rutinitas adalah anti-cemas terbaik untuk toddler. Transisi dengan ritual: perpisahan singkat, konsisten, dan tidak berlarut. Jangan menyelinap pergi — ini memperparah kecemasan perpisahan.'},
+  {emoji:'😁',name:'Gembira Berlebih',tag:'Juga bisa memicu masalah',tc:'#15803D',tb:'#DCFCE7',
+   detail:'Kegembiraan intens — terlalu excited di pesta ulang tahun, terlalu asyik bermain — juga bisa berujung tantrum. Otak toddler yang terstimulasi berlebih bisa sebagian "overheat" dan kehilangan kontrol saat harus transisi ke aktivitas lain.',
+   strat:'Beri peringatan transisi jauh sebelumnya: "15 menit lagi kita selesai." Winding down ritual setelah aktivitas sangat seru sangat membantu — tidak langsung selesai, tapi perlahan menurunkan stimulasi.'}
+];
+(function buildEmosi(){
+  document.getElementById('emosiGrid').innerHTML=emosiData.map((e,i)=>
+    '<div class="emosi-card" id="em'+i+'" onclick="toggleEmosi('+i+')">'+
+    '<div class="emosi-header">'+
+    '<div class="emosi-badge" style="background:'+e.tb+'">'+e.emoji+'</div>'+
+    '<div class="emosi-name">'+e.name+'</div>'+
+    '<span class="emosi-tag" style="background:'+e.tb+';color:'+e.tc+'">'+e.tag+'</span>'+
+    '<i class="ti ti-chevron-down emosi-chevron" aria-hidden="true"></i>'+
+    '</div>'+
+    '<div class="emosi-detail"><div class="emosi-detail-inner">'+e.detail+
+    '<div class="emosi-strat"><i class="ti ti-bulb" style="font-size:13px;margin-right:4px" aria-hidden="true"></i>'+e.strat+'</div>'+
+    '</div></div></div>'
+  ).join('');
+})();
+function toggleEmosi(idx){
+  document.querySelectorAll('.emosi-card').forEach((c,i)=>{
+    if(i===idx)c.classList.toggle('open');
+    else c.classList.remove('open');
+  });
+}
+
+/* ─── FLIP CARDS (S7) ─────────────────────────────────────────── */
+const flips7=[
+  {icon:'ti-heart',fg:'#FBEAF0',bg:'#F5C6D9',ic:'#72243E',title:'Pelukan Diam',bTitle:'Cara melakukannya',bText:'Duduk atau jongkok, rentangkan tangan. Jangan paksa. Saat anak datang, peluk erat tanpa kata-kata dulu. Napas perlahan — anak akan ikut.'},
+  {icon:'ti-wind',fg:'#DBEAFE',bg:'#BFDBFE',ic:'#1D4ED8',title:'Napas Bersama',bTitle:'Teknik 4-2-4',bText:'Tarik napas 4 hitungan, tahan 2, buang 4. Lakukan di depan anak sambil bersuara sedikit. Anak akan meniru secara refleks dalam 30–60 detik.'},
+  {icon:'ti-map-pin',fg:'#DCFCE7',bg:'#BBF7D0',ic:'#15803D',title:'Grounding Sensoris',bTitle:'5-4-3-2-1',bText:'Tanya anak: 5 hal yang dilihat, 4 yang bisa disentuh, 3 yang didengar. Mengalihkan fokus dari emosi ke indera mengurangi intensitas tantrum.'},
+  {icon:'ti-run',fg:'#FFF0E6',bg:'#FED7AA',ic:'#C2410C',title:'Outlet Fisik',bTitle:'Gerakkan tubuhnya',bText:'Injak bantal, loncat di tempat, lari ke ujung ruangan dan balik. Energi marah perlu keluar secara fisik — arahkan ke aktivitas yang aman.'},
+  {icon:'ti-music',fg:'#EDE6FF',bg:'#DDD8FF',ic:'#5B2BE0',title:'Suara Menenangkan',bTitle:'Senandung atau musik',bText:'Senandung lagu favorit anak dengan nada rendah dan pelan. Ritme suara orang tua dikenal otak anak sejak dalam kandungan — sangat menenangkan.'},
+  {icon:'ti-hand',fg:'#F7FEE7',bg:'#D9F99D',ic:'#65A30D',title:'Kontak Ringan',bTitle:'Tepuk punggung pelan',bText:'Jika anak mengizinkan, tepuk punggung perlahan dan ritmis. Sentuhan ritmis mengaktifkan sistem saraf parasimpatik yang merespons tenang.'}
+];
+(function buildFlips7(){
+  document.getElementById('flipGrid7').innerHTML=flips7.map(f=>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.fg+'">'+
+    '<i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:26px" aria-hidden="true"></i>'+
+    '<div class="flip-front-title" style="color:'+f.ic+'">'+f.title+'</div>'+
+    '<div class="flip-hint">Ketuk untuk cara</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.bg+'">'+
+    '<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'+
+    '<div class="flip-back-text" style="color:var(--text)">'+f.bText+'</div>'+
+    '</div></div></div>').join('');
+})();
+
+/* ─── DRAG & DROP (S8) ─────────────────────────────────────────── */
+const ddData8=[
+  {label:'Tetap tenang & hadir',answer:'efektif'},
+  {label:'Validasi emosi anak',answer:'efektif'},
+  {label:'Ikut berteriak balik',answer:'tidak'},
+  {label:'Beri pilihan kecil',answer:'efektif'},
+  {label:'Ancam hukuman saat puncak',answer:'tidak'},
+  {label:'Pastikan keamanan fisik',answer:'efektif'},
+  {label:'Negosiasi di tengah ledakan',answer:'tidak'},
+  {label:'Reconnect setelah tenang',answer:'efektif'}
+];
+let ddDragSrc8=null;
+function buildDD8(){
+  ['efektif','tidak'].forEach(z=>{
+    const zone=document.getElementById('zone8-'+z);
+    const label=zone.querySelector('.dd-zone-label');
+    zone.innerHTML='';
+    zone.appendChild(label);
+    zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult8').innerHTML='';
+  document.getElementById('ddItems8').innerHTML=ddData8.map((d,i)=>
+    '<div class="dd-item" draggable="true" id="ddi8_'+i+'" data-answer="'+d.answer+'"'+
+    ' ondragstart="ddDragSrc8=this" ondragend="ddDragSrc8=null">'+d.label+'</div>'
+  ).join('');
+}
+buildDD8();
+function ddAllowDrop(e){e.preventDefault();e.currentTarget.classList.add('drag-over');}
+function ddLeaveDrop(e){e.currentTarget.classList.remove('drag-over');}
+function ddDrop(e,pfx){
+  e.preventDefault();
+  const zone=e.currentTarget;
+  zone.classList.remove('drag-over');
+  const src=ddDragSrc8;
+  if(!src)return;
+  const zoneId=zone.id;
+  const zoneName=zoneId.replace('zone8-','');
+  const correct=src.dataset.answer===zoneName;
+  const placed=document.createElement('div');
+  placed.className='dd-placed '+(correct?'correct':'wrong');
+  placed.textContent=src.textContent+(correct?' ✓':' ✗');
+  zone.appendChild(placed);
+  src.style.display='none';
+  const remaining=document.querySelectorAll('#ddItems8 .dd-item:not([style*="none"])').length;
+  if(remaining===0){
+    const total=ddData8.length;
+    const correct2=document.querySelectorAll('.dd-placed.correct').length;
+    document.getElementById('ddResult8').innerHTML=
+      '<div class="info-note '+(correct2>=6?'info-green':'info-warm')+'" style="margin-top:4px">'+
+      '<i class="ti ti-'+(correct2>=6?'check':'alert-triangle')+'" style="font-size:14px;flex-shrink:0" aria-hidden="true"></i>'+
+      '<span>'+correct2+'/'+total+' benar! '+(correct2>=6?'Kamu sudah paham respons efektif saat tantrum!':'Review kembali teknik co-regulation ya.')+'</span></div>';
+  }
+}
+
+/* ─── MITOS VS FAKTA (S9) ─────────────────────────────────────── */
+const myths9=[
+  {stmt:'Tantrum adalah bukti anak manja dan kurang disiplin.',isMitos:true,
+   exp:'Tantrum adalah fenomena neurologis yang terjadi karena korteks prefrontal belum matang. Anak dari pengasuhan paling konsisten pun akan tantrum di usia toddler — ini universal.'},
+  {stmt:'Cara terbaik menghentikan tantrum adalah mengabaikan anak sepenuhnya.',isMitos:true,
+   exp:'Mengabaikan total bisa memperparah kecemasan dan merusak koneksi. Yang efektif adalah hadir dengan tenang tanpa bereaksi berlebih — bukan menghilang atau menolak anak.'},
+  {stmt:'Toddler yang sering tantrum akan tumbuh jadi anak bermasalah.',isMitos:true,
+   exp:'Penelitian menunjukkan tidak ada korelasi antara frekuensi tantrum di usia toddler dengan perilaku di kemudian hari, asalkan lingkungan pengasuhan responsif dan supportif.'},
+  {stmt:'Memberikan pilihan terbatas bisa secara efektif mengurangi tantrum.',isMitos:false,
+   exp:'Ini FAKTA. Pilihan terbatas ("mau mandi sekarang atau 5 menit lagi?") memberi rasa kontrol tanpa overwhelm. Toddler yang merasa punya kontrol cenderung lebih kooperatif.'},
+  {stmt:'Setelah tantrum, orang tua harus langsung mendiskusikan perilaku anak.',isMitos:true,
+   exp:'Otak toddler butuh waktu 20–30 menit untuk kembali ke kondisi "dapat belajar" setelah ledakan besar. Diskusi terlalu cepat tidak akan masuk — reconnect dulu, baru bicara singkat jika perlu.'}
+];
+(function buildMyths9(){
+  document.getElementById('mythContainer9').innerHTML=myths9.map((m,i)=>
+    '<div class="myth-card">'+
+    '<div class="myth-statement">'+m.stmt+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn" id="mb9_'+i+'_mitos" onclick="checkMyth9('+i+',true)">🙅 Mitos</button>'+
+    '<button class="myth-btn" id="mb9_'+i+'_fakta" onclick="checkMyth9('+i+',false)">✅ Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp9_'+i+'">'+m.exp+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth9(i,choseMitos){
+  const isCorrect=choseMitos===myths9[i].isMitos;
+  const mitoBtn=document.getElementById('mb9_'+i+'_mitos');
+  const faktaBtn=document.getElementById('mb9_'+i+'_fakta');
+  mitoBtn.disabled=true; faktaBtn.disabled=true;
+  if(choseMitos){
+    mitoBtn.style.background=isCorrect?'var(--green-light)':'#FEE2E2';
+    mitoBtn.style.color=isCorrect?'#15803D':'#991B1B';
+    mitoBtn.style.borderColor=isCorrect?'var(--green)':'#EF4444';
+  } else {
+    faktaBtn.style.background=isCorrect?'var(--green-light)':'#FEE2E2';
+    faktaBtn.style.color=isCorrect?'#15803D':'#991B1B';
+    faktaBtn.style.borderColor=isCorrect?'var(--green)':'#EF4444';
+  }
+  document.getElementById('mexp9_'+i).classList.add('show');
+}
+
+/* ─── AGE TABS (S10) ─────────────────────────────────────────── */
+function switchAge(id,btn){
+  document.querySelectorAll('.age-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.age-content').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('age-'+id).classList.add('active');
+}
+
+/* ─── DECISION TREE (S12) ─────────────────────────────────────── */
+const dtRoot12={
+  q:'Apa situasi yang sedang kamu hadapi?',
+  opts:[
+    {label:'Anak sedang tantrum sekarang',next:{
+      q:'Seberapa intens tantrumnya saat ini?',
+      opts:[
+        {label:'Menangis tapi masih bisa diajak bicara',result:'Kini waktunya co-regulation: duduk dekat, tawarkan pelukan, validasi emosi dengan kalimat singkat. "Mama di sini. Kamu boleh nangis." Jangan banyak bicara — terlalu banyak kata justru menambah stimulasi.'},
+        {label:'Histeris, tidak bisa diajak bicara',result:'Pastikan keamanan fisik. Duduk atau berdiri tenang di dekat anak. Tetap calm — otak toddler akan mendeteksi ketenangan orang tua. Tunggu puncak lewat (biasanya 1–3 menit) sebelum mencoba kontak verbal.'},
+        {label:'Ada cedera diri atau menyerang orang',result:'Intervensi fisik dengan tenang untuk keselamatan — pegang tangan atau pindahkan ke lingkungan aman. Tahan amarahmu. Setelah aman, tunggu cooling down. Jika ini terjadi berulang, konsultasi ke profesional.'}
+      ]
+    }},
+    {label:'Mau mencegah tantrum terjadi',next:{
+      q:'Kapan biasanya tantrum paling sering terjadi?',
+      opts:[
+        {label:'Sore hari / menjelang malam',result:'Ini classic "overtired tantrum." Evaluasi jadwal tidur siang — toddler 1–3 tahun butuh 12–14 jam tidur total. Buat rutinitas pre-tidur yang konsisten dan tenang. Hindari screen time 1 jam sebelum tidur.'},
+        {label:'Saat diminta berpindah aktivitas',result:'Gunakan transisi verbal dan visual: "10 menit lagi kita selesai ya." Timer visual (jam pasir atau timer berbunyi) sangat efektif. Beri peringatan bertahap: 10 menit, 5 menit, 2 menit, lalu selesai.'},
+        {label:'Saat di tempat umum/ramai',result:'Bawa snack, bawa mainan favorit, dan kenali batas toddlermu di tempat ramai. Jika sudah menunjukkan tanda kelelahan, segera cari tempat tenang atau pertimbangkan pulang. Pencegahan jauh lebih mudah dari penanganan di depan umum.'}
+      ]
+    }},
+    {label:'Khawatir tantrum anak tidak normal',next:{
+      q:'Apa yang membuatmu khawatir?',
+      opts:[
+        {label:'Tantrum berlangsung sangat lama (>20 menit)',result:'Tantrum >20–25 menit secara konsisten bisa mengindikasikan sensory processing issues atau kondisi lain. Catat frekuensi dan durasinya selama 2 minggu, lalu konsultasikan dengan dokter tumbuh kembang atau psikolog anak.'},
+        {label:'Anak tampak menyakiti diri sendiri saat tantrum',result:'Memukul kepala atau menggigit diri sendiri saat tantrum bisa normal jika occasional, tapi jika konsisten dan intens, perlu evaluasi. Konsultasi dengan dokter anak atau psikolog untuk asesmen komprehensif.'},
+        {label:'Sudah 4+ tahun tapi masih sangat sering tantrum',result:'Setelah usia 4 tahun, tantrum yang masih sangat sering dan intens memang perlu perhatian lebih. Ini bisa berkaitan dengan language delay, anxiety, atau perkembangan yang perlu dukungan. Jangan tunda konsultasi — semakin dini semakin baik.'}
+      ]
+    }},
+    {label:'Ingin mendukung kemandirian anak',result:'Mulai dari hal kecil: beri anak pilihan pakaian (2 opsi), izinkan makan sendiri meski berantakan, biarkan coba sendiri sebelum membantu. Prinsip scaffolding: bantu hanya sebanyak yang dibutuhkan. Rayakan usaha, bukan hanya hasil. "Kamu sudah coba sendiri — itu hebat!"'}
+  ]
+};
+let dtCurrent=dtRoot12;
+let dtPath12=[];
+function renderDT12(){
+  document.getElementById('dtQ12').textContent=dtCurrent.q;
+  if(dtCurrent.opts){
+    document.getElementById('dtOpts12').innerHTML=dtCurrent.opts.map((o,i)=>
+      '<button class="dt-opt" onclick="chooseDT12('+i+')">'+o.label+'</button>'
+    ).join('');
+    document.getElementById('dtResult12').classList.remove('show');
+  }
+}
+function chooseDT12(i){
+  const opt=dtCurrent.opts[i];
+  dtPath12.push(dtCurrent.q);
+  document.getElementById('dtBreadcrumb12').textContent=dtPath12.length>1?'→ '+dtPath12[dtPath12.length-1].substring(0,40)+'...':'';
+  if(opt.result){
+    document.getElementById('dtOpts12').innerHTML='';
+    document.getElementById('dtResultText12').textContent=opt.result;
+    document.getElementById('dtResult12').classList.add('show');
+  } else {
+    dtCurrent=opt.next;
+    renderDT12();
+  }
+}
+function resetDT12(){dtCurrent=dtRoot12;dtPath12=[];document.getElementById('dtBreadcrumb12').textContent='';document.getElementById('dtResult12').classList.remove('show');renderDT12();}
+renderDT12();
+
+/* ─── QUIZ (S13) ─────────────────────────────────────────────── */
+const quizData13=[
+  {q:'Mengapa logika dan negosiasi tidak efektif saat tantrum berlangsung penuh?',opts:['Anak sengaja tidak mau mendengar','Korteks prefrontal offline saat amigdala mengambil alih','Anak terlalu lelah untuk berpikir','Orang tua tidak tegas'],ans:1,
+   exp:'Saat tantrum penuh, amigdala mendominasi. Korteks prefrontal — bagian yang memproses logika dan bahasa — secara fungsional tidak aktif. Berbicara banyak di saat ini menambah stimulasi, bukan membantu.'},
+  {q:'Apa yang dimaksud dengan "co-regulation" dalam konteks toddler?',opts:['Memberi aturan yang konsisten','Meminjamkan sistem saraf orang tua yang tenang untuk membantu anak menenangkan diri','Membiarkan anak belajar sendiri dari pengalaman','Mengurangi stimulasi lingkungan'],ans:1,
+   exp:'Co-regulation adalah proses di mana ketenangan orang tua secara neurologis membantu toddler mengatur emosinya sendiri. Ini adalah scaffolding emosional, bukan memanjakan.'},
+  {q:'Teknik "name it to tame it" bekerja dengan cara...',opts:['Mengajarkan anak nama-nama emosi untuk dihafalkan','Mengaktifkan korteks prefrontal melalui pelabelan verbal, yang menurunkan aktivitas amigdala','Mengalihkan perhatian anak ke sesuatu yang positif','Memberi label perilaku agar anak merasa diperhatikan'],ans:1,
+   exp:'Penelitian menunjukkan pelabelan emosi secara verbal mengaktifkan area prefrontal otak dan secara bersamaan menurunkan reaktivitas amigdala — bahkan pada otak yang belum matang.'},
+  {q:'Tantrum yang paling sering terjadi pada toddler biasanya dipicu oleh...',opts:['Keinginan memanipulasi orang tua','Kombinasi kelelahan, lapar, dan keterbatasan bahasa untuk mengekspresikan kebutuhan','Pengaruh negatif dari teman sebaya','Pola asuh yang terlalu permisif'],ans:1,
+   exp:'Sebagian besar tantrum adalah interseksi dari keadaan fisik (lelah, lapar) dan keterbatasan kognitif-bahasa — bukan karena karakter atau manipulasi.'},
+  {q:'Kapan waktu terbaik untuk "membahas" apa yang terjadi saat tantrum tadi?',opts:['Segera setelah tantrum berhenti','Saat tantrum masih berlangsung, agar anak sadar','Setelah reconnect dan anak sudah benar-benar tenang (20–30 menit kemudian)','Esok hari saat anak bangun tidur'],ans:2,
+   exp:'Otak toddler butuh waktu untuk kembali ke kondisi "dapat belajar" setelah episode emosi besar. Reconnect dulu, baru bicara singkat dan sederhana jika memang perlu.'},
+  {q:'Memberikan pilihan terbatas ("mau mandi sekarang atau 5 menit lagi?") efektif karena...',opts:['Mengajari anak membuat keputusan penting','Memberi rasa kontrol tanpa membebani toddler dengan terlalu banyak opsi','Mengalihkan perhatian dari keinginan aslinya','Melatih daya ingat dan kognitif anak'],ans:1,
+   exp:'Toddler butuh otonomi tapi mudah overwhelmed. Pilihan terbatas memenuhi kebutuhan kontrol sambil tetap menjaga struktur yang dibutuhkan orang tua.'},
+  {q:'Apa yang dimaksud dengan "scaffolding" dalam mendukung kemandirian toddler?',opts:['Memberikan semua bantuan yang dibutuhkan agar anak tidak frustasi','Membiarkan anak melakukan segalanya sendiri untuk membangun kemandirian','Memberi bantuan minimal yang dibutuhkan, lalu secara bertahap menguranginya','Hanya membantu jika anak meminta eksplisit'],ans:2,
+   exp:'Scaffolding adalah konsep Vygotsky: dukungan yang tepat dosisnya — cukup untuk mencegah frustrasi berlebihan, tapi tidak terlalu banyak sehingga menghambat perkembangan.'},
+  {q:'Perilaku toddler yang termasuk NORMAL dan tidak perlu dikhawatirkan adalah...',opts:['Tantrum >25 menit setiap hari selama sebulan','Mengatakan "Tidak!" pada hampir semua instruksi di usia 18–24 bulan','Tidak menunjukkan minat pada anak lain di usia 3 tahun','Tidak bisa berbicara sama sekali di usia 2 tahun'],ans:1,
+   exp:'"Tidak!" adalah tanda perkembangan otonomi yang sehat pada toddler 18–24 bulan. Pilihan B, C, dan D semua adalah tanda yang perlu evaluasi lebih lanjut.'},
+  {q:'Saat toddler menunjukkan "separation anxiety" yang intens, respons terbaik adalah...',opts:['Menyelinap pergi tanpa pamit agar anak tidak sedih','Perpisahan singkat dan konsisten dengan ritual yang sama setiap kali','Tidak pernah meninggalkan anak agar tidak menangis','Membiarkan anak menangis sepanjang waktu tanpa respons'],ans:1,
+   exp:'Menyelinap pergi justru memperparah kecemasan karena anak tidak bisa memprediksi kapan orang tua menghilang. Perpisahan dengan ritual yang konsisten membangun rasa aman dan prediktabilitas.'},
+  {q:'Tanda tantrum yang perlu evaluasi profesional (bukan tantrum normal) adalah...',opts:['Terjadi 2–3 kali per hari pada usia 2 tahun','Berlangsung 5–10 menit dengan menangis keras','Terjadi >5 kali per hari, >25 menit, dengan cedera diri yang konsisten','Anak minta pelukan setelah tantrum selesai'],ans:2,
+   exp:'Frekuensi >5x/hari, durasi >25 menit, atau adanya cedera diri yang konsisten adalah tanda yang perlu dievaluasi oleh dokter tumbuh kembang atau psikolog anak.'}
+];
+let qCurr=0,qScore=0,qAnswered=false;
+function renderQuiz13(){
+  qCurr=0;qScore=0;qAnswered=false;
+  showQ13();
+}
+function showQ13(){
+  const q=quizData13[qCurr];
+  document.getElementById('quizContainer13').innerHTML=
+    '<div class="card">'+
+    '<div style="font-size:12px;color:var(--muted);margin-bottom:10px">Soal '+(qCurr+1)+' dari '+quizData13.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+
+    q.opts.map((o,i)=>'<button class="quiz-opt" id="qo13_'+i+'" onclick="answerQ13('+i+')">'+o+'</button>').join('')+
+    '</div>'+
+    '<div class="quiz-exp" id="qexp13">'+q.exp+'</div>'+
+    '</div>';
+  qAnswered=false;
+}
+function answerQ13(chosen){
+  if(qAnswered)return;
+  qAnswered=true;
+  const q=quizData13[qCurr];
+  const correct=chosen===q.ans;
+  if(correct)qScore++;
+  q.opts.forEach((_,i)=>{
+    const btn=document.getElementById('qo13_'+i);
+    btn.disabled=true;
+    if(i===q.ans)btn.classList.add('correct');
+    else if(i===chosen)btn.classList.add('wrong');
+  });
+  document.getElementById('qexp13').classList.add('show');
+  setTimeout(()=>{
+    qCurr++;
+    if(qCurr<quizData13.length){showQ13();}
+    else{showQuizResult13();}
+  },1800);
+}
+function showQuizResult13(){
+  const pct=Math.round(qScore/quizData13.length*100);
+  const msg=pct>=80?'Luar biasa! Kamu sudah memahami perilaku toddler dengan sangat baik.':pct>=60?'Bagus! Review beberapa konsep kunci dan kamu akan semakin siap.':'Coba ulangi modul ini — banyak insight berharga yang bisa dipraktikkan langsung.';
+  document.getElementById('quizContainer13').innerHTML=
+    '<div class="card" style="text-align:center">'+
+    '<div style="font-size:48px;margin-bottom:12px">'+(pct>=80?'🏆':pct>=60?'🌟':'📚')+'</div>'+
+    '<div style="font-size:24px;font-weight:600;color:var(--p);margin-bottom:4px">'+qScore+'/'+quizData13.length+'</div>'+
+    '<div style="font-size:14px;color:var(--muted);margin-bottom:16px">'+pct+'% benar</div>'+
+    '<div style="font-size:14px;color:var(--text);line-height:1.6;margin-bottom:16px">'+msg+'</div>'+
+    '<button class="btn btn-purple" onclick="goTo(14)">Lanjut ke Refleksi →</button>'+
+    '</div>';
+}
+
+/* ─── REFLEKSI (S14) ─────────────────────────────────────────── */
+const reflData14=[
+  {q:'Saya sudah pernah mencoba co-regulation saat anak tantrum'},
+  {q:'Saya memahami bahwa tantrum adalah proses neurologis, bukan manipulasi'},
+  {q:'Saya sudah memiliki rutinitas konsisten yang membantu mencegah tantrum'}
+];
+(function buildRefl14(){
+  document.getElementById('reflContainer14').innerHTML=reflData14.map((r,i)=>
+    '<div class="refl-item">'+
+    '<div class="refl-q">'+r.q+'</div>'+
+    '<div class="refl-btns">'+
+    '<button class="refl-btn ya" onclick="setRefl(this)">✓ Sudah</button>'+
+    '<button class="refl-btn belum" onclick="setRefl(this)">○ Belum</button>'+
+    '</div></div>'
+  ).join('');
+})();
+function setRefl(btn){
+  const row=btn.closest('.refl-btns');
+  row.querySelectorAll('.refl-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+/* ─── ACTION PLAN (S14) ─────────────────────────────────────── */
+const actionData14=[
+  {cat:'Minggu Ini — Coba Langsung',items:[
+    'Praktikkan co-regulation: turun ke level anak dan hadir tenang saat ia menangis',
+    'Gunakan "name it to tame it" — beri nama emosi anak 3x dalam satu hari',
+    'Beri pilihan terbatas 2 opsi di 3 momen berbeda (pakaian, makanan, aktivitas)'
+  ]},
+  {cat:'Bangun Kebiasaan',items:[
+    'Buat rutinitas harian konsisten dengan transisi verbal yang jelas',
+    'Identifikasi 3 pemicu utama tantrum anak dan susun strategi pencegahan',
+    'Jadwalkan 10 menit focused play bersama anak setiap hari'
+  ]},
+  {cat:'Perspektif & Mindset',items:[
+    'Ingatkan diri: "Ini neurologis, bukan manipulasi" saat tantrum terjadi',
+    'Izinkan 1 area kekacauan produktif per hari (makan sendiri, bermain di taman, dll)',
+    'Cari komunitas atau support orang tua untuk berbagi dan belajar bersama'
+  ]}
+];
+(function buildActions14(){
+  let html='';
+  actionData14.forEach(cat=>{
+    html+='<div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:10px 0 6px">'+cat.cat+'</div>';
+    cat.items.forEach(item=>{
+      html+='<div class="action-item" onclick="toggleAction(this)">'+
+        '<div class="action-check"><i class="ti ti-check" style="font-size:13px;color:white;display:none" aria-hidden="true"></i></div>'+
+        '<div class="action-text">'+item+'</div></div>';
+    });
+  });
+  document.getElementById('actionContainer14').innerHTML=html;
+})();
+function toggleAction(el){
+  el.classList.toggle('checked');
+  const check=el.querySelector('.action-check i');
+  check.style.display=el.classList.contains('checked')?'block':'none';
+  const items=document.querySelectorAll('#s14 .action-item');
+  const done=[...items].filter(i=>i.classList.contains('checked')).length;
+  document.getElementById('actionCounter14').textContent=done+' dari '+items.length+' dilakukan';
+}
+
+/* ─── SUMMARY (S14) ───────────────────────────────────────────── */
+(function buildSummary14(){
+  const pts=[
+    'Tantrum adalah respons neurologis normal — otak toddler belum punya kemampuan regulasi emosi',
+    'Co-regulation: ketenangan orang tua adalah alat paling efektif saat tantrum berlangsung',
+    '"Name it to tame it" — melabeli emosi menurunkan intensitas amigdala dan mempercepat ketenangan',
+    'Pilihan terbatas dan rutinitas konsisten adalah dua strategi pencegahan tantrum paling powerful',
+    'Reconnect dulu setelah tantrum selesai, baru bicara — otak butuh 20–30 menit untuk siap belajar'
+  ];
+  document.getElementById('summaryCard14').innerHTML=pts.map(p=>
+    '<div class="summary-item"><div class="summary-dot"></div><div class="summary-text">'+p+'</div></div>'
+  ).join('');
+})();
+
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

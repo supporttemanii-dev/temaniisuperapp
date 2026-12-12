@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kesehatan Mental & Hubungan Keluarga Trimester 2 — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--p),var(--pink));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+
+/* PAGE HEADER */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK */
+.hook-hero{background:linear-gradient(145deg,#5B2BE0 0%,#9B59D4 50%,#FF5EA8 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:22px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:var(--p);border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+.hook-btn:active{opacity:.85}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--purple-light);color:var(--p);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--p);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--purple-light);font-size:13px;font-weight:500;color:#534AB7;line-height:1.5;border-top:.5px solid rgba(91,43,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--p)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(91,43,224,.2);transition:all .2s}
+.card-dot.active{background:var(--p);width:16px;border-radius:3px}
+
+/* MOOD TRACKER */
+.mood-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
+.mood-btn{border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;border:1.5px solid rgba(91,43,224,.12);background:var(--card);transition:all .2s;font-family:'Inter',sans-serif}
+.mood-btn:hover{border-color:var(--p);background:#F8F5FF}
+.mood-btn.sel{border-color:var(--p);background:var(--purple-light);box-shadow:0 0 0 3px rgba(91,43,224,.1)}
+.mood-emoji{font-size:26px;display:block;margin-bottom:4px}
+.mood-label{font-size:10px;font-weight:500;color:var(--muted)}
+.mood-btn.sel .mood-label{color:var(--p)}
+.mood-result{border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.65;display:none;border-left:3px solid var(--p)}
+
+/* EMOTION WHEEL */
+.emo-category{margin-bottom:14px}
+.emo-cat-title{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.emo-tags{display:flex;flex-wrap:wrap;gap:6px}
+.emo-tag{padding:6px 12px;border-radius:100px;font-size:12px;font-weight:500;cursor:pointer;border:.5px solid transparent;transition:all .15s;user-select:none}
+.emo-tag.sel{font-weight:600;transform:scale(1.05);border-width:1.5px!important}
+
+/* TAP REVEAL */
+.tap-item{border:.5px solid rgba(91,43,224,.12);border-radius:14px;overflow:hidden;margin-bottom:10px;cursor:pointer}
+.tap-q{padding:15px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--text);background:var(--card)}
+.tap-q i.tap-arrow{transition:transform .3s;color:var(--muted);font-size:18px;flex-shrink:0}
+.tap-item.open .tap-arrow{transform:rotate(180deg)}
+.tap-a{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;color:var(--muted);line-height:1.7;transition:max-height .35s ease,padding .35s ease;background:#F8F7FF}
+.tap-item.open .tap-a{max-height:300px;padding:14px 16px}
+
+/* PARTNER SCENARIOS */
+.scenario-card{border-radius:16px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.scenario-situation{padding:15px 16px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5;border-bottom:.5px solid rgba(91,43,224,.08)}
+.scenario-opts{display:flex;flex-direction:column;gap:0}
+.scenario-opt{padding:13px 16px;font-size:13px;font-weight:500;border:none;cursor:pointer;background:#F8F7FF;color:var(--muted);font-family:'Inter',sans-serif;text-align:left;border-top:.5px solid rgba(91,43,224,.08);transition:all .18s;line-height:1.45;width:100%}
+.scenario-opt:hover:not(:disabled){background:#EDE6FF;color:var(--p)}
+.scenario-opt.best{background:var(--teal-light)!important;color:#085041!important;font-weight:600}
+.scenario-opt.ok{background:var(--amber-light)!important;color:#633806!important}
+.scenario-opt.avoid{background:#FCEBEB!important;color:#791F1F!important}
+.scenario-opt:disabled{cursor:default}
+.scenario-exp{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;line-height:1.7;color:var(--muted);transition:max-height .35s ease,padding .35s ease;border-top:0 solid rgba(91,43,224,.08)}
+.scenario-exp.show{max-height:200px;padding:13px 16px;border-top-width:.5px}
+
+/* MYTH */
+.myth-card{border-radius:14px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.myth-statement{padding:15px 16px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5;border-bottom:.5px solid rgba(91,43,224,.08)}
+.myth-btns{display:flex}
+.myth-btn{flex:1;padding:13px;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F8F7FF;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.myth-btn:first-child{border-right:.5px solid rgba(91,43,224,.08)}
+.myth-btn:hover:not(:disabled){background:#EDE6FF;color:var(--p)}
+.myth-btn.correct{background:var(--teal-light)!important;color:#085041!important;font-weight:600}
+.myth-btn.wrong{background:#FCEBEB!important;color:#791F1F!important;font-weight:600}
+.myth-btn:disabled{cursor:default}
+.myth-exp{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;line-height:1.7;color:var(--muted);transition:max-height .35s ease,padding .35s ease;border-top:0 solid rgba(91,43,224,.08)}
+.myth-exp.show{max-height:220px;padding:13px 16px;border-top-width:.5px}
+
+/* DRAG DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:44px}
+.dd-item{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:grab;border:.5px solid rgba(91,43,224,.2);background:var(--card);color:var(--text);user-select:none;transition:all .15s}
+.dd-item.placed{opacity:.3;pointer-events:none}
+.dd-zones{display:flex;flex-direction:column;gap:10px}
+.dd-zone{border:.5px dashed rgba(91,43,224,.3);border-radius:12px;padding:10px 14px;min-height:60px;display:flex;flex-direction:column;gap:6px;background:#F8F7FF;transition:background .2s}
+.dd-zone.drag-over{background:#EDE6FF;border-color:var(--p)}
+.dd-zone-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.dd-placed{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:var(--card);border:.5px solid rgba(91,43,224,.2);display:inline-block;margin:2px}
+.dd-placed.correct{background:var(--teal-light);border-color:var(--teal);color:#085041}
+.dd-placed.wrong{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+
+/* STORY */
+.story-card{border-radius:16px;overflow:hidden;margin-bottom:16px;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.story-header{padding:16px 18px 12px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-name{font-weight:600;font-size:15px;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted)}
+.story-section{padding:10px 18px;border-top:.5px solid rgba(91,43,224,.08)}
+.story-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:4px}
+.story-text{font-size:14px;color:var(--muted);line-height:1.65}
+.story-lesson{margin:0 18px 18px;background:var(--teal-light);border-radius:10px;padding:12px;font-size:13px;color:#085041;line-height:1.6}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border-radius:16px;padding:20px;border:.5px solid rgba(91,43,224,.1);margin-bottom:14px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:10px}
+.dt-opt{border:1.5px solid rgba(91,43,224,.18);border-radius:12px;padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);background:var(--card);text-align:left;transition:all .2s;font-family:'Inter',sans-serif;line-height:1.45;width:100%}
+.dt-opt:hover{border-color:var(--p);background:#F8F5FF}
+.dt-opt:active{transform:scale(.98)}
+.dt-breadcrumb{font-size:11px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dt-crumb{padding:2px 8px;background:var(--purple-light);border-radius:100px;font-size:10px;color:#534AB7}
+.dt-result{border-radius:16px;padding:20px;margin-bottom:14px}
+.dt-result-icon{text-align:center;margin-bottom:10px}
+.dt-result-title{font-size:15px;font-weight:600;margin-bottom:7px}
+.dt-result-text{font-size:13px;line-height:1.65;color:var(--text)}
+
+/* QUIZ */
+.quiz-q-num{font-size:11px;color:var(--muted);margin-bottom:6px}
+.quiz-q-text{font-size:16px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(91,43,224,.15);font-size:14px;color:var(--text);cursor:pointer;background:var(--card);transition:all .2s;line-height:1.5;font-family:'Inter',sans-serif;text-align:left;width:100%}
+.quiz-opt:hover:not(:disabled){background:#F8F5FF;border-color:var(--p)}
+.quiz-opt.correct{background:var(--teal-light)!important;border-color:var(--teal)!important;color:#085041!important;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB!important;border-color:#E24B4A!important;color:#791F1F!important;font-weight:500}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#F0EDFF;font-size:13px;color:#534AB7;line-height:1.7;display:none;border-left:3px solid var(--p)}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* REFLECTION */
+.refl-item{padding:14px 0;border-bottom:.5px solid rgba(91,43,224,.08);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.refl-item:last-child{border-bottom:none}
+.refl-q{font-size:14px;line-height:1.65;color:var(--text);flex:1}
+.refl-btns{display:flex;gap:6px;flex-shrink:0}
+.refl-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
+.refl-btn:hover{background:#F8F5FF;border-color:var(--p);color:var(--p)}
+.refl-btn.ya.sel{background:var(--teal-light);border-color:var(--teal);color:#0F6E56}
+.refl-btn.belum.sel{background:var(--amber-light);border-color:#EF9F27;color:#633806}
+
+/* ACTION */
+.action-cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;color:var(--muted)}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08);cursor:pointer;transition:opacity .15s}
+.action-item:last-child{border-bottom:none}
+.action-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(91,43,224,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;color:white;font-size:12px;margin-top:1px}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal)}
+.action-text{font-size:14px;color:var(--text);line-height:1.6;transition:all .15s}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-counter{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* INSIGHT */
+.insight-meter{display:flex;gap:3px;margin:8px 0 16px}
+.insight-bar{flex:1;height:6px;border-radius:3px;background:rgba(91,43,224,.1)}
+.insight-bar.fill-low{background:#E24B4A}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-score-display{text-align:center;margin-bottom:18px}
+.insight-score-num{font-size:48px;font-weight:600;color:var(--p)}
+.insight-score-max{font-size:20px;color:var(--muted)}
+.insight-block{border-radius:12px;padding:14px;margin-bottom:10px}
+.insight-block-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.insight-block-text{font-size:14px;line-height:1.65}
+
+/* INFO NOTE */
+.info-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--amber-light);border-radius:12px;font-size:13px;color:#633806;line-height:1.6;margin-bottom:12px}
+.info-note i{font-size:16px;flex-shrink:0;margin-top:1px;color:var(--amber)}
+.info-ok{background:var(--teal-light);color:#085041}
+.info-ok i{color:var(--teal)}
+.info-purple{background:var(--purple-light);color:#534AB7}
+.info-purple i{color:var(--p)}
+
+/* COMPLETION */
+.completion-hero{text-align:center;padding:28px 16px 20px}
+.completion-badge{font-size:64px;display:block;margin-bottom:12px}
+.completion-title{font-size:22px;font-weight:600;color:var(--p);margin-bottom:6px}
+.completion-sub{font-size:14px;color:var(--muted);line-height:1.6}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{font-size:20px;min-width:28px;text-align:center;margin-top:1px}
+.summary-text{font-size:14px;color:var(--muted);line-height:1.65}
+.summary-text strong{color:var(--text);font-weight:500}
+.next-card{background:var(--purple-light);border-radius:14px;padding:16px 18px;margin-top:8px}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#534AB7;margin-bottom:6px}
+.next-title{font-size:16px;font-weight:500;color:#3C3489;margin-bottom:4px}
+.next-desc{font-size:13px;color:#534AB7;line-height:1.5}
+
+/* STRESS METER */
+.stress-scale{display:flex;gap:6px;margin:12px 0}
+.stress-btn{flex:1;height:44px;border-radius:10px;border:1.5px solid rgba(91,43,224,.12);background:var(--card);font-size:15px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;color:var(--muted)}
+.stress-btn:hover{transform:scale(1.05)}
+.stress-btn.sel{border-color:transparent;color:white;transform:scale(1.08)}
+.stress-result{border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.65;display:none;margin-top:4px}
+
+/* COPING GRID */
+.coping-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.coping-card{border-radius:14px;padding:14px;cursor:pointer;transition:all .15s;border:1.5px solid transparent;text-align:center}
+.coping-card:active{transform:scale(.97)}
+.coping-card.open{border-color:var(--p);box-shadow:0 0 0 3px rgba(91,43,224,.08)}
+.coping-icon{font-size:28px;display:block;margin-bottom:6px}
+.coping-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:3px}
+.coping-tag{font-size:10px;font-weight:500;padding:2px 8px;border-radius:100px;display:inline-block}
+.coping-detail{font-size:11px;color:var(--muted);line-height:1.55;margin-top:8px;display:none;text-align:left}
+.coping-card.open .coping-detail{display:block}
+
+/* TIMELINE */
+.tl-item{display:flex;gap:14px;cursor:pointer}
+.tl-left{display:flex;flex-direction:column;align-items:center;min-width:36px}
+.tl-circle{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0;transition:all .3s;border:.5px solid rgba(91,43,224,.2);background:#F0EDFF;color:var(--muted)}
+.tl-circle.act{background:var(--p);color:white;border-color:var(--p)}
+.tl-line-v{flex:1;width:1.5px;background:rgba(91,43,224,.15);margin:4px 0;min-height:16px}
+.tl-content{padding-bottom:18px;flex:1}
+.tl-week{font-size:11px;color:var(--muted);margin-bottom:2px}
+.tl-event{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+.tl-desc{font-size:13px;color:var(--muted);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.tl-desc.open{max-height:180px}
+</style>
+</head>
+<body>
+<div class="module-wrap">
+
+  <div class="nav-bar">
+    <span class="nav-logo">Temanii</span>
+    <span class="nav-title" id="navTitle">Mental &amp; Keluarga · Trimester 2</span>
+    <span class="nav-step" id="navStep">1 / 14</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- ═══ S1: HOOK ══════════════════════════════════════════════ -->
+<div class="screen active" id="s1">
+  <div style="padding:16px">
+    <div class="hook-hero">
+      <div class="hook-icon"><i class="ti ti-heart-handshake" style="color:white;font-size:30px" aria-hidden="true"></i></div>
+      <h1 class="hook-title">Kesehatan Mental &amp; Hubungan Keluarga di Trimester Kedua</h1>
+      <div class="hook-fact">Trimester kedua sering disebut <strong>"honeymoon phase"</strong> kehamilan — mual mereda, energi kembali. Tapi perubahan emosi dan dinamika hubungan justru semakin kompleks di periode ini.</div>
+      <p class="hook-q">"Apakah kamu dan pasangan sudah siap menghadapi perubahan emosi dan hubungan di trimester ini bersama?"</p>
+      <div class="hook-stats">
+        <div class="hook-stat"><div class="hook-stat-num">14</div><div class="hook-stat-label">Slide</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">±20</div><div class="hook-stat-label">Menit</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">6</div><div class="hook-stat-label">Interaktif</div></div>
+      </div>
+      <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S2: TUJUAN BELAJAR ════════════════════════════════════ -->
+<div class="screen" id="s2">
+  <div class="ph">
+    <span class="chip chip-purple">Tujuan Belajar</span>
+    <h2 class="ph-title">Yang akan kamu pelajari</h2>
+    <p class="ph-sub">Setelah modul ini, kamu bisa:</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Memahami perubahan emosi yang umum terjadi di trimester kedua</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Mengenali tanda-tanda kecemasan dan depresi yang perlu diperhatikan</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Membangun komunikasi yang sehat dengan pasangan selama kehamilan</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Menjaga hubungan dengan keluarga besar dan orang-orang terdekat</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Menerapkan strategi coping yang praktis untuk menjaga kesejahteraan mental</div></div>
+    </div>
+    <div class="info-note info-ok">
+      <i class="ti ti-shield-check" aria-hidden="true"></i>
+      Informasi ini bersifat edukatif. Jika mengalami gejala yang mengganggu aktivitas sehari-hari, segera konsultasikan dengan tenaga kesehatan.
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-purple" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- ═══ S3: KARTU BELAJAR ══════════════════════════════════════ -->
+<div class="screen" id="s3">
+  <div class="ph">
+    <span class="chip chip-teal">Kartu Belajar</span>
+    <h2 class="ph-title">Konsep Utama</h2>
+    <p class="ph-sub">Ketuk panah untuk baca satu per satu.</p>
+  </div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-sun" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Trimester 2: "Honeymoon Phase"</div>
+          <div class="learn-card-body">Minggu 14–27 sering terasa lebih nyaman secara fisik. Mual berkurang, energi meningkat, dan perut mulai terlihat. Namun secara emosional, periode ini membawa gelombang perasaan baru: kegembiraan, kecemasan, nostalgia, hingga tekanan dari ekspektasi lingkungan sekitar.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-mood-smile" aria-hidden="true"></i><span>Tubuh lebih nyaman, tapi pikiran bisa lebih ramai dari sebelumnya. Normalkan kedua hal ini berjalan beriringan.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Merasa lebih baik secara fisik bukan berarti semua perasaan kompleks ikut mereda — dan itu wajar.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-wave-square" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Rollercoaster Emosi — Ini Normal</div>
+          <div class="learn-card-body">Perubahan hormonal yang masif memengaruhi neurotransmitter otak, terutama serotonin dan dopamin. Akibatnya, ibu hamil bisa merasakan kegembiraan yang meluap di satu momen, kemudian cemas atau sedih tanpa alasan jelas di momen berikutnya. Ini bukan kelemahan — ini biologi.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-brain" aria-hidden="true"></i><span>Hormon estrogen dan progesteron berfluktuasi 100x lebih tinggi dari kondisi normal. Otak sedang beradaptasi dengan perubahan besar ini.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Emosi yang berubah-ubah adalah respons biologis normal terhadap kehamilan, bukan tanda ada yang "salah".</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFF1E0"><i class="ti ti-alert-triangle" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Kecemasan Prenatal: Kapan Normal, Kapan Perlu Perhatian</div>
+          <div class="learn-card-body">Sekitar 15–20% ibu hamil mengalami kecemasan klinis. Kecemasan normal: khawatir soal persalinan atau kesehatan bayi sesekali. Perlu perhatian: rasa khawatir intens yang tak henti-henti, sulit tidur lebih dari 2 minggu, atau menghindari aktivitas sehari-hari karena ketakutan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-clock" aria-hidden="true"></i><span>Aturan 2 minggu: jika perasaan berat berlangsung hampir setiap hari selama 2 minggu atau lebih, ini sinyal untuk mencari dukungan profesional.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Cemas sesekali = normal. Cemas terus-menerus selama 2+ minggu sampai mengganggu fungsi harian = perlu bantuan.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-heart-handshake" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Hubungan dengan Pasangan: Perubahan yang Tak Terhindarkan</div>
+          <div class="learn-card-body">Kehamilan mengubah dinamika hubungan. Keintiman fisik mungkin berubah, peran baru sebagai calon orang tua mulai dirasakan, dan keduanya mungkin punya cara berbeda dalam menghadapi perubahan ini. Yang terpenting bukan tidak adanya konflik, tapi bagaimana keduanya merespons konflik tersebut.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-arrows-left-right" aria-hidden="true"></i><span>Pasangan yang tidak hamil juga mengalami perubahan emosi — rasa ingin melindungi, cemas, atau merasa "tertinggal" dalam proses ini. Keduanya butuh ruang bicara.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Konflik dalam kehamilan tidak berarti hubungan bermasalah — ini tanda bahwa keduanya sedang beradaptasi bersama.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-messages" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Komunikasi Efektif Selama Kehamilan</div>
+          <div class="learn-card-body">Kunci komunikasi sehat: (1) Gunakan "saya merasa..." bukan "kamu selalu..."; (2) Pilih waktu yang tepat — hindari diskusi berat saat lelah; (3) Dengarkan untuk memahami, bukan untuk membalas; (4) Normalkan perbedaan cara coping antara ibu dan pasangan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-ear" aria-hidden="true"></i><span>Penelitian menunjukkan pasangan yang memiliki rutinitas check-in mingguan (15 menit bicara tentang perasaan) memiliki tingkat kepuasan hubungan 35% lebih tinggi selama kehamilan.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Komunikasi bukan soal frekuensi bicara — tapi soal kualitas saling mendengar dan dipahami.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-users" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Hubungan dengan Keluarga Besar</div>
+          <div class="learn-card-body">Kehamilan sering memunculkan pendapat yang tidak diminta dari keluarga besar soal pantangan, cara parenting, atau keputusan persalinan. Ini bisa menjadi sumber stres yang signifikan. Kunci: pasangan harus bersatu dulu sebelum merespons tekanan dari luar, dan belajar menetapkan batasan dengan penuh kasih sayang.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-shield" aria-hidden="true"></i><span>Prinsip "united front": pasangan perlu menyepakati batas-batas bersama, lalu menyampaikannya secara konsisten ke keluarga besar. Ini bukan menjauh — ini melindungi ruang keluarga inti.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Menetapkan batasan bukan berarti tidak menghormati. Ini adalah bentuk menjaga kesehatan mental keluarga yang sedang berkembang.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-yoga" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Strategi Coping yang Terbukti Efektif</div>
+          <div class="learn-card-body">Lima strategi berbasis bukti untuk kesejahteraan mental di trimester kedua: (1) Gerakan fisik ringan 30 menit/hari; (2) Mindfulness atau pernapasan dalam 5 menit; (3) Jurnal rasa syukur — tulis 3 hal positif setiap malam; (4) Koneksi sosial — jaga hubungan dengan teman yang suportif; (5) Tidur berkualitas dengan rutinitas wind-down.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-leaf" aria-hidden="true"></i><span>Tidak perlu melakukan semua sekaligus. Pilih satu strategi yang paling mudah dijangkau hari ini, dan mulai dari situ.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Self-care bukan kemewahan — ini kebutuhan, terutama saat sedang membawa kehidupan baru.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-stethoscope" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Kapan Mencari Bantuan Profesional</div>
+          <div class="learn-card-body">Tanda-tanda yang memerlukan bantuan profesional: perasaan sedih atau hampa hampir setiap hari, kehilangan minat pada hal yang sebelumnya menyenangkan, pikiran negatif tentang diri sendiri atau kehamilan yang berulang, atau konflik dalam hubungan yang tidak membaik meski sudah berusaha. Terapi kognitif perilaku (CBT) terbukti sangat efektif selama kehamilan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-heart-plus" aria-hidden="true"></i><span>Mencari bantuan profesional bukan kelemahan — ini adalah salah satu keputusan terkuat yang bisa diambil seorang calon ibu untuk dirinya dan bayinya.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Meminta bantuan adalah tanda kekuatan, bukan kelemahan. Kesehatan mentalmu sama pentingnya dengan kesehatan fisikmu.</div>
+      </div></div>
+
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Kembali</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Lanjut →</button>
+  </div>
+  <div class="btn-row" style="margin-top:4px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(2)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(4)">Selesai, Lanjut →</button>
+  </div>
+</div>
+
+<!-- ═══ S4: CEK EMOSI HARI INI ════════════════════════════════ -->
+<div class="screen" id="s4">
+  <div class="ph">
+    <span class="chip chip-pink">Interaktif</span>
+    <h2 class="ph-title">Bagaimana Perasaanmu Hari Ini?</h2>
+    <p class="ph-sub">Kenali emosimu — pilih yang paling mendekati, lalu eksplorasi lebih dalam.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:12px">Pilih satu emosi utama yang kamu rasakan:</div>
+      <div class="mood-grid" id="moodGrid"></div>
+      <div class="mood-result" id="moodResult"></div>
+    </div>
+
+    <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:10px">Roda Emosi — Ketuk untuk explore</div>
+    <div class="card" style="padding:14px 16px" id="emoWheel"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(3)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(5)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S5: PERUBAHAN EMOSI — TIMELINE ════════════════════════ -->
+<div class="screen" id="s5">
+  <div class="ph">
+    <span class="chip chip-teal">Timeline</span>
+    <h2 class="ph-title">Perubahan Emosi Trimester 2</h2>
+    <p class="ph-sub">Ketuk tiap tahap untuk melihat apa yang umum dirasakan.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card" style="padding:14px 16px">
+      <div class="tl-item" onclick="toggleTL(0)">
+        <div class="tl-left"><div class="tl-circle" id="tlc0">14</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-week">Minggu 14–16</div><div class="tl-event">Awal trimester 2 — energi kembali</div><div class="tl-desc" id="tld0">Mual mulai mereda, energi meningkat. Namun banyak ibu mengalami kecemasan tentang apakah kehamilan berjalan baik — terutama karena USG detail (anomaly scan) belum dilakukan. Rasa lega dan khawatir bisa hadir bersamaan.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(1)">
+        <div class="tl-left"><div class="tl-circle" id="tlc1">18</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-week">Minggu 17–20</div><div class="tl-event">Gerakan bayi pertama — koneksi emosional</div><div class="tl-desc" id="tld1">Quickening — gerakan bayi yang pertama kali dirasakan — sering menjadi momen perubahan emosi besar. Bagi sebagian ibu ini sangat membahagiakan; bagi sebagian lain bisa memunculkan "pregnancy anxiety" yang lebih nyata karena kehamilan terasa makin real.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(2)">
+        <div class="tl-left"><div class="tl-circle" id="tlc2">20</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-week">Minggu 20 — Anomaly Scan</div><div class="tl-event">Puncak kecemasan & relief</div><div class="tl-desc" id="tld2">Pemeriksaan anomali di minggu 20 adalah titik emosional penting. Menunggu hasil bisa sangat menegangkan. Setelah hasilnya baik, banyak ibu mengalami gelombang emosi yang intens — campuran syukur, relief, dan kadang menangis tanpa tahu alasannya. Semua ini normal.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(3)">
+        <div class="tl-left"><div class="tl-circle" id="tlc3">24</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-week">Minggu 22–25</div><div class="tl-event">Perubahan citra tubuh & identitas</div><div class="tl-desc" id="tld3">Perut semakin besar dan terlihat oleh orang lain. Ini bisa memunculkan perasaan tentang citra tubuh yang kompleks — bangga tapi juga mungkin tidak nyaman dengan perhatian publik. Identitas sebagai "calon ibu" mulai lebih terasa, yang bisa membawa kegembiraan sekaligus rasa kehilangan identitas sebelumnya.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(4)">
+        <div class="tl-left"><div class="tl-circle" id="tlc4">27</div></div>
+        <div class="tl-content" style="padding-bottom:0"><div class="tl-week">Minggu 26–27</div><div class="tl-event">Menjelang trimester 3 — antisipatif</div><div class="tl-desc" id="tld4">Persalinan terasa semakin dekat dan nyata. Mempersiapkan mental untuk melahirkan mulai menjadi fokus. Banyak pasangan mulai kelas persiapan kelahiran. Relasi dengan pasangan dan keluarga besar mungkin intensitas diskusi dan persiapannya meningkat signifikan.</div></div>
+      </div>
+    </div>
+
+    <div class="info-note info-purple">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      Tidak semua ibu mengalami semua emosi di atas. Setiap perjalanan kehamilan unik — bandingkan hanya dengan dirimu sendiri, bukan dengan orang lain.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(4)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(6)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S6: STRATEGI COPING ═══════════════════════════════════ -->
+<div class="screen" id="s6">
+  <div class="ph">
+    <span class="chip chip-teal">Strategi Praktis</span>
+    <h2 class="ph-title">Strategi Coping yang Efektif</h2>
+    <p class="ph-sub">Ketuk kartu untuk melihat cara praktis melakukannya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="coping-grid" id="copingGrid"></div>
+    <div class="info-note info-ok">
+      <i class="ti ti-check" aria-hidden="true"></i>
+      Pilih 1–2 strategi yang paling mudah kamu mulai hari ini. Konsistensi kecil lebih efektif dari niat besar yang tidak dilakukan.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(5)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(7)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S7: SKENARIO PASANGAN ═════════════════════════════════ -->
+<div class="screen" id="s7">
+  <div class="ph">
+    <span class="chip chip-purple">Latihan Interaktif</span>
+    <h2 class="ph-title">Bagaimana Kamu Merespons?</h2>
+    <p class="ph-sub">Baca situasinya, lalu pilih respons terbaik menurutmu.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="scenarioList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(6)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(8)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S8: DRAG & DROP ════════════════════════════════════════ -->
+<div class="screen" id="s8">
+  <div class="ph">
+    <span class="chip chip-orange">Latihan Interaktif</span>
+    <h2 class="ph-title">Kategorikan Tindakan Ini</h2>
+    <p class="ph-sub">Seret tiap tindakan ke kategori yang tepat — membantu atau menghambat kesehatan mental.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Tindakan yang perlu dikategorikan:</div>
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-membantu"
+        ondragover="ddAllow(event,'membantu')" ondragleave="ddLeave('membantu')" ondrop="ddDrop(event,'membantu')">
+        <div class="dd-zone-label"><i class="ti ti-circle-check" style="color:var(--teal)" aria-hidden="true"></i>Membantu kesehatan mental</div>
+      </div>
+      <div class="dd-zone" id="zone-menghambat"
+        ondragover="ddAllow(event,'menghambat')" ondragleave="ddLeave('menghambat')" ondrop="ddDrop(event,'menghambat')">
+        <div class="dd-zone-label"><i class="ti ti-circle-x" style="color:#E24B4A" aria-hidden="true"></i>Menghambat kesehatan mental</div>
+      </div>
+    </div>
+    <div id="ddResult"></div>
+    <div style="margin-top:12px">
+      <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(7)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(9)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S9: MITOS VS FAKTA ════════════════════════════════════ -->
+<div class="screen" id="s9">
+  <div class="ph">
+    <span class="chip chip-pink">Mitos vs Fakta</span>
+    <h2 class="ph-title">Luruskan Miskonsepsi</h2>
+    <p class="ph-sub">Pilih: Mitos atau Fakta untuk tiap pernyataan.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="mythList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(8)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(10)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S10: STUDI KASUS ══════════════════════════════════════ -->
+<div class="screen" id="s10">
+  <div class="ph">
+    <span class="chip chip-rose">Studi Kasus</span>
+    <h2 class="ph-title">Belajar dari Cerita Nyata</h2>
+    <p class="ph-sub">Dua kisah yang mencerminkan tantangan umum di trimester kedua.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#FFE6F2"><i class="ti ti-user-heart" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Nadia, 29 tahun</div><div class="story-age">Hamil 22 minggu · Ibu baru pertama kali</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Nadia merasa bersalah karena tidak selalu merasa "bahagia" dengan kehamilannya. Ia sehat, janin tumbuh baik — tapi ia sering cemas tanpa sebab dan menangis tiba-tiba. Ia takut mengatakannya karena takut dianggap tidak bersyukur.</div></div>
+      <div class="story-section"><div class="story-label">Yang dilakukan</div><div class="story-text">Setelah membaca tentang kecemasan prenatal, Nadia mulai bicara pada suaminya. Ia bergabung dengan kelas prenatal dan mulai menulis jurnal perasaannya tiap malam. Suaminya ikut hadir di sesi konseling singkat bersama bidan.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Merasa cemas bukan berarti tidak bersyukur. Membuka diri pada pasangan dan mencari dukungan adalah langkah terkuat yang bisa diambil.</div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#EDE6FF"><i class="ti ti-users" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Reza &amp; Dina</div><div class="story-age">Pasangan · Hamil 24 minggu</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Ibu mertua Dina sering datang tanpa pemberitahuan dan memberi banyak "saran" tentang pantangan dan cara menjaga kehamilan. Dina merasa tertekan; Reza merasa terjebak di tengah. Keduanya mulai sering bertengkar tentang hal-hal kecil.</div></div>
+      <div class="story-section"><div class="story-label">Yang dilakukan</div><div class="story-text">Reza dan Dina menyisihkan waktu untuk bicara berdua terlebih dahulu — tanpa menyalahkan siapa pun. Mereka menyepakati batasan yang akan disampaikan bersama-sama ke ibu mertua, dengan cara yang menghormati namun jelas.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Pasangan yang bersatu terlebih dahulu sebelum menghadapi tekanan luar akan lebih kuat menghadapinya bersama. "United front" dimulai dari percakapan jujur berdua.</div>
+    </div>
+
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(9)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(11)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S11: DECISION TREE ════════════════════════════════════ -->
+<div class="screen" id="s11">
+  <div class="ph">
+    <span class="chip chip-rose">Panduan</span>
+    <h2 class="ph-title">Aku Butuh Bantuan Apa?</h2>
+    <p class="ph-sub">Ikuti panduan ini untuk menemukan jenis dukungan yang paling sesuai.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="dtArea"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(10)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(12)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S12: KUIS ══════════════════════════════════════════════ -->
+<div class="screen" id="s12">
+  <div class="ph">
+    <span class="chip chip-purple">Uji Pemahaman</span>
+    <h2 class="ph-title">Kuis: 10 Soal</h2>
+    <p class="ph-sub">Jawab setiap soal, ada penjelasan setelah menjawab.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<!-- ═══ S13: REFLEKSI & ACTION PLAN ══════════════════════════ -->
+<div class="screen" id="s13">
+  <div class="ph">
+    <span class="chip chip-teal">Refleksi</span>
+    <h2 class="ph-title">Cek Dirimu Sekarang</h2>
+    <p class="ph-sub">Jujurlah — tidak ada jawaban benar atau salah.</p>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="refl-item">
+        <div class="refl-q">Saya merasa nyaman berbicara tentang perasaan saya kepada pasangan.</div>
+        <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Ya</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya sudah memiliki setidaknya satu strategi coping yang rutin dilakukan.</div>
+        <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Ya</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya dan pasangan sudah bicara tentang ekspektasi peran masing-masing sebagai orang tua.</div>
+        <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Ya</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya tahu kapan dan kepada siapa harus meminta bantuan jika perasaan saya terasa berat.</div>
+        <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Ya</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div>
+      </div>
+    </div>
+
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px">Action plan minggu ini</div>
+    <div class="action-counter" id="actionCounter">0 dari 8 selesai</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="action-cat">Kesehatan mental pribadi</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Pilih 1 teknik coping dan coba lakukan selama 5 hari berturut-turut</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Tulis 3 hal yang disyukuri setiap malam sebelum tidur</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Lakukan gerakan ringan (jalan kaki atau prenatal yoga) minimal 20 menit</div>
+      </div>
+      <div class="action-cat">Komunikasi dengan pasangan</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Jadwalkan "check-in" 15 menit bersama pasangan untuk bicara tentang perasaan</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Latih satu kalimat "saya merasa..." untuk mengekspresikan emosi tanpa menyalahkan</div>
+      </div>
+      <div class="action-cat">Hubungan dengan keluarga</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Diskusikan dengan pasangan satu batasan yang ingin diterapkan bersama ke keluarga besar</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Hubungi satu teman atau anggota keluarga yang suportif untuk berbagi cerita</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Jika perlu, cari informasi tentang konselor atau psikolog yang berpengalaman dengan kehamilan</div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:8px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(12)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(14)">Selesai →</button>
+  </div>
+</div>
+
+<!-- ═══ S14: SELESAI ══════════════════════════════════════════ -->
+<div class="screen" id="s14">
+  <div class="completion-hero">
+    <span class="completion-badge">💜</span>
+    <div class="completion-title">Modul Selesai!</div>
+    <div class="completion-sub">Kamu telah menyelesaikan modul Kesehatan Mental &amp; Hubungan Keluarga di Trimester Kedua. Langkah kecil yang konsisten membuat perjalanan ini lebih ringan.</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-wave-square" style="color:var(--p)" aria-hidden="true"></i></div><div class="summary-text"><strong>Emosi yang berfluktuasi</strong> di trimester 2 adalah respons biologis normal terhadap perubahan hormon besar.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-clock" style="color:var(--amber)" aria-hidden="true"></i></div><div class="summary-text"><strong>Aturan 2 minggu:</strong> gejala berat yang berlangsung hampir setiap hari selama 2+ minggu perlu bantuan profesional.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-heart-handshake" style="color:var(--rose)" aria-hidden="true"></i></div><div class="summary-text"><strong>Komunikasi pasangan</strong> yang sehat dimulai dari "saya merasa..." dan check-in rutin mingguan.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-shield" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>Batasan dengan keluarga besar</strong> paling efektif saat pasangan menyampaikannya bersama-sama dengan penuh kasih.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-leaf" style="color:var(--p2)" aria-hidden="true"></i></div><div class="summary-text"><strong>Satu strategi coping</strong> yang dilakukan konsisten lebih baik dari banyak niat yang tidak diwujudkan.</div></div>
+    </div>
+    <div class="next-card">
+      <div class="next-label">Modul Berikutnya</div>
+      <div class="next-title">Persiapan Persalinan: Mental &amp; Fisik</div>
+      <div class="next-desc">Pelajari cara mempersiapkan pikiran dan tubuh menghadapi persalinan, termasuk teknik pernapasan, birth plan, dan manajemen rasa takut.</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-purple" onclick="restartModule()">Ulangi dari Awal</button></div>
+  </div>
+</div>
+
+</div><!-- /module-wrap -->
+
+<script>
+/* ─── NAVIGATION ─────────────────────────────────────────── */
+const TOTAL = 14;
+const TITLES = {
+  1:'Mental & Keluarga · Trimester 2', 2:'Tujuan Belajar', 3:'Kartu Belajar',
+  4:'Cek Emosimu', 5:'Perubahan Emosi', 6:'Strategi Coping',
+  7:'Skenario Pasangan', 8:'Drag & Drop', 9:'Mitos vs Fakta',
+  10:'Studi Kasus', 11:'Aku Butuh Bantuan Apa?', 12:'Kuis',
+  13:'Refleksi & Action Plan', 14:'Selesai'
+};
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent = TITLES[n] || '';
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progressFill').style.width = Math.round((n/TOTAL)*100) + '%';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function restartModule() {
+  qCurr=0; qScore=0; qAnswered=false;
+  dtCurrent=dtRoot; dtPath=[];
+  renderDT(); renderQuiz();
+  goTo(1);
+}
+
+/* ─── CAROUSEL ───────────────────────────────────────────── */
+let cardIdx = 0;
+const TOTAL_CARDS = 8;
+(function initDots(){
+  const wrap = document.getElementById('cardDots');
+  for(let i=0;i<TOTAL_CARDS;i++){
+    const d = document.createElement('div');
+    d.className = 'card-dot'+(i===0?' active':'');
+    wrap.appendChild(d);
+  }
+})();
+function moveCard(dir) {
+  cardIdx = Math.max(0, Math.min(TOTAL_CARDS-1, cardIdx+dir));
+  document.getElementById('cardsTrack').style.transform = 'translateX(-'+(cardIdx*100)+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i) => d.classList.toggle('active', i===cardIdx));
+  document.getElementById('cardPrev').disabled = cardIdx===0;
+  document.getElementById('cardNext').disabled = cardIdx===TOTAL_CARDS-1;
+}
+
+/* ─── MOOD TRACKER ───────────────────────────────────────── */
+const moods = [
+  {emoji:'😊', label:'Bahagia', bg:'#E1F5EE', color:'#085041',
+    text:'Rasa bahagia di trimester 2 sangat normal dan indah. Nikmati momen ini — ceritakan pada pasanganmu tentang apa yang membuatmu bahagia hari ini.',
+    tip:'Pertahankan dengan: gerakan ringan, koneksi sosial, dan syukuri momen kecil.'},
+  {emoji:'😰', label:'Cemas', bg:'#FFF1E0', color:'#633806',
+    text:'Kecemasan di trimester 2 sangat umum. Sekitar 15-20% ibu hamil mengalaminya. Kecemasan ringan sesekali adalah normal.',
+    tip:'Coba sekarang: tarik napas dalam 4 hitungan, tahan 4, buang 6. Ulangi 3x.'},
+  {emoji:'😢', label:'Sedih', bg:'#FBEAF0', color:'var(--rose)',
+    text:'Merasa sedih sesekali adalah bagian dari kehamilan. Namun jika berlangsung hampir setiap hari lebih dari 2 minggu, bicarakan dengan tenaga kesehatan.',
+    tip:'Langkah pertama: ceritakan perasaanmu kepada satu orang yang kamu percaya hari ini.'},
+  {emoji:'😤', label:'Frustrasi', bg:'#FCEBEB', color:'#791F1F',
+    text:'Frustrasi bisa datdari ketidaknyamanan fisik, ekspektasi yang tidak terpenuhi, atau merasa tidak dimengerti. Semua ini valid.',
+    tip:'Teknik: tulis apa yang membuatmu frustrasi di kertas, lalu tulis satu hal yang bisa kamu kendalikan.'},
+  {emoji:'😴', label:'Kelelahan', bg:'#EEEDFE', color:'#534AB7',
+    text:'Kelelahan emosional berbeda dengan kelelahan fisik. Keduanya bisa hadir bersamaan di trimester 2. Tubuh dan pikiranmu sedang bekerja keras.',
+    tip:'Izinkan dirimu istirahat tanpa rasa bersalah. Rest is productive.'}
+];
+(function buildMoods(){
+  document.getElementById('moodGrid').innerHTML = moods.map((m,i) =>
+    '<button class="mood-btn" id="mb'+i+'" onclick="selectMood('+i+')">'+
+    '<span class="mood-emoji">'+m.emoji+'</span>'+
+    '<span class="mood-label">'+m.label+'</span>'+
+    '</button>'
+  ).join('');
+})();
+function selectMood(i) {
+  document.querySelectorAll('.mood-btn').forEach((b,idx) => b.classList.toggle('sel', idx===i));
+  const m = moods[i];
+  const r = document.getElementById('moodResult');
+  r.style.display = 'block';
+  r.style.background = m.bg;
+  r.innerHTML =
+    '<div style="font-size:13px;font-weight:600;color:'+m.color+';margin-bottom:6px">Tentang perasaan '+m.label.toLowerCase()+'mu</div>'+
+    '<div style="font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:8px">'+m.text+'</div>'+
+    '<div style="font-size:12px;font-weight:500;color:'+m.color+'"><i class="ti ti-bolt" style="font-size:13px" aria-hidden="true"></i> '+m.tip+'</div>';
+}
+
+/* ─── EMOTION WHEEL ──────────────────────────────────────── */
+const emoDetails = {
+  // Positif
+  'Bahagia':        {bg:'#E1F5EE',color:'#085041',icon:'ti-mood-smile',    text:'Rasa bahagia di trimester 2 sangat valid. Nikmati sepenuhnya dan ceritakan pada pasanganmu apa yang membuatmu bahagia hari ini.',                                       tip:'Dokumentasikan momen ini — tulis di jurnal atau foto untuk kenangan.'},
+  'Bersemangat':    {bg:'#E1F5EE',color:'#085041',icon:'ti-bolt',          text:'Semangat yang meningkat adalah salah satu hadiah trimester 2 setelah mual mereda. Energi ini bagus untuk dipakai mempersiapkan hal-hal yang menyenangkan.',               tip:'Gunakan energi ini untuk aktivitas ringan yang bermakna, jangan sampai kelelahan.'},
+  'Tenang':         {bg:'#E1F5EE',color:'#085041',icon:'ti-wave-sine',     text:'Rasa tenang yang kamu rasakan adalah hasil dari tubuh dan pikiran yang mulai beradaptasi. Ini adalah kondisi ideal untuk bonding dengan bayi.',                          tip:'Nikmati ketenangan ini — lakukan aktivitas mindful seperti membaca atau jalan santai.'},
+  'Terhubung':      {bg:'#E1F5EE',color:'#085041',icon:'ti-heart-handshake',text:'Merasa terhubung — dengan bayi, pasangan, atau orang-orang di sekitarmu — adalah penanda kesehatan emosional yang baik. Rawat koneksi ini.',                            tip:'Ajak pasangan untuk merasakan gerakan bayi bersama — ini memperkuat bonding tiga arah.'},
+  'Bangga':         {bg:'#E1F5EE',color:'#085041',icon:'ti-award',         text:'Tubuhmu sedang melakukan sesuatu yang luar biasa. Rasa bangga pada dirimu sendiri dan kehamilanmu adalah emosi yang sangat sehat untuk dirayakan.',                       tip:'Tuliskan satu hal hari ini yang membuatmu bangga pada dirimu sendiri sebagai calon ibu.'},
+  'Bersyukur':      {bg:'#E1F5EE',color:'#085041',icon:'ti-star',          text:'Rasa syukur adalah salah satu emosi paling protektif terhadap kecemasan dan depresi. Semakin sering dilatih, semakin kuat efeknya.',                                    tip:'Coba rutinkan: tulis 3 hal yang kamu syukuri setiap malam sebelum tidur.'},
+  'Optimis':        {bg:'#E1F5EE',color:'#085041',icon:'ti-sunrise',       text:'Optimisme realistis — percaya bahwa kamu bisa menghadapi tantangan meski tidak tahu persis seperti apa — adalah kekuatan mental yang sangat berharga dalam kehamilan.',   tip:'Bagikan optimismemu dengan pasangan — ini menular dan membangun fondasi keluarga yang kuat.'},
+  // Campuran
+  'Ambigu':         {bg:'#EEEDFE',color:'#534AB7',icon:'ti-help-circle',   text:'Merasa tidak tahu harus merasakan apa adalah hal yang wajar. Kehamilan membawa begitu banyak perubahan sekaligus — tidak semua perlu dikategorikan.',                    tip:'Izinkan dirimu untuk "tidak tahu" tanpa harus langsung memilah atau menyelesaikannya.'},
+  'Nostalgis':      {bg:'#EEEDFE',color:'#534AB7',icon:'ti-clock',         text:'Mengenang masa lalu saat kehidupan terasa lebih sederhana adalah sangat normal. Ini bukan berarti kamu tidak ingin hamil — ini bagian dari proses melepas dan memeluk identitas baru.',tip:'Ceritakan kenangan favoritmu sebelum hamil pada pasangan — ini cara menyambungkan masa lalu dan masa depan.'},
+  'Overwhelmed':    {bg:'#EEEDFE',color:'#534AB7',icon:'ti-stack',         text:'"Kewalahan" adalah sinyal bahwa kamu sedang menanggung terlalu banyak sekaligus. Ini bukan kelemahan — ini tanda kamu perlu membagi beban.',                            tip:'Buat daftar semua yang kamu rasakan harus dilakukan, lalu pilih hanya 1–2 yang paling penting hari ini.'},
+  'Terharu':        {bg:'#EEEDFE',color:'#534AB7',icon:'ti-heart',         text:'Mudah terharu adalah salah satu efek hormonal paling umum di trimester 2. Menangis karena iklan, lagu, atau hal-hal kecil? Sangat normal.',                              tip:'Biarkan air mata mengalir — ini cara tubuh melepas ketegangan emosional yang menumpuk.'},
+  'Antisipatif':    {bg:'#EEEDFE',color:'#534AB7',icon:'ti-clock-forward', text:'Antisipasi campuran senang-cemas terhadap persalinan, peran baru, dan kehidupan bersama bayi adalah emosi yang sangat wajar dan sehat.',                               tip:'Tulis satu hal yang paling kamu tunggu-tunggu tentang menjadi orang tua — dan bagikan ke pasangan.'},
+  'Khawatir-Senang':{bg:'#EEEDFE',color:'#534AB7',icon:'ti-arrows-up-down',text:'Merasa senang dan khawatir di saat bersamaan adalah pengalaman yang sangat manusiawi. Keduanya muncul justru karena kamu peduli dan ini penting bagimu.',                  tip:'Coba pisahkan: tulis apa yang membuatmu senang di kolom kiri, apa yang membuatmu khawatir di kanan. Lihatlah keduanya.'},
+  // Butuh Perhatian
+  'Cemas':          {bg:'#FFF1E0',color:'#633806',icon:'ti-alert-circle',  text:'Kecemasan sesekali adalah normal. Jika berlangsung hampir setiap hari lebih dari 2 minggu, bicarakan dengan tenaga kesehatan. Kamu tidak harus merasakannya sendirian.',  tip:'Coba teknik 4-4-6 sekarang: tarik napas 4 hitungan, tahan 4, buang 6. Ulangi 5 kali.'},
+  'Sedih':          {bg:'#FBEAF0',color:'#791F1F',icon:'ti-mood-sad',      text:'Kesedihan adalah respons valid terhadap kehilangan, perubahan, atau ketidakpastian. Jika sedih hampir setiap hari selama 2+ minggu, ini perlu dibicarakan dengan profesional.',tip:'Langkah pertama: ceritakan perasaanmu kepada satu orang yang kamu percaya hari ini.'},
+  'Marah':          {bg:'#FCEBEB',color:'#791F1F',icon:'ti-flame',         text:'Kemarahan sering menjadi "lapisan luar" dari emosi yang lebih dalam seperti kecemasan, kelelahan, atau merasa tidak didengar. Cari apa yang ada di balik kemarahan itu.',   tip:'Coba tulis: "Aku marah karena... dan yang sebenarnya aku butuhkan adalah..."'},
+  'Kesepian':       {bg:'#FBEAF0',color:'#791F1F',icon:'ti-user-off',      text:'Kesepian dalam kehamilan — meski dikelilingi orang — sangat umum. Perubahan peran dan identitas bisa membuat kamu merasa tidak ada yang benar-benar mengerti.',            tip:'Cari satu orang atau komunitas ibu hamil yang bisa menjadi tempat berbagi tanpa menghakimi.'},
+  'Takut':          {bg:'#FFF1E0',color:'#633806',icon:'ti-eye-off',       text:'Rasa takut — tentang persalinan, kemampuan menjadi orang tua, atau keselamatan bayi — sangat umum. Mengakuinya adalah langkah pertama untuk menghadapinya.',              tip:'Bicarakan rasa takutmu yang paling besar kepada pasangan atau bidan. Ketakutan yang diucapkan kehilangan setengah kekuatannya.'},
+  'Frustrasi':      {bg:'#FFF1E0',color:'#633806',icon:'ti-mood-frustrated',text:'Frustrasi muncul saat harapan tidak sesuai kenyataan, atau saat merasa tidak bisa mengendalikan situasi. Ini valid, terutama saat tubuh dan lingkungan terus berubah.',       tip:'Identifikasi: apa yang bisa kamu kendalikan hari ini? Fokus hanya di sana.'},
+  'Kelelahan':      {bg:'#FBEAF0',color:'#791F1F',icon:'ti-battery-low',   text:'Kelelahan emosional berbeda dengan kelelahan fisik — dan keduanya bisa hadir bersamaan. Izinkan dirimu untuk beristirahat tanpa rasa bersalah.',                          tip:'Rest is productive. Istirahat bukan kemewahan — ini kebutuhan aktif yang mendukung kesehatanmu dan bayimu.'},
+};
+
+const emoCategories = [
+  {name:'Positif',          color:'#085041', bg:'#E1F5EE', borderSel:'#1D9E75', tags:['Bahagia','Bersemangat','Tenang','Terhubung','Bangga','Bersyukur','Optimis']},
+  {name:'Campuran',         color:'#534AB7', bg:'#EEEDFE', borderSel:'#7B4CFF', tags:['Ambigu','Nostalgis','Overwhelmed','Terharu','Antisipatif','Khawatir-Senang']},
+  {name:'Butuh Perhatian',  color:'#633806', bg:'#FFF1E0', borderSel:'#BA7517', tags:['Cemas','Sedih','Marah','Kesepian','Takut','Frustrasi','Kelelahan']},
+];
+
+let selectedEmoTag = null;
+
+(function buildEmoWheel(){
+  const wrap = document.getElementById('emoWheel');
+  wrap.innerHTML =
+    emoCategories.map(cat =>
+      '<div class="emo-category">'+
+      '<div class="emo-cat-title" style="color:'+cat.color+'">'+
+      '<i class="ti ti-circle-filled" style="font-size:8px;margin-right:4px" aria-hidden="true"></i>'+cat.name+
+      '</div>'+
+      '<div class="emo-tags">'+
+      cat.tags.map(tag =>
+        '<span class="emo-tag" style="background:'+cat.bg+';color:'+cat.color+';border-color:'+cat.bg+'"'+
+        ' data-tag="'+tag+'" data-border="'+cat.borderSel+'"'+
+        ' onclick="selectEmoTag(this)">'+tag+'</span>'
+      ).join('')+
+      '</div></div>'
+    ).join('')+
+    '<div id="emoDetail" style="display:none;margin-top:14px;border-radius:14px;padding:14px 15px;transition:all .3s"></div>';
+})();
+
+function selectEmoTag(el) {
+  const tag = el.dataset.tag;
+  const border = el.dataset.border;
+
+  // toggle off if same tag clicked again
+  if(selectedEmoTag === tag) {
+    el.classList.remove('sel');
+    el.style.borderColor = el.style.background;
+    el.style.boxShadow = '';
+    selectedEmoTag = null;
+    document.getElementById('emoDetail').style.display = 'none';
+    return;
+  }
+
+  // deselect previous
+  document.querySelectorAll('.emo-tag.sel').forEach(t => {
+    t.classList.remove('sel');
+    t.style.borderColor = t.style.background;
+    t.style.boxShadow = '';
+  });
+
+  // select new
+  el.classList.add('sel');
+  el.style.borderColor = border;
+  el.style.boxShadow = '0 0 0 3px '+border+'33';
+  selectedEmoTag = tag;
+
+  const d = emoDetails[tag];
+  if(!d) return;
+  const box = document.getElementById('emoDetail');
+  box.style.display = 'block';
+  box.style.background = d.bg;
+  box.style.borderLeft = '3px solid '+d.color;
+  box.innerHTML =
+    '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">'+
+    '<div style="width:32px;height:32px;border-radius:10px;background:rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;flex-shrink:0">'+
+    '<i class="ti '+d.icon+'" style="font-size:17px;color:'+d.color+'" aria-hidden="true"></i>'+
+    '</div>'+
+    '<div style="font-size:13px;font-weight:600;color:'+d.color+'">'+tag+'</div>'+
+    '</div>'+
+    '<div style="font-size:13px;color:#1A1A2E;line-height:1.65;margin-bottom:10px">'+d.text+'</div>'+
+    '<div style="font-size:12px;padding:9px 12px;border-radius:10px;background:rgba(0,0,0,.05);color:'+d.color+';font-weight:500;line-height:1.55">'+
+    '<i class="ti ti-bolt" style="font-size:12px" aria-hidden="true"></i> '+d.tip+
+    '</div>';
+
+  // scroll into view smoothly
+  setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'nearest'}), 80);
+}
+
+/* ─── TIMELINE ───────────────────────────────────────────── */
+function toggleTL(idx) {
+  for(let i=0;i<5;i++){
+    const isOpen = i===idx && !document.getElementById('tld'+i).classList.contains('open');
+    document.getElementById('tlc'+i).classList.toggle('act', isOpen);
+    document.getElementById('tld'+i).classList.toggle('open', isOpen);
+  }
+}
+
+/* ─── COPING GRID ────────────────────────────────────────── */
+const copings = [
+  {icon:'🚶', bg:'#E1F5EE', tc:'#085041', tb:'#E1F5EE', name:'Gerakan Ringan',tag:'Terbukti efektif',
+    detail:'Jalan kaki 20–30 menit/hari atau prenatal yoga meningkatkan endorfin dan menurunkan kortisol. Tidak perlu intensitas tinggi — gerakan lembut sudah cukup berdampak.'},
+  {icon:'🫁', bg:'#EDE6FF', tc:'#534AB7', tb:'#EEEDFE', name:'Pernapasan &amp; Mindfulness',tag:'Efek cepat',
+    detail:'Teknik 4-4-6: tarik napas 4 hitungan, tahan 4, buang 6. Lakukan 5 kali saat cemas. Mindfulness 5 menit — fokus pada satu hal yang bisa dirasakan saat ini — juga sangat efektif.'},
+  {icon:'📔', bg:'#FFF1E0', tc:'#633806', tb:'#FAEEDA', name:'Jurnal Rasa Syukur',tag:'Mudah dimulai',
+    detail:'Setiap malam, tulis 3 hal — sebesar atau sekecil apapun — yang kamu syukuri hari ini. Riset menunjukkan kebiasaan ini meningkatkan kesejahteraan emosional dalam 3 minggu.'},
+  {icon:'💬', bg:'#FFE6F2', tc:'#72243E', tb:'#FFE6F2', name:'Koneksi Sosial',tag:'Jangan diabaikan',
+    detail:'Isolasi memperburuk kecemasan dan depresi. Jaga satu koneksi bermakna per hari — bisa pesan singkat, telepon, atau bertemu. Komunitas ibu hamil juga bisa menjadi sumber dukungan yang kuat.'},
+  {icon:'🌙', bg:'#EDE6FF', tc:'#3C3489', tb:'#EEEDFE', name:'Tidur Berkualitas',tag:'Fondasi segalanya',
+    detail:'Rutinitas wind-down 30 menit sebelum tidur: matikan layar, coba peregangan ringan atau bacaan santai. Posisi tidur miring kiri dengan bantal di antara lutut mendukung sirkulasi dan kenyamanan.'},
+  {icon:'🎨', bg:'#FAEEDA', tc:'#633806', tb:'#FAEEDA', name:'Ekspresi Kreatif',tag:'Underrated',
+    detail:'Melukis, merajut, memasak, atau kegiatan kreatif lain mengaktifkan mode "flow" di otak yang secara alami mengurangi kecemasan. Tidak perlu berbakat — prosesnya yang penting, bukan hasilnya.'},
+  {icon:'🧘', bg:'#E1F5EE', tc:'#085041', tb:'#E1F5EE', name:'Relaksasi Progresif',tag:'Untuk malam hari',
+    detail:'Tegangkan dan lepaskan setiap kelompok otot dari kaki ke kepala, tahan 5 detik tiap bagian. Teknik ini sangat efektif untuk tidur dan meredakan ketegangan fisik akibat stres.'},
+  {icon:'🤝', bg:'#FBEAF0', tc:'var(--rose)', tb:'#FBEAF0', name:'Dukungan Profesional',tag:'Kapan pun siap',
+    detail:'Psikolog, konselor, atau bidan terlatih dapat membantu memproses emosi kompleks. CBT (terapi kognitif perilaku) terbukti sangat efektif untuk kecemasan dan depresi prenatal tanpa efek samping obat.'},
+];
+(function buildCoping(){
+  document.getElementById('copingGrid').innerHTML = copings.map(c =>
+    '<div class="coping-card" style="background:'+c.bg+'" onclick="this.classList.toggle(\'open\')">'+
+    '<span class="coping-icon">'+c.icon+'</span>'+
+    '<div class="coping-name">'+c.name+'</div>'+
+    '<span class="coping-tag" style="background:'+c.tb+';color:'+c.tc+'">'+c.tag+'</span>'+
+    '<div class="coping-detail">'+c.detail+'</div>'+
+    '</div>'
+  ).join('');
+})();
+
+/* ─── SCENARIOS ──────────────────────────────────────────── */
+const scenarios = [
+  {
+    situation:'Pasanganmu pulang terlambat untuk ketiga kalinya minggu ini. Kamu sudah menunggu untuk makan malam bersama. Kamu merasa kecewa dan kesepian.',
+    opts:[
+      {text:'"Kamu tidak pernah ada saat aku butuh. Kamu tidak peduli sama sekali."', type:'avoid', fb:'Generalisasi ("tidak pernah") dan asumsi niat buruk cenderung memicu defensif, bukan pemahaman. Percakapan akan menjadi debat, bukan penyelesaian.'},
+      {text:'"Aku merasa kesepian dan kecewa malam ini karena aku sudah menunggu. Bisakah kita cari waktu makan bersama yang lebih pasti?"', type:'best', fb:'Menggunakan "saya merasa..." + menyebut fakta konkret + mengajukan solusi. Ini adalah komunikasi asertif yang membuka percakapan, bukan menutupnya.'},
+      {text:'Diam saja dan langsung masuk kamar. Tidak ada gunanya bicara.', type:'avoid', fb:'Menarik diri sepenuhnya menumpuk perasaan yang tidak terselesaikan. Pasangan tidak tahu ada masalah dan tidak bisa membantu jika tidak tahu.'},
+    ]
+  },
+  {
+    situation:'Ibumu sering menelepon untuk mengingatkan pantangan-pantangan yang kamu rasa tidak berdasar secara medis. Kamu menghormatinya, tapi juga merasa lelah dan tertekan.',
+    opts:[
+      {text:'Tolak setiap telepon dan beri tahu bahwa kamu tidak mau diganggu.', type:'avoid', fb:'Menolak total bisa merusak hubungan. Ibumu mungkin berniat baik meski caranya tidak selalu tepat.'},
+      {text:'"Terima kasih sudah peduli, Bu. Aku sudah diskusikan ini dengan dokter dan mereka bilang ini aman. Aku akan terus cerita perkembangannya ya."', type:'best', fb:'Mengakui niat baik + menyebutkan otoritas medis + menawarkan keterlibatan alternatif. Batas yang penuh kasih lebih efektif dari konfrontasi.'},
+      {text:'Setuju dengan semua saran untuk menghindari konflik, lalu lakukan sendiri sesuai keyakinanmu.', type:'ok', fb:'Strategi ini mengurangi konflik jangka pendek, tapi bisa menambah stres internal karena tidak autentik. Lebih baik bicara jujur dengan cara yang penuh hormat.'},
+    ]
+  },
+  {
+    situation:'Pasanganmu terlihat stres dengan pekerjaan dan mulai lebih pendiam. Kamu butuh dukungan emosional tapi merasa tidak enak meminta karena dia sudah terlihat kelelahan.',
+    opts:[
+      {text:'Tidak bicara apa pun — tunggu sampai dia lebih baik sendiri.', type:'avoid', fb:'Kebutuhan emosionalmu valid dan perlu diungkapkan. Menunggu tanpa bicara bisa membuat kamu merasa semakin terisolasi.'},
+      {text:'"Aku lihat kamu sedang banyak hal belakangan ini. Aku juga butuh sedikit waktu bersama. Apakah ada waktu 15 menit malam ini hanya berdua?"', type:'best', fb:'Mengakui kondisi pasangan + menyatakan kebutuhanmu + meminta sesuatu yang spesifik dan terjangkau. Ini membuka ruang untuk keduanya tanpa membebani.'},
+      {text:'Minta teman atau ibumu saja untuk menemanimu karena pasangan tidak bisa diandalkan.', type:'ok', fb:'Mencari dukungan dari orang lain adalah hal yang sehat. Namun jika pasangan tidak tahu kamu butuh dukungan, hubungan kalian tidak bertumbuh bersama dalam kehamilan ini.'},
+    ]
+  }
+];
+(function buildScenarios(){
+  document.getElementById('scenarioList').innerHTML = scenarios.map((s,si) =>
+    '<div class="scenario-card" id="sc'+si+'">'+
+    '<div class="scenario-situation">'+s.situation+'</div>'+
+    '<div class="scenario-opts">'+
+    s.opts.map((o,oi) =>
+      '<button class="scenario-opt" id="sco'+si+'_'+oi+'" onclick="answerScenario('+si+','+oi+')">'+o.text+'</button>'
+    ).join('')+
+    '</div>'+
+    '<div class="scenario-exp" id="scexp'+si+'"></div>'+
+    '</div>'
+  ).join('');
+})();
+function answerScenario(si, oi) {
+  const s = scenarios[si];
+  const opts = document.querySelectorAll('#sc'+si+' .scenario-opt');
+  opts.forEach(b => b.disabled = true);
+  s.opts.forEach((o,idx) => {
+    const btn = document.getElementById('sco'+si+'_'+idx);
+    if(o.type==='best') btn.classList.add('best');
+    else if(o.type==='ok') btn.classList.add('ok');
+    else btn.classList.add('avoid');
+  });
+  const exp = document.getElementById('scexp'+si);
+  exp.classList.add('show');
+  const chosen = s.opts[oi];
+  const label = chosen.type==='best'?'Respons terbaik':'Respons ini';
+  exp.innerHTML =
+    '<strong style="color:'+(chosen.type==='best'?'#085041':chosen.type==='ok'?'#633806':'#791F1F')+'">'+label+':</strong> '+chosen.fb;
+}
+
+/* ─── DRAG & DROP ────────────────────────────────────────── */
+const ddData = [
+  {label:'Menulis jurnal perasaan',answer:'membantu'},
+  {label:'Scrolling media sosial 3 jam',answer:'menghambat'},
+  {label:'Jalan kaki pagi 20 menit',answer:'membantu'},
+  {label:'Membandingkan diri dengan orang lain',answer:'menghambat'},
+  {label:'Bicara jujur ke pasangan',answer:'membantu'},
+  {label:'Memendam perasaan sendiri',answer:'menghambat'}
+];
+let ddDragSrc = null;
+function buildDD() {
+  ['membantu','menghambat'].forEach(z => {
+    const zone = document.getElementById('zone-'+z);
+    const label = zone.querySelector('.dd-zone-label');
+    zone.innerHTML = '';
+    zone.appendChild(label);
+    zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult').innerHTML = '';
+  document.getElementById('ddItems').innerHTML = ddData.map((d,i) =>
+    '<div class="dd-item" draggable="true" id="ddi'+i+'" data-idx="'+i+'" data-answer="'+d.answer+'"'+
+    ' ondragstart="ddDragSrc=this" ondragend="ddDragSrc=null">'+d.label+'</div>'
+  ).join('');
+}
+function ddAllow(e,z){e.preventDefault();document.getElementById('zone-'+z).classList.add('drag-over')}
+function ddLeave(z){document.getElementById('zone-'+z).classList.remove('drag-over')}
+function ddDrop(e,zone){
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+  if(!ddDragSrc)return;
+  const correct = ddDragSrc.dataset.answer===zone;
+  const placed = document.createElement('div');
+  placed.className = 'dd-placed '+(correct?'correct':'wrong');
+  placed.textContent = ddDragSrc.textContent;
+  placed.title = 'Klik untuk hapus';
+  const src = ddDragSrc;
+  placed.onclick = function(){placed.remove();src.classList.remove('placed');document.getElementById('ddResult').innerHTML='';};
+  document.getElementById('zone-'+zone).appendChild(placed);
+  ddDragSrc.classList.add('placed');
+  ddDragSrc=null;
+  const all = document.querySelectorAll('#ddItems .dd-item');
+  if(Array.from(all).every(el=>el.classList.contains('placed'))){
+    const n = document.querySelectorAll('.dd-placed.correct').length;
+    document.getElementById('ddResult').innerHTML=
+      '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+(n===6?'var(--teal-light)':'var(--amber-light)')+';color:'+(n===6?'#085041':'#633806')+'">'+
+      (n===6?'Sempurna! Semua benar!':n+' dari 6 benar. Klik item untuk coba lagi.')+
+      '</div>';
+  }
+}
+function resetDD(){buildDD();}
+buildDD();
+
+/* ─── MYTH VS FACT ───────────────────────────────────────── */
+const myths = [
+  {stmt:'Ibu hamil harus selalu merasa bahagia dan tidak boleh stres.',correct:'mitos',exp:'Ini justru menambah tekanan. Kecemasan dan emosi kompleks adalah bagian normal dari kehamilan. Yang perlu dilakukan adalah mengelolanya — bukan menekannya atau berpura-pura tidak ada.'},
+  {stmt:'Stres ringan yang dikelola dengan baik tidak berbahaya bagi janin.',correct:'fakta',exp:'Benar. Stres akut yang terjadi sesekali dan dikelola dengan baik tidak terbukti berbahaya. Yang perlu dihindari adalah stres kronis yang intens dan berkepanjangan tanpa strategi coping.'},
+  {stmt:'Depresi prenatal hanya terjadi setelah melahirkan (postpartum).',correct:'mitos',exp:'Depresi bisa terjadi selama kehamilan, bukan hanya setelahnya. Depresi prenatal mempengaruhi sekitar 10–15% ibu hamil dan sama pentingnya untuk ditangani.'},
+  {stmt:'Pasangan yang tidak hamil tidak perlu diajak bicara tentang perasaan ibu — itu urusan ibu sendiri.',correct:'mitos',exp:'Dukungan pasangan adalah salah satu faktor terkuat dalam kesehatan mental prenatal. Melibatkan pasangan dalam diskusi perasaan meningkatkan kepuasan hubungan dan mengurangi kecemasan pada keduanya.'},
+  {stmt:'Meminta bantuan psikolog selama kehamilan berarti kondisi sudah parah.',correct:'mitos',exp:'Tidak. Konseling prenatal adalah langkah preventif yang cerdas, seperti pemeriksaan kehamilan rutin. Tidak perlu menunggu kondisi kritis untuk mencari dukungan profesional.'}
+];
+(function buildMyths(){
+  document.getElementById('mythList').innerHTML = myths.map((m,i) =>
+    '<div class="myth-card" id="mc'+i+'">'+
+    '<div class="myth-statement">'+m.stmt+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'+
+    '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth(i,chosen){
+  const correct=myths[i].correct;
+  const bm=document.getElementById('mb'+i+'_mitos');
+  const bf=document.getElementById('mb'+i+'_fakta');
+  bm.disabled=true; bf.disabled=true;
+  if(chosen==='mitos') bm.classList.add(chosen===correct?'correct':'wrong');
+  else bf.classList.add(chosen===correct?'correct':'wrong');
+  if(correct==='mitos') bm.classList.add('correct');
+  else bf.classList.add('correct');
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ─── DECISION TREE ──────────────────────────────────────── */
+const dtRoot = {
+  q:'Apa yang paling banyak kamu rasakan belakangan ini?',
+  opts:[
+    {label:'Cemas, khawatir berlebihan, atau sulit tidur', next:{
+      q:'Sudah berapa lama perasaan ini berlangsung?',
+      opts:[
+        {label:'Kurang dari 2 minggu, sesekali saja', next:{result:true,icon:'ti-leaf',bg:'#E1F5EE',tc:'#085041',title:'Kecemasan Situasional — Normal',text:'Ini adalah respons wajar terhadap kehamilan. Coba teknik pernapasan 4-4-6, jurnal perasaan, dan pastikan ada rutinitas tidur yang baik. Bicara dengan pasangan tentang apa yang kamu rasakan.'}},
+        {label:'Hampir setiap hari lebih dari 2 minggu', next:{result:true,icon:'ti-stethoscope',bg:'#FCEBEB',tc:'#791F1F',title:'Perlu Dukungan Profesional',text:'Kecemasan yang intens dan persisten selama 2+ minggu adalah sinyal untuk mencari bantuan. Bicarakan dengan dokter atau bidan kandunganmu di kunjungan berikutnya, atau cari konselor yang berpengalaman dengan kehamilan.'}}
+      ]
+    }},
+    {label:'Sedih, hampa, atau kehilangan minat pada hal yang biasanya menyenangkan', next:{
+      q:'Apakah perasaan ini mengganggu aktivitas sehari-harimu?',
+      opts:[
+        {label:'Sedikit terganggu tapi masih bisa beraktivitas', next:{result:true,icon:'ti-heart',bg:'#FFE6F2',tc:'#72243E',title:'Dukungan Aktif Dibutuhkan',text:'Langkah segera: hubungi satu orang yang kamu percaya dan ceritakan apa yang kamu rasakan. Coba satu strategi coping hari ini. Perhatikan apakah membaik dalam 1 minggu — jika tidak, segera bicarakan dengan tenaga kesehatan.'}},
+        {label:'Cukup mengganggu — sulit untuk menjalani hari normal', next:{result:true,icon:'ti-alert-circle',bg:'#FCEBEB',tc:'#791F1F',title:'Segera Cari Bantuan Profesional',text:'Ini adalah tanda depresi prenatal yang memerlukan penanganan. Hubungi dokter kandunganmu atau psikolog secepatnya. Ini bukan kelemahan — ini tindakan terkuat yang bisa kamu ambil untuk dirimu dan bayimu.'}}
+      ]
+    }},
+    {label:'Konflik atau ketegangan dengan pasangan atau keluarga', next:{
+      q:'Bagaimana konflik ini terasa?',
+      opts:[
+        {label:'Sesekali, dan biasanya bisa diselesaikan berdua', next:{result:true,icon:'ti-messages',bg:'#EEEDFE',tc:'#534AB7',title:'Komunikasi Perlu Diperkuat',text:'Konflik sesekali yang bisa diselesaikan adalah tanda hubungan yang sehat. Perhatikan pola: apakah ada topik yang selalu memicu konflik? Coba jadwalkan check-in mingguan 15 menit bersama pasangan.'}},
+        {label:'Sering, intens, dan tidak kunjung membaik', next:{result:true,icon:'ti-stethoscope',bg:'#FFF1E0',tc:'#633806',title:'Konseling Pasangan Sangat Dianjurkan',text:'Konflik yang persisten selama kehamilan bisa berdampak pada kesehatan mental keduanya. Konseling pasangan bukan tanda hubungan gagal — ini investasi untuk keluarga yang sedang berkembang. Cari konselor yang berpengalaman dengan kehamilan dan transisi menjadi orang tua.'}}
+      ]
+    }},
+    {label:'Saya merasa cukup baik secara keseluruhan', next:{result:true,icon:'ti-heart',bg:'#E1F5EE',tc:'#085041',title:'Tetap Jaga Kesehatan Mentalmu',text:'Luar biasa! Merasa baik adalah modal yang berharga. Gunakan momentum ini untuk membangun kebiasaan coping yang kuat sebelum tantangan berikutnya datang. Terus lakukan check-in rutin dengan dirimu sendiri dan pasangan.'}}
+  ]
+};
+let dtCurrent=dtRoot, dtPath=[];
+function renderDT(){
+  const a=document.getElementById('dtArea');
+  if(!a)return;
+  if(dtCurrent.result){
+    a.innerHTML=
+      (dtPath.length?'<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>':'')+
+      '<div class="dt-result" style="background:'+dtCurrent.bg+'">'+
+      '<div class="dt-result-icon"><i class="ti '+dtCurrent.icon+'" style="color:'+dtCurrent.tc+';font-size:36px" aria-hidden="true"></i></div>'+
+      '<div class="dt-result-title" style="color:'+dtCurrent.tc+'">'+dtCurrent.title+'</div>'+
+      '<div class="dt-result-text">'+dtCurrent.text+'</div>'+
+      '</div>'+
+      '<div class="info-note info-ok" style="margin-top:12px"><i class="ti ti-heart" aria-hidden="true"></i>Apapun yang kamu rasakan, mencari tahu adalah langkah pertama yang berani.</div>'+
+      '<button class="btn btn-outline" style="margin-top:10px" onclick="dtCurrent=dtRoot;dtPath=[];renderDT()">Mulai ulang panduan</button>';
+    return;
+  }
+  a.innerHTML=
+    (dtPath.length?'<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>':'')+
+    '<div class="dt-card"><div class="dt-q">'+dtCurrent.q+'</div>'+
+    '<div class="dt-opts">'+dtCurrent.opts.map((o,i)=>'<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>').join('')+'</div></div>';
+}
+function chooseDT(i){dtPath.push(dtCurrent.opts[i].label);dtCurrent=dtCurrent.opts[i].next;renderDT();}
+renderDT();
+
+/* ─── QUIZ ───────────────────────────────────────────────── */
+const quizData = [
+  {q:'Periode "honeymoon phase" kehamilan yang dimaksud dalam trimester kedua berlangsung pada minggu ke…',
+    opts:['Minggu 1–13','Minggu 14–27','Minggu 28–40','Minggu 20–35'],
+    ans:1,exp:'Trimester kedua berlangsung dari minggu 14 hingga 27. Disebut honeymoon phase karena mual biasanya mereda dan energi kembali, meski perubahan emosi tetap terjadi.'},
+  {q:'Aturan "2 minggu" dalam kesehatan mental prenatal berarti…',
+    opts:['Ibu hamil harus istirahat 2 minggu jika cemas','Gejala berat hampir setiap hari selama 2+ minggu perlu bantuan profesional','Kecemasan akan hilang sendiri setelah 2 minggu','Terapi hanya efektif jika dilakukan minimal 2 minggu'],
+    ans:1,exp:'Jika perasaan berat berlangsung hampir setiap hari selama 2 minggu atau lebih dan mengganggu fungsi harian, ini sinyal untuk mencari dukungan profesional.'},
+  {q:'Cara terbaik mengungkapkan perasaan kepada pasangan tanpa memicu defensif adalah…',
+    opts:['"Kamu selalu membuatku merasa…"','"Saya merasa… ketika… karena…"','Menunggu sampai pasangan bertanya lebih dulu','Mengirim pesan teks agar tidak terjadi konflik langsung'],
+    ans:1,exp:'Menggunakan kalimat "saya merasa..." diikuti fakta konkret (tanpa asumsi niat) membuka percakapan alih-alih memicu pertahanan. Ini disebut asertif communication.'},
+  {q:'Quickening dalam konteks trimester kedua merujuk pada…',
+    opts:['Detak jantung bayi yang pertama kali terdengar','Gerakan bayi yang pertama kali dirasakan ibu','Pertumbuhan perut yang cepat','Perubahan mood yang tiba-tiba'],
+    ans:1,exp:'Quickening adalah sensasi gerakan bayi yang pertama kali dirasakan, biasanya sekitar minggu 17–20. Momen ini sering menjadi titik perubahan emosional yang signifikan.'},
+  {q:'Prinsip "united front" dalam menghadapi tekanan keluarga besar berarti…',
+    opts:['Pasangan tidak perlu terlibat dalam urusan keluarga besar','Pasangan menyepakati batasan bersama sebelum menyampaikannya ke luar','Memotong hubungan dengan keluarga yang tidak mendukung','Selalu setuju dengan semua saran keluarga untuk menjaga keharmonisan'],
+    ans:1,exp:'United front berarti pasangan berdiskusi dan menyepakati posisi bersama terlebih dahulu, lalu menyampaikannya secara konsisten dan penuh hormat kepada keluarga besar.'},
+  {q:'Berapa persen ibu hamil yang mengalami kecemasan klinis selama kehamilan?',
+    opts:['Kurang dari 5%','15–20%','50%','Hampir semua ibu hamil'],
+    ans:1,exp:'Sekitar 15–20% ibu hamil mengalami kecemasan klinis. Ini angka yang cukup tinggi dan menunjukkan pentingnya perhatian pada kesehatan mental prenatal, bukan hanya fisik.'},
+  {q:'Teknik pernapasan 4-4-6 berarti…',
+    opts:['Tarik 4 detik, tahan 4 detik, buang 6 detik','Lakukan 4 kali pagi, 4 kali siang, 6 kali malam','Tarik 6 detik, tahan 4 detik, buang 4 detik','4 sesi latihan, masing-masing 6 menit'],
+    ans:0,exp:'Teknik 4-4-6: tarik napas 4 hitungan, tahan 4 hitungan, buang 6 hitungan. Pola ini mengaktifkan sistem saraf parasimpatik yang menenangkan tubuh dan pikiran.'},
+  {q:'Depresi prenatal berbeda dengan depresi postpartum karena…',
+    opts:['Depresi prenatal lebih ringan','Depresi prenatal terjadi selama kehamilan, bukan setelah melahirkan','Depresi prenatal tidak memerlukan penanganan','Depresi prenatal hanya dialami ibu pertama kali hamil'],
+    ans:1,exp:'Depresi prenatal terjadi selama masa kehamilan. Ini sama seriusnya dengan depresi postpartum dan mempengaruhi sekitar 10–15% ibu hamil. Penanganan dini lebih efektif.'},
+  {q:'Strategi coping mana yang paling cepat memberikan efek menenangkan saat cemas akut?',
+    opts:['Olahraga intensitas tinggi','Teknik pernapasan mindfulness','Menghindari situasi yang memicu cemas','Tidur siang panjang'],
+    ans:1,exp:'Teknik pernapasan bekerja langsung pada sistem saraf otonom dan bisa memberikan efek menenangkan dalam hitungan menit. Ini adalah strategi "pertolongan pertama" yang paling mudah diakses kapan saja.'},
+  {q:'Kapan sebaiknya pasangan mulai terlibat dalam diskusi tentang emosi dan persiapan kehamilan?',
+    opts:['Hanya saat diminta ibu','Sejak awal kehamilan dan secara berkelanjutan','Saat trimester ketiga saja karena sudah dekat persalinan','Setelah bayi lahir untuk mempersiapkan pengasuhan'],
+    ans:1,exp:'Keterlibatan pasangan sejak awal dan secara konsisten terbukti meningkatkan kesehatan mental ibu, kepuasan hubungan, dan kesiapan keduanya menjadi orang tua. Kehamilan adalah perjalanan bersama.'}
+];
+let qCurr=0, qScore=0, qAnswered=false;
+function renderQuiz(){
+  const c=document.getElementById('quizContainer');
+  if(!c)return;
+  if(qCurr>=quizData.length){showQuizResult();return;}
+  const q=quizData[qCurr];
+  c.innerHTML=
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+q.opts.map((o,i)=>'<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+'</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+    (qCurr<quizData.length-1
+      ?'<button class="btn btn-purple" onclick="nextQuiz()">Soal Berikutnya →</button>'
+      :'<button class="btn btn-purple" onclick="showQuizResult()">Lihat Hasil →</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+function answerQuiz(chosen){
+  if(qAnswered)return;
+  qAnswered=true;
+  const q=quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((b,idx)=>{
+    b.disabled=true;
+    if(idx===q.ans)b.classList.add('correct');
+    else if(idx===chosen)b.classList.add('wrong');
+  });
+  if(chosen===q.ans)qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display='block';
+}
+function nextQuiz(){qCurr++;qAnswered=false;renderQuiz();}
+function showQuizResult(){
+  const pct=Math.round((qScore/quizData.length)*100);
+  let level,title,interp,strength,area;
+  if(pct<50){level='low';title='Terus Belajar, Kamu Bisa!';interp='Kamu masih di tahap awal. Modul ini memberikan banyak informasi baru — wajar jika butuh waktu untuk menyerap semuanya.';strength='Kamu sudah mengambil langkah untuk memahami kesehatan mentalmu selama kehamilan.';area='Baca ulang kartu belajar, terutama tentang teknik coping dan komunikasi pasangan.';}
+  else if(pct<80){level='mid';title='Sudah Paham, Tinggal Diterapkan!';interp='Pemahaman yang cukup baik. Beberapa konsep mungkin masih perlu diperdalam.';strength='Kamu memahami konsep dasar kesehatan mental prenatal dan pentingnya dukungan pasangan.';area='Perdalam pemahaman tentang tanda-tanda yang perlu bantuan profesional dan strategi komunikasi.';}
+  else{level='high';title='Luar Biasa! Kamu Siap!';interp='Pemahaman yang sangat baik. Kamu memiliki pengetahuan solid untuk menjalani trimester kedua dengan lebih percaya diri.';strength='Kamu memahami perubahan emosi, strategi coping, komunikasi, dan tanda-tanda yang perlu diperhatikan.';area='Lanjutkan ke modul berikutnya dan mulai terapkan action plan yang sudah kamu buat.';}
+  const bars=quizData.map((_,i)=>'<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>').join('');
+  document.getElementById('quizContainer').innerHTML=
+    '<div class="insight-score-display"><span class="insight-score-num">'+qScore+'</span><span class="insight-score-max"> / '+quizData.length+'</span>'+
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div></div>'+
+    '<div class="insight-meter">'+bars+'</div>'+
+    '<div class="insight-block" style="background:#F8F7FF;border:.5px solid rgba(91,43,224,.1)"><div class="insight-block-label" style="color:var(--p)">'+title+'</div><div class="insight-block-text" style="color:var(--muted)">'+interp+'</div></div>'+
+    '<div class="insight-block" style="background:var(--teal-light)"><div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div><div class="insight-block-text" style="color:#085041">'+strength+'</div></div>'+
+    '<div class="insight-block" style="background:var(--amber-light)"><div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div><div class="insight-block-text" style="color:#633806">'+area+'</div></div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+    '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+    '<button class="btn btn-purple" onclick="goTo(13)">Lanjutkan ke Refleksi →</button>'+
+    '</div>';
+}
+renderQuiz();
+
+/* ─── REFLECTION & ACTION ────────────────────────────────── */
+function setRefl(btn){
+  const pair=btn.closest('.refl-btns');
+  pair.querySelectorAll('.refl-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+function toggleAction(el){
+  el.classList.toggle('checked');
+  const all=document.querySelectorAll('#s13 .action-item');
+  const done=document.querySelectorAll('#s13 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent=done+' dari '+all.length+' selesai';
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

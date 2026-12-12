@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pemeriksaan Kehamilan & USG Trimester Kedua — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--p),var(--pink));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+
+/* PAGE HEADER */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK */
+.hook-hero{background:linear-gradient(145deg,var(--p) 0%,var(--p2) 55%,var(--pink) 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:22px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:var(--p);border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+.hook-btn:active{opacity:.85}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--purple-light);color:var(--p);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--p);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--purple-light);font-size:13px;font-weight:500;color:#534AB7;line-height:1.5;border-top:.5px solid rgba(91,43,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--p)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(91,43,224,.2);transition:all .2s}
+.card-dot.active{background:var(--p);width:16px;border-radius:3px}
+
+/* TIMELINE */
+.tl-item{display:flex;gap:14px;cursor:pointer}
+.tl-left{display:flex;flex-direction:column;align-items:center;min-width:36px}
+.tl-circle{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0;transition:all .3s;border:.5px solid rgba(91,43,224,.2);background:#F0EDFF;color:var(--muted)}
+.tl-circle.act{background:var(--p);color:white;border-color:var(--p)}
+.tl-line-v{flex:1;width:1.5px;background:rgba(91,43,224,.15);margin:4px 0;min-height:16px}
+.tl-content{padding-bottom:18px;flex:1}
+.tl-day{font-size:11px;color:var(--muted);margin-bottom:2px}
+.tl-event{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+.tl-desc{font-size:13px;color:var(--muted);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.tl-desc.open{max-height:200px}
+
+/* FACTOR / ACCORDION GRID */
+.factor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.factor-card{border-radius:14px;padding:14px;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.factor-card.open{border-color:var(--p);box-shadow:0 0 0 3px rgba(91,43,224,.08)}
+.factor-icon-wrap{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;background:rgba(255,255,255,.55)}
+.factor-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+.factor-impact{font-size:10px;font-weight:500;padding:2px 8px;border-radius:100px;display:inline-block}
+.factor-detail{font-size:11px;color:var(--muted);line-height:1.55;margin-top:8px;display:none}
+.factor-card.open .factor-detail{display:block}
+
+/* FLIP */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.flip-wrap{perspective:1000px;height:138px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;border-radius:14px}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front i{font-size:26px;margin-bottom:8px}
+.flip-front-title{font-size:12px;font-weight:600}
+.flip-hint{font-size:10px;margin-top:4px;opacity:.65}
+.flip-back-title{font-size:11px;font-weight:600;margin-bottom:5px}
+.flip-back-text{font-size:11px;line-height:1.5}
+
+/* DRAG DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:44px}
+.dd-item{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:grab;border:.5px solid rgba(91,43,224,.2);background:var(--card);color:var(--text);user-select:none;transition:all .15s}
+.dd-item.placed{opacity:.3;pointer-events:none}
+.dd-zones{display:flex;flex-direction:column;gap:10px}
+.dd-zone{border:.5px dashed rgba(91,43,224,.3);border-radius:12px;padding:10px 14px;min-height:56px;display:flex;flex-direction:column;gap:6px;background:#F8F7FF;transition:background .2s}
+.dd-zone.drag-over{background:#EDE6FF;border-color:var(--p)}
+.dd-zone-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.dd-placed{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:var(--card);border:.5px solid rgba(91,43,224,.2);display:inline-block;margin:2px}
+.dd-placed.correct{background:var(--teal-light);border-color:var(--teal);color:#085041}
+.dd-placed.wrong{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+
+/* MYTH */
+.myth-card{border-radius:14px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.myth-statement{padding:15px 16px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5;border-bottom:.5px solid rgba(91,43,224,.08)}
+.myth-btns{display:flex}
+.myth-btn{flex:1;padding:13px;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F8F7FF;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.myth-btn:first-child{border-right:.5px solid rgba(91,43,224,.08)}
+.myth-btn:hover:not(:disabled){background:#EDE6FF;color:var(--p)}
+.myth-btn.correct{background:var(--teal-light) !important;color:#085041 !important;font-weight:600}
+.myth-btn.wrong{background:#FCEBEB !important;color:#791F1F !important;font-weight:600}
+.myth-btn:disabled{cursor:default}
+.myth-exp{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;line-height:1.7;color:var(--muted);transition:max-height .35s ease,padding .35s ease;border-top:0 solid rgba(91,43,224,.08)}
+.myth-exp.show{max-height:220px;padding:13px 16px;border-top-width:.5px}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border-radius:16px;padding:20px;border:.5px solid rgba(91,43,224,.1);margin-bottom:14px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:10px}
+.dt-opt{border:1.5px solid rgba(91,43,224,.18);border-radius:12px;padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);background:var(--card);text-align:left;transition:all .2s;font-family:'Inter',sans-serif;line-height:1.45;width:100%}
+.dt-opt:hover{border-color:var(--p);background:#F8F5FF}
+.dt-opt:active{transform:scale(.98)}
+.dt-breadcrumb{font-size:11px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dt-crumb{padding:2px 8px;background:var(--purple-light);border-radius:100px;font-size:10px;color:#534AB7}
+.dt-result{border-radius:16px;padding:20px;margin-bottom:14px}
+.dt-result-icon{text-align:center;margin-bottom:10px}
+.dt-result-title{font-size:15px;font-weight:600;margin-bottom:7px}
+.dt-result-text{font-size:13px;line-height:1.65;color:var(--text)}
+
+/* QUIZ */
+.quiz-q-num{font-size:11px;color:var(--muted);margin-bottom:6px}
+.quiz-q-text{font-size:16px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(91,43,224,.15);font-size:14px;color:var(--text);cursor:pointer;background:var(--card);transition:all .2s;line-height:1.5;font-family:'Inter',sans-serif;text-align:left;width:100%}
+.quiz-opt:hover:not(:disabled){background:#F8F5FF;border-color:var(--p)}
+.quiz-opt.correct{background:var(--teal-light) !important;border-color:var(--teal) !important;color:#085041 !important;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB !important;border-color:#E24B4A !important;color:#791F1F !important;font-weight:500}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#F0EDFF;font-size:13px;color:#534AB7;line-height:1.7;display:none;border-left:3px solid var(--p)}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* STORY */
+.story-card{border-radius:16px;overflow:hidden;margin-bottom:16px;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.story-header{padding:16px 18px 12px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-name{font-weight:600;font-size:15px;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted)}
+.story-section{padding:10px 18px;border-top:.5px solid rgba(91,43,224,.08)}
+.story-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:4px}
+.story-text{font-size:14px;color:var(--muted);line-height:1.65}
+.story-lesson{margin:0 18px 18px;background:var(--teal-light);border-radius:10px;padding:12px;font-size:13px;color:#085041;line-height:1.6}
+
+/* REFLECTION */
+.refl-item{padding:14px 0;border-bottom:.5px solid rgba(91,43,224,.08);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.refl-item:last-child{border-bottom:none}
+.refl-q{font-size:14px;line-height:1.65;color:var(--text);flex:1}
+.refl-btns{display:flex;gap:6px;flex-shrink:0}
+.refl-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
+.refl-btn:hover{background:#F8F5FF;border-color:var(--p);color:var(--p)}
+.refl-btn.ya.sel{background:var(--teal-light);border-color:var(--teal);color:#0F6E56}
+.refl-btn.belum.sel{background:var(--amber-light);border-color:#EF9F27;color:#633806}
+
+/* ACTION */
+.action-cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;color:var(--muted)}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08);cursor:pointer;transition:opacity .15s}
+.action-item:last-child{border-bottom:none}
+.action-item:active{opacity:.7}
+.action-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(91,43,224,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;color:white;font-size:12px;margin-top:1px}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal)}
+.action-text{font-size:14px;color:var(--text);line-height:1.6;transition:all .15s}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-counter{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* INSIGHT / RESULT */
+.insight-meter{display:flex;gap:3px;margin:8px 0 16px}
+.insight-bar{flex:1;height:6px;border-radius:3px;background:rgba(91,43,224,.1)}
+.insight-bar.fill-low{background:#E24B4A}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-score-display{text-align:center;margin-bottom:18px}
+.insight-score-num{font-size:48px;font-weight:600;color:var(--p)}
+.insight-score-max{font-size:20px;color:var(--muted)}
+.insight-block{border-radius:12px;padding:14px;margin-bottom:10px}
+.insight-block-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.insight-block-text{font-size:14px;line-height:1.65}
+
+/* INFO NOTE */
+.info-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--amber-light);border-radius:12px;font-size:13px;color:#633806;line-height:1.6;margin-bottom:12px}
+.info-note i{font-size:16px;flex-shrink:0;margin-top:1px;color:var(--amber)}
+.info-ok{background:var(--teal-light);color:#085041}
+.info-ok i{color:var(--teal)}
+.info-purple{background:var(--purple-light);color:#534AB7}
+.info-purple i{color:var(--p)}
+
+/* USG WEEKS VISUAL */
+.weeks-bar{display:flex;gap:4px;margin-bottom:6px}
+.week-seg{flex:1;height:10px;border-radius:4px;cursor:pointer;transition:opacity .2s}
+.week-seg.dim{opacity:.35}
+.week-seg.act{outline:2.5px solid var(--p);outline-offset:2px;opacity:1}
+.week-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:12px}
+.week-info-box{border-radius:14px;padding:14px;min-height:80px;transition:all .3s}
+
+/* PEMERIKSAAN LIST — accordion single column */
+.periksa-list{display:flex;flex-direction:column;gap:8px}
+.periksa-item{border-radius:14px;border:.5px solid rgba(91,43,224,.12);overflow:hidden;background:var(--card)}
+.periksa-head{padding:13px 16px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.periksa-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17px}
+.periksa-title{font-size:13px;font-weight:600;color:var(--text);flex:1}
+.periksa-arrow{font-size:16px;color:var(--muted);transition:transform .3s;flex-shrink:0}
+.periksa-item.open .periksa-arrow{transform:rotate(180deg)}
+.periksa-body{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;font-size:13px;color:var(--muted);line-height:1.7;padding:0 16px;border-top:0 solid rgba(91,43,224,.08)}
+.periksa-item.open .periksa-body{max-height:250px;padding:12px 16px;border-top-width:.5px}
+
+/* COMPLETION */
+.completion-hero{text-align:center;padding:28px 16px 20px}
+.completion-badge{font-size:64px;display:block;margin-bottom:12px}
+.completion-title{font-size:22px;font-weight:600;color:var(--p);margin-bottom:6px}
+.completion-sub{font-size:14px;color:var(--muted);line-height:1.6}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{font-size:20px;min-width:28px;text-align:center;margin-top:1px}
+.summary-text{font-size:14px;color:var(--muted);line-height:1.65}
+.summary-text strong{color:var(--text);font-weight:500}
+.next-card{background:var(--purple-light);border-radius:14px;padding:16px 18px;margin-top:8px}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#534AB7;margin-bottom:6px}
+.next-title{font-size:16px;font-weight:500;color:#3C3489;margin-bottom:4px}
+.next-desc{font-size:13px;color:#534AB7;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="module-wrap">
+
+  <div class="nav-bar">
+    <span class="nav-logo">Temanii</span>
+    <span class="nav-title" id="navTitle">USG Trimester Kedua</span>
+    <span class="nav-step" id="navStep">1 / 14</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- ═══ S1: HOOK ═══════════════════════════════════════════════ -->
+<div class="screen active" id="s1">
+  <div style="padding:16px">
+    <div class="hook-hero">
+      <div class="hook-icon"><i class="ti ti-baby-carriage" style="color:white;font-size:30px" aria-hidden="true"></i></div>
+      <h1 class="hook-title">Pemeriksaan Kehamilan &amp; USG Trimester Kedua</h1>
+      <div class="hook-fact">Tahukah kamu? Trimester kedua (minggu ke-<strong>14–27</strong>) adalah waktu paling penting untuk <strong>USG anatomi lengkap</strong> — pemeriksaan yang mengecek lebih dari 20 struktur tubuh bayi sekaligus.</div>
+      <p class="hook-q">"Sudah tahukah kamu apa saja yang diperiksa dokter saat USG trimester kedua dan apa artinya?"</p>
+      <div class="hook-stats">
+        <div class="hook-stat"><div class="hook-stat-num">14</div><div class="hook-stat-label">Slide</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">±20</div><div class="hook-stat-label">Menit</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">6</div><div class="hook-stat-label">Interaktif</div></div>
+      </div>
+      <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S2: TUJUAN BELAJAR ══════════════════════════════════════ -->
+<div class="screen" id="s2">
+  <div class="ph">
+    <span class="chip chip-purple">Tujuan Belajar</span>
+    <h2 class="ph-title">Yang akan kamu pelajari</h2>
+    <p class="ph-sub">Selesaikan modul ini dan kamu bisa:</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Menjelaskan tujuan dan jenis pemeriksaan yang dilakukan di trimester kedua</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Memahami apa yang diperiksa dalam USG anatomi (morfologi) lengkap</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Mengenali ukuran dan perkembangan normal bayi minggu ke-14 hingga 27</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Membaca istilah-istilah umum dalam laporan USG (BPD, FL, AC, AFI)</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Mengetahui kapan harus menghubungi dokter berdasarkan hasil pemeriksaan</div></div>
+    </div>
+    <div class="info-note info-ok">
+      <i class="ti ti-shield-check" aria-hidden="true"></i>
+      Informasi ini bersifat edukatif. Setiap kehamilan unik — selalu diskusikan hasil pemeriksaan langsung dengan dokter atau bidan yang menanganimu.
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-purple" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- ═══ S3: KARTU BELAJAR ════════════════════════════════════════ -->
+<div class="screen" id="s3">
+  <div class="ph">
+    <span class="chip chip-teal">Kartu Belajar</span>
+    <h2 class="ph-title">Konsep Utama</h2>
+    <p class="ph-sub">Ketuk panah untuk baca satu per satu.</p>
+  </div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-calendar-stats" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Apa Itu Trimester Kedua?</div>
+          <div class="learn-card-body">Trimester kedua berlangsung dari minggu ke-14 hingga ke-27. Ini adalah periode paling stabil dalam kehamilan — risiko keguguran sangat rendah, mual biasanya mereda, dan bayi mulai bergerak aktif. Pemeriksaan di trimester ini berfokus pada pemantauan pertumbuhan dan deteksi kelainan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-calendar" aria-hidden="true"></i><span>Bayangkan kehamilan sebagai tiga babak: trimester kedua adalah "babak tenang" — tubuh sudah beradaptasi dan bayi mulai semakin jelas terlihat di USG.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Trimester kedua adalah waktu paling ideal untuk pemeriksaan anatomis lengkap karena bayi sudah cukup besar untuk dievaluasi.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-scan" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">USG Anatomi (Morfologi) Lengkap</div>
+          <div class="learn-card-body">USG morfologi dilakukan di usia kehamilan 18–22 minggu. Ini adalah pemeriksaan paling komprehensif — dokter mengevaluasi lebih dari 20 struktur anatomi bayi: otak, jantung, tulang belakang, organ perut, wajah, anggota tubuh, dan plasenta. Durasi biasanya 30–60 menit.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-eye" aria-hidden="true"></i><span>Dokter menggunakan probe USG seperti "kamera" yang memindai seluruh tubuh bayi secara sistematis dari kepala hingga ujung kaki.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>USG 18–22 minggu adalah yang paling penting — jangan sampai dilewatkan.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-ruler" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Pengukuran Utama USG (Biometri)</div>
+          <div class="learn-card-body">Empat ukuran biometri utama yang selalu dicatat: BPD (diameter kepala), HC (lingkar kepala), AC (lingkar perut), dan FL (panjang tulang paha). Kombinasi keempat ukuran ini digunakan untuk memperkirakan berat janin dan usia kehamilan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-ruler-2" aria-hidden="true"></i><span>BPD = lebar kepala · HC = keliling kepala · AC = keliling perut · FL = panjang tulang paha. Semua diukur dalam milimeter dan dibandingkan dengan tabel referensi usia kehamilan.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Angka biometri adalah estimasi, bukan nilai pasti — variasi ±2 minggu masih dalam rentang normal.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-heart-rate-monitor" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Pemeriksaan Detak Jantung Bayi</div>
+          <div class="learn-card-body">Detak jantung janin normal di trimester kedua berkisar 120–160 kali per menit. Dokter tidak hanya menghitung denyut, tapi juga mengevaluasi struktur jantung: 4 ruang, katup, dan pembuluh darah besar. Ini disebut ekokardiografi janin dasar.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-heart" aria-hidden="true"></i><span>Detak jantung bayi terdengar lebih cepat dari detak jantung orang dewasa — seperti suara kuda berlari kecil. Ini normal dan sehat.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Detak jantung 120–160 bpm adalah rentang normal — angka di luar ini perlu evaluasi lebih lanjut.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-droplet" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Cairan Ketuban (AFI)</div>
+          <div class="learn-card-body">Amniotic Fluid Index (AFI) mengukur jumlah cairan ketuban yang mengelilingi bayi. Nilai normal AFI di trimester kedua antara 8–24 cm. Terlalu sedikit (oligohidramnion) atau terlalu banyak (polihidramnion) bisa menjadi tanda kondisi tertentu yang perlu dipantau.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-swimming" aria-hidden="true"></i><span>Cairan ketuban seperti "kolam renang" bagi bayi — melindungi dari benturan, memungkinkan bergerak, dan penting untuk perkembangan paru-paru.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>AFI 8–24 cm adalah normal. Angka di luar rentang ini memerlukan pemantauan lebih ketat.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-circle-half-2" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Posisi dan Kondisi Plasenta</div>
+          <div class="learn-card-body">USG juga mengevaluasi lokasi plasenta — apakah posisinya di atas (fundus), depan (anterior), belakang (posterior), atau menutupi jalan lahir (plasenta previa). Jarak plasenta terhadap serviks penting untuk menentukan rencana persalinan kelak.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-map-pin" aria-hidden="true"></i><span>Plasenta anterior (di depan) adalah normal — hanya membuat gerakan bayi terasa lebih redam. Plasenta previa (menutup jalan lahir) perlu pemantauan ekstra dan mungkin perlu SC.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Posisi plasenta previa di trimester kedua belum tentu menetap — bisa bergeser ke atas seiring pertumbuhan rahim.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-test-pipe" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Pemeriksaan Laboratorium Trimester 2</div>
+          <div class="learn-card-body">Selain USG, trimester kedua melibatkan pemeriksaan darah rutin, urin, dan tes skrining gula darah (GCT/OGTT) untuk mendeteksi diabetes gestasional. Pada usia 15–20 minggu, ada juga opsi quad screen — tes darah untuk menilai risiko kelainan kromosom.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-droplet-half" aria-hidden="true"></i><span>Pemeriksaan lab melengkapi USG — gambar USG melihat struktur fisik, sedangkan lab menilai kondisi metabolik dan genetik secara tidak langsung.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Tes skrining bukan tes diagnostik — hasil positif memerlukan konfirmasi lebih lanjut dengan amniosentesis atau tes lainnya.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-baby" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Perkembangan Bayi Trimester Kedua</div>
+          <div class="learn-card-body">Di minggu ke-14, bayi sekitar 8 cm dan mulai bisa membuat ekspresi wajah. Di minggu ke-20, panjangnya ~25 cm dan sidik jari sudah terbentuk. Di minggu ke-27, berat bayi sekitar 900 gram dan paru-paru mulai berlatih bernapas dengan menghirup cairan ketuban.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-trending-up" aria-hidden="true"></i><span>Dari seukuran jeruk lemon (minggu 14) menjadi seukuran terong (minggu 27) — pertumbuhan di trimester kedua sangat pesat dan terukur dengan jelas.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Gerakan bayi pertama kali terasa (quickening) biasanya di minggu 18–22 untuk ibu yang baru pertama hamil.</div>
+      </div></div>
+
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Kembali</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Lanjut →</button>
+  </div>
+  <div class="btn-row" style="margin-top:4px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(2)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(4)">Selesai, Lanjut →</button>
+  </div>
+</div>
+
+<!-- ═══ S4: TIMELINE MINGGU ══════════════════════════════════════ -->
+<div class="screen" id="s4">
+  <div class="ph">
+    <span class="chip chip-teal">Interaktif</span>
+    <h2 class="ph-title">Perjalanan Trimester Kedua</h2>
+    <p class="ph-sub">Ketuk fase warna untuk melihat apa yang terjadi, lalu ketuk tiap tahap pemeriksaan di bawah.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="week-labels">
+        <span>Mgg 14</span><span>Mgg 18</span><span>Mgg 22</span><span>Mgg 27</span>
+      </div>
+      <div class="weeks-bar" id="weeksBar">
+        <div class="week-seg" style="flex:4;background:#B5D4F4" onclick="showWeek(0)"></div>
+        <div class="week-seg" style="flex:4;background:#FFA24B" onclick="showWeek(1)"></div>
+        <div class="week-seg" style="flex:4;background:#5DCAA5" onclick="showWeek(2)"></div>
+        <div class="week-seg" style="flex:5;background:#9B8FEE" onclick="showWeek(3)"></div>
+      </div>
+      <div style="display:flex;gap:3px;margin-bottom:12px">
+        <div style="flex:4;text-align:center;font-size:9px;font-weight:600;color:#0C447C">Awal T2</div>
+        <div style="flex:4;text-align:center;font-size:9px;font-weight:600;color:#633806">USG Morfologi</div>
+        <div style="flex:4;text-align:center;font-size:9px;font-weight:600;color:#085041">Kontrol Rutin</div>
+        <div style="flex:5;text-align:center;font-size:9px;font-weight:600;color:#3C3489">Akhir T2</div>
+      </div>
+      <div class="week-info-box" id="weekInfo" style="background:#F8F7FF">
+        <div style="font-size:13px;color:var(--muted);text-align:center;padding:8px 0">Ketuk salah satu fase di atas untuk detail</div>
+      </div>
+    </div>
+
+    <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:10px">Jadwal pemeriksaan — ketuk tiap tahap</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="tl-item" onclick="toggleTL(0)">
+        <div class="tl-left"><div class="tl-circle" id="tlc0">1</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Minggu 14–16</div><div class="tl-event">Kunjungan awal trimester kedua</div><div class="tl-desc" id="tld0">Kontrol pertama di trimester kedua. Dokter mengecek tekanan darah, berat badan, tinggi fundus uteri, dan detak jantung bayi dengan Doppler. Biasanya juga dilakukan pengambilan sampel darah untuk cek hemoglobin dan golongan darah jika belum.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(1)">
+        <div class="tl-left"><div class="tl-circle" id="tlc1">2</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Minggu 15–20</div><div class="tl-event">Tes skrining quad screen (opsional)</div><div class="tl-desc" id="tld1">Tes darah untuk mengukur kadar AFP, hCG, estriol, dan inhibin A. Hasilnya dikombinasikan dengan usia ibu untuk menilai risiko Down syndrome, trisomi 18, dan cacat tabung saraf. Ini adalah skrining, bukan diagnosis.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(2)">
+        <div class="tl-left"><div class="tl-circle" id="tlc2">3</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Minggu 18–22</div><div class="tl-event">USG Anatomi (Morfologi) Lengkap</div><div class="tl-desc" id="tld2">Pemeriksaan USG paling komprehensif selama kehamilan. Dokter mengevaluasi anatomi lengkap bayi, biometri, posisi plasenta, volume cairan ketuban, dan panjang serviks. Waktu ideal untuk mengetahui jenis kelamin jika dikehendaki.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(3)">
+        <div class="tl-left"><div class="tl-circle" id="tlc3">4</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Minggu 24–28</div><div class="tl-event">Tes gula darah (GCT/OGTT)</div><div class="tl-desc" id="tld3">Tes untuk mendeteksi diabetes gestasional. GCT (Glucose Challenge Test) dilakukan tanpa puasa — minum larutan gula lalu cek darah 1 jam kemudian. Jika hasilnya tinggi, dilanjutkan dengan OGTT 3 jam untuk konfirmasi.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(4)">
+        <div class="tl-left"><div class="tl-circle" id="tlc4">5</div></div>
+        <div class="tl-content" style="padding-bottom:0"><div class="tl-day">Minggu 26–28</div><div class="tl-event">Kontrol akhir trimester kedua</div><div class="tl-desc" id="tld4">Pemeriksaan rutin terakhir sebelum memasuki trimester ketiga. Meliputi: USG pertumbuhan, evaluasi posisi bayi, dan diskusi rencana persalinan awal. Dokter juga memantau tanda preeklampsia (tekanan darah tinggi + protein dalam urin).</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(3)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(5)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S5: APA YANG DIPERIKSA USG ══════════════════════════════ -->
+<div class="screen" id="s5">
+  <div class="ph">
+    <span class="chip chip-orange">Panduan USG</span>
+    <h2 class="ph-title">Apa Saja yang Diperiksa Saat USG?</h2>
+    <p class="ph-sub">Ketuk tiap item untuk melihat penjelasan dan apa artinya bagi kamu.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="periksa-list" id="periksList"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(4)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(6)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S6: FLIP CARDS — ISTILAH USG ═══════════════════════════ -->
+<div class="screen" id="s6">
+  <div class="ph">
+    <span class="chip chip-teal">Interaktif</span>
+    <h2 class="ph-title">Istilah-Istilah dalam Laporan USG</h2>
+    <p class="ph-sub">Ketuk tiap kartu untuk tahu arti singkatan yang sering muncul di laporan USG.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="flip-grid" id="flipGrid"></div>
+    <div class="info-note info-purple">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      Semua angka dalam laporan USG bersifat estimasi. Nilai normal tergantung usia kehamilan — selalu tanyakan interpretasinya langsung ke doktermu.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(5)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(7)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S7: DRAG & DROP — KAPAN PEMERIKSAAN ════════════════════ -->
+<div class="screen" id="s7">
+  <div class="ph">
+    <span class="chip chip-purple">Latihan Interaktif</span>
+    <h2 class="ph-title">Drag &amp; Drop: Jenis Pemeriksaan</h2>
+    <p class="ph-sub">Seret tiap pemeriksaan ke waktu yang tepat dilakukan.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Pemeriksaan yang perlu dikategorikan:</div>
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-t2awal"
+        ondragover="ddAllowDrop(event,'t2awal')"
+        ondragleave="ddLeaveDrop('t2awal')"
+        ondrop="ddDrop(event,'t2awal')">
+        <div class="dd-zone-label"><i class="ti ti-calendar" style="color:var(--p)" aria-hidden="true"></i>Trimester 2 Awal (Mgg 14–17)</div>
+      </div>
+      <div class="dd-zone" id="zone-t2tengah"
+        ondragover="ddAllowDrop(event,'t2tengah')"
+        ondragleave="ddLeaveDrop('t2tengah')"
+        ondrop="ddDrop(event,'t2tengah')">
+        <div class="dd-zone-label"><i class="ti ti-calendar-event" style="color:var(--teal)" aria-hidden="true"></i>Trimester 2 Tengah (Mgg 18–23)</div>
+      </div>
+      <div class="dd-zone" id="zone-t2akhir"
+        ondragover="ddAllowDrop(event,'t2akhir')"
+        ondragleave="ddLeaveDrop('t2akhir')"
+        ondrop="ddDrop(event,'t2akhir')">
+        <div class="dd-zone-label"><i class="ti ti-calendar-due" style="color:var(--rose)" aria-hidden="true"></i>Trimester 2 Akhir (Mgg 24–27)</div>
+      </div>
+    </div>
+    <div id="ddResult"></div>
+    <div style="margin-top:12px">
+      <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(6)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(8)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S8: MITOS VS FAKTA ══════════════════════════════════════ -->
+<div class="screen" id="s8">
+  <div class="ph">
+    <span class="chip chip-pink">Mitos vs Fakta</span>
+    <h2 class="ph-title">Luruskan Miskonsepsi</h2>
+    <p class="ph-sub">Untuk setiap pernyataan, pilih: Mitos atau Fakta?</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="mythList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(7)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(9)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S9: STUDI KASUS ══════════════════════════════════════════ -->
+<div class="screen" id="s9">
+  <div class="ph">
+    <span class="chip chip-rose">Studi Kasus</span>
+    <h2 class="ph-title">Belajar dari Cerita Nyata</h2>
+    <p class="ph-sub">Dua skenario yang mencerminkan pengalaman umum saat pemeriksaan trimester kedua.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#FFE6F2"><i class="ti ti-user-heart" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Dina</div><div class="story-age">29 tahun · Kehamilan pertama · 20 minggu</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Saat USG morfologi di minggu ke-20, dokter menyebut "plasenta anterior" dan "AFI sedikit di batas bawah normal." Dina langsung cemas dan pulang tanpa benar-benar memahami artinya.</div></div>
+      <div class="story-section"><div class="story-label">Yang sebenarnya terjadi</div><div class="story-text">Plasenta anterior adalah posisi normal — hanya berarti plasenta berada di depan, sehingga gerakan bayi mungkin terasa sedikit lebih redam. AFI 9 cm (batas bawah normal 8 cm) hanya perlu dipantau di kunjungan berikutnya, bukan kondisi darurat.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Pahami arti istilah USG sebelum pulang. Jangan ragu bertanya "apa artinya ini dan apakah saya perlu khawatir?" kepada dokter.</div>
+    </div>
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#EDE6FF"><i class="ti ti-users" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Rafi &amp; Maya</div><div class="story-age">Pasangan · Kehamilan 24 minggu</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Hasil GCT (tes gula 1 jam) Maya menunjukkan angka 155 mg/dL — di atas ambang 140. Rafi dan Maya sangat khawatir, mengira Maya pasti terkena diabetes gestasional.</div></div>
+      <div class="story-section"><div class="story-label">Yang sebenarnya terjadi</div><div class="story-text">GCT bukan tes diagnostik, hanya skrining awal. Maya menjalani OGTT 3 jam dan hasilnya normal — tidak ada diabetes gestasional. Mereka hanya perlu menjaga pola makan dan kembali kontrol rutin.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> GCT positif bukan berarti diabetes. Tes skrining dirancang sensitif agar tidak ada kasus yang terlewat — konfirmasi selalu diperlukan dengan tes lanjutan.</div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(8)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(10)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S10: KALKULATOR ESTIMASI BERAT JANIN ════════════════════ -->
+<div class="screen" id="s10">
+  <div class="ph">
+    <span class="chip chip-purple">Kalkulator</span>
+    <h2 class="ph-title">Estimasi Berat Janin (EBJ)</h2>
+    <p class="ph-sub">Masukkan data biometri dari laporan USG untuk melihat estimasi berat janin.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+        <div>
+          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:5px">BPD (mm)</label>
+          <input id="inBPD" type="number" min="20" max="100" placeholder="cth: 52" style="width:100%;padding:9px 11px;border:.5px solid rgba(91,43,224,.25);border-radius:10px;font-size:15px;font-family:'Inter',sans-serif;color:var(--text);background:var(--card)">
+        </div>
+        <div>
+          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:5px">HC (mm)</label>
+          <input id="inHC" type="number" min="50" max="380" placeholder="cth: 186" style="width:100%;padding:9px 11px;border:.5px solid rgba(91,43,224,.25);border-radius:10px;font-size:15px;font-family:'Inter',sans-serif;color:var(--text);background:var(--card)">
+        </div>
+        <div>
+          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:5px">AC (mm)</label>
+          <input id="inAC" type="number" min="50" max="380" placeholder="cth: 166" style="width:100%;padding:9px 11px;border:.5px solid rgba(91,43,224,.25);border-radius:10px;font-size:15px;font-family:'Inter',sans-serif;color:var(--text);background:var(--card)">
+        </div>
+        <div>
+          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:5px">FL (mm)</label>
+          <input id="inFL" type="number" min="10" max="80" placeholder="cth: 36" style="width:100%;padding:9px 11px;border:.5px solid rgba(91,43,224,.25);border-radius:10px;font-size:15px;font-family:'Inter',sans-serif;color:var(--text);background:var(--card)">
+        </div>
+      </div>
+      <button class="btn btn-purple" onclick="calcEFW()">Hitung Estimasi Berat</button>
+      <div id="efwResult" style="display:none"></div>
+    </div>
+    <div class="info-note">
+      <i class="ti ti-alert-circle" aria-hidden="true"></i>
+      Estimasi ini menggunakan formula Hadlock dan memiliki margin error ±15%. Nilai ini bukan berat pasti — gunakan hanya sebagai referensi edukatif.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(9)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(11)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S11: DECISION TREE — KAPAN HUBUNGI DOKTER ══════════════ -->
+<div class="screen" id="s11">
+  <div class="ph">
+    <span class="chip chip-rose">Panduan</span>
+    <h2 class="ph-title">Kapan Harus Segera Hubungi Dokter?</h2>
+    <p class="ph-sub">Ikuti panduan ini untuk mengenali tanda yang perlu perhatian segera.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="dtArea"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(10)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(12)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S12: KUIS ════════════════════════════════════════════════ -->
+<div class="screen" id="s12">
+  <div class="ph">
+    <span class="chip chip-purple">Uji Pemahaman</span>
+    <h2 class="ph-title">Kuis: 10 Soal</h2>
+    <p class="ph-sub">Jawab setiap soal, ada penjelasan setelah menjawab.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<!-- ═══ S13: REFLEKSI ════════════════════════════════════════════ -->
+<div class="screen" id="s13">
+  <div class="ph">
+    <span class="chip chip-teal">Refleksi</span>
+    <h2 class="ph-title">Cek Kesiapanmu</h2>
+    <p class="ph-sub">Evaluasi diri setelah belajar — tidak ada jawaban yang salah.</p>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="refl-item">
+        <div class="refl-q">Saya sudah tahu jadwal pemeriksaan yang perlu dilakukan di trimester kedua.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya memahami apa yang akan diperiksa saat USG morfologi.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya mengerti arti singkatan BPD, HC, AC, dan FL dalam laporan USG.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya tahu tanda bahaya yang memerlukan perhatian segera selama trimester kedua.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px">Checklist persiapan kunjungan USG</div>
+    <div class="action-counter" id="actionCounter">0 dari 8 selesai</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="action-cat">Sebelum kunjungan</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Catat pertanyaan yang ingin ditanyakan ke dokter</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Minum air putih yang cukup sebelum USG (kandung kemih penuh membantu visualisasi)</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Bawa buku KIA (Kesehatan Ibu dan Anak) dan hasil lab sebelumnya</div>
+      </div>
+      <div class="action-cat">Saat kunjungan</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Minta dokter menjelaskan posisi plasenta dan nilai AFI</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Tanyakan estimasi berat janin dan perbandingannya dengan usia kehamilan</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Simpan foto/video USG dan minta salinan laporan tertulis</div>
+      </div>
+      <div class="action-cat">Setelah kunjungan</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Jadwalkan kunjungan berikutnya sesuai saran dokter (biasanya 3–4 minggu)</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Pantau gerakan bayi setiap hari — minimal 10 gerakan dalam 2 jam (mulai mgg 28)</div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:8px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(12)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(14)">Selesai →</button>
+  </div>
+</div>
+
+<!-- ═══ S14: SELESAI ════════════════════════════════════════════ -->
+<div class="screen" id="s14">
+  <div class="completion-hero">
+    <span class="completion-badge">🩺</span>
+    <div class="completion-title">Modul Selesai!</div>
+    <div class="completion-sub">Kamu telah menyelesaikan modul Pemeriksaan Kehamilan &amp; USG Trimester Kedua. Pengetahuan ini akan membantumu lebih percaya diri saat berhadapan dengan dokter.</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-scan" style="color:var(--p)" aria-hidden="true"></i></div><div class="summary-text"><strong>USG morfologi 18–22 minggu</strong> adalah pemeriksaan paling komprehensif yang mengecek lebih dari 20 struktur anatomi bayi.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-ruler" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>BPD, HC, AC, FL</strong> adalah empat ukuran biometri utama yang digunakan untuk memperkirakan usia dan berat janin.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-droplet" style="color:var(--rose)" aria-hidden="true"></i></div><div class="summary-text"><strong>AFI 8–24 cm</strong> adalah rentang normal cairan ketuban di trimester kedua.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-test-pipe" style="color:var(--orange)" aria-hidden="true"></i></div><div class="summary-text"><strong>GCT bukan diagnosis</strong> — hanya skrining awal diabetes gestasional yang memerlukan konfirmasi OGTT.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-alert-triangle" style="color:var(--amber)" aria-hidden="true"></i></div><div class="summary-text"><strong>Segera ke IGD</strong> jika ada perdarahan, cairan keluar tiba-tiba, nyeri perut hebat, atau bayi tidak bergerak lebih dari 12 jam.</div></div>
+    </div>
+    <div class="next-card">
+      <div class="next-label">Modul Berikutnya</div>
+      <div class="next-title">Pemeriksaan &amp; USG Trimester Ketiga</div>
+      <div class="next-desc">Pelajari pemeriksaan di trimester akhir: USG pertumbuhan, penilaian posisi bayi, pemantauan biofisik profil, dan persiapan menuju persalinan.</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-purple" onclick="restartModule()">Ulangi dari Awal</button></div>
+  </div>
+</div>
+
+</div><!-- /module-wrap -->
+
+<script>
+/* ─── NAVIGATION ─────────────────────────────────────────────── */
+const TOTAL = 14;
+const TITLES = {
+  1:'USG Trimester Kedua', 2:'Tujuan Belajar', 3:'Kartu Belajar',
+  4:'Jadwal Trimester 2', 5:'Apa yang Diperiksa USG', 6:'Istilah Laporan USG',
+  7:'Drag & Drop', 8:'Mitos vs Fakta', 9:'Studi Kasus',
+  10:'Kalkulator EBJ', 11:'Kapan Hubungi Dokter?', 12:'Kuis',
+  13:'Refleksi & Checklist', 14:'Selesai'
+};
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent = TITLES[n] || '';
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progressFill').style.width = Math.round((n/TOTAL)*100) + '%';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function restartModule() {
+  qCurr = 0; qScore = 0; qAnswered = false;
+  dtCurrent = dtRoot; dtPath = [];
+  renderQuiz();
+  goTo(1);
+}
+
+/* ─── CAROUSEL ───────────────────────────────────────────────── */
+let cardIdx = 0;
+const TOTAL_CARDS = 8;
+(function initDots(){
+  const wrap = document.getElementById('cardDots');
+  for(let i = 0; i < TOTAL_CARDS; i++){
+    const d = document.createElement('div');
+    d.className = 'card-dot' + (i===0?' active':'');
+    wrap.appendChild(d);
+  }
+})();
+function moveCard(dir) {
+  cardIdx = Math.max(0, Math.min(TOTAL_CARDS-1, cardIdx + dir));
+  document.getElementById('cardsTrack').style.transform = 'translateX(-'+(cardIdx*100)+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i) => d.classList.toggle('active', i===cardIdx));
+  document.getElementById('cardPrev').disabled = cardIdx === 0;
+  document.getElementById('cardNext').disabled = cardIdx === TOTAL_CARDS-1;
+}
+
+/* ─── WEEKS BAR ──────────────────────────────────────────────── */
+const weekData = [
+  {title:'Awal Trimester 2 (Mgg 14–17)', text:'Periode adaptasi dari trimester pertama. Mual biasanya mereda, energi kembali. Kunjungan pertama T2 mencakup: cek tekanan darah, berat badan, tinggi fundus, dan detak jantung bayi. Perut mulai terlihat membesar.', bg:'#E6F1FB', color:'#0C447C'},
+  {title:'Masa USG Morfologi (Mgg 18–22)', text:'Jendela paling penting — USG anatomi lengkap dilakukan di periode ini. Bayi sudah cukup besar untuk dievaluasi secara detail namun masih cukup kecil untuk terlihat seluruhnya dalam satu layar. Gerakan bayi pertama mungkin mulai terasa.', bg:'#FFF1E0', color:'#633806'},
+  {title:'Kontrol Rutin (Mgg 22–24)', text:'Pemeriksaan rutin tiap 4 minggu. Dokter mengukur fundus uteri (tinggi rahim dari tulang kemaluan) untuk memantau pertumbuhan — normalnya bertambah ~1 cm per minggu. Mulai diskusi tentang rencana kelas persalinan.', bg:'#E1F5EE', color:'#085041'},
+  {title:'Akhir Trimester 2 (Mgg 24–27)', text:'Periode penting: tes gula darah (GCT/OGTT) dilakukan di minggu 24–28. Bayi sudah bergerak aktif dan kuat — ibu bisa merasakan tendangan. Paru-paru bayi mulai berkembang meski belum siap untuk lahir.', bg:'#EDE6FF', color:'#3C3489'}
+];
+function showWeek(i) {
+  document.querySelectorAll('.week-seg').forEach((s, idx) => {
+    s.classList.toggle('dim', idx !== i);
+    s.classList.toggle('act', idx === i);
+  });
+  const d = weekData[i];
+  document.getElementById('weekInfo').style.background = d.bg;
+  document.getElementById('weekInfo').innerHTML =
+    '<div style="font-size:13px;font-weight:600;color:'+d.color+';margin-bottom:6px">'+d.title+'</div>'+
+    '<div style="font-size:13px;color:var(--muted);line-height:1.6">'+d.text+'</div>';
+}
+
+/* ─── TIMELINE ───────────────────────────────────────────────── */
+function toggleTL(idx) {
+  for(let i = 0; i < 5; i++) {
+    const isOpen = document.getElementById('tld'+i).classList.contains('open');
+    const willOpen = i === idx && !isOpen;
+    document.getElementById('tlc'+i).classList.toggle('act', willOpen);
+    document.getElementById('tld'+i).classList.toggle('open', willOpen);
+  }
+}
+
+/* ─── PERIKSA LIST ───────────────────────────────────────────── */
+const periksList = [
+  {icon:'ti-brain',bg:'#EDE6FF',ic:'#5B2BE0',title:'Otak & Kepala',tag:'Prioritas tinggi',tc:'#534AB7',tb:'#EDE6FF',detail:'Dokter memeriksa ventrikel otak, corpus callosum, serebelum, dan struktur garis tengah. Ukuran BPD (diameter biparietal) dan HC (lingkar kepala) dicatat untuk menilai pertumbuhan otak.'},
+  {icon:'ti-heart',bg:'#FFE6F2',ic:'#CC2878',title:'Jantung',tag:'Prioritas tinggi',tc:'#791F1F',tb:'#FCEBEB',detail:'Evaluasi 4 ruang jantung, katup mitral dan trikuspid, aorta, dan arteri pulmonalis. Detak jantung normal 120–160 bpm. Ini adalah ekokardiografi janin dasar.'},
+  {icon:'ti-spine',bg:'#E1F5EE',ic:'#085041',title:'Tulang Belakang',tag:'Prioritas tinggi',tc:'#085041',tb:'#E1F5EE',detail:'Dokter memeriksa kolumna vertebralis dari leher hingga tulang ekor untuk mendeteksi spina bifida (cacat tabung saraf terbuka). Dilihat dari potongan sagital, koronal, dan transversal.'},
+  {icon:'ti-circle-dot',bg:'#FFF1E0',ic:'#C05000',title:'Perut & Organ Dalam',tag:'Penting',tc:'#633806',tb:'#FFF1E0',detail:'Meliputi lambung (harus terisi cairan ketuban yang ditelan bayi), hati, ginjal, dan kandung kemih. AC (lingkar perut) diukur untuk memperkirakan berat janin dan mendeteksi IUGR.'},
+  {icon:'ti-eye',bg:'#EDE6FF',ic:'#3C3489',title:'Wajah & Bibir',tag:'Penting',tc:'#534AB7',tb:'#EDE6FF',detail:'Dokter memeriksa bibir atas untuk mendeteksi celah bibir (cleft lip). Hidung, mata, dan langit-langit mulut juga dievaluasi jika memungkinkan dari posisi bayi.'},
+  {icon:'ti-hand-stop',bg:'#E1F5EE',ic:'#085041',title:'Anggota Tubuh',tag:'Penting',tc:'#085041',tb:'#E1F5EE',detail:'FL (panjang femur/tulang paha) diukur untuk estimasi usia kehamilan. Dokter juga menghitung jumlah jari tangan dan kaki (bisa 10-10), serta menilai pergerakan dan postur anggota tubuh.'},
+  {icon:'ti-circle-half-2',bg:'#FFE6F2',ic:'#CC2878',title:'Plasenta & Tali Pusat',tag:'Penting',tc:'#791F1F',tb:'#FCEBEB',detail:'Lokasi plasenta (anterior, posterior, fundus, atau previa), grade plasenta, dan insersi tali pusat dinilai. Tali pusat normal memiliki 3 pembuluh darah (2 arteri + 1 vena).'},
+  {icon:'ti-droplet',bg:'#F0EDFF',ic:'#5B2BE0',title:'Cairan Ketuban (AFI)',tag:'Dipantau',tc:'#534AB7',tb:'#EDE6FF',detail:'AFI dihitung dengan menjumlahkan kedalaman kantong cairan di 4 kuadran. Normal 8–24 cm. Di bawah 5 cm = oligohidramnion. Di atas 25 cm = polihidramnion. Keduanya perlu pemantauan lebih ketat.'},
+  {icon:'ti-dna',bg:'#FFF1E0',ic:'#C05000',title:'Panjang Serviks (CL)',tag:'Dipantau',tc:'#633806',tb:'#FFF1E0',detail:'Panjang serviks normal >25 mm. Di bawah 25 mm meningkatkan risiko persalinan prematur. Diukur dengan USG transvaginal untuk hasil lebih akurat, terutama pada ibu dengan riwayat prematur.'},
+  {icon:'ti-gender-bigender',bg:'#E1F5EE',ic:'#085041',title:'Jenis Kelamin',tag:'Opsional',tc:'#085041',tb:'#E1F5EE',detail:'Dapat dilihat mulai usia 16–20 minggu jika posisi bayi memungkinkan. Akurasi ~95% bila kondisi optimal. Tidak selalu bisa dikonfirmasi dalam satu kali pemeriksaan — tergantung posisi bayi.'},
+];
+(function buildPeriksa(){
+  document.getElementById('periksList').innerHTML = periksList.map((p,i) =>
+    '<div class="periksa-item" id="pi'+i+'">'+
+    '<div class="periksa-head" onclick="togglePeriksa('+i+')">'+
+    '<div class="periksa-icon" style="background:'+p.tb+'"><i class="ti '+p.icon+'" style="color:'+p.ic+';font-size:17px" aria-hidden="true"></i></div>'+
+    '<div class="periksa-title">'+p.title+'</div>'+
+    '<span class="factor-impact" style="background:'+p.tb+';color:'+p.tc+'">'+p.tag+'</span>'+
+    '<i class="ti ti-chevron-down periksa-arrow" aria-hidden="true"></i>'+
+    '</div>'+
+    '<div class="periksa-body" id="pb'+i+'">'+p.detail+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function togglePeriksa(i) {
+  const item = document.getElementById('pi'+i);
+  const body = document.getElementById('pb'+i);
+  const wasOpen = item.classList.contains('open');
+  // close all
+  document.querySelectorAll('.periksa-item').forEach(el => el.classList.remove('open'));
+  document.querySelectorAll('.periksa-body').forEach(el => el.classList.remove('open'));
+  if(!wasOpen) {
+    item.classList.add('open');
+    body.classList.add('open');
+  }
+}
+
+/* ─── FLIP CARDS ─────────────────────────────────────────────── */
+const flips = [
+  {icon:'ti-ruler-2',fg:'#F3EDFF',bg:'#EDE6FF',ic:'#5B2BE0',title:'BPD',bTitle:'Biparietal Diameter',bText:'Diameter kepala bayi dari sisi ke sisi. Diukur dalam mm. Digunakan untuk memperkirakan usia kehamilan dan pertumbuhan otak.'},
+  {icon:'ti-circle',fg:'#FFF8F0',bg:'#FFF1E0',ic:'#C05000',title:'HC',bTitle:'Head Circumference',bText:'Keliling kepala bayi. Lebih akurat dari BPD untuk estimasi usia kehamilan karena tidak terpengaruh bentuk kepala.'},
+  {icon:'ti-circle-dashed',fg:'#F0FFF9',bg:'#E1F5EE',ic:'#085041',title:'AC',bTitle:'Abdominal Circumference',bText:'Keliling perut bayi di level hati. Paling sensitif untuk mendeteksi pertumbuhan terhambat (IUGR) karena perut adalah area yang paling awal terdampak.'},
+  {icon:'ti-minus',fg:'#FFF0F7',bg:'#FFE6F2',ic:'#CC2878',title:'FL',bTitle:'Femur Length',bText:'Panjang tulang paha — tulang terpanjang di tubuh bayi. Berguna untuk estimasi usia kehamilan dan mendeteksi kondisi tulang tertentu.'},
+  {icon:'ti-droplet',fg:'#F5F0FF',bg:'#EDE6FF',ic:'#3C3489',title:'AFI',bTitle:'Amniotic Fluid Index',bText:'Indeks cairan ketuban. Jumlah dari 4 kantong cairan di 4 kuadran perut. Normal 8–24 cm. Mencerminkan fungsi ginjal dan menelan bayi.'},
+  {icon:'ti-weight',fg:'#FFF8F0',bg:'#FFF1E0',ic:'#C05000',title:'EFW',bTitle:'Estimated Fetal Weight',bText:'Estimasi berat janin — dihitung dari kombinasi BPD, HC, AC, dan FL. Margin error ±10–15%. Bukan berat pasti, hanya perkiraan.'},
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML = flips.map(f =>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.fg+'">'+
+    '<i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:26px" aria-hidden="true"></i>'+
+    '<div class="flip-front-title" style="color:'+f.ic+'">'+f.title+'</div>'+
+    '<div class="flip-hint">Ketuk untuk arti</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.bg+'">'+
+    '<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'+
+    '<div class="flip-back-text" style="color:var(--text)">'+f.bText+'</div>'+
+    '</div></div></div>').join('');
+})();
+
+/* ─── DRAG & DROP ────────────────────────────────────────────── */
+const ddData = [
+  {label:'Cek detak jantung Doppler',answer:'t2awal'},
+  {label:'USG Morfologi Lengkap',answer:'t2tengah'},
+  {label:'Tes Quad Screen (opsional)',answer:'t2awal'},
+  {label:'Tes GCT/OGTT gula darah',answer:'t2akhir'},
+  {label:'Evaluasi panjang serviks',answer:'t2tengah'},
+  {label:'Pantau tanda preeklampsia',answer:'t2akhir'},
+];
+let ddDragSrc = null;
+function buildDD() {
+  ['t2awal','t2tengah','t2akhir'].forEach(z => {
+    const zone = document.getElementById('zone-'+z);
+    const label = zone.querySelector('.dd-zone-label');
+    zone.innerHTML = '';
+    zone.appendChild(label);
+    zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult').innerHTML = '';
+  document.getElementById('ddItems').innerHTML = ddData.map((d,i) =>
+    '<div class="dd-item" draggable="true" id="ddi'+i+'" data-idx="'+i+'" data-answer="'+d.answer+'"'+
+    ' ondragstart="ddDragSrc=this" ondragend="ddDragSrc=null">'+d.label+'</div>'
+  ).join('');
+}
+function ddAllowDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.add('drag-over');
+}
+function ddLeaveDrop(zone) {
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+}
+function ddDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+  if(!ddDragSrc) return;
+  const answer = ddDragSrc.dataset.answer;
+  const correct = answer === zone;
+  const placed = document.createElement('div');
+  placed.className = 'dd-placed ' + (correct ? 'correct' : 'wrong');
+  placed.textContent = ddDragSrc.textContent;
+  placed.title = 'Klik untuk hapus dan coba lagi';
+  const srcEl = ddDragSrc;
+  placed.onclick = function() {
+    placed.remove();
+    srcEl.classList.remove('placed');
+    ddDragSrc = null;
+    document.getElementById('ddResult').innerHTML = '';
+  };
+  document.getElementById('zone-'+zone).appendChild(placed);
+  ddDragSrc.classList.add('placed');
+  ddDragSrc = null;
+  ddCheckAll();
+}
+function ddCheckAll() {
+  const all = document.querySelectorAll('#ddItems .dd-item');
+  const done = Array.from(all).every(el => el.classList.contains('placed'));
+  if(!done) return;
+  const correct = document.querySelectorAll('.dd-placed.correct').length;
+  document.getElementById('ddResult').innerHTML =
+    '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+(correct===6?'var(--teal-light)':'var(--amber-light)')+';color:'+(correct===6?'#085041':'#633806')+'">'+
+    (correct===6 ? 'Sempurna! Semua benar!' : correct+' dari 6 benar. Klik item untuk coba lagi.')+
+    '</div>';
+}
+function resetDD() { buildDD(); }
+buildDD();
+
+/* ─── MYTH VS FACT ───────────────────────────────────────────── */
+const myths = [
+  {stmt:'USG terlalu sering berbahaya untuk bayi karena menggunakan radiasi.',correct:'mitos',exp:'USG menggunakan gelombang suara (ultrasonik), bukan radiasi seperti rontgen. Tidak ada bukti ilmiah bahwa USG rutin berbahaya bagi bayi — teknologi ini telah digunakan selama lebih dari 50 tahun.'},
+  {stmt:'Jika hasil USG normal, kehamilan pasti berjalan lancar tanpa masalah.',correct:'mitos',exp:'USG yang normal sangat meyakinkan, tapi bukan jaminan mutlak. Beberapa kondisi tidak terdeteksi lewat USG. Kontrol rutin tetap penting bahkan setelah hasil USG yang baik.'},
+  {stmt:'AFI di bawah normal (oligohidramnion) selalu berarti harus segera dirawat inap.',correct:'mitos',exp:'Tidak selalu. Oligohidramnion ringan sering hanya memerlukan pemantauan lebih ketat dan meningkatkan hidrasi. Keputusan untuk rawat inap tergantung pada derajat keparahan dan kondisi klinis ibu dan bayi.'},
+  {stmt:'Detak jantung bayi 110–115 bpm sebaiknya segera dievaluasi lebih lanjut.',correct:'fakta',exp:'Benar. Detak jantung normal janin di trimester kedua adalah 120–160 bpm. Nilai di bawah 120 bpm (bradikardia) atau di atas 160 bpm (takikardia) yang persisten memerlukan evaluasi dokter.'},
+  {stmt:'Plasenta anterior membuat gerakan bayi sama sekali tidak bisa dirasakan.',correct:'mitos',exp:'Plasenta anterior memang meredam sensasi gerakan bayi, tapi tidak menghilangkannya sepenuhnya. Ibu dengan plasenta anterior mungkin merasakan gerakan bayi lebih lambat (mulai minggu 20–24 vs 18–20 pada posisi lain) — ini normal.'},
+];
+(function buildMyths(){
+  document.getElementById('mythList').innerHTML = myths.map((m,i) =>
+    '<div class="myth-card" id="mc'+i+'">'+
+    '<div class="myth-statement">'+m.stmt+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'+
+    '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth(i, chosen) {
+  const correct = myths[i].correct;
+  const btnMitos = document.getElementById('mb'+i+'_mitos');
+  const btnFakta = document.getElementById('mb'+i+'_fakta');
+  btnMitos.disabled = true;
+  btnFakta.disabled = true;
+  if(chosen === 'mitos') btnMitos.classList.add(chosen === correct ? 'correct' : 'wrong');
+  else btnFakta.classList.add(chosen === correct ? 'correct' : 'wrong');
+  if(correct === 'mitos') btnMitos.classList.add('correct');
+  else btnFakta.classList.add('correct');
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ─── DECISION TREE ──────────────────────────────────────────── */
+const dtRoot = {
+  q:'Apa yang sedang kamu alami atau khawatirkan?',
+  opts:[
+    {label:'Perdarahan dari jalan lahir', next:{result:true,icon:'ti-alert-circle',bg:'#FCEBEB',tc:'#791F1F',title:'Segera ke IGD / hubungi dokter',text:'Perdarahan di trimester kedua memerlukan evaluasi segera. Bisa disebabkan plasenta previa, solusio plasenta, atau kondisi lain. Jangan tunggu — segera ke IGD atau hubungi dokter jaga.'}},
+    {label:'Cairan keluar dari kelamin tiba-tiba', next:{result:true,icon:'ti-alert-circle',bg:'#FCEBEB',tc:'#791F1F',title:'Segera ke IGD',text:'Cairan yang keluar mendadak bisa menandakan ketuban pecah dini (KPD) — kondisi darurat yang memerlukan penanganan segera untuk mencegah infeksi dan kelahiran prematur. Jangan menunda.'}},
+    {label:'Bayi terasa kurang bergerak', next:{
+      q:'Sudah berapa lama bayi tidak terasa bergerak?',
+      opts:[
+        {label:'Kurang dari 4 jam', next:{result:true,icon:'ti-clock',bg:'#FFF1E0',tc:'#633806',title:'Coba stimulasi dulu, pantau',text:'Minum air dingin, makan camilan manis, lalu berbaring miring kiri selama 1–2 jam. Hitung gerakan — normal minimal 10 gerakan dalam 2 jam. Jika setelah 2 jam bayi masih belum bergerak aktif, segera hubungi dokter.'}},
+        {label:'Lebih dari 12 jam', next:{result:true,icon:'ti-alert-circle',bg:'#FCEBEB',tc:'#791F1F',title:'Segera ke dokter / IGD',text:'Gerakan bayi berkurang signifikan selama >12 jam memerlukan evaluasi segera. Dokter akan melakukan NST (Non-Stress Test) untuk menilai kondisi bayi. Jangan tunda meski sudah lewat jam praktik.'}}
+      ]
+    }},
+    {label:'Nyeri perut atau kontraksi', next:{
+      q:'Bagaimana karakteristik nyerinya?',
+      opts:[
+        {label:'Nyeri ringan, hilang timbul', next:{result:true,icon:'ti-info-circle',bg:'#EDE6FF',tc:'#3C3489',title:'Kemungkinan kontraksi Braxton-Hicks',text:'Kontraksi palsu (Braxton-Hicks) normal di trimester kedua — terasa seperti perut mengencang sebentar lalu hilang. Tidak teratur, tidak semakin kuat, dan biasanya hilang dengan istirahat. Tetap lapor ke dokter di kunjungan berikutnya.'}},
+        {label:'Nyeri hebat atau menetap', next:{result:true,icon:'ti-alert-circle',bg:'#FCEBEB',tc:'#791F1F',title:'Segera ke IGD',text:'Nyeri perut hebat yang tidak hilang bisa menandakan solusio plasenta, apendiksitis, atau komplikasi lain. Ini adalah keadaan darurat — segera ke IGD dengan membawa kartu ANC atau buku KIA.'}}
+      ]
+    }},
+    {label:'Pusing, penglihatan kabur, dan tangan bengkak', next:{result:true,icon:'ti-alert-circle',bg:'#FCEBEB',tc:'#791F1F',title:'Tanda preeklampsia — segera periksa',text:'Kombinasi gejala ini adalah tanda peringatan preeklampsia — tekanan darah tinggi berbahaya dalam kehamilan. Segera ukur tekanan darah dan periksa ke dokter hari ini. Preeklampsia dapat berkembang cepat menjadi kondisi mengancam jiwa.'}}
+  ]
+};
+let dtCurrent = dtRoot, dtPath = [];
+function renderDT() {
+  const a = document.getElementById('dtArea');
+  if(dtCurrent.result) {
+    a.innerHTML =
+      (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '') +
+      '<div class="dt-result" style="background:'+dtCurrent.bg+'">'+
+      '<div class="dt-result-icon"><i class="ti '+dtCurrent.icon+'" style="color:'+dtCurrent.tc+';font-size:36px" aria-hidden="true"></i></div>'+
+      '<div class="dt-result-title" style="color:'+dtCurrent.tc+'">'+dtCurrent.title+'</div>'+
+      '<div class="dt-result-text">'+dtCurrent.text+'</div>'+
+      '</div>'+
+      '<div class="info-note info-ok" style="margin-top:12px"><i class="ti ti-heart" aria-hidden="true"></i>Kepercayaan dirimu untuk mengenali tanda bahaya adalah salah satu hal terpenting dalam kehamilan yang aman.</div>'+
+      '<button class="btn btn-outline" style="margin-top:10px" onclick="dtCurrent=dtRoot;dtPath=[];renderDT()">Cek gejala lain</button>';
+    return;
+  }
+  a.innerHTML =
+    (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '') +
+    '<div class="dt-card">'+
+    '<div class="dt-q">'+dtCurrent.q+'</div>'+
+    '<div class="dt-opts">'+
+    dtCurrent.opts.map((o,i) => '<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>').join('')+
+    '</div></div>';
+}
+function chooseDT(i) {
+  dtPath.push(dtCurrent.opts[i].label);
+  dtCurrent = dtCurrent.opts[i].next;
+  renderDT();
+}
+renderDT();
+
+/* ─── KALKULATOR EFW ─────────────────────────────────────────── */
+function calcEFW() {
+  const bpd = parseFloat(document.getElementById('inBPD').value);
+  const hc  = parseFloat(document.getElementById('inHC').value);
+  const ac  = parseFloat(document.getElementById('inAC').value);
+  const fl  = parseFloat(document.getElementById('inFL').value);
+  if(isNaN(bpd)||isNaN(hc)||isNaN(ac)||isNaN(fl)) {
+    alert('Masukkan semua nilai biometri (BPD, HC, AC, FL) terlebih dahulu.');
+    return;
+  }
+  // Hadlock formula (log10 EFW = 1.3596 + 0.0064*HC + 0.0424*AC + 0.174*FL + 0.00061*BPD*AC - 0.00386*AC*FL)
+  const log10EFW = 1.3596 + 0.0064*(hc/10) + 0.0424*(ac/10) + 0.174*(fl/10) + 0.00061*(bpd/10)*(ac/10) - 0.00386*(ac/10)*(fl/10);
+  const efwGram = Math.round(Math.pow(10, log10EFW));
+  const efwLow  = Math.round(efwGram * 0.85);
+  const efwHigh = Math.round(efwGram * 1.15);
+  // usia kehamilan kasar dari FL
+  const gaWeeks = Math.round((fl / 10 + 1.4) / 0.49);
+  const el = document.getElementById('efwResult');
+  el.style.display = 'block';
+  el.innerHTML =
+    '<div style="margin-top:16px;border-top:.5px solid rgba(91,43,224,.12);padding-top:14px">'+
+    '<div style="font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Estimasi Berat Janin</div>'+
+    '<div style="font-size:28px;font-weight:700;color:var(--p);margin-bottom:4px">'+efwGram.toLocaleString('id-ID')+' gram</div>'+
+    '<div style="font-size:13px;color:var(--muted);margin-bottom:12px">Rentang: '+efwLow.toLocaleString('id-ID')+' – '+efwHigh.toLocaleString('id-ID')+' gram (±15%)</div>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
+    '<div style="background:#EDE6FF;border-radius:10px;padding:10px">'+
+    '<div style="font-size:10px;color:#534AB7;font-weight:600;margin-bottom:3px">Estimasi UK dari FL</div>'+
+    '<div style="font-size:16px;font-weight:600;color:var(--p)">~'+gaWeeks+' minggu</div>'+
+    '</div>'+
+    '<div style="background:#E1F5EE;border-radius:10px;padding:10px">'+
+    '<div style="font-size:10px;color:#085041;font-weight:600;margin-bottom:3px">Formula</div>'+
+    '<div style="font-size:11px;color:#0F6E56;line-height:1.4">Hadlock 1985 (BPD+HC+AC+FL)</div>'+
+    '</div>'+
+    '</div>'+
+    '<div style="font-size:12px;color:var(--muted);margin-top:10px;padding:10px;background:#F8F7FF;border-radius:10px;line-height:1.5">Ini adalah estimasi edukatif. Gunakan nilai dari doktermu yang menggunakan alat USG terkalibrasi untuk keputusan medis.</div>'+
+    '</div>';
+}
+
+/* ─── QUIZ ───────────────────────────────────────────────────── */
+const quizData = [
+  {q:'Rentang usia kehamilan yang paling ideal untuk melakukan USG morfologi lengkap adalah…',opts:['Minggu 8–12','Minggu 14–16','Minggu 18–22','Minggu 26–28'],ans:2,exp:'Minggu 18–22 adalah waktu optimal — bayi sudah cukup besar untuk dievaluasi anatominya secara detail, namun masih cukup kecil untuk terlihat seluruhnya dalam satu bidang USG.'},
+  {q:'Singkatan "AC" dalam laporan USG berarti…',opts:['Amniotic Circumference','Abdominal Circumference','Arterial Cardiac','Amniotic Content'],ans:1,exp:'AC (Abdominal Circumference) adalah lingkar perut janin. Ini adalah pengukuran paling sensitif untuk mendeteksi pertumbuhan terhambat (IUGR) karena perut bayi adalah area yang pertama kali terdampak.'},
+  {q:'Nilai AFI (Amniotic Fluid Index) yang dianggap normal di trimester kedua adalah…',opts:['1–7 cm','8–24 cm','25–32 cm','Lebih dari 32 cm'],ans:1,exp:'AFI normal berkisar 8–24 cm. Di bawah 5 cm disebut oligohidramnion (terlalu sedikit). Di atas 25 cm disebut polihidramnion (terlalu banyak). Keduanya memerlukan pemantauan lebih ketat.'},
+  {q:'Detak jantung janin yang dianggap normal di trimester kedua adalah…',opts:['80–100 bpm','100–120 bpm','120–160 bpm','160–200 bpm'],ans:2,exp:'Normal detak jantung janin di trimester kedua adalah 120–160 kali per menit. Nilai di bawah 120 (bradikardia) atau di atas 160 (takikardia) yang persisten memerlukan evaluasi dokter.'},
+  {q:'Tes GCT (Glucose Challenge Test) untuk skrining diabetes gestasional biasanya dilakukan pada usia kehamilan…',opts:['8–12 minggu','14–16 minggu','18–22 minggu','24–28 minggu'],ans:3,exp:'GCT dilakukan di minggu 24–28 kehamilan. Ini adalah tes skrining — bukan diagnosis. Jika hasil GCT tinggi (≥140 mg/dL), dilanjutkan dengan OGTT 3 jam untuk konfirmasi.'},
+  {q:'Plasenta previa artinya…',opts:['Plasenta berada di bagian depan rahim','Plasenta berada di bagian atas rahim','Plasenta menutupi seluruh atau sebagian jalan lahir','Plasenta terlepas sebelum waktunya'],ans:2,exp:'Plasenta previa terjadi ketika plasenta berada di bagian bawah rahim dan menutupi serviks (jalan lahir). Kondisi ini memerlukan pemantauan ketat karena bisa menyebabkan perdarahan dan mempengaruhi cara persalinan.'},
+  {q:'USG menggunakan teknologi apa sehingga aman dilakukan berulang kali selama kehamilan?',opts:['Sinar-X dosis rendah','Gelombang radiasi inframerah','Gelombang suara frekuensi tinggi (ultrasonik)','Medan magnet seperti MRI'],ans:2,exp:'USG menggunakan gelombang suara frekuensi tinggi (ultrasonik) yang dipantulkan oleh jaringan tubuh. Tidak ada radiasi yang digunakan, sehingga aman untuk janin dan dapat dilakukan berkali-kali sesuai kebutuhan medis.'},
+  {q:'Ibu hamil sebaiknya SEGERA ke IGD jika mengalami…',opts:['Pergerakan bayi terasa lebih aktif dari biasanya','Cairan tiba-tiba keluar dari kelamin','Kontraksi ringan yang hilang saat beristirahat','Punggung terasa pegal setelah berjalan lama'],ans:1,exp:'Cairan keluar tiba-tiba dari kelamin bisa menandakan ketuban pecah dini (KPD) — kondisi darurat. Ketuban pecah sebelum persalinan meningkatkan risiko infeksi dan kelahiran prematur dan memerlukan penanganan segera.'},
+  {q:'Quad screen adalah tes skrining yang dilakukan untuk menilai…',opts:['Kadar hemoglobin dan anemia','Risiko kelainan kromosom seperti Down syndrome','Kualitas plasenta dan aliran darah','Posisi dan ukuran bayi'],ans:1,exp:'Quad screen mengukur 4 marker darah (AFP, hCG, estriol, inhibin A) untuk menilai risiko Down syndrome, trisomi 18, dan cacat tabung saraf. Ini adalah skrining, bukan diagnosis — hasil abnormal memerlukan konfirmasi lanjutan.'},
+  {q:'Panjang serviks (CL) yang perlu mendapat perhatian khusus karena berisiko persalinan prematur adalah…',opts:['Di atas 40 mm','Antara 30–40 mm','Di bawah 25 mm','Antara 25–30 mm'],ans:2,exp:'Panjang serviks normal adalah lebih dari 25 mm. Serviks yang memendek (< 25 mm) di trimester kedua meningkatkan risiko persalinan prematur dan mungkin memerlukan intervensi seperti progesteron atau serklase.'}
+];
+let qCurr = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if(!container) return;
+  if(qCurr >= quizData.length) { showQuizResult(); return; }
+  const q = quizData[qCurr];
+  container.innerHTML =
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+
+    q.opts.map((o,i) => '<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+
+    '</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+    (qCurr < quizData.length-1
+      ? '<button class="btn btn-purple" onclick="nextQuiz()">Soal Berikutnya →</button>'
+      : '<button class="btn btn-purple" onclick="showQuizResult()">Lihat Hasil →</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+function answerQuiz(chosen) {
+  if(qAnswered) return;
+  qAnswered = true;
+  const q = quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((btn, idx) => {
+    btn.disabled = true;
+    if(idx === q.ans) btn.classList.add('correct');
+    else if(idx === chosen) btn.classList.add('wrong');
+  });
+  if(chosen === q.ans) qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display = 'block';
+}
+function nextQuiz() { qCurr++; qAnswered = false; renderQuiz(); }
+function showQuizResult() {
+  const pct = Math.round((qScore / quizData.length) * 100);
+  let level, title, interp, strength, area;
+  if(pct < 50) {
+    level='low'; title='Terus Belajar, Kamu Bisa!';
+    interp='Kamu masih membangun pemahaman tentang pemeriksaan kehamilan. Coba baca ulang kartu belajar dan ulangi kuis.';
+    strength='Kamu sudah mulai mengenal istilah-istilah dasar USG — itu langkah yang tepat.';
+    area='Fokus pada: jadwal pemeriksaan, arti singkatan biometri, dan nilai normal AFI dan detak jantung.';
+  } else if(pct < 80) {
+    level='mid'; title='Sudah Paham, Tinggal Diperdalam!';
+    interp='Pemahaman cukup baik. Beberapa detail teknis mungkin masih perlu dipelajari lebih lanjut.';
+    strength='Kamu memahami konsep utama USG morfologi dan kapan pemeriksaan dilakukan.';
+    area='Perkuat pemahaman tentang nilai normal biometri dan tanda-tanda yang memerlukan perhatian segera.';
+  } else {
+    level='high'; title='Luar Biasa! Kamu Siap!';
+    interp='Pemahaman tentang pemeriksaan kehamilan trimester keduamu sangat baik.';
+    strength='Kamu memahami semua aspek penting dari jadwal, biometri, hingga tanda bahaya.';
+    area='Lanjutkan ke modul trimester ketiga untuk melengkapi pengetahuanmu menuju persalinan.';
+  }
+  const bars = quizData.map((_,i) => '<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>').join('');
+  document.getElementById('quizContainer').innerHTML =
+    '<div class="insight-score-display">'+
+    '<span class="insight-score-num">'+qScore+'</span>'+
+    '<span class="insight-score-max"> / '+quizData.length+'</span>'+
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div>'+
+    '</div>'+
+    '<div class="insight-meter">'+bars+'</div>'+
+    '<div class="insight-block" style="background:#F8F7FF;border:.5px solid rgba(91,43,224,.1)">'+
+    '<div class="insight-block-label" style="color:var(--p)">'+title+'</div>'+
+    '<div class="insight-block-text" style="color:var(--muted)">'+interp+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--teal-light)">'+
+    '<div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div>'+
+    '<div class="insight-block-text" style="color:#085041">'+strength+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--amber-light)">'+
+    '<div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div>'+
+    '<div class="insight-block-text" style="color:#633806">'+area+'</div>'+
+    '</div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+    '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+    '<button class="btn btn-purple" onclick="goTo(13)">Lanjutkan ke Refleksi →</button>'+
+    '</div>';
+}
+renderQuiz();
+
+/* ─── REFLECTION ─────────────────────────────────────────────── */
+function setRefl(btn) {
+  const pair = btn.closest('.refl-btns');
+  pair.querySelectorAll('.refl-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+/* ─── ACTION PLAN ────────────────────────────────────────────── */
+function toggleAction(el) {
+  el.classList.toggle('checked');
+  const all  = document.querySelectorAll('#s13 .action-item');
+  const done = document.querySelectorAll('#s13 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent = done + ' dari ' + all.length + ' selesai';
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faktor Kesuburan Pria — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--p),var(--pink));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+.chip-blue{background:#E6F0FF;color:#1A56BB}
+
+/* PAGE HEADER */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK */
+.hook-hero{background:linear-gradient(145deg,#1A56BB 0%,var(--p) 55%,var(--p2) 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:22px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:var(--p);border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+.hook-btn:active{opacity:.85}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--purple-light);color:var(--p);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--p);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--purple-light);font-size:13px;font-weight:500;color:#534AB7;line-height:1.5;border-top:.5px solid rgba(91,43,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--p)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(91,43,224,.2);transition:all .2s}
+.card-dot.active{background:var(--p);width:16px;border-radius:3px}
+
+/* SPERM PARAMETER VISUAL */
+.param-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
+.param-card{border-radius:14px;padding:16px;cursor:pointer;border:1.5px solid transparent;transition:all .2s}
+.param-card.open{border-color:var(--p);box-shadow:0 0 0 3px rgba(91,43,224,.08)}
+.param-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;background:rgba(255,255,255,.6)}
+.param-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+.param-val{font-size:11px;font-weight:500;padding:2px 9px;border-radius:100px;display:inline-block;margin-bottom:2px}
+.param-detail{font-size:11px;color:var(--muted);line-height:1.55;margin-top:8px;display:none}
+.param-card.open .param-detail{display:block}
+
+/* TIMELINE */
+.tl-item{display:flex;gap:14px;cursor:pointer}
+.tl-left{display:flex;flex-direction:column;align-items:center;min-width:36px}
+.tl-circle{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0;transition:all .3s;border:.5px solid rgba(91,43,224,.2);background:#F0EDFF;color:var(--muted)}
+.tl-circle.act{background:var(--p);color:white;border-color:var(--p)}
+.tl-line-v{flex:1;width:1.5px;background:rgba(91,43,224,.15);margin:4px 0;min-height:16px}
+.tl-content{padding-bottom:18px;flex:1}
+.tl-day{font-size:11px;color:var(--muted);margin-bottom:2px}
+.tl-event{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+.tl-desc{font-size:13px;color:var(--muted);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.tl-desc.open{max-height:180px}
+
+/* FLIP CARDS */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.flip-wrap{perspective:1000px;height:138px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;border-radius:14px}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front i{font-size:26px;margin-bottom:8px}
+.flip-front-title{font-size:12px;font-weight:600}
+.flip-hint{font-size:10px;margin-top:4px;opacity:.65}
+.flip-back-title{font-size:11px;font-weight:600;margin-bottom:5px}
+.flip-back-text{font-size:11px;line-height:1.5}
+
+/* MYTH VS FACT */
+.myth-card{border-radius:14px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.myth-statement{padding:15px 16px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5;border-bottom:.5px solid rgba(91,43,224,.08)}
+.myth-btns{display:flex}
+.myth-btn{flex:1;padding:13px;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F8F7FF;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.myth-btn:first-child{border-right:.5px solid rgba(91,43,224,.08)}
+.myth-btn:hover:not(:disabled){background:#EDE6FF;color:var(--p)}
+.myth-btn.correct{background:var(--teal-light)!important;color:#085041!important;font-weight:600}
+.myth-btn.wrong{background:#FCEBEB!important;color:#791F1F!important;font-weight:600}
+.myth-btn:disabled{cursor:default}
+.myth-exp{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;line-height:1.7;color:var(--muted);transition:max-height .35s ease,padding .35s ease;border-top:0 solid rgba(91,43,224,.08)}
+.myth-exp.show{max-height:220px;padding:13px 16px;border-top-width:.5px}
+
+/* DRAG DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:44px}
+.dd-item{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:grab;border:.5px solid rgba(91,43,224,.2);background:var(--card);color:var(--text);user-select:none;transition:all .15s}
+.dd-item.placed{opacity:.3;pointer-events:none}
+.dd-zones{display:flex;flex-direction:column;gap:10px}
+.dd-zone{border:.5px dashed rgba(91,43,224,.3);border-radius:12px;padding:10px 14px;min-height:56px;display:flex;flex-direction:column;gap:6px;background:#F8F7FF;transition:background .2s}
+.dd-zone.drag-over{background:#EDE6FF;border-color:var(--p)}
+.dd-zone-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.dd-placed{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:var(--card);border:.5px solid rgba(91,43,224,.2);display:inline-block;margin:2px}
+.dd-placed.correct{background:var(--teal-light);border-color:var(--teal);color:#085041}
+.dd-placed.wrong{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border-radius:16px;padding:20px;border:.5px solid rgba(91,43,224,.1);margin-bottom:14px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:10px}
+.dt-opt{border:1.5px solid rgba(91,43,224,.18);border-radius:12px;padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);background:var(--card);text-align:left;transition:all .2s;font-family:'Inter',sans-serif;line-height:1.45;width:100%}
+.dt-opt:hover{border-color:var(--p);background:#F8F5FF}
+.dt-opt:active{transform:scale(.98)}
+.dt-breadcrumb{font-size:11px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dt-crumb{padding:2px 8px;background:var(--purple-light);border-radius:100px;font-size:10px;color:#534AB7}
+.dt-result{border-radius:16px;padding:20px;margin-bottom:14px}
+.dt-result-icon{text-align:center;margin-bottom:10px}
+.dt-result-title{font-size:15px;font-weight:600;margin-bottom:7px}
+.dt-result-text{font-size:13px;line-height:1.65;color:var(--text)}
+
+/* QUIZ */
+.quiz-q-num{font-size:11px;color:var(--muted);margin-bottom:6px}
+.quiz-q-text{font-size:16px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(91,43,224,.15);font-size:14px;color:var(--text);cursor:pointer;background:var(--card);transition:all .2s;line-height:1.5;font-family:'Inter',sans-serif;text-align:left;width:100%}
+.quiz-opt:hover:not(:disabled){background:#F8F5FF;border-color:var(--p)}
+.quiz-opt.correct{background:var(--teal-light)!important;border-color:var(--teal)!important;color:#085041!important;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB!important;border-color:#E24B4A!important;color:#791F1F!important;font-weight:500}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#F0EDFF;font-size:13px;color:#534AB7;line-height:1.7;display:none;border-left:3px solid var(--p)}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* STORY */
+.story-card{border-radius:16px;overflow:hidden;margin-bottom:16px;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.story-header{padding:16px 18px 12px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-name{font-weight:600;font-size:15px;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted)}
+.story-section{padding:10px 18px;border-top:.5px solid rgba(91,43,224,.08)}
+.story-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:4px}
+.story-text{font-size:14px;color:var(--muted);line-height:1.65}
+.story-lesson{margin:0 18px 18px;background:var(--teal-light);border-radius:10px;padding:12px;font-size:13px;color:#085041;line-height:1.6}
+
+/* REFLECTION */
+.refl-item{padding:14px 0;border-bottom:.5px solid rgba(91,43,224,.08);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.refl-item:last-child{border-bottom:none}
+.refl-q{font-size:14px;line-height:1.65;color:var(--text);flex:1}
+.refl-btns{display:flex;gap:6px;flex-shrink:0}
+.refl-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
+.refl-btn:hover{background:#F8F5FF;border-color:var(--p);color:var(--p)}
+.refl-btn.ya.sel{background:var(--teal-light);border-color:var(--teal);color:#0F6E56}
+.refl-btn.belum.sel{background:var(--amber-light);border-color:#EF9F27;color:#633806}
+
+/* ACTION */
+.action-cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;color:var(--muted)}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08);cursor:pointer;transition:opacity .15s}
+.action-item:last-child{border-bottom:none}
+.action-item:active{opacity:.7}
+.action-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(91,43,224,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;color:white;font-size:12px;margin-top:1px}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal)}
+.action-text{font-size:14px;color:var(--text);line-height:1.6;transition:all .15s}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-counter{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* INSIGHT / QUIZ RESULT */
+.insight-meter{display:flex;gap:3px;margin:8px 0 16px}
+.insight-bar{flex:1;height:6px;border-radius:3px;background:rgba(91,43,224,.1)}
+.insight-bar.fill-low{background:#E24B4A}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-score-display{text-align:center;margin-bottom:18px}
+.insight-score-num{font-size:48px;font-weight:600;color:var(--p)}
+.insight-score-max{font-size:20px;color:var(--muted)}
+.insight-block{border-radius:12px;padding:14px;margin-bottom:10px}
+.insight-block-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.insight-block-text{font-size:14px;line-height:1.65}
+
+/* INFO NOTE */
+.info-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--amber-light);border-radius:12px;font-size:13px;color:#633806;line-height:1.6;margin-bottom:12px}
+.info-note i{font-size:16px;flex-shrink:0;margin-top:1px;color:var(--amber)}
+.info-ok{background:var(--teal-light);color:#085041}
+.info-ok i{color:var(--teal)}
+
+/* BEFORE AFTER */
+.ba-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.ba-col{border-radius:14px;padding:14px}
+.ba-head{font-size:12px;font-weight:600;text-align:center;padding:7px 10px;border-radius:10px;margin-bottom:10px}
+.ba-item{font-size:12px;line-height:1.65;padding:5px 0;border-bottom:.5px solid rgba(0,0,0,.06);display:flex;gap:7px;align-items:flex-start}
+.ba-item:last-child{border-bottom:none}
+.ba-item i{font-size:13px;flex-shrink:0;margin-top:1px}
+
+/* COMPLETION */
+.completion-hero{text-align:center;padding:28px 16px 20px}
+.completion-badge{font-size:64px;display:block;margin-bottom:12px}
+.completion-title{font-size:22px;font-weight:600;color:var(--p);margin-bottom:6px}
+.completion-sub{font-size:14px;color:var(--muted);line-height:1.6}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{font-size:20px;min-width:28px;text-align:center;margin-top:1px}
+.summary-text{font-size:14px;color:var(--muted);line-height:1.65}
+.summary-text strong{color:var(--text);font-weight:500}
+.next-card{background:var(--purple-light);border-radius:14px;padding:16px 18px;margin-top:8px}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#534AB7;margin-bottom:6px}
+.next-title{font-size:16px;font-weight:500;color:#3C3489;margin-bottom:4px}
+.next-desc{font-size:13px;color:#534AB7;line-height:1.5}
+</style>
+
+  
+
+
+
+  
+</head>
+<body>
+<div class="module-wrap">
+
+  <div class="nav-bar">
+    <span class="nav-logo">Temanii</span>
+    <span class="nav-title" id="navTitle">Faktor Kesuburan Pria</span>
+    <span class="nav-step" id="navStep">1 / 13</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:8%"></div></div>
+
+<!-- ═══ S1: HOOK ════════════════════════════════════════════════ -->
+<div class="screen active" id="s1">
+  <div style="padding:16px">
+    <div class="hook-hero">
+      <div class="hook-icon"><i class="ti ti-dna" style="color:white;font-size:30px" aria-hidden="true"></i></div>
+      <h1 class="hook-title">Faktor Kesuburan Pria</h1>
+      <div class="hook-fact">Tahukah kamu? Sekitar <strong>50% kasus pasangan sulit hamil</strong> disebabkan oleh faktor dari pria — bukan hanya perempuan. Namun, sebagian besar faktor ini <strong>bisa diperbaiki</strong>.</div>
+      <p class="hook-q">"Sudahkah kamu memahami apa yang menentukan kualitas spermamu?"</p>
+      <div class="hook-stats">
+        <div class="hook-stat"><div class="hook-stat-num">13</div><div class="hook-stat-label">Slide</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">±18</div><div class="hook-stat-label">Menit</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">5</div><div class="hook-stat-label">Interaktif</div></div>
+      </div>
+      <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S2: TUJUAN BELAJAR ══════════════════════════════════════ -->
+<div class="screen" id="s2">
+  <div class="ph">
+    <span class="chip chip-purple">Tujuan Belajar</span>
+    <h2 class="ph-title">Yang akan kamu pelajari</h2>
+    <p class="ph-sub">Selesaikan modul ini dan kamu bisa:</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Memahami proses produksi sperma dan berapa lama siklus pembuatannya</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Mengenali 4 parameter utama kualitas sperma yang diukur dalam analisis</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Mengidentifikasi faktor gaya hidup yang menurunkan dan meningkatkan kualitas sperma</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Memahami dampak usia, kondisi medis, dan lingkungan terhadap kesuburan pria</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Menyusun rencana konkret untuk meningkatkan kesuburan dalam 90 hari ke depan</div></div>
+    </div>
+    <div class="info-note info-ok">
+      <i class="ti ti-shield-check" aria-hidden="true"></i>
+      Informasi ini bersifat edukatif. Untuk evaluasi kesuburan yang akurat, lakukan analisis sperma (sperma analisis) di laboratorium klinik bersama dokter.
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-purple" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- ═══ S3: KARTU BELAJAR ════════════════════════════════════════ -->
+<div class="screen" id="s3">
+  <div class="ph">
+    <span class="chip chip-teal">Kartu Belajar</span>
+    <h2 class="ph-title">Konsep Utama</h2>
+    <p class="ph-sub">Ketuk panah untuk membaca satu per satu.</p>
+  </div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E6F0FF"><i class="ti ti-dna" style="color:#1A56BB;font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Bagaimana Sperma Diproduksi?</div>
+          <div class="learn-card-body">Sperma diproduksi di dalam testis melalui proses yang disebut spermatogenesis. Proses ini berlangsung di dalam tubulus seminiferus — saluran kecil di dalam testis. Dari sel induk hingga sperma matang yang siap membuahi, dibutuhkan waktu sekitar 72–74 hari (±2,5 bulan).</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-refresh" aria-hidden="true"></i><span>Bayangkan pabrik yang terus berproduksi — setiap hari menghasilkan jutaan sperma baru. Tapi kualitas produknya sangat dipengaruhi oleh "bahan baku" yang masuk selama 3 bulan terakhir.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Sperma hari ini adalah hasil gaya hidupmu 3 bulan yang lalu. Mulai berubah sekarang, hasilnya terlihat dalam 90 hari.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-microscope" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">4 Parameter Kualitas Sperma</div>
+          <div class="learn-card-body">Analisis sperma mengevaluasi 4 hal utama: (1) <strong>Jumlah</strong> — berapa banyak sperma per mililiter (normal ≥16 juta/mL); (2) <strong>Motilitas</strong> — kemampuan bergerak maju (normal ≥42%); (3) <strong>Morfologi</strong> — bentuk yang normal (normal ≥4%); (4) <strong>Volume</strong> — jumlah cairan ejakulasi (normal ≥1,4 mL).</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-chart-bar" aria-hidden="true"></i><span>Empat batang grafik: jumlah, motilitas, morfologi, volume. Keempat parameter ini bekerja bersama — sperma yang banyak tapi tidak bisa bergerak tetap tidak bisa membuahi sel telur.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Kualitas lebih penting dari kuantitas — sperma yang sedikit tapi bergerak lincah dan berbentuk normal lebih efektif.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FCEBEB"><i class="ti ti-flame-off" style="color:#791F1F;font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Rokok: Musuh Nomor Satu Sperma</div>
+          <div class="learn-card-body">Merokok adalah faktor gaya hidup yang paling terbukti merusak kesuburan pria. Zat kimia dalam rokok (nikotin, karbon monoksida, kadmium) merusak DNA sperma, menurunkan jumlah dan motilitas, serta memperlambat sperma mencapai sel telur. Efeknya terlihat nyata bahkan pada perokok ringan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-dna-off" aria-hidden="true"></i><span>Bayangkan sperma yang sehat seperti pelari olimpiade — rokok mengubahnya menjadi pelari yang kelelahan dengan sepatu rusak. Berhenti merokok memberi efek perbaikan signifikan dalam 3 bulan.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Berhenti merokok adalah perubahan terbesar yang bisa dilakukan pria untuk meningkatkan kesuburannya.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFF1E0"><i class="ti ti-temperature" style="color:#C05000;font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Suhu Testis: Kenapa Harus Sejuk?</div>
+          <div class="learn-card-body">Testis berada di luar tubuh bukan tanpa alasan — spermatogenesis membutuhkan suhu 2–3°C lebih rendah dari suhu tubuh (optimal sekitar 34–35°C). Hal-hal yang menaikkan suhu testis antara lain: celana dalam ketat, laptop di pangkuan, sauna berlebihan, berendam air panas terlalu lama, dan pekerjaan yang banyak duduk.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-thermometer-minus" aria-hidden="true"></i><span>Bayangkan mesin es krim yang harus dijaga dingin — jika kepanasan, hasilnya tidak sempurna. Testis bekerja persis seperti itu: suhu yang salah = produksi sperma yang terganggu.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Pilih celana longgar, hindari laptop di pangkuan, dan batasi sauna/hot tub saat merencanakan kehamilan.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-salad" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Nutrisi untuk Sperma Berkualitas</div>
+          <div class="learn-card-body">Beberapa nutrisi kunci yang terbukti mendukung kualitas sperma: <strong>Zinc</strong> (daging merah, biji labu) untuk produksi sperma; <strong>Folat</strong> (bayam, asparagus) untuk integritas DNA sperma; <strong>Vitamin C &amp; E</strong> sebagai antioksidan pelindung sperma; <strong>Selenium</strong> (kacang Brasil) untuk motilitas; <strong>Omega-3</strong> (ikan salmon) untuk morfologi.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-bowl" aria-hidden="true"></i><span>Bayangkan piring ideal: setengah sayur berwarna (bayam, brokoli), seperempat protein berkualitas (ikan, telur, kacang), seperempat karbohidrat kompleks. Ini "menu promil" untuk pria.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Pola makan anti-inflamasi dan kaya antioksidan adalah investasi terbaik untuk kualitas sperma.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-brain" style="color:#72243E;font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Stres &amp; Hormon Reproduksi Pria</div>
+          <div class="learn-card-body">Stres kronis meningkatkan kadar kortisol yang menekan produksi testosteron — hormon utama yang mengontrol spermatogenesis. Dampaknya: penurunan libido, gangguan ereksi, dan penurunan jumlah serta kualitas sperma. Stres akut (jangka pendek) tidak terlalu berbahaya, tapi stres yang berlangsung berminggu-minggu adalah masalah serius.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-mood-sad" aria-hidden="true"></i><span>Kortisol dan testosteron ibarat timbangan — ketika kortisol naik karena stres, testosteron turun. Dan testosteron yang rendah berarti produksi sperma yang terganggu.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Manajemen stres bukan "hal lembut" — ini intervensi biologis nyata yang mempengaruhi hormon reproduksi pria.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-clock" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Usia &amp; Kesuburan Pria</div>
+          <div class="learn-card-body">Tidak seperti perempuan yang mengalami penurunan tajam setelah 35, penurunan kesuburan pria lebih gradual. Namun setelah usia 40, penurunan kualitas sperma mulai signifikan: DNA sperma lebih rentan mengalami mutasi, motilitas menurun, dan risiko aneuploidi (kelainan kromosom) meningkat. Usia bapak juga berpengaruh pada kesehatan anak.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-trending-down" aria-hidden="true"></i><span>Kurva kesuburan pria seperti lereng yang landai — turunnya pelan tapi pasti. Berbeda dengan perempuan yang seperti tebing. Namun ini bukan alasan untuk menunda — lebih muda lebih baik.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Usia pria mempengaruhi kualitas sperma dan kesehatan anak — faktor ini sering diabaikan dalam diskusi promil.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-pill" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Obat &amp; Kondisi Medis yang Mempengaruhi</div>
+          <div class="learn-card-body">Beberapa kondisi medis yang memengaruhi kesuburan pria: <strong>Varikokel</strong> (pelebaran pembuluh darah testis, paling umum); <strong>Infeksi</strong> (gonore, klamidia bisa menyebabkan penyumbatan); <strong>Ketidakseimbangan hormon</strong> (hipogonadisme); <strong>Gangguan genetik</strong> (sindrom Klinefelter). Obat-obatan seperti steroid anabolik, obat antihipertensi tertentu, dan kemoterapi juga berdampak signifikan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-stethoscope" aria-hidden="true"></i><span>Varikokel diderita ~15% pria dewasa dan ~40% pria dengan masalah kesuburan. Kabar baiknya: varikokel dapat ditangani dengan prosedur medis yang meningkatkan kualitas sperma secara signifikan.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Beberapa penyebab medis kesuburan pria bisa dideteksi dan ditangani — jangan tunda konsultasi jika diperlukan.</div>
+      </div></div>
+
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Kembali</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Lanjut →</button>
+  </div>
+  <div class="btn-row" style="margin-top:4px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(2)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(4)">Selesai, Lanjut →</button>
+  </div>
+</div>
+
+<!-- ═══ S4: PARAMETER SPERMA ════════════════════════════════════ -->
+<div class="screen" id="s4">
+  <div class="ph">
+    <span class="chip chip-blue">Interaktif</span>
+    <h2 class="ph-title">4 Parameter Kualitas Sperma</h2>
+    <p class="ph-sub">Ketuk tiap kartu untuk melihat nilai normal dan artinya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="param-grid" id="paramGrid"></div>
+    <div class="info-note" style="margin-top:4px">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      Nilai normal merujuk pada kriteria WHO 2021. Analisis sperma harus dilakukan di laboratorium — jangan mendiagnosis sendiri.
+    </div>
+
+    <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:10px">Proses spermatogenesis — ketuk tiap tahap</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="tl-item" onclick="toggleTL(0)">
+        <div class="tl-left"><div class="tl-circle" id="tlc0">1</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Hari 1–16</div><div class="tl-event">Pembelahan sel induk (Spermatogonia)</div><div class="tl-desc" id="tld0">Sel induk sperma (spermatogonia) membelah diri di dinding tubulus seminiferus. Proses ini dipengaruhi langsung oleh kadar FSH dan testosteron. Gaya hidup buruk sudah mulai berdampak di tahap ini.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(1)">
+        <div class="tl-left"><div class="tl-circle" id="tlc1">2</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Hari 16–40</div><div class="tl-event">Meiosis (Spermatosit)</div><div class="tl-desc" id="tld1">Sel mengalami meiosis — membagi kromosom menjadi setengah. Di sinilah kerusakan DNA bisa terjadi akibat stres oksidatif dari rokok, alkohol, atau paparan kimia berbahaya.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(2)">
+        <div class="tl-left"><div class="tl-circle" id="tlc2">3</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Hari 40–64</div><div class="tl-event">Pembentukan ekor (Spermiogenesis)</div><div class="tl-desc" id="tld2">Spermatid berubah bentuk menjadi sperma matang: kepala terbentuk (membawa DNA), ekor tumbuh (alat gerak), dan mitokondria tersusun untuk memberi energi gerak. Morfologi sperma ditentukan di tahap ini.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(3)">
+        <div class="tl-left"><div class="tl-circle" id="tlc3">4</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Hari 64–74</div><div class="tl-event">Pematangan di epididimis</div><div class="tl-desc" id="tld3">Sperma yang baru terbentuk belum bisa bergerak atau membuahi. Mereka "belajar berenang" selama perjalanan melalui epididimis selama ~10 hari. Motilitas sperma berkembang di sini.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(4)">
+        <div class="tl-left"><div class="tl-circle" id="tlc4">5</div></div>
+        <div class="tl-content" style="padding-bottom:0"><div class="tl-day">Total ~74 hari</div><div class="tl-event">Sperma matang siap ejakulasi</div><div class="tl-desc" id="tld4">Sperma matang tersimpan di vas deferens menunggu ejakulasi. Sperma yang tidak diejakulasikan diserap kembali oleh tubuh. Tubuh memproduksi ~200 juta sperma per hari pada pria sehat.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(3)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(5)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S5: FAKTOR GAYA HIDUP (FLIP CARDS) ══════════════════════ -->
+<div class="screen" id="s5">
+  <div class="ph">
+    <span class="chip chip-teal">Interaktif</span>
+    <h2 class="ph-title">Faktor Gaya Hidup</h2>
+    <p class="ph-sub">Ketuk tiap kartu untuk tahu dampak dan tips praktisnya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="flip-grid" id="flipGrid"></div>
+    <div class="info-note">
+      <i class="ti ti-clock" aria-hidden="true"></i>
+      Semua perubahan gaya hidup membutuhkan waktu ~72 hari untuk terlihat hasilnya pada analisis sperma — mulai sekarang, bukan nanti.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(4)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(6)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S6: BEFORE-AFTER + DRAG DROP ════════════════════════════ -->
+<div class="screen" id="s6">
+  <div class="ph">
+    <span class="chip chip-purple">Latihan Interaktif</span>
+    <h2 class="ph-title">Drag &amp; Drop: Dampak Kebiasaan</h2>
+    <p class="ph-sub">Seret tiap kebiasaan ke kolom yang tepat.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Kebiasaan yang perlu dikategorikan:</div>
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-baik"
+        ondragover="ddAllowDrop(event,'baik')"
+        ondragleave="ddLeaveDrop('baik')"
+        ondrop="ddDrop(event,'baik')">
+        <div class="dd-zone-label"><i class="ti ti-arrow-up" style="color:var(--teal)" aria-hidden="true"></i>Meningkatkan kualitas sperma</div>
+      </div>
+      <div class="dd-zone" id="zone-buruk"
+        ondragover="ddAllowDrop(event,'buruk')"
+        ondragleave="ddLeaveDrop('buruk')"
+        ondrop="ddDrop(event,'buruk')">
+        <div class="dd-zone-label"><i class="ti ti-arrow-down" style="color:#E24B4A" aria-hidden="true"></i>Menurunkan kualitas sperma</div>
+      </div>
+    </div>
+    <div id="ddResult"></div>
+    <div style="margin-top:12px">
+      <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(5)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(7)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S7: MITOS VS FAKTA ══════════════════════════════════════ -->
+<div class="screen" id="s7">
+  <div class="ph">
+    <span class="chip chip-pink">Mitos vs Fakta</span>
+    <h2 class="ph-title">Luruskan Miskonsepsi</h2>
+    <p class="ph-sub">Pilih Mitos atau Fakta untuk setiap pernyataan.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="mythList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(6)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(8)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S8: STUDI KASUS ══════════════════════════════════════════ -->
+<div class="screen" id="s8">
+  <div class="ph">
+    <span class="chip chip-rose">Studi Kasus</span>
+    <h2 class="ph-title">Belajar dari Cerita Nyata</h2>
+    <p class="ph-sub">Dua kisah pria yang mengubah perjalanan promilnya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#EDE6FF"><i class="ti ti-user" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Arif, 33 tahun</div><div class="story-age">Programmer · duduk 10 jam/hari · ex-perokok</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Kondisi awal</div><div class="story-text">Hasil analisis sperma: jumlah rendah (8 juta/mL), motilitas 28%, morfologi 2%. Dokter menyarankan perubahan gaya hidup sebelum intervensi medis.</div></div>
+      <div class="story-section"><div class="story-label">Yang dilakukan selama 3 bulan</div><div class="story-text">Berhenti merokok total, ganti celana boxer longgar, berdiri 2 jam per hari dari meja kerja, tidur 7–8 jam, mulai konsumsi suplemen zinc dan vitamin E, kurangi kopi dari 5 ke 2 cangkir/hari.</div></div>
+      <div class="story-section"><div class="story-label">Hasil analisis sperma ke-2</div><div class="story-text">Jumlah naik ke 22 juta/mL, motilitas 47%, morfologi 5%. Semua parameter masuk rentang normal WHO.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Perubahan gaya hidup saja — tanpa obat-obatan — bisa membawa parameter sperma dari di bawah normal ke rentang normal dalam 90 hari.</div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#FFE6F2"><i class="ti ti-user" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Rudi, 38 tahun</div><div class="story-age">Atlet amatir · suplemen gym rutin</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Kondisi awal</div><div class="story-text">Setelah 14 bulan mencoba, analisis sperma menunjukkan azospermia (tidak ada sperma dalam ejakulat). Padahal fisiknya sangat prima dan kadar testosteron tinggi.</div></div>
+      <div class="story-section"><div class="story-label">Temuan dokter</div><div class="story-text">Terungkap bahwa Rudi mengonsumsi suplemen yang mengandung steroid anabolik selama 2 tahun. Testosteron dari luar tubuh menekan produksi FSH dan LH — sinyal yang dibutuhkan testis untuk memproduksi sperma.</div></div>
+      <div class="story-section"><div class="story-label">Langkah penanganan</div><div class="story-text">Rudi menghentikan semua suplemen bermasalah. Dengan bantuan dokter dan terapi hormon, produksi sperma mulai pulih setelah 6 bulan.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Testosteron tinggi TIDAK berarti subur. Steroid anabolik justru menghancurkan kesuburan pria — bahkan pada tubuh yang tampak sangat sehat.</div>
+    </div>
+
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(7)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(9)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S9: DECISION TREE ════════════════════════════════════════ -->
+<div class="screen" id="s9">
+  <div class="ph">
+    <span class="chip chip-rose">Panduan</span>
+    <h2 class="ph-title">Haruskah Saya Periksa?</h2>
+    <p class="ph-sub">Ikuti panduan ini untuk mengetahui langkah yang tepat bagimu.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="dtArea"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(8)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(10)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S10: KUIS ════════════════════════════════════════════════ -->
+<div class="screen" id="s10">
+  <div class="ph">
+    <span class="chip chip-purple">Uji Pemahaman</span>
+    <h2 class="ph-title">Kuis: 10 Soal</h2>
+    <p class="ph-sub">Jawab setiap soal, ada penjelasan setelah menjawab.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<!-- ═══ S11: BEFORE-AFTER VISUAL ════════════════════════════════ -->
+<div class="screen" id="s11">
+  <div class="ph">
+    <span class="chip chip-teal">Perbandingan</span>
+    <h2 class="ph-title">Sebelum vs Sesudah Perubahan</h2>
+    <p class="ph-sub">Apa yang berubah dalam 90 hari jika kamu mulai sekarang.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="ba-wrap">
+      <div class="ba-col" style="background:#FCEBEB">
+        <div class="ba-head" style="background:rgba(226,75,74,.15);color:#791F1F">Sebelum</div>
+        <div class="ba-item"><i class="ti ti-x" style="color:#E24B4A" aria-hidden="true"></i><span>Merokok setiap hari</span></div>
+        <div class="ba-item"><i class="ti ti-x" style="color:#E24B4A" aria-hidden="true"></i><span>Tidur 5–6 jam/malam</span></div>
+        <div class="ba-item"><i class="ti ti-x" style="color:#E24B4A" aria-hidden="true"></i><span>Laptop selalu di pangkuan</span></div>
+        <div class="ba-item"><i class="ti ti-x" style="color:#E24B4A" aria-hidden="true"></i><span>Alkohol 3–4× seminggu</span></div>
+        <div class="ba-item"><i class="ti ti-x" style="color:#E24B4A" aria-hidden="true"></i><span>Jarang olahraga</span></div>
+        <div class="ba-item"><i class="ti ti-x" style="color:#E24B4A" aria-hidden="true"></i><span>Diet tinggi lemak jenuh</span></div>
+      </div>
+      <div class="ba-col" style="background:#E1F5EE">
+        <div class="ba-head" style="background:rgba(29,158,117,.15);color:#085041">Setelah 90 Hari</div>
+        <div class="ba-item"><i class="ti ti-check" style="color:var(--teal)" aria-hidden="true"></i><span>Berhenti merokok total</span></div>
+        <div class="ba-item"><i class="ti ti-check" style="color:var(--teal)" aria-hidden="true"></i><span>Tidur 7–8 jam konsisten</span></div>
+        <div class="ba-item"><i class="ti ti-check" style="color:var(--teal)" aria-hidden="true"></i><span>Laptop di meja, berdiri rutin</span></div>
+        <div class="ba-item"><i class="ti ti-check" style="color:var(--teal)" aria-hidden="true"></i><span>Alkohol sangat minimal</span></div>
+        <div class="ba-item"><i class="ti ti-check" style="color:var(--teal)" aria-hidden="true"></i><span>Olahraga 3–4× seminggu</span></div>
+        <div class="ba-item"><i class="ti ti-check" style="color:var(--teal)" aria-hidden="true"></i><span>Diet kaya antioksidan &amp; zinc</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center;padding:20px">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:500;text-transform:uppercase;letter-spacing:.5px">Potensi peningkatan dalam 90 hari</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px">
+        <div style="background:#EDE6FF;border-radius:12px;padding:14px">
+          <div style="font-size:22px;font-weight:600;color:var(--p)">+40%</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Jumlah sperma</div>
+        </div>
+        <div style="background:#E1F5EE;border-radius:12px;padding:14px">
+          <div style="font-size:22px;font-weight:600;color:var(--teal)">+30%</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Motilitas</div>
+        </div>
+        <div style="background:var(--amber-light);border-radius:12px;padding:14px">
+          <div style="font-size:22px;font-weight:600;color:var(--amber)">+25%</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Morfologi</div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:12px;line-height:1.5">Estimasi rata-rata berdasarkan penelitian. Hasil individual bervariasi.</div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(10)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(12)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S12: REFLEKSI & ACTION PLAN ═════════════════════════════ -->
+<div class="screen" id="s12">
+  <div class="ph">
+    <span class="chip chip-teal">Refleksi</span>
+    <h2 class="ph-title">Cek Dirimu Sekarang</h2>
+    <p class="ph-sub">Jujurlah — tidak ada jawaban yang salah.</p>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="refl-item">
+        <div class="refl-q">Saya sudah tahu berapa jumlah dan kualitas sperma saya (pernah analisis sperma).</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya tidak merokok, atau sudah berniat berhenti dalam waktu dekat.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Ya</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya tidur 7–8 jam per malam secara konsisten.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Ya</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya aktif bergerak dan tidak terlalu lama duduk terus-menerus.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Ya</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px">Action plan 90 hari — centang yang akan kamu lakukan</div>
+    <div class="action-counter" id="actionCounter">0 dari 9 selesai</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="action-cat">Minggu pertama</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Buat janji analisis sperma di klinik andrologi atau lab terpercaya</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Berhenti merokok dan hindari asap rokok pasif</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Ganti celana dalam ketat dengan celana boxer yang longgar</div>
+      </div>
+      <div class="action-cat">Perubahan harian</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Tidur 7–8 jam setiap malam, matikan layar 30 menit sebelum tidur</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Letakkan laptop di meja, berdiri atau bergerak setiap 1–2 jam</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Tambahkan sayuran hijau, kacang-kacangan, dan ikan ke menu harian</div>
+      </div>
+      <div class="action-cat">Perubahan mingguan</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Olahraga aerobik sedang 3–4× seminggu (lari, renang, bersepeda)</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Batasi alkohol — maksimal 1–2 unit per minggu, atau hindari sama sekali</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Diskusikan progres dan rencana promil dengan pasangan setiap minggu</div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:8px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(11)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(13)">Selesai →</button>
+  </div>
+</div>
+
+<!-- ═══ S13: SELESAI ════════════════════════════════════════════ -->
+<div class="screen" id="s13">
+  <div class="completion-hero">
+    <span class="completion-badge">💪</span>
+    <div class="completion-title">Modul Selesai!</div>
+    <div class="completion-sub">Kamu telah menyelesaikan modul Faktor Kesuburan Pria. Pengetahuan ini membuatmu siap berkontribusi penuh dalam perjalanan promil bersama pasangan.</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-dna" style="color:var(--p)" aria-hidden="true"></i></div><div class="summary-text"><strong>Sperma hari ini</strong> adalah hasil gaya hidupmu 72 hari yang lalu — mulai berubah sekarang.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-chart-bar" style="color:#1A56BB" aria-hidden="true"></i></div><div class="summary-text"><strong>4 parameter sperma</strong> (jumlah, motilitas, morfologi, volume) semuanya bisa dipengaruhi gaya hidup.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-flame-off" style="color:#791F1F" aria-hidden="true"></i></div><div class="summary-text"><strong>Berhenti merokok</strong> adalah perubahan tunggal paling berdampak bagi kesuburan pria.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-temperature" style="color:#C05000" aria-hidden="true"></i></div><div class="summary-text"><strong>Suhu testis</strong> harus dijaga sejuk — hindari celana ketat, laptop di pangkuan, dan sauna berlebih.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-stethoscope" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>Analisis sperma</strong> adalah langkah awal yang penting — jangan tunda jika sudah memenuhi kriteria.</div></div>
+    </div>
+    <div class="next-card">
+      <div class="next-label">Modul Berikutnya</div>
+      <div class="next-title">Nutrisi &amp; Suplemen untuk Promil</div>
+      <div class="next-desc">Pelajari nutrisi spesifik, suplemen yang terbukti efektif, dan pola makan optimal untuk meningkatkan peluang kehamilan bagi pria dan perempuan.</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-purple" onclick="restartModule()">Ulangi dari Awal</button></div>
+  </div>
+</div>
+
+</div><!-- /module-wrap -->
+
+<script>
+/* ─── NAVIGATION ──────────────────────────────────────────────── */
+const TOTAL = 13;
+const TITLES = {
+  1:'Faktor Kesuburan Pria',2:'Tujuan Belajar',3:'Kartu Belajar',
+  4:'Parameter Sperma',5:'Faktor Gaya Hidup',6:'Drag & Drop',
+  7:'Mitos vs Fakta',8:'Studi Kasus',9:'Haruskah Saya Periksa?',
+  10:'Kuis',11:'Sebelum vs Sesudah',12:'Refleksi & Action Plan',13:'Selesai'
+};
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent = TITLES[n] || '';
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progressFill').style.width = Math.round((n/TOTAL)*100) + '%';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function restartModule() {
+  qCurr = 0; qScore = 0; qAnswered = false;
+  dtCurrent = dtRoot; dtPath = [];
+  renderDT();
+  renderQuiz();
+  goTo(1);
+}
+
+/* ─── CAROUSEL ────────────────────────────────────────────────── */
+let cardIdx = 0;
+const TOTAL_CARDS = 8;
+(function initDots(){
+  const wrap = document.getElementById('cardDots');
+  for(let i = 0; i < TOTAL_CARDS; i++){
+    const d = document.createElement('div');
+    d.className = 'card-dot' + (i===0?' active':'');
+    wrap.appendChild(d);
+  }
+})();
+function moveCard(dir) {
+  cardIdx = Math.max(0, Math.min(TOTAL_CARDS-1, cardIdx + dir));
+  document.getElementById('cardsTrack').style.transform = 'translateX(-'+(cardIdx*100)+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i) => d.classList.toggle('active', i===cardIdx));
+  document.getElementById('cardPrev').disabled = cardIdx === 0;
+  document.getElementById('cardNext').disabled = cardIdx === TOTAL_CARDS-1;
+}
+
+/* ─── PARAMETER SPERMA ────────────────────────────────────────── */
+const params = [
+  {icon:'ti-stack-2',bg:'#EDE6FF',ic:'#5B2BE0',name:'Jumlah (Konsentrasi)',val:'≥ 16 juta/mL',vbg:'#EDE6FF',vc:'#3C3489',detail:'Konsentrasi sperma per mililiter ejakulat. Di bawah 16 juta/mL disebut oligospermia. Di bawah 5 juta/mL tergolong berat. Penyebab umum: panas berlebih, merokok, dan gangguan hormonal.'},
+  {icon:'ti-run',bg:'#E1F5EE',ic:'#085041',name:'Motilitas (Gerak)',val:'≥ 42% bergerak',vbg:'#E1F5EE',vc:'#085041',detail:'Persentase sperma yang bergerak maju dengan benar. Sperma harus bisa "berenang" menuju sel telur. Motilitas rendah (astenospermia) sering dikaitkan dengan stres oksidatif, stres kronis, dan alkohol.'},
+  {icon:'ti-shape',bg:' #FFF1E0',ic:'#C05000',name:'Morfologi (Bentuk)',val:'≥ 4% normal',vbg:'#FFF1E0',vc:'#633806',detail:'Persentase sperma yang memiliki bentuk kepala, leher, dan ekor yang normal. Hanya 4% standar WHO — tapi sperma dengan morfologi normal inilah yang paling mampu membuahi. Disebut teratospermia jika di bawah normal.'},
+  {icon:'ti-droplets',bg:'#FFE6F2',ic:'#72243E',name:'Volume Ejakulat',val:'≥ 1,4 mL',vbg:'#FFE6F2',vc:'#72243E',detail:'Jumlah cairan total per ejakulasi. Volume rendah (hipospermia) bisa menandakan masalah pada vesikula seminalis atau kelenjar prostat. Volume terlalu tinggi pun bisa mengencerkan konsentrasi sperma.'}
+];
+(function buildParams(){
+  document.getElementById('paramGrid').innerHTML = params.map(p =>
+    '<div class="param-card" style="background:'+p.bg+'" onclick="this.classList.toggle(\'open\')">'+
+    '<div class="param-icon"><i class="ti '+p.icon+'" style="color:'+p.ic+';font-size:20px" aria-hidden="true"></i></div>'+
+    '<div class="param-name">'+p.name+'</div>'+
+    '<span class="param-val" style="background:'+p.vbg+';color:'+p.vc+'">'+p.val+'</span>'+
+    '<div class="param-detail">'+p.detail+'</div>'+
+    '</div>'
+  ).join('');
+})();
+
+/* ─── TIMELINE ────────────────────────────────────────────────── */
+function toggleTL(idx) {
+  for(let i = 0; i < 5; i++) {
+    const isOpen = document.getElementById('tld'+i).classList.contains('open');
+    const shouldOpen = i === idx && !isOpen;
+    document.getElementById('tlc'+i).classList.toggle('act', shouldOpen);
+    document.getElementById('tld'+i).classList.toggle('open', shouldOpen);
+  }
+}
+
+/* ─── FLIP CARDS ──────────────────────────────────────────────── */
+const flips = [
+  {icon:'ti-flame-off',fg:'#FCEBEB',bg:'#FFE0E0',ic:'#791F1F',title:'Merokok',bTitle:'Dampak & solusi',bText:'Merusak DNA sperma, turunkan motilitas & jumlah. Berhenti merokok → perbaikan signifikan dalam 90 hari.'},
+  {icon:'ti-beer-off',fg:'#FFF1E0',bg:'#FFE8C8',ic:'#633806',title:'Alkohol',bTitle:'Dampak & solusi',bText:'Menurunkan kadar testosteron dan volume ejakulat. Batasi ke ≤2 unit/minggu, atau hentikan saat promil.'},
+  {icon:'ti-temperature',fg:'#F0EDFF',bg:'#E4E0FF',ic:'#3C3489',title:'Panas Berlebih',bTitle:'Dampak & solusi',bText:'Celana ketat, laptop di pangkuan, sauna = suhu testis naik. Ganti boxer longgar, laptop ke meja.'},
+  {icon:'ti-run',fg:'#E1F5EE',bg:'#C8EEE3',ic:'#085041',title:'Olahraga',bTitle:'Porsi yang tepat',bText:'Olahraga sedang (aerobik 3–4x/minggu) meningkatkan testosteron & kualitas sperma. Berlebihan (overtraining) justru menurunkan.'},
+  {icon:'ti-moon',fg:'#EDE6FF',bg:'#DDD6FF',ic:'#534AB7',title:'Kurang Tidur',bTitle:'Dampak & solusi',bText:'Tidur <6 jam menurunkan testosteron hingga 10–15%. Target 7–8 jam. Matikan layar 30 menit sebelum tidur.'},
+  {icon:'ti-salad',fg:'#EAF3DE',bg:'#D5EAC0',ic:'#27500A',title:'Nutrisi',bTitle:'Yang dibutuhkan sperma',bText:'Zinc (biji labu), Folat (bayam), Vitamin C & E (antioksidan), Selenium (kacang Brasil), Omega-3 (ikan salmon).'}
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML = flips.map(f =>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.fg+'">'+
+    '<i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:26px" aria-hidden="true"></i>'+
+    '<div class="flip-front-title" style="color:'+f.ic+'">'+f.title+'</div>'+
+    '<div class="flip-hint">Ketuk untuk detail</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.bg+'">'+
+    '<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'+
+    '<div class="flip-back-text" style="color:var(--text)">'+f.bText+'</div>'+
+    '</div></div></div>'
+  ).join('');
+})();
+
+/* ─── DRAG & DROP ─────────────────────────────────────────────── */
+const ddData = [
+  {label:'Tidur 8 jam/malam',answer:'baik'},
+  {label:'Merokok',answer:'buruk'},
+  {label:'Jogging 3× seminggu',answer:'baik'},
+  {label:'Sauna setiap hari',answer:'buruk'},
+  {label:'Makan sayur & ikan',answer:'baik'},
+  {label:'Celana ketat setiap hari',answer:'buruk'},
+  {label:'Kelola stres dengan baik',answer:'baik'},
+  {label:'Alkohol setiap malam',answer:'buruk'}
+];
+let ddDragSrc = null;
+function buildDD() {
+  ['baik','buruk'].forEach(z => {
+    const zone = document.getElementById('zone-'+z);
+    const label = zone.querySelector('.dd-zone-label');
+    zone.innerHTML = '';
+    zone.appendChild(label);
+    zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult').innerHTML = '';
+  document.getElementById('ddItems').innerHTML = ddData.map((d,i) =>
+    '<div class="dd-item" draggable="true" id="ddi'+i+'" data-idx="'+i+'" data-answer="'+d.answer+'"'+
+    ' ondragstart="ddDragSrc=this" ondragend="ddDragSrc=null">'+d.label+'</div>'
+  ).join('');
+}
+function ddAllowDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.add('drag-over');
+}
+function ddLeaveDrop(zone) {
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+}
+function ddDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+  if(!ddDragSrc) return;
+  const answer = ddDragSrc.dataset.answer;
+  const correct = answer === zone;
+  const placed = document.createElement('div');
+  placed.className = 'dd-placed ' + (correct ? 'correct' : 'wrong');
+  placed.textContent = ddDragSrc.textContent;
+  placed.title = 'Klik untuk hapus dan coba lagi';
+  const srcEl = ddDragSrc;
+  placed.onclick = function() {
+    placed.remove();
+    srcEl.classList.remove('placed');
+    document.getElementById('ddResult').innerHTML = '';
+  };
+  document.getElementById('zone-'+zone).appendChild(placed);
+  ddDragSrc.classList.add('placed');
+  ddDragSrc = null;
+  ddCheckAll();
+}
+function ddCheckAll() {
+  const all = document.querySelectorAll('#ddItems .dd-item');
+  const done = Array.from(all).every(el => el.classList.contains('placed'));
+  if(!done) return;
+  const correct = document.querySelectorAll('.dd-placed.correct').length;
+  document.getElementById('ddResult').innerHTML =
+    '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+(correct===8?'var(--teal-light)':'var(--amber-light)')+';color:'+(correct===8?'#085041':'#633806')+'">'+
+    (correct===8 ? 'Sempurna! Semua 8 item benar!' : correct+' dari 8 benar. Klik item untuk coba lagi.')+
+    '</div>';
+}
+function resetDD() { buildDD(); }
+buildDD();
+
+/* ─── MYTH VS FACT ────────────────────────────────────────────── */
+const myths = [
+  {stmt:'Testosteron tinggi berarti kesuburan pria juga tinggi.',correct:'mitos',exp:'Testosteron tinggi tidak menjamin kesuburan. Steroid anabolik yang meningkatkan testosteron dari luar justru menekan produksi sperma — bahkan bisa menyebabkan azospermia (tidak ada sperma sama sekali).'},
+  {stmt:'Pria yang aktif berhubungan seksual setiap hari akan lebih cepat menghamili pasangannya.',correct:'mitos',exp:'Terlalu sering ejakulasi bisa menurunkan konsentrasi sperma per ejakulasi. Frekuensi ideal untuk promil adalah setiap 2–3 hari, terutama di masa subur pasangan.'},
+  {stmt:'Kesuburan pria tidak berubah seiring usia — pria bisa menghamili di usia berapa pun.',correct:'mitos',exp:'Pria mengalami penurunan kualitas sperma yang gradual seiring usia. Setelah 40, fragmentasi DNA sperma meningkat, motilitas menurun, dan risiko kelainan genetik pada anak bertambah.'},
+  {stmt:'Merokok hanya berdampak pada paru-paru, bukan pada sistem reproduksi.',correct:'mitos',exp:'Zat kimia dalam rokok (nikotin, cadmium, dan radikal bebas) secara langsung merusak DNA sperma, menurunkan motilitas, dan mengurangi jumlah sperma. Dampaknya pada sperma sudah terbukti kuat secara ilmiah.'},
+  {stmt:'Analisis sperma adalah satu-satunya cara untuk mengetahui kesuburan pria.',correct:'mitos',exp:'Analisis sperma adalah langkah pertama yang penting, tapi bukan satu-satunya. Evaluasi lengkap mencakup: pemeriksaan fisik (termasuk varikokel), hormon (FSH, LH, testosteron, prolaktin), dan dalam kasus tertentu, uji fragmentasi DNA sperma dan analisis genetik.'},
+];
+(function buildMyths(){
+  document.getElementById('mythList').innerHTML = myths.map((m,i) =>
+    '<div class="myth-card" id="mc'+i+'">'+
+    '<div class="myth-statement">'+m.stmt+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'+
+    '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth(i, chosen) {
+  const correct = myths[i].correct;
+  const bM = document.getElementById('mb'+i+'_mitos');
+  const bF = document.getElementById('mb'+i+'_fakta');
+  bM.disabled = true; bF.disabled = true;
+  if(chosen === 'mitos') bM.classList.add(chosen === correct ? 'correct' : 'wrong');
+  else bF.classList.add(chosen === correct ? 'correct' : 'wrong');
+  if(correct === 'mitos') bM.classList.add('correct');
+  else bF.classList.add('correct');
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ─── DECISION TREE ───────────────────────────────────────────── */
+const dtRoot = {
+  q:'Sudah berapa lama pasanganmu mencoba hamil tanpa hasil?',
+  opts:[
+    {label:'Kurang dari 6 bulan', next:{
+      q:'Apakah kamu memiliki salah satu kondisi ini?',
+      opts:[
+        {label:'Ada riwayat infeksi menular seksual, operasi area genital, atau cedera testis', next:{result:true,icon:'ti-stethoscope',bg:'#EDE6FF',tc:'#3C3489',title:'Konsultasi awal sangat disarankan',text:'Riwayat medis tersebut bisa mempengaruhi kesuburan secara signifikan. Tidak perlu menunggu — segera konsultasi ke dokter urologi atau andrologi untuk evaluasi lengkap terlepas dari durasi mencoba.'}},
+        {label:'Tidak ada riwayat kondisi tersebut', next:{result:true,icon:'ti-heart',bg:'#E1F5EE',tc:'#085041',title:'Fokus pada gaya hidup dulu',text:'Kurang dari 6 bulan dengan tidak ada kondisi medis khusus — ini masih terlalu dini untuk khawatir. Fokus pada perubahan gaya hidup: berhenti merokok, tidur cukup, olahraga teratur, dan perhatikan suhu testis. Evaluasi setelah 6–12 bulan.'}}
+      ]
+    }},
+    {label:'6–12 bulan', next:{
+      q:'Sudahkah kamu pernah melakukan analisis sperma?',
+      opts:[
+        {label:'Sudah, hasilnya di bawah normal', next:{result:true,icon:'ti-stethoscope',bg:'#FCEBEB',tc:'#791F1F',title:'Konsultasi ke dokter andrologi sekarang',text:'Hasil di bawah normal setelah 6–12 bulan adalah indikasi kuat untuk konsultasi segera. Dokter akan melakukan evaluasi lebih lanjut: hormonal, fisik, dan mungkin uji DNA sperma. Semakin cepat ditangani, semakin banyak pilihan yang tersedia.'}},
+        {label:'Belum pernah melakukan analisis sperma', next:{result:true,icon:'ti-test-pipe',bg:'#FFF1E0',tc:'#633806',title:'Lakukan analisis sperma sekarang',text:'Setelah 6–12 bulan mencoba, analisis sperma adalah langkah logis berikutnya. Prosedurnya sederhana, tidak sakit, dan hasilnya memberikan informasi yang sangat penting. Lakukan di lab andrologi atau klinik reproduksi terpercaya.'}}
+      ]
+    }},
+    {label:'Lebih dari 12 bulan', next:{result:true,icon:'ti-alert-circle',bg:'#FCEBEB',tc:'#791F1F',title:'Waktunya evaluasi medis menyeluruh',text:'Setelah 12 bulan (atau 6 bulan jika pasangan berusia 35+), evaluasi medis menyeluruh sangat dianjurkan untuk keduanya. Untuk pria: analisis sperma lengkap, panel hormonal, dan pemeriksaan fisik oleh urologi/andrologi. Jangan tunda lagi.'}}
+  ]
+};
+let dtCurrent = dtRoot, dtPath = [];
+function renderDT() {
+  const a = document.getElementById('dtArea');
+  if(dtCurrent.result) {
+    a.innerHTML =
+      (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '') +
+      '<div class="dt-result" style="background:'+dtCurrent.bg+'">'+
+      '<div class="dt-result-icon"><i class="ti '+dtCurrent.icon+'" style="color:'+dtCurrent.tc+';font-size:36px" aria-hidden="true"></i></div>'+
+      '<div class="dt-result-title" style="color:'+dtCurrent.tc+'">'+dtCurrent.title+'</div>'+
+      '<div class="dt-result-text">'+dtCurrent.text+'</div>'+
+      '</div>'+
+      '<div class="info-note info-ok" style="margin-top:12px"><i class="ti ti-heart" aria-hidden="true"></i>Konsultasi ke dokter adalah langkah proaktif dan berani — bukan tanda lemah atau ada yang salah.</div>'+
+      '<button class="btn btn-outline" style="margin-top:10px" onclick="dtCurrent=dtRoot;dtPath=[];renderDT()">Mulai ulang panduan</button>';
+    return;
+  }
+  a.innerHTML =
+    (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '') +
+    '<div class="dt-card"><div class="dt-q">'+dtCurrent.q+'</div>'+
+    '<div class="dt-opts">'+dtCurrent.opts.map((o,i)=>'<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>').join('')+'</div></div>';
+}
+function chooseDT(i) { dtPath.push(dtCurrent.opts[i].label); dtCurrent = dtCurrent.opts[i].next; renderDT(); }
+renderDT();
+
+/* ─── QUIZ ────────────────────────────────────────────────────── */
+const quizData = [
+  {q:'Berapa lama proses spermatogenesis (dari sel induk hingga sperma matang)?',opts:['~7–14 hari','~30 hari','~72 hari (3 bulan)','~6 bulan'],ans:2,exp:'Spermatogenesis membutuhkan sekitar 72–74 hari. Ini berarti perubahan gaya hidup hari ini baru akan terlihat hasilnya pada analisis sperma ~3 bulan kemudian.'},
+  {q:'Berapa nilai normal konsentrasi sperma menurut WHO 2021?',opts:['≥ 5 juta/mL','≥ 16 juta/mL','≥ 50 juta/mL','≥ 100 juta/mL'],ans:1,exp:'Nilai normal konsentrasi sperma menurut WHO 2021 adalah ≥16 juta/mL. Di bawah angka ini disebut oligospermia. Sebelumnya standar lama adalah ≥20 juta/mL — WHO memperbarui standar ini berdasarkan data terkini.'},
+  {q:'Mengapa testis berada di luar tubuh?',opts:['Agar mudah diperiksa dokter','Karena tidak muat di dalam rongga tubuh','Karena spermatogenesis butuh suhu 2–3°C lebih rendah dari suhu tubuh','Karena perkembangan evolusi semata'],ans:2,exp:'Spermatogenesis berlangsung optimal pada suhu ~34–35°C — sekitar 2–3°C di bawah suhu tubuh inti (37°C). Testis berada di luar tubuh dalam skrotum untuk menjaga suhu yang ideal ini.'},
+  {q:'Faktor gaya hidup mana yang paling terbukti merusak DNA sperma?',opts:['Kurang tidur','Merokok','Duduk terlalu lama','Minum kopi'],ans:1,exp:'Merokok mengandung ratusan zat kimia berbahaya (nikotin, kadmium, hidrokarbon aromatik) yang secara langsung menyebabkan fragmentasi DNA sperma, menurunkan motilitas, dan mengurangi jumlah sperma.'},
+  {q:'Apa yang terjadi pada kesuburan pria yang mengonsumsi steroid anabolik?',opts:['Kesuburan meningkat karena testosteron naik','Tidak ada efek pada kesuburan','Kesuburan menurun — testosteron dari luar menekan produksi sperma','Hanya motilitas yang terpengaruh'],ans:2,exp:'Steroid anabolik memberikan testosteron dari luar tubuh. Akibatnya, kelenjar hipofisis berhenti memproduksi FSH dan LH — sinyal yang dibutuhkan testis untuk memproduksi sperma. Hasilnya: azoospermia (tidak ada sperma).'},
+  {q:'Nutrisi mana yang paling langsung mendukung motilitas sperma?',opts:['Vitamin A','Kalsium','Selenium','Vitamin K'],ans:2,exp:'Selenium adalah mineral yang paling terbukti berperan dalam motilitas sperma. Selenium membantu pembentukan protein yang menggerakkan ekor sperma. Sumber terbaik: kacang Brasil (1–2 butir/hari sudah cukup).'},
+  {q:'Berapa persentase motilitas sperma yang dianggap normal menurut WHO 2021?',opts:['≥ 20%','≥ 32%','≥ 42%','≥ 60%'],ans:2,exp:'Nilai normal motilitas total (sperma yang bergerak dalam bentuk apa pun) adalah ≥42% menurut WHO 2021. Motilitas progresif (bergerak maju lurus) normalnya ≥30%.'},
+  {q:'Apa dampak utama stres kronis pada kesuburan pria?',opts:['Meningkatkan jumlah sperma','Menurunkan kadar kortisol','Menekan produksi testosteron melalui peningkatan kortisol','Tidak ada dampak langsung'],ans:2,exp:'Kortisol (hormon stres) yang tinggi secara langsung menekan produksi GnRH di hipotalamus, yang kemudian menurunkan FSH, LH, dan akhirnya testosteron. Testosteron rendah berarti produksi sperma terganggu.'},
+  {q:'Apa yang dimaksud dengan varikokel dan seberapa umum kondisi ini?',opts:['Infeksi testis — sangat jarang','Pelebaran pembuluh vena testis — diderita ~15% pria dewasa','Kista epididimis — tidak berpengaruh pada kesuburan','Hormonal imbalance — hanya pada pria usia lanjut'],ans:1,exp:'Varikokel adalah pelebaran pembuluh vena di sekitar testis yang meningkatkan suhu lokal. Diderita ~15% pria dewasa dan ~40% pria dengan masalah kesuburan. Dapat ditangani dengan prosedur varikokelektomi yang terbukti meningkatkan kualitas sperma.'},
+  {q:'Frekuensi ejakulasi yang ideal saat promil untuk menjaga kualitas sperma adalah…',opts:['Setiap hari untuk memaksimalkan peluang','Setiap 2–3 hari','Seminggu sekali untuk "menabung" sperma','Tidak ada perbedaan — frekuensi tidak berpengaruh'],ans:1,exp:'Ejakulasi setiap 2–3 hari menjaga konsentrasi sperma tetap optimal sambil memastikan sperma "segar". Terlalu jarang (>7 hari) bisa meningkatkan DNA fragmentasi. Terlalu sering bisa menurunkan konsentrasi per ejakulasi.'}
+];
+let qCurr = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if(!container) return;
+  if(qCurr >= quizData.length) { showQuizResult(); return; }
+  const q = quizData[qCurr];
+  container.innerHTML =
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+
+    q.opts.map((o,i)=>'<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+
+    '</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+    (qCurr < quizData.length-1
+      ? '<button class="btn btn-purple" onclick="nextQuiz()">Soal Berikutnya →</button>'
+      : '<button class="btn btn-purple" onclick="showQuizResult()">Lihat Hasil →</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+function answerQuiz(chosen) {
+  if(qAnswered) return;
+  qAnswered = true;
+  const q = quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((btn, idx) => {
+    btn.disabled = true;
+    if(idx === q.ans) btn.classList.add('correct');
+    else if(idx === chosen) btn.classList.add('wrong');
+  });
+  if(chosen === q.ans) qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display = 'block';
+}
+function nextQuiz() { qCurr++; qAnswered = false; renderQuiz(); }
+function showQuizResult() {
+  const pct = Math.round((qScore / quizData.length) * 100);
+  let level, title, interp, strength, area;
+  if(pct < 50) {
+    level='low'; title='Terus Belajar, Kamu Pasti Bisa!';
+    interp='Kamu masih di tahap awal memahami kesuburan pria. Sangat wajar — topik ini jarang dibahas secara terbuka.';
+    strength='Kamu sudah berani mengambil langkah belajar — itu saja sudah luar biasa dan penting untuk promil.';
+    area='Baca ulang kartu belajar, terutama tentang parameter sperma, faktor gaya hidup, dan dampak merokok.';
+  } else if(pct < 80) {
+    level='mid'; title='Paham, Tinggal Diperdalam!';
+    interp='Pemahaman dasarmu sudah cukup baik. Ada beberapa detail klinis yang bisa diperdalam lebih lanjut.';
+    strength='Kamu memahami faktor utama yang mempengaruhi kualitas sperma dan pentingnya gaya hidup.';
+    area='Perdalam tentang parameter sperma spesifik, dampak usia, dan kondisi medis seperti varikokel.';
+  } else {
+    level='high'; title='Luar Biasa! Pemahaman Sangat Baik!';
+    interp='Kamu memiliki pemahaman yang sangat solid tentang kesuburan pria. Ini bekal yang sangat baik untuk promil.';
+    strength='Kamu memahami biologi sperma, faktor gaya hidup, kondisi medis, dan timing evaluasi dengan tepat.';
+    area='Lanjutkan ke modul nutrisi dan suplemen untuk melengkapi pengetahuanmu.';
+  }
+  const bars = quizData.map((_,i) => '<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>').join('');
+  document.getElementById('quizContainer').innerHTML =
+    '<div class="insight-score-display">'+
+    '<span class="insight-score-num">'+qScore+'</span>'+
+    '<span class="insight-score-max"> / '+quizData.length+'</span>'+
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div>'+
+    '</div>'+
+    '<div class="insight-meter">'+bars+'</div>'+
+    '<div class="insight-block" style="background:#F8F7FF;border:.5px solid rgba(91,43,224,.1)">'+
+    '<div class="insight-block-label" style="color:var(--p)">'+title+'</div>'+
+    '<div class="insight-block-text" style="color:var(--muted)">'+interp+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--teal-light)">'+
+    '<div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div>'+
+    '<div class="insight-block-text" style="color:#085041">'+strength+'</div>'+
+    '</div>'+
+    '<div class="insight-block" style="background:var(--amber-light)">'+
+    '<div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div>'+
+    '<div class="insight-block-text" style="color:#633806">'+area+'</div>'+
+    '</div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+    '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+    '<button class="btn btn-purple" onclick="goTo(11)">Lanjutkan →</button>'+
+    '</div>';
+}
+renderQuiz();
+
+/* ─── REFLECTION ──────────────────────────────────────────────── */
+function setRefl(btn) {
+  const pair = btn.closest('.refl-btns');
+  pair.querySelectorAll('.refl-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+/* ─── ACTION PLAN ─────────────────────────────────────────────── */
+function toggleAction(el) {
+  el.classList.toggle('checked');
+  const all = document.querySelectorAll('#s12 .action-item');
+  const done = document.querySelectorAll('#s12 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent = done + ' dari ' + all.length + ' selesai';
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

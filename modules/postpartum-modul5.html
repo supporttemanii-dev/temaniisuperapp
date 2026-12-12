@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kesehatan Mental Setelah Melahirkan — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--p),var(--pink));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+
+/* PAGE HEADER */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK */
+.hook-hero{background:linear-gradient(145deg,#5B2BE0 0%,#FF5EA8 60%,#FFA24B 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-hero::after{content:'';position:absolute;left:-16px;bottom:-32px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:22px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:var(--p);border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+.hook-btn:active{opacity:.85}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--purple-light);color:var(--p);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--p);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--purple-light);font-size:13px;font-weight:500;color:#534AB7;line-height:1.5;border-top:.5px solid rgba(91,43,224,.08);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--p)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(91,43,224,.2);transition:all .2s}
+.card-dot.active{background:var(--p);width:16px;border-radius:3px}
+
+/* SPECTRUM VISUAL */
+.spectrum-wrap{display:flex;flex-direction:column;gap:10px}
+.spectrum-item{border-radius:14px;padding:14px 16px;cursor:pointer;border:1.5px solid transparent;transition:all .2s}
+.spectrum-item.open{border-color:var(--p)}
+.spectrum-bar{height:8px;border-radius:100px;margin:8px 0 4px}
+.spectrum-label{display:flex;justify-content:space-between;align-items:center}
+.spectrum-name{font-size:13px;font-weight:600;color:var(--text)}
+.spectrum-badge{font-size:10px;font-weight:500;padding:2px 8px;border-radius:100px}
+.spectrum-detail{font-size:12px;color:var(--muted);line-height:1.6;margin-top:8px;display:none}
+.spectrum-item.open .spectrum-detail{display:block}
+.spectrum-signs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.spectrum-sign{font-size:11px;padding:3px 10px;border-radius:100px;background:rgba(255,255,255,.6)}
+
+/* TIMELINE */
+.tl-item{display:flex;gap:14px;cursor:pointer}
+.tl-left{display:flex;flex-direction:column;align-items:center;min-width:36px}
+.tl-circle{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0;transition:all .3s;border:.5px solid rgba(91,43,224,.2);background:#F0EDFF;color:var(--muted)}
+.tl-circle.act{background:var(--p);color:white;border-color:var(--p)}
+.tl-line-v{flex:1;width:1.5px;background:rgba(91,43,224,.15);margin:4px 0;min-height:16px}
+.tl-content{padding-bottom:18px;flex:1}
+.tl-day{font-size:11px;color:var(--muted);margin-bottom:2px}
+.tl-event{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+.tl-desc{font-size:13px;color:var(--muted);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.tl-desc.open{max-height:180px}
+
+/* FLIP CARDS */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.flip-wrap{perspective:1000px;height:138px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;border-radius:14px}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front i{font-size:26px;margin-bottom:8px}
+.flip-front-title{font-size:12px;font-weight:600}
+.flip-hint{font-size:10px;margin-top:4px;opacity:.65}
+.flip-back-title{font-size:11px;font-weight:600;margin-bottom:5px}
+.flip-back-text{font-size:11px;line-height:1.5}
+
+/* TAP REVEAL */
+.tap-item{border:.5px solid rgba(91,43,224,.12);border-radius:14px;overflow:hidden;margin-bottom:10px}
+.tap-q{padding:15px 16px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500;color:var(--text);background:var(--card);cursor:pointer;gap:10px}
+.tap-q i.tap-arr{transition:transform .3s;color:var(--muted);font-size:18px;flex-shrink:0}
+.tap-item.open .tap-arr{transform:rotate(180deg)}
+.tap-a{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;color:var(--muted);line-height:1.7;transition:max-height .35s ease,padding .35s ease;background:#F8F7FF}
+.tap-item.open .tap-a{max-height:240px;padding:14px 16px}
+
+/* DRAG DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:44px}
+.dd-item{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:grab;border:.5px solid rgba(91,43,224,.2);background:var(--card);color:var(--text);user-select:none;transition:all .15s}
+.dd-item.placed{opacity:.3;pointer-events:none}
+.dd-zones{display:flex;flex-direction:column;gap:10px}
+.dd-zone{border:.5px dashed rgba(91,43,224,.3);border-radius:12px;padding:10px 14px;min-height:56px;display:flex;flex-direction:column;gap:6px;background:#F8F7FF;transition:background .2s}
+.dd-zone.drag-over{background:#EDE6FF;border-color:var(--p)}
+.dd-zone-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.dd-placed{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:var(--card);border:.5px solid rgba(91,43,224,.2);display:inline-block;margin:2px}
+.dd-placed.correct{background:var(--teal-light);border-color:var(--teal);color:#085041}
+.dd-placed.wrong{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+
+/* MYTH VS FACT */
+.myth-card{border-radius:14px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.myth-statement{padding:15px 16px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5;border-bottom:.5px solid rgba(91,43,224,.08)}
+.myth-btns{display:flex}
+.myth-btn{flex:1;padding:13px;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F8F7FF;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.myth-btn:first-child{border-right:.5px solid rgba(91,43,224,.08)}
+.myth-btn:hover:not(:disabled){background:#EDE6FF;color:var(--p)}
+.myth-btn.correct{background:var(--teal-light) !important;color:#085041 !important;font-weight:600}
+.myth-btn.wrong{background:#FCEBEB !important;color:#791F1F !important;font-weight:600}
+.myth-btn:disabled{cursor:default}
+.myth-exp{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;line-height:1.7;color:var(--muted);transition:max-height .35s ease,padding .35s ease;border-top:0 solid rgba(91,43,224,.08)}
+.myth-exp.show{max-height:220px;padding:13px 16px;border-top-width:.5px}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border-radius:16px;padding:20px;border:.5px solid rgba(91,43,224,.1);margin-bottom:14px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:10px}
+.dt-opt{border:1.5px solid rgba(91,43,224,.18);border-radius:12px;padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);background:var(--card);text-align:left;transition:all .2s;font-family:'Inter',sans-serif;line-height:1.45;width:100%}
+.dt-opt:hover{border-color:var(--p);background:#F8F5FF}
+.dt-opt:active{transform:scale(.98)}
+.dt-breadcrumb{font-size:11px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dt-crumb{padding:2px 8px;background:var(--purple-light);border-radius:100px;font-size:10px;color:#534AB7}
+.dt-result{border-radius:16px;padding:20px;margin-bottom:14px}
+.dt-result-icon{text-align:center;margin-bottom:10px}
+.dt-result-title{font-size:15px;font-weight:600;margin-bottom:7px}
+.dt-result-text{font-size:13px;line-height:1.65;color:var(--text)}
+
+/* QUIZ */
+.quiz-q-num{font-size:11px;color:var(--muted);margin-bottom:6px}
+.quiz-q-text{font-size:16px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(91,43,224,.15);font-size:14px;color:var(--text);cursor:pointer;background:var(--card);transition:all .2s;line-height:1.5;font-family:'Inter',sans-serif;text-align:left;width:100%}
+.quiz-opt:hover:not(:disabled){background:#F8F5FF;border-color:var(--p)}
+.quiz-opt.correct{background:var(--teal-light) !important;border-color:var(--teal) !important;color:#085041 !important;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB !important;border-color:#E24B4A !important;color:#791F1F !important;font-weight:500}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#F0EDFF;font-size:13px;color:#534AB7;line-height:1.7;display:none;border-left:3px solid var(--p)}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* STORY */
+.story-card{border-radius:16px;overflow:hidden;margin-bottom:16px;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.story-header{padding:16px 18px 12px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-name{font-weight:600;font-size:15px;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted)}
+.story-section{padding:10px 18px;border-top:.5px solid rgba(91,43,224,.08)}
+.story-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:4px}
+.story-text{font-size:14px;color:var(--muted);line-height:1.65}
+.story-lesson{margin:0 18px 18px;background:var(--teal-light);border-radius:10px;padding:12px;font-size:13px;color:#085041;line-height:1.6}
+
+/* REFLECTION */
+.refl-item{padding:14px 0;border-bottom:.5px solid rgba(91,43,224,.08);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.refl-item:last-child{border-bottom:none}
+.refl-q{font-size:14px;line-height:1.65;color:var(--text);flex:1}
+.refl-btns{display:flex;gap:6px;flex-shrink:0}
+.refl-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
+.refl-btn:hover{background:#F8F5FF;border-color:var(--p);color:var(--p)}
+.refl-btn.ya.sel{background:var(--teal-light);border-color:var(--teal);color:#0F6E56}
+.refl-btn.belum.sel{background:var(--amber-light);border-color:#EF9F27;color:#633806}
+
+/* ACTION */
+.action-cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;color:var(--muted)}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08);cursor:pointer;transition:opacity .15s}
+.action-item:last-child{border-bottom:none}
+.action-item:active{opacity:.7}
+.action-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(91,43,224,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;color:white;font-size:12px;margin-top:1px}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal)}
+.action-text{font-size:14px;color:var(--text);line-height:1.6;transition:all .15s}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-counter{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* SELF CHECK SCALE */
+.scale-item{margin-bottom:18px}
+.scale-q{font-size:14px;font-weight:500;color:var(--text);margin-bottom:10px;line-height:1.5}
+.scale-options{display:flex;gap:6px}
+.scale-btn{flex:1;padding:10px 4px;border-radius:10px;border:1.5px solid rgba(91,43,224,.15);font-size:12px;font-weight:500;cursor:pointer;background:var(--card);color:var(--muted);font-family:'Inter',sans-serif;text-align:center;transition:all .2s}
+.scale-btn:hover{border-color:var(--p);color:var(--p);background:#F8F5FF}
+.scale-btn.sel{background:var(--p);border-color:var(--p);color:white}
+.scale-result{border-radius:14px;padding:14px 16px;margin-top:14px;display:none}
+.scale-result.show{display:block}
+
+/* INSIGHT */
+.insight-meter{display:flex;gap:3px;margin:8px 0 16px}
+.insight-bar{flex:1;height:6px;border-radius:3px;background:rgba(91,43,224,.1)}
+.insight-bar.fill-low{background:#E24B4A}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-score-display{text-align:center;margin-bottom:18px}
+.insight-score-num{font-size:48px;font-weight:600;color:var(--p)}
+.insight-score-max{font-size:20px;color:var(--muted)}
+.insight-block{border-radius:12px;padding:14px;margin-bottom:10px}
+.insight-block-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.insight-block-text{font-size:14px;line-height:1.65}
+
+/* INFO NOTE */
+.info-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--amber-light);border-radius:12px;font-size:13px;color:#633806;line-height:1.6;margin-bottom:12px}
+.info-note i{font-size:16px;flex-shrink:0;margin-top:1px;color:var(--amber)}
+.info-ok{background:var(--teal-light);color:#085041}
+.info-ok i{color:var(--teal)}
+.info-pink{background:#FFE6F2;color:#72243E}
+.info-pink i{color:var(--rose)}
+
+/* COMPLETION */
+.completion-hero{text-align:center;padding:28px 16px 20px}
+.completion-badge{font-size:64px;display:block;margin-bottom:12px}
+.completion-title{font-size:22px;font-weight:600;color:var(--p);margin-bottom:6px}
+.completion-sub{font-size:14px;color:var(--muted);line-height:1.6}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{font-size:20px;min-width:28px;text-align:center;margin-top:1px}
+.summary-text{font-size:14px;color:var(--muted);line-height:1.65}
+.summary-text strong{color:var(--text);font-weight:500}
+.next-card{background:var(--purple-light);border-radius:14px;padding:16px 18px;margin-top:8px}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#534AB7;margin-bottom:6px}
+.next-title{font-size:16px;font-weight:500;color:#3C3489;margin-bottom:4px}
+.next-desc{font-size:13px;color:#534AB7;line-height:1.5}
+
+/* HOTLINE CARD */
+.hotline-card{border-radius:14px;padding:14px 16px;background:linear-gradient(135deg,#EDE6FF,#FFE6F2);margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.hotline-icon{width:40px;height:40px;border-radius:12px;background:white;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hotline-name{font-size:13px;font-weight:600;color:var(--text)}
+.hotline-num{font-size:15px;font-weight:600;color:var(--p);margin:2px 0}
+.hotline-desc{font-size:11px;color:var(--muted)}
+</style>
+
+  
+
+
+  
+</head>
+<body>
+<div class="module-wrap">
+
+  <div class="nav-bar">
+    <span class="nav-logo">Temanii</span>
+    <span class="nav-title" id="navTitle">Kesehatan Mental Pasca Lahir</span>
+    <span class="nav-step" id="navStep">1 / 14</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- ═══ S1: HOOK ════════════════════════════════════════════════ -->
+<div class="screen active" id="s1">
+  <div style="padding:16px">
+    <div class="hook-hero">
+      <div class="hook-icon"><i class="ti ti-heart" style="color:white;font-size:30px" aria-hidden="true"></i></div>
+      <h1 class="hook-title">Kesehatan Mental & Emosional Setelah Melahirkan</h1>
+      <div class="hook-fact">Tahukah kamu? <strong>1 dari 5 ibu</strong> mengalami gangguan kesehatan mental pasca melahirkan — namun sebagian besar tidak pernah mendapat bantuan karena merasa harus "kuat".</div>
+      <p class="hook-q">"Apa yang kamu rasakan setelah melahirkan itu nyata, valid, dan layak mendapat perhatian."</p>
+      <div class="hook-stats">
+        <div class="hook-stat"><div class="hook-stat-num">14</div><div class="hook-stat-label">Slide</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">±20</div><div class="hook-stat-label">Menit</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">6</div><div class="hook-stat-label">Interaktif</div></div>
+      </div>
+      <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S2: TUJUAN BELAJAR ══════════════════════════════════════ -->
+<div class="screen" id="s2">
+  <div class="ph">
+    <span class="chip chip-purple">Tujuan Belajar</span>
+    <h2 class="ph-title">Yang akan kamu pelajari</h2>
+    <p class="ph-sub">Selesaikan modul ini dan kamu bisa:</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Mengenali berbagai kondisi kesehatan mental yang umum terjadi setelah melahirkan</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Membedakan antara baby blues, depresi postpartum, dan kondisi yang lebih serius</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Memahami penyebab perubahan emosional dari perspektif biologis dan psikologis</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Mengetahui strategi praktis untuk menjaga kesehatan mental di masa nifas</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Mengetahui kapan dan bagaimana cara meminta bantuan profesional</div></div>
+    </div>
+    <div class="info-note info-pink">
+      <i class="ti ti-heart" aria-hidden="true"></i>
+      Modul ini membahas topik sensitif. Jika kamu sedang dalam kondisi krisis, hubungi tenaga kesehatan atau layanan kesehatan jiwa terdekat segera.
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-purple" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- ═══ S3: KARTU BELAJAR ════════════════════════════════════════ -->
+<div class="screen" id="s3">
+  <div class="ph">
+    <span class="chip chip-teal">Kartu Belajar</span>
+    <h2 class="ph-title">Konsep Utama</h2>
+    <p class="ph-sub">Ketuk panah untuk baca satu per satu.</p>
+  </div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-brain" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Perubahan Hormon yang Dramatis</div>
+          <div class="learn-card-body">Segera setelah melahirkan, kadar estrogen dan progesteron turun drastis — hingga 100 kali lebih rendah dari puncaknya saat kehamilan. Penurunan mendadak ini memengaruhi mood, energi, dan cara otak memproses emosi secara langsung.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-trending-down" aria-hidden="true"></i><span>Bayangkan roller coaster yang turun tajam setelah puncak tertinggi — itulah yang dialami sistem hormon tubuh dalam 24–48 jam pertama setelah melahirkan.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Perubahan emosi pasca lahir bukan kelemahan karakter — ini respons biologis nyata terhadap perubahan hormon yang ekstrem.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-cloud-rain" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Baby Blues: Normal tapi Perlu Perhatian</div>
+          <div class="learn-card-body">Baby blues dialami oleh 70–80% ibu baru. Gejalanya meliputi menangis tanpa sebab jelas, mudah kesal, cemas berlebih, dan lelah yang ekstrem. Biasanya muncul hari ke-2 sampai ke-5 setelah melahirkan dan membaik sendiri dalam 2 minggu.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-clock" aria-hidden="true"></i><span>Baby blues seperti hujan setelah badai besar — terasa berat dan melelahkan, tapi biasanya lewat dengan sendirinya. Yang dibutuhkan adalah dukungan, istirahat, dan waktu.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Baby blues yang berlangsung lebih dari 2 minggu perlu dievaluasi — bisa jadi sudah bergeser menjadi depresi postpartum.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FCEBEB"><i class="ti ti-mood-sad" style="color:#E24B4A;font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Depresi Postpartum: Lebih dari Sekadar Sedih</div>
+          <div class="learn-card-body">Depresi postpartum (PPD) dialami 10–15% ibu. Berbeda dari baby blues: lebih intens, berlangsung lebih lama (melewati 2 minggu), dan mengganggu kemampuan merawat diri dan bayi. PPD bukan pilihan dan bukan tanda ibu yang buruk — ini kondisi medis yang bisa ditangani.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-alert-circle" aria-hidden="true"></i><span>Tanda utama PPD: rasa sedih mendalam yang tidak kunjung membaik, kehilangan minat total, perasaan tidak terhubung dengan bayi, dan pikiran yang mengganggu tentang keselamatan diri atau bayi.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>PPD dapat dialami oleh siapa saja, terlepas dari rencana kehamilan, kondisi sosial, atau seberapa "siap" seseorang menjadi ibu.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-bolt" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Anxiety Postpartum & Kondisi Lainnya</div>
+          <div class="learn-card-body">Selain depresi, kecemasan pasca melahirkan juga sangat umum — bahkan lebih sering daripada PPD. Kondisi lain yang lebih jarang tapi serius: OCD postpartum (pikiran mengganggu berulang tentang membahayakan bayi), PTSD pasca persalinan traumatik, dan psikosis postpartum (kondisi darurat medis).</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-spectrum" aria-hidden="true"></i><span>Kesehatan mental pasca lahir adalah spektrum — dari baby blues ringan hingga psikosis yang memerlukan penanganan segera. Mengenali posisi di spektrum ini adalah langkah pertama menuju bantuan yang tepat.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Kecemasan berlebihan tentang keselamatan bayi yang mengganggu fungsi sehari-hari adalah tanda untuk mencari bantuan profesional.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-users" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Kesehatan Mental Ayah Pasca Kelahiran</div>
+          <div class="learn-card-body">Depresi postpartum juga dialami oleh 1 dari 10 ayah — terutama dalam 3–6 bulan pertama. Ayah baru menghadapi tekanan finansial, perubahan peran, kurang tidur, dan merasa "diabaikan". Gejala pada pria seringkali berbeda: lebih mudah marah, menarik diri, atau bekerja berlebihan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-user" aria-hidden="true"></i><span>Kesehatan mental ayah langsung berdampak pada kesejahteraan ibu dan perkembangan bayi. Mendukung ayah untuk terbuka tentang perasaannya adalah bagian penting dari keluarga yang sehat.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Kesehatan mental pasca lahir adalah isu keluarga — bukan hanya isu ibu. Dukungan berdua jauh lebih efektif.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-shield-heart" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Faktor Risiko yang Perlu Diketahui</div>
+          <div class="learn-card-body">Beberapa faktor meningkatkan risiko PPD: riwayat depresi atau kecemasan sebelumnya, pengalaman persalinan traumatik, kurang dukungan sosial, bayi dengan kebutuhan khusus, masalah menyusui, hubungan yang tegang, dan kondisi sosial-ekonomi yang sulit.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-list-check" aria-hidden="true"></i><span>Memiliki faktor risiko tidak berarti pasti mengalami PPD — hanya berarti perlu ekstra waspada dan proaktif membangun sistem dukungan sejak kehamilan.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Mengetahui faktor risikomu sendiri adalah langkah preventif yang powerful — bukan sesuatu yang harus ditakuti.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--teal-light)"><i class="ti ti-heart-handshake" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Strategi Pemulihan yang Terbukti</div>
+          <div class="learn-card-body">Pemulihan dari kondisi mental pasca lahir melibatkan kombinasi: dukungan sosial aktif (bukan cukup "ada"), tidur yang cukup (termasuk tidur bergantian), aktivitas fisik ringan, terapi bicara (CBT terbukti efektif), dan jika diperlukan, medikasi yang aman untuk ibu menyusui.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-refresh" aria-hidden="true"></i><span>Pemulihan bukan garis lurus — ada hari baik dan hari buruk. Yang penting adalah tren jangka panjang yang membaik, bukan kesempurnaan setiap hari.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Meminta bantuan adalah tanda kekuatan, bukan kelemahan. Ibu yang sehat secara mental adalah hadiah terbesar untuk bayinya.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-home-heart" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Peran Keluarga &amp; Pasangan</div>
+          <div class="learn-card-body">Dukungan pasangan dan keluarga adalah faktor perlindungan terkuat terhadap PPD. Bentuk dukungan yang paling bermakna: hadir secara fisik, mendengarkan tanpa menghakimi, berbagi tugas merawat bayi secara aktif, dan mengenali tanda-tanda bahwa ibu membutuhkan bantuan profesional.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-hand-love" aria-hidden="true"></i><span>"Kamu tidak harus merasakan semua itu sendiri" — kalimat ini, disertai tindakan nyata, bisa mengubah perjalanan pemulihan seorang ibu secara signifikan.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Dukungan bukan hanya tentang membantu tugas — tapi tentang membuat ibu merasa dilihat, didengar, dan tidak sendirian.</div>
+      </div></div>
+
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Kembali</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Lanjut →</button>
+  </div>
+  <div class="btn-row" style="margin-top:4px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(2)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(4)">Selesai, Lanjut →</button>
+  </div>
+</div>
+
+<!-- ═══ S4: SPEKTRUM KONDISI ════════════════════════════════════ -->
+<div class="screen" id="s4">
+  <div class="ph">
+    <span class="chip chip-pink">Interaktif</span>
+    <h2 class="ph-title">Spektrum Kondisi Pasca Lahir</h2>
+    <p class="ph-sub">Ketuk tiap kondisi untuk melihat gejala, durasi, dan cara penanganannya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="spectrum-wrap" id="spectrumWrap"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(3)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(5)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S5: TIMELINE PERUBAHAN ══════════════════════════════════ -->
+<div class="screen" id="s5">
+  <div class="ph">
+    <span class="chip chip-teal">Timeline</span>
+    <h2 class="ph-title">Fase Emosional Pasca Melahirkan</h2>
+    <p class="ph-sub">Ketuk tiap fase untuk memahami apa yang terjadi dan apa yang bisa dilakukan.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card" style="padding:14px 16px">
+      <div class="tl-item" onclick="toggleTL(0)">
+        <div class="tl-left"><div class="tl-circle" id="tlc0">1</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Hari 1–2 pasca lahir</div><div class="tl-event">Euforia &amp; shock</div><div class="tl-desc" id="tld0">Banyak ibu merasakan campuran euforia, kelegaan, dan ketidakpercayaan. Hormon oksitosin ("hormon cinta") melonjak saat kontak pertama dengan bayi. Namun rasa lelah ekstrem pasca persalinan juga hadir bersamaan — ini wajar dan perlu diakui, bukan disembunyikan.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(1)">
+        <div class="tl-left"><div class="tl-circle" id="tlc1">2</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Hari 3–5</div><div class="tl-event">Puncak baby blues</div><div class="tl-desc" id="tld1">Estrogen dan progesteron turun drastis. Ini sering disebut "hari ke-3 meltdown" — menangis tiba-tiba, mudah tersinggung, cemas tentang kemampuan merawat bayi. Biasanya bertepatan dengan ASI mulai keluar dan payudara membengkak. Istirahat dan dukungan emosional adalah kunci utama.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(2)">
+        <div class="tl-left"><div class="tl-circle" id="tlc2">3</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Minggu 1–2</div><div class="tl-event">Adaptasi &amp; penyesuaian</div><div class="tl-desc" id="tld2">Tubuh mulai pulih secara fisik, namun tantangan psikologis mulai terasa: identitas diri berubah, pola tidur terganggu berat, dan mungkin ada kesulitan menyusui. Baby blues seharusnya mulai membaik di periode ini. Jika tidak, perhatikan lebih serius.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(3)">
+        <div class="tl-left"><div class="tl-circle" id="tlc3">4</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Minggu 2–6</div><div class="tl-event">Window depresi postpartum</div><div class="tl-desc" id="tld3">Periode ini adalah "jendela" paling umum munculnya depresi postpartum. Tanda bahaya: perasaan sedih yang memburuk bukan membaik, pikiran mengganggu tentang menyakiti diri sendiri atau bayi, merasa tidak terhubung dengan bayi. Segera cari bantuan jika mengalami ini.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(4)">
+        <div class="tl-left"><div class="tl-circle" id="tlc4">5</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Bulan 2–6</div><div class="tl-event">Pemulihan &amp; adaptasi baru</div><div class="tl-desc" id="tld4">Sebagian besar ibu mulai menemukan ritme baru. Namun PPD bisa muncul kapan saja hingga 12 bulan pasca lahir. Penting: kontrol kesehatan mental pada kunjungan postnatal tidak hanya soal fisik. Bicarakan perasaanmu kepada dokter atau bidan.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(5)">
+        <div class="tl-left"><div class="tl-circle" id="tlc5">6</div></div>
+        <div class="tl-content" style="padding-bottom:0"><div class="tl-day">Bulan 6–12 dan seterusnya</div><div class="tl-event">Identitas baru sebagai orang tua</div><div class="tl-desc" id="tld5">Proses menjadi orang tua (matrescence/patrescence) adalah transformasi identitas yang sesungguhnya — bukan sekadar peran baru. Wajar merasa berduka atas "diri lama" sekaligus merayakan "diri baru". Kedua perasaan itu bisa hadir bersamaan.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(4)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(6)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S6: TAP TO REVEAL — STRATEGI KOPING ════════════════════ -->
+<div class="screen" id="s6">
+  <div class="ph">
+    <span class="chip chip-teal">Strategi Praktis</span>
+    <h2 class="ph-title">Cara Menjaga Kesehatan Mental</h2>
+    <p class="ph-sub">Ketuk tiap strategi untuk melihat cara penerapannya.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="tapList"></div>
+    <div class="info-note info-ok">
+      <i class="ti ti-shield-check" aria-hidden="true"></i>
+      Strategi ini membantu untuk kondisi ringan-sedang. Untuk depresi atau kecemasan yang mengganggu fungsi sehari-hari, konsultasikan dengan profesional kesehatan.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(5)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(7)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S7: FLIP CARDS — TANDA BAHAYA ══════════════════════════ -->
+<div class="screen" id="s7">
+  <div class="ph">
+    <span class="chip chip-pink">Waspadai</span>
+    <h2 class="ph-title">Tanda yang Perlu Segera Ditangani</h2>
+    <p class="ph-sub">Ketuk tiap kartu untuk memahami tanda bahaya dan langkah yang tepat.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="flip-grid" id="flipGrid"></div>
+    <div class="info-note info-pink">
+      <i class="ti ti-phone" aria-hidden="true"></i>
+      Jika kamu atau orang terdekat mengalami pikiran untuk menyakiti diri sendiri atau bayi, segera hubungi tenaga medis atau pergi ke IGD terdekat.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(6)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(8)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S8: DRAG & DROP ══════════════════════════════════════════ -->
+<div class="screen" id="s8">
+  <div class="ph">
+    <span class="chip chip-purple">Latihan Interaktif</span>
+    <h2 class="ph-title">Drag &amp; Drop: Dukungan vs Beban</h2>
+    <p class="ph-sub">Seret tiap item ke kategori yang tepat — mendukung atau memperburuk kesehatan mental.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Item yang perlu dikategorikan:</div>
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-mendukung"
+        ondragover="ddAllowDrop(event,'mendukung')"
+        ondragleave="ddLeaveDrop('mendukung')"
+        ondrop="ddDrop(event,'mendukung')">
+        <div class="dd-zone-label"><i class="ti ti-circle-check" style="color:var(--teal)" aria-hidden="true"></i>Mendukung kesehatan mental</div>
+      </div>
+      <div class="dd-zone" id="zone-memperburuk"
+        ondragover="ddAllowDrop(event,'memperburuk')"
+        ondragleave="ddLeaveDrop('memperburuk')"
+        ondrop="ddDrop(event,'memperburuk')">
+        <div class="dd-zone-label"><i class="ti ti-circle-x" style="color:#E24B4A" aria-hidden="true"></i>Memperburuk kondisi mental</div>
+      </div>
+    </div>
+    <div id="ddResult"></div>
+    <div style="margin-top:12px">
+      <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(7)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(9)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S9: MITOS VS FAKTA ══════════════════════════════════════ -->
+<div class="screen" id="s9">
+  <div class="ph">
+    <span class="chip chip-pink">Mitos vs Fakta</span>
+    <h2 class="ph-title">Luruskan Miskonsepsi</h2>
+    <p class="ph-sub">Untuk setiap pernyataan, pilih: Mitos atau Fakta?</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="mythList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(8)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(10)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S10: STUDI KASUS ═════════════════════════════════════════ -->
+<div class="screen" id="s10">
+  <div class="ph">
+    <span class="chip chip-rose">Studi Kasus</span>
+    <h2 class="ph-title">Belajar dari Cerita Nyata</h2>
+    <p class="ph-sub">Dua kisah yang mencerminkan perjalanan kesehatan mental pasca melahirkan.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#FFE6F2"><i class="ti ti-user-heart" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Rania</div><div class="story-age">29 tahun · 6 minggu setelah melahirkan anak pertama</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Rania merasa "seharusnya bahagia" — bayinya sehat, suami supportif, keluarga membantu. Tapi dia menangis setiap malam tanpa tahu kenapa, tidak bisa tidur meski bayinya tidur, dan mulai takut untuk sendirian dengan bayinya sendiri.</div></div>
+      <div class="story-section"><div class="story-label">Yang terjadi</div><div class="story-text">Rania mendiamkan gejalanya selama 3 minggu karena takut dianggap ibu yang buruk. Ketika akhirnya bercerita ke bidan saat kunjungan 6 minggu, dia didiagnosis PPD dan mendapat rujukan ke psikolog. Terapi CBT 8 sesi mengubah perjalanannya.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> "Seharusnya bahagia" adalah pemikiran yang sering menghambat ibu untuk mencari bantuan. Perasaan yang bertentangan dengan ekspektasi tetap valid dan perlu didengarkan.</div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#EDE6FF"><i class="ti ti-user" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Arif</div><div class="story-age">33 tahun · ayah baru, 4 bulan pasca kelahiran</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Arif bekerja lebih keras dari sebelumnya, menghindari pulang ke rumah, dan menjadi sangat mudah marah pada hal-hal kecil. Istrinya yang pertama menyadari ada sesuatu yang tidak beres — Arif tidak seperti biasanya.</div></div>
+      <div class="story-section"><div class="story-label">Yang terjadi</div><div class="story-text">Setelah istrinya mengajak bicara dengan penuh kasih (bukan konfrontasi), Arif mengakui merasa overwhelmed, tidak mampu, dan tidak siap. Dia berkonsultasi ke psikolog dan mengetahui dia mengalami depresi postpartum pada ayah — kondisi yang nyata tapi jarang dibicarakan.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Gejala depresi pada ayah seringkali terlihat sebagai kemarahan atau penarikan diri, bukan kesedihan. Mengenali pola ini bisa menyelamatkan keluarga.</div>
+    </div>
+
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(9)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(11)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S11: KAPAN CARI BANTUAN ══════════════════════════════════ -->
+<div class="screen" id="s11">
+  <div class="ph">
+    <span class="chip chip-rose">Panduan</span>
+    <h2 class="ph-title">Kapan Harus Mencari Bantuan?</h2>
+    <p class="ph-sub">Ikuti panduan berikut untuk mengetahui langkah yang tepat untukmu.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="dtArea"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(10)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(12)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S12: KUIS ════════════════════════════════════════════════ -->
+<div class="screen" id="s12">
+  <div class="ph">
+    <span class="chip chip-purple">Uji Pemahaman</span>
+    <h2 class="ph-title">Kuis: 10 Soal</h2>
+    <p class="ph-sub">Jawab setiap soal, ada penjelasan setelah menjawab.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<!-- ═══ S13: REFLEKSI & RENCANA ══════════════════════════════════ -->
+<div class="screen" id="s13">
+  <div class="ph">
+    <span class="chip chip-teal">Refleksi</span>
+    <h2 class="ph-title">Cek Dirimu Sekarang</h2>
+    <p class="ph-sub">Jujurlah dengan dirimu — tidak ada jawaban yang salah.</p>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="refl-item">
+        <div class="refl-q">Saya merasa nyaman berbicara tentang perasaan saya kepada pasangan atau orang terdekat.</div>
+        <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Ya</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya sudah mengetahui tanda-tanda depresi postpartum yang perlu diwaspadai.</div>
+        <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Ya</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya memiliki minimal satu orang yang bisa dihubungi saat merasa kewalahan.</div>
+        <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Ya</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya (atau pasangan) tahu langkah pertama jika memerlukan bantuan profesional.</div>
+        <div class="refl-btns"><button class="refl-btn ya" onclick="setRefl(this)">Ya</button><button class="refl-btn belum" onclick="setRefl(this)">Belum</button></div>
+      </div>
+    </div>
+
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px">Action plan — centang yang akan kamu lakukan</div>
+    <div class="action-counter" id="actionCounter">0 dari 9 selesai</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="action-cat">Pemantauan diri</div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Catat mood harian selama 2 minggu pertama pasca lahir di aplikasi atau jurnal</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Beritahu pasangan untuk memperhatikan perubahan perilaku yang tidak biasa</div></div>
+      <div class="action-cat">Membangun dukungan</div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Identifikasi minimal 3 orang yang bisa diminta bantuan saat kewalahan</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Diskusikan rencana pembagian tugas merawat bayi dengan pasangan sebelum lahir</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Cari komunitas ibu/orang tua baru — online atau offline — sebagai sumber dukungan</div></div>
+      <div class="action-cat">Langkah proaktif</div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Simpan nomor layanan kesehatan jiwa di ponsel sebagai antisipasi</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Bicarakan riwayat kesehatan mental dengan dokter/bidan saat kunjungan prenatal</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Rencanakan jadwal "me time" minimal 30 menit per hari setelah melahirkan</div></div>
+      <div class="action-item" onclick="toggleAction(this)"><div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div><div class="action-text">Konsultasikan ke psikolog jika gejala baby blues tidak membaik dalam 2 minggu</div></div>
+    </div>
+
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin:16px 0 10px">Layanan Bantuan Kesehatan Jiwa</div>
+    <div class="hotline-card">
+      <div class="hotline-icon"><i class="ti ti-phone" style="color:var(--p);font-size:20px" aria-hidden="true"></i></div>
+      <div><div class="hotline-name">Into The Light Indonesia</div><div class="hotline-num">119 ext 8</div><div class="hotline-desc">Layanan kesehatan jiwa 24 jam, gratis</div></div>
+    </div>
+    <div class="hotline-card">
+      <div class="hotline-icon"><i class="ti ti-stethoscope" style="color:var(--rose);font-size:20px" aria-hidden="true"></i></div>
+      <div><div class="hotline-name">Yayasan Pulih</div><div class="hotline-num">(021) 788-42580</div><div class="hotline-desc">Konseling psikologis, termasuk isu postpartum</div></div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:8px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(12)">← Kembali</button>
+    <button class="btn btn-purple" onclick="goTo(14)">Selesai →</button>
+  </div>
+</div>
+
+<!-- ═══ S14: SELESAI ════════════════════════════════════════════ -->
+<div class="screen" id="s14">
+  <div class="completion-hero">
+    <span class="completion-badge">💜</span>
+    <div class="completion-title">Modul Selesai!</div>
+    <div class="completion-sub">Kamu telah menyelesaikan modul Kesehatan Mental &amp; Emosional Setelah Melahirkan. Pengetahuan ini bisa menjadi penyelamat — untukmu atau untuk orang yang kamu cintai.</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-brain" style="color:var(--rose)" aria-hidden="true"></i></div><div class="summary-text"><strong>Perubahan emosi pasca lahir</strong> adalah respons biologis nyata — bukan kelemahan atau pilihan.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-wave-sine" style="color:var(--p)" aria-hidden="true"></i></div><div class="summary-text"><strong>Spektrum kondisi</strong> dari baby blues hingga psikosis postpartum — masing-masing perlu penanganan berbeda.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-users" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>Ayah juga rentan</strong> mengalami depresi postpartum — kesehatan mental adalah isu seluruh keluarga.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-heart-handshake" style="color:var(--pink)" aria-hidden="true"></i></div><div class="summary-text"><strong>Bantuan profesional</strong> bukan tanda kelemahan — terapi dan pengobatan terbukti efektif untuk PPD.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-phone" style="color:var(--orange)" aria-hidden="true"></i></div><div class="summary-text"><strong>Darurat mental</strong>: psikosis postpartum memerlukan pertolongan medis segera — jangan tunda.</div></div>
+    </div>
+    <div class="next-card">
+      <div class="next-label">Modul Berikutnya</div>
+      <div class="next-title">Menyusui: Panduan Praktis &amp; Emosional</div>
+      <div class="next-desc">Pelajari manfaat, tantangan, dan cara mengatasi hambatan menyusui — termasuk dampaknya pada kesehatan mental ibu.</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-purple" onclick="restartModule()">Ulangi dari Awal</button></div>
+  </div>
+</div>
+
+</div><!-- /module-wrap -->
+
+<script>
+/* ─── NAVIGATION ─────────────────────────────────────────────── */
+const TOTAL = 14;
+const TITLES = {
+  1:'Kesehatan Mental Pasca Lahir', 2:'Tujuan Belajar', 3:'Kartu Belajar',
+  4:'Spektrum Kondisi', 5:'Timeline Emosional', 6:'Strategi Praktis',
+  7:'Tanda Bahaya', 8:'Drag & Drop', 9:'Mitos vs Fakta',
+  10:'Studi Kasus', 11:'Kapan Cari Bantuan?', 12:'Kuis',
+  13:'Refleksi & Rencana', 14:'Selesai'
+};
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent = TITLES[n] || '';
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progressFill').style.width = Math.round((n/TOTAL)*100) + '%';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function restartModule() {
+  qCurr = 0; qScore = 0; qAnswered = false;
+  dtCurrent = dtRoot; dtPath = [];
+  renderQuiz();
+  goTo(1);
+}
+
+/* ─── CAROUSEL ───────────────────────────────────────────────── */
+let cardIdx = 0;
+const TOTAL_CARDS = 8;
+(function initDots(){
+  const wrap = document.getElementById('cardDots');
+  for(let i = 0; i < TOTAL_CARDS; i++){
+    const d = document.createElement('div');
+    d.className = 'card-dot' + (i===0?' active':'');
+    wrap.appendChild(d);
+  }
+})();
+function moveCard(dir) {
+  cardIdx = Math.max(0, Math.min(TOTAL_CARDS-1, cardIdx + dir));
+  document.getElementById('cardsTrack').style.transform = 'translateX(-'+(cardIdx*100)+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i) => d.classList.toggle('active', i===cardIdx));
+  document.getElementById('cardPrev').disabled = cardIdx === 0;
+  document.getElementById('cardNext').disabled = cardIdx === TOTAL_CARDS-1;
+}
+
+/* ─── SPECTRUM ───────────────────────────────────────────────── */
+const spectrumData = [
+  {
+    name:'Baby Blues', badge:'Sangat Umum · 70–80%', badgeColor:'#085041', badgeBg:'#E1F5EE',
+    barColor:'#85B7EB', barWidth:'30%',
+    bg:'#F0F8FF', borderColor:'#85B7EB',
+    detail:'Perubahan mood normal yang terjadi karena penurunan hormon drastis pasca persalinan.',
+    signs:['Menangis tiba-tiba','Mudah tersinggung','Cemas berlebih','Lelah ekstrem','Sulit tidur'],
+    duration:'Muncul hari ke-2–5, membaik dalam 2 minggu',
+    handling:'Istirahat, dukungan emosional dari keluarga, dan waktu — biasanya tidak perlu intervensi medis.'
+  },
+  {
+    name:'Depresi Postpartum (PPD)', badge:'Umum · 10–15%', badgeColor:'#633806', badgeBg:'#FFF1E0',
+    barColor:'#FFA24B', barWidth:'55%',
+    bg:'#FFF8F0', borderColor:'#FFA24B',
+    detail:'Kondisi medis yang memerlukan penanganan — bukan sekedar "mood yang buruk".',
+    signs:['Sedih mendalam >2 minggu','Kehilangan minat total','Rasa tidak mampu merawat bayi','Pikiran negatif berulang','Gangguan tidur-makan parah'],
+    duration:'Muncul kapan saja hingga 12 bulan pasca lahir',
+    handling:'Terapi psikologis (CBT), dukungan sosial aktif, dan jika perlu medikasi yang aman untuk menyusui.'
+  },
+  {
+    name:'Anxiety Postpartum', badge:'Umum · 15–20%', badgeColor:'#534AB7', badgeBg:'#EEEDFE',
+    barColor:'#7B4CFF', barWidth:'50%',
+    bg:'#F5F0FF', borderColor:'#7B4CFF',
+    detail:'Kecemasan berlebihan tentang keselamatan bayi yang mengganggu fungsi sehari-hari.',
+    signs:['Khawatir terus-menerus','Serangan panik','Sulit beristirahat','Pikiran "bagaimana jika…"','Fisik tegang sepanjang hari'],
+    duration:'Bisa muncul bersamaan dengan atau tanpa PPD',
+    handling:'Terapi CBT sangat efektif, teknik mindfulness, dan jika perlu medikasi anti-ansietas yang aman.'
+  },
+  {
+    name:'PTSD Pasca Persalinan', badge:'Kurang Umum · 3–4%', badgeColor:'#72243E', badgeBg:'#FFE6F2',
+    barColor:'#FF5EA8', barWidth:'35%',
+    bg:'#FFF0F7', borderColor:'#FF5EA8',
+    detail:'Terjadi setelah persalinan yang traumatik — darurat, komplikasi, atau kehilangan kontrol.',
+    signs:['Kilas balik persalinan','Menghindari topik kelahiran','Mimpi buruk','Mudah terkejut','Mati rasa emosional'],
+    duration:'Bisa muncul segera atau beberapa minggu pasca persalinan',
+    handling:'EMDR dan terapi trauma-focused. Penting: validasi bahwa pengalaman mereka memang traumatik.'
+  },
+  {
+    name:'Psikosis Postpartum', badge:'Darurat Medis · 0.1–0.2%', badgeColor:'#791F1F', badgeBg:'#FCEBEB',
+    barColor:'#E24B4A', barWidth:'100%',
+    bg:'#FFF5F5', borderColor:'#E24B4A',
+    detail:'Kondisi darurat medis yang memerlukan penanganan segera — JANGAN ditunggu.',
+    signs:['Halusinasi / delusi','Kebingungan parah','Tidak tidur berhari-hari','Perilaku sangat aneh','Pikiran membahayakan bayi'],
+    duration:'Muncul tiba-tiba dalam 1–2 minggu pertama',
+    handling:'DARURAT: segera ke IGD atau hubungi 119. Memerlukan rawat inap dan penanganan psikiatri segera.'
+  }
+];
+(function buildSpectrum(){
+  document.getElementById('spectrumWrap').innerHTML = spectrumData.map((s,i) =>
+    '<div class="spectrum-item" style="background:'+s.bg+';border-color:transparent" onclick="toggleSpectrum('+i+',this)" id="sp'+i+'">'+
+    '<div class="spectrum-label">'+
+    '<span class="spectrum-name">'+s.name+'</span>'+
+    '<span class="spectrum-badge" style="background:'+s.badgeBg+';color:'+s.badgeColor+'">'+s.badge+'</span>'+
+    '</div>'+
+    '<div class="spectrum-bar" style="background:rgba(0,0,0,.06)"><div style="height:100%;width:'+s.barWidth+';background:'+s.barColor+';border-radius:100px;transition:width .4s"></div></div>'+
+    '<div class="spectrum-detail">'+
+    '<div style="font-size:13px;color:var(--muted);margin-bottom:8px;line-height:1.55">'+s.detail+'</div>'+
+    '<div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px">Gejala utama</div>'+
+    '<div class="spectrum-signs">'+s.signs.map(g=>'<span class="spectrum-sign" style="background:'+s.badgeBg+';color:'+s.badgeColor+'">'+g+'</span>').join('')+'</div>'+
+    '<div style="margin-top:10px;font-size:12px;color:var(--muted)"><strong style="color:var(--text)">Durasi:</strong> '+s.duration+'</div>'+
+    '<div style="margin-top:6px;font-size:12px;color:var(--muted)"><strong style="color:var(--text)">Penanganan:</strong> '+s.handling+'</div>'+
+    '</div></div>'
+  ).join('');
+})();
+function toggleSpectrum(i, el) {
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.spectrum-item').forEach((s,idx) => {
+    s.classList.remove('open');
+    s.style.borderColor = 'transparent';
+  });
+  if(!isOpen) {
+    el.classList.add('open');
+    el.style.borderColor = spectrumData[i].borderColor;
+  }
+}
+
+/* ─── TIMELINE ───────────────────────────────────────────────── */
+function toggleTL(idx) {
+  for(let i = 0; i < 6; i++) {
+    const isTarget = i === idx;
+    const alreadyOpen = document.getElementById('tld'+i).classList.contains('open');
+    const open = isTarget && !alreadyOpen;
+    document.getElementById('tlc'+i).classList.toggle('act', open);
+    document.getElementById('tld'+i).classList.toggle('open', open);
+  }
+}
+
+/* ─── TAP REVEAL ─────────────────────────────────────────────── */
+const tapData = [
+  {icon:'ti-moon', title:'Prioritaskan Tidur (Serius)', body:'Kurang tidur adalah pemicu utama dan pemperburuk PPD. Strategi: tidur bergantian dengan pasangan (satu tidur 4 jam penuh, satu jaga), minta bantuan keluarga untuk satu sesi malam per minggu, hindari layar sebelum tidur. Tidur saat bayi tidur bukan mitos — lakukan sungguh-sungguh.'},
+  {icon:'ti-users', title:'Bangun "Desa" Dukunganmu', body:'Manusia tidak dirancang untuk membesarkan anak sendirian. Buat daftar konkret: siapa yang bisa memasak, siapa yang bisa menjaga bayi 2 jam, siapa yang bisa menemani saat kamu perlu keluar. Menerima bantuan adalah keterampilan yang perlu dilatih — bukan kelemahan.'},
+  {icon:'ti-run', title:'Gerak Ringan, Dampak Besar', body:'20–30 menit jalan kaki di luar ruangan terbukti setara dengan antidepresan ringan dalam studi klinis. Tidak perlu olahraga keras — konsistensi lebih penting dari intensitas. Membawa bayi jalan-jalan pagi juga merangsang produksi oksitosin pada keduanya.'},
+  {icon:'ti-writing', title:'Jurnal Perasaan Tanpa Filter', body:'Tulis apa yang kamu rasakan tanpa sensor, bukan untuk dibaca siapa pun. Penelitian menunjukkan menulis 15 menit per hari tentang emosi yang sulit dapat mengurangi gejala depresi secara signifikan. Kamu tidak perlu menulis "dengan benar" — cukup jujur.'},
+  {icon:'ti-phone', title:'Terhubung — Bukan Hanya Hadir', body:'Isolasi sosial mempercepat dan memperparah PPD. Bedakan antara "ada orang di sekitar" dan "benar-benar terhubung". Ceritakan yang sesungguhnya kamu rasakan kepada minimal satu orang per hari — bukan hanya laporan tentang bayi. Koneksi manusiawi adalah obat yang nyata.'},
+  {icon:'ti-heart', title:'Compassion untuk Diri Sendiri', body:'Self-criticism yang keras adalah tanda dan pemicu depresi sekaligus. Latihan: saat inner critic bersuara keras, tanyakan "Apa yang akan aku katakan kepada sahabat terdekat yang dalam posisi sama?" Lalu ucapkan hal itu kepada dirimu sendiri. Kesabaran padamu sendiri bukan kemewahan — itu kebutuhan.'},
+  {icon:'ti-leaf', title:'Rutinitas Kecil yang Stabil', body:'Di tengah chaos merawat bayi baru, rutinitas kecil yang dapat diprediksi memberikan rasa aman bagi sistem saraf. Tidak perlu jadwal ketat — cukup: 3 hal tetap setiap hari (minum kopi pagi, mandi, 10 menit udara segar). Predictability = safety bagi otak yang sedang kewalahan.'},
+  {icon:'ti-stethoscope', title:'Terapi & Bantuan Profesional', body:'Cognitive Behavioral Therapy (CBT) adalah pengobatan lini pertama untuk PPD dengan tingkat efektivitas 60–80%. Kamu tidak perlu menunggu "parah dulu" — konsultasi dini justru mempercepat pemulihan. Untuk ibu menyusui: ada antidepresan yang terbukti aman. Bicarakan opsi dengan dokter.'}
+];
+(function buildTap(){
+  document.getElementById('tapList').innerHTML = tapData.map((t,i) =>
+    '<div class="tap-item" id="tap'+i+'">'+
+    '<div class="tap-q" onclick="toggleTap('+i+')">'+
+    '<div style="display:flex;align-items:center;gap:10px">'+
+    '<div style="width:34px;height:34px;border-radius:10px;background:var(--purple-light);display:flex;align-items:center;justify-content:center;flex-shrink:0">'+
+    '<i class="ti '+t.icon+'" style="color:var(--p);font-size:16px" aria-hidden="true"></i></div>'+
+    '<span>'+t.title+'</span></div>'+
+    '<i class="ti ti-chevron-down tap-arr" aria-hidden="true"></i>'+
+    '</div>'+
+    '<div class="tap-a">'+t.body+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function toggleTap(i) {
+  const el = document.getElementById('tap'+i);
+  el.classList.toggle('open');
+}
+
+/* ─── FLIP CARDS ──────────────────────────────────────────────── */
+const flips = [
+  {icon:'ti-mood-sad',fg:'#FCEBEB',bg:'#FFE6E6',ic:'#791F1F',title:'Sedih > 2 Minggu',bTitle:'Apa artinya?',bText:'Baby blues yang tidak kunjung membaik setelah 2 minggu adalah sinyal kuat untuk konsultasi. Jangan tunggu sampai "benar-benar tidak bisa berfungsi".'},
+  {icon:'ti-alert-triangle',fg:'#FFF1E0',bg:'#FFE8C8',ic:'#633806',title:'Pikiran Menyakiti',bTitle:'Langkah segera',bText:'Pikiran untuk menyakiti diri sendiri atau bayi — sekalipun hanya "lewat" — perlu dilaporkan ke profesional SEGERA. Ini darurat medis, bukan aib.'},
+  {icon:'ti-eye-off',fg:'#F5F0FF',bg:'#EDE6FF',ic:'#534AB7',title:'Tidak Terhubung dengan Bayi',bTitle:'Apa artinya?',bText:'Merasa tidak mencintai atau tidak peduli dengan bayi sendiri bisa menjadi gejala PPD — bukan tanda ibu yang buruk. Perasaan ini bisa pulih dengan penanganan yang tepat.'},
+  {icon:'ti-brain',fg:'#FFF0F7',bg:'#FFE6F2',ic:'#72243E',title:'Halusinasi / Delusi',bTitle:'DARURAT MEDIS',bText:'Mendengar suara, melihat hal yang tidak ada, atau memiliki keyakinan yang sangat tidak masuk akal adalah gejala psikosis postpartum. Segera ke IGD.'},
+  {icon:'ti-shield-x',fg:'#FCEBEB',bg:'#FFE6E6',ic:'#791F1F',title:'Menolak Bantuan Total',bTitle:'Tanda bahaya',bText:'Isolasi diri total, menolak semua bantuan, dan meyakini tidak ada yang bisa membantu adalah pola yang perlu perhatian segera dari orang terdekat dan profesional.'},
+  {icon:'ti-clock-exclamation',fg:'#F0FFF9',bg:'#E1F5EE',ic:'#085041',title:'Gejala Makin Buruk',bTitle:'Kapan bertindak?',bText:'Jika gejala tidak membaik atau memburuk setelah 1–2 minggu meskipun sudah ada dukungan, ini saatnya berkonsultasi — bukan menunggu lebih lama lagi.'}
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML = flips.map(f =>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.fg+'">'+
+    '<i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:26px" aria-hidden="true"></i>'+
+    '<div class="flip-front-title" style="color:'+f.ic+'">'+f.title+'</div>'+
+    '<div class="flip-hint">Ketuk untuk detail</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.bg+'">'+
+    '<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'+
+    '<div class="flip-back-text" style="color:var(--text)">'+f.bText+'</div>'+
+    '</div></div></div>').join('');
+})();
+
+/* ─── DRAG & DROP ────────────────────────────────────────────── */
+const ddData = [
+  {label:'Tidur bergantian',answer:'mendukung'},
+  {label:'Menyimpan perasaan sendiri',answer:'memperburuk'},
+  {label:'Jalan pagi 20 menit',answer:'mendukung'},
+  {label:'Isolasi dari teman',answer:'memperburuk'},
+  {label:'Cerita ke orang terpercaya',answer:'mendukung'},
+  {label:'Kritik diri berlebihan',answer:'memperburuk'},
+  {label:'Terima bantuan keluarga',answer:'mendukung'},
+  {label:'Membandingkan diri di media sosial',answer:'memperburuk'}
+];
+let ddDragSrc = null;
+function buildDD() {
+  ['mendukung','memperburuk'].forEach(z => {
+    const zone = document.getElementById('zone-'+z);
+    const label = zone.querySelector('.dd-zone-label');
+    zone.innerHTML = '';
+    zone.appendChild(label);
+    zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult').innerHTML = '';
+  document.getElementById('ddItems').innerHTML = ddData.map((d,i) =>
+    '<div class="dd-item" draggable="true" id="ddi'+i+'" data-idx="'+i+'" data-answer="'+d.answer+'"'+
+    ' ondragstart="ddDragSrc=this" ondragend="ddDragSrc=null">'+d.label+'</div>'
+  ).join('');
+}
+function ddAllowDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.add('drag-over');
+}
+function ddLeaveDrop(zone) {
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+}
+function ddDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+  if(!ddDragSrc) return;
+  const answer = ddDragSrc.dataset.answer;
+  const correct = answer === zone;
+  const placed = document.createElement('div');
+  placed.className = 'dd-placed ' + (correct ? 'correct' : 'wrong');
+  placed.textContent = ddDragSrc.textContent;
+  placed.title = 'Klik untuk hapus dan coba lagi';
+  const srcEl = ddDragSrc;
+  placed.onclick = function() {
+    placed.remove();
+    srcEl.classList.remove('placed');
+    document.getElementById('ddResult').innerHTML = '';
+  };
+  document.getElementById('zone-'+zone).appendChild(placed);
+  ddDragSrc.classList.add('placed');
+  ddDragSrc = null;
+  ddCheckAll();
+}
+function ddCheckAll() {
+  const all = document.querySelectorAll('#ddItems .dd-item');
+  const done = Array.from(all).every(el => el.classList.contains('placed'));
+  if(!done) return;
+  const correct = document.querySelectorAll('.dd-placed.correct').length;
+  const total = ddData.length;
+  document.getElementById('ddResult').innerHTML =
+    '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+
+    (correct===total?'var(--teal-light)':'var(--amber-light)')+';color:'+
+    (correct===total?'#085041':'#633806')+'">'+
+    (correct===total ? 'Sempurna! Semua benar!' : correct+' dari '+total+' benar. Klik item untuk coba lagi.')+
+    '</div>';
+}
+function resetDD() { buildDD(); }
+buildDD();
+
+/* ─── MYTH VS FACT ───────────────────────────────────────────── */
+const myths = [
+  {stmt:'"Ibu yang baik selalu merasa bahagia setelah melahirkan."',correct:'mitos',exp:'Ini salah satu mitos paling berbahaya. Depresi postpartum dialami oleh 1 dari 7 ibu — termasuk ibu yang sangat mencintai bayinya. Perasaan ambivalen, lelah, dan sedih adalah respons manusiawi terhadap perubahan besar, bukan indikator seberapa baik seseorang menjadi ibu.'},
+  {stmt:'Depresi postpartum hanya bisa terjadi dalam beberapa minggu pertama setelah melahirkan.',correct:'mitos',exp:'PPD bisa muncul kapan saja dalam 12 bulan pertama setelah melahirkan — bahkan setelah ibu sudah merasa baik-baik saja selama beberapa bulan. Penting untuk tetap waspada dan memantau perubahan mood sepanjang tahun pertama.'},
+  {stmt:'Ibu dengan PPD tidak bisa atau tidak boleh menyusui.',correct:'mitos',exp:'Menyusui dan pengobatan PPD bisa berjalan bersamaan. Ada antidepresan yang terbukti aman untuk ibu menyusui. Menghentikan menyusui secara tiba-tiba bahkan bisa memperburuk perubahan hormonal. Diskusikan opsi dengan dokter — keduanya tidak harus saling mengorbankan.'},
+  {stmt:'Memiliki pikiran tentang menyakiti bayi berarti seorang ibu berbahaya dan bayinya harus dijauhkan.',correct:'mitos',exp:'Pikiran "intrusive" tentang membahayakan bayi adalah gejala umum OCD postpartum dan PPD — dan justru terjadi pada ibu yang SANGAT peduli dengan keselamatan bayinya. Pikiran ini tidak sama dengan niat. Konsultasi segera justru akan membantu, bukan menghukum.'},
+  {stmt:'Olahraga ringan dan dukungan sosial dapat membantu meringankan gejala depresi postpartum ringan-sedang.',correct:'fakta',exp:'Benar! Aktivitas fisik sedang dan koneksi sosial yang bermakna terbukti secara klinis memiliki efek antidepresan. Keduanya meningkatkan serotonin, dopamin, dan oksitosin. Namun untuk PPD sedang-berat, ini perlu dikombinasikan dengan terapi profesional — bukan menggantikannya.'}
+];
+(function buildMyths(){
+  document.getElementById('mythList').innerHTML = myths.map((m,i) =>
+    '<div class="myth-card" id="mc'+i+'">'+
+    '<div class="myth-statement">'+m.stmt+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'+
+    '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth(i, chosen) {
+  const correct = myths[i].correct;
+  const btnM = document.getElementById('mb'+i+'_mitos');
+  const btnF = document.getElementById('mb'+i+'_fakta');
+  btnM.disabled = true;
+  btnF.disabled = true;
+  if(chosen === 'mitos') btnM.classList.add(chosen === correct ? 'correct' : 'wrong');
+  else btnF.classList.add(chosen === correct ? 'correct' : 'wrong');
+  if(correct === 'mitos') btnM.classList.add('correct');
+  else btnF.classList.add('correct');
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ─── DECISION TREE ──────────────────────────────────────────── */
+const dtRoot = {
+  q:'Apa yang kamu atau orang terdekatmu rasakan saat ini?',
+  opts:[
+    {label:'Sedih, mudah menangis, dan lelah — tapi masih bisa beraktivitas', next:{
+      q:'Sudah berapa lama perasaan ini berlangsung?',
+      opts:[
+        {label:'Kurang dari 2 minggu', next:{result:true,icon:'ti-heart',bg:'#E1F5EE',tc:'#085041',title:'Kemungkinan Baby Blues — Pantau',text:'Yang kamu alami kemungkinan besar adalah baby blues yang normal. Yang dibutuhkan: istirahat cukup, makan teratur, minta bantuan untuk tugas rumah, dan ceritakan perasaanmu kepada pasangan atau orang terpercaya. Pantau — jika tidak membaik dalam 2 minggu, segera konsultasikan ke dokter atau bidan.'}},
+        {label:'Lebih dari 2 minggu', next:{result:true,icon:'ti-stethoscope',bg:'#FFF1E0',tc:'#633806',title:'Konsultasi ke Dokter Segera',text:'Gejala yang berlangsung lebih dari 2 minggu melewati rentang baby blues normal. Ini perlu dievaluasi oleh profesional. Hubungi dokter, bidan, atau psikiater untuk asesmen. Depresi postpartum sangat bisa ditangani — lebih awal lebih baik.'}}
+      ]
+    }},
+    {label:'Cemas berlebihan dan khawatir tentang keselamatan bayi terus-menerus', next:{
+      q:'Apakah kecemasan ini mengganggu tidur dan aktivitas sehari-hari?',
+      opts:[
+        {label:'Ya, sangat mengganggu', next:{result:true,icon:'ti-stethoscope',bg:'#FCEBEB',tc:'#791F1F',title:'Perlu Evaluasi Profesional',text:'Kecemasan yang mengganggu fungsi sehari-hari memerlukan asesmen profesional. Ini bisa jadi anxiety postpartum atau OCD postpartum — keduanya sangat bisa ditangani dengan terapi yang tepat. Jangan tunda konsultasi ke psikolog atau psikiater.'}},
+        {label:'Sesekali, tapi masih bisa dikelola', next:{result:true,icon:'ti-clock',bg:'#FFF1E0',tc:'#633806',title:'Pantau dengan Aktif',text:'Kecemasan ringan tentang bayi adalah normal. Namun jika tren memburuk atau mulai mengganggu lebih banyak aspek kehidupan, jangan tunda untuk berkonsultasi. Teknik mindfulness dan breathing exercise bisa membantu sambil memantau perkembangan.'}}
+      ]
+    }},
+    {label:'Sangat sedih, tidak bisa bangun dari tempat tidur, atau tidak peduli dengan bayi', next:{
+      q:'Apakah ada pikiran untuk menyakiti diri sendiri atau bayi?',
+      opts:[
+        {label:'Ya, ada pikiran seperti itu', next:{result:true,icon:'ti-alert-circle',bg:'#FCEBEB',tc:'#791F1F',title:'SEGERA CARI BANTUAN SEKARANG',text:'Ini darurat. Hubungi 119 ext 8, pergi ke IGD terdekat, atau minta seseorang yang kamu percaya untuk menemanimu sekarang. Pikiran ini adalah gejala medis yang bisa ditangani — kamu tidak harus menanggungnya sendirian, dan kamu tidak akan dihakimi.'}},
+        {label:'Tidak, tapi kondisi sangat berat', next:{result:true,icon:'ti-stethoscope',bg:'#FCEBEB',tc:'#791F1F',title:'Konsultasi Profesional Sangat Mendesak',text:'Gejala yang kamu gambarkan memerlukan bantuan profesional segera — dalam 1–2 hari ke depan, bukan minggu depan. Hubungi dokter, psikiater, atau psikolog. Minta pasangan atau keluarga menemanimu. Depresi postpartum dengan intensitas ini sangat bisa pulih dengan penanganan yang tepat.'}}
+      ]
+    }},
+    {label:'Perasaan bingung parah, melihat/mendengar hal yang tidak ada, atau perilaku sangat tidak biasa', next:{result:true,icon:'ti-ambulance',bg:'#FCEBEB',tc:'#791F1F',title:'DARURAT MEDIS — PERGI KE IGD SEKARANG',text:'Gejala yang kamu gambarkan adalah tanda psikosis postpartum — kondisi darurat medis. Segera pergi ke IGD atau hubungi 119. Jangan biarkan orang ini sendirian. Psikosis postpartum bisa ditangani dengan sangat baik jika ditangani cepat.'}}
+  ]
+};
+let dtCurrent = dtRoot, dtPath = [];
+function renderDT() {
+  const a = document.getElementById('dtArea');
+  if(dtCurrent.result) {
+    a.innerHTML =
+      (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '') +
+      '<div class="dt-result" style="background:'+dtCurrent.bg+'">'+
+      '<div class="dt-result-icon"><i class="ti '+dtCurrent.icon+'" style="color:'+dtCurrent.tc+';font-size:36px" aria-hidden="true"></i></div>'+
+      '<div class="dt-result-title" style="color:'+dtCurrent.tc+'">'+dtCurrent.title+'</div>'+
+      '<div class="dt-result-text">'+dtCurrent.text+'</div>'+
+      '</div>'+
+      '<div class="info-note info-ok" style="margin-top:12px"><i class="ti ti-heart" aria-hidden="true"></i>Mencari bantuan adalah tanda keberanian dan kasih sayang pada diri sendiri dan keluarga.</div>'+
+      '<button class="btn btn-outline" style="margin-top:10px" onclick="dtCurrent=dtRoot;dtPath=[];renderDT()">Mulai ulang panduan</button>';
+    return;
+  }
+  a.innerHTML =
+    (dtPath.length ? '<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>' : '') +
+    '<div class="dt-card"><div class="dt-q">'+dtCurrent.q+'</div>'+
+    '<div class="dt-opts">'+dtCurrent.opts.map((o,i)=>'<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>').join('')+
+    '</div></div>';
+}
+function chooseDT(i) {
+  dtPath.push(dtCurrent.opts[i].label);
+  dtCurrent = dtCurrent.opts[i].next;
+  renderDT();
+}
+renderDT();
+
+/* ─── QUIZ ───────────────────────────────────────────────────── */
+const quizData = [
+  {q:'Berapa persen ibu yang mengalami baby blues setelah melahirkan?',opts:['10–15%','30–40%','70–80%','Hampir semua (>95%)'],ans:2,exp:'Baby blues sangat umum — dialami 70–80% ibu baru. Ini adalah respons biologis normal terhadap penurunan hormon drastis pasca persalinan, bukan gangguan mental.'},
+  {q:'Baby blues yang normal seharusnya membaik dalam waktu…',opts:['24 jam','3–5 hari','2 minggu','3 bulan'],ans:2,exp:'Baby blues biasanya muncul hari ke-2 sampai ke-5 dan membaik sendiri dalam 2 minggu. Jika bertahan lebih dari 2 minggu atau memburuk, kemungkinan sudah bergeser menjadi depresi postpartum.'},
+  {q:'Apa perbedaan utama depresi postpartum dari baby blues?',opts:['PPD hanya terjadi pada ibu yang tidak siap','PPD lebih intens, berlangsung lebih lama, dan mengganggu fungsi sehari-hari','PPD selalu disertai pikiran menyakiti bayi','PPD hanya terjadi pada ibu yang punya riwayat depresi'],ans:1,exp:'PPD berbeda dari baby blues dalam hal intensitas, durasi (melewati 2 minggu), dan dampak pada kemampuan berfungsi sehari-hari. PPD bisa terjadi pada siapapun — terlepas dari riwayat depresi, kesiapan, atau kondisi kehamilan.'},
+  {q:'Depresi postpartum bisa dialami pertama kali kapan setelah melahirkan?',opts:['Hanya dalam 2 minggu pertama','Hanya dalam 6 minggu pertama','Kapan saja dalam 12 bulan pertama','Hanya jika tidak menyusui'],ans:2,exp:'PPD bisa muncul kapan saja dalam 12 bulan pertama pasca melahirkan — termasuk pada ibu yang tadinya sudah merasa baik-baik saja selama beberapa bulan.'},
+  {q:'Berapa persen ayah yang mengalami depresi postpartum?',opts:['Hampir tidak ada (< 1%)','Sekitar 5%','1 dari 10 (sekitar 10%)','Hampir sama dengan ibu (10–15%)'],ans:2,exp:'Sekitar 1 dari 10 ayah mengalami depresi postpartum, terutama dalam 3–6 bulan pertama. Gejalanya sering berbeda dari ibu: lebih mudah marah, menarik diri, atau bekerja berlebihan.'},
+  {q:'Mana yang merupakan gejala psikosis postpartum yang memerlukan penanganan darurat?',opts:['Menangis tiba-tiba','Cemas tentang keselamatan bayi','Halusinasi dan delusi','Kelelahan ekstrem'],ans:2,exp:'Halusinasi (mendengar/melihat hal yang tidak ada) dan delusi (keyakinan yang tidak masuk akal) adalah gejala psikosis postpartum — kondisi darurat medis yang memerlukan penanganan segera di IGD.'},
+  {q:'Terapi yang terbukti paling efektif untuk depresi postpartum adalah…',opts:['Beristirahat total selama sebulan','Cognitive Behavioral Therapy (CBT)','Menghindari semua diskusi tentang perasaan','Menyusui seintensif mungkin'],ans:1,exp:'CBT (Cognitive Behavioral Therapy) adalah pengobatan lini pertama untuk PPD dengan tingkat efektivitas 60–80%. CBT bekerja dengan mengubah pola pikir negatif yang memperburuk depresi.'},
+  {q:'Mengapa pikiran "intrusive" tentang membahayakan bayi TIDAK berarti ibu berbahaya?',opts:['Karena ibu selalu mencintai bayinya','Karena pikiran ini adalah gejala OCD postpartum/PPD pada ibu yang peduli','Karena pikiran tidak sama dengan tindakan jika ibu punya kemauan kuat','Karena semua ibu memiliki pikiran ini'],ans:1,exp:'Pikiran intrusive tentang membahayakan bayi justru sering terjadi pada ibu yang SANGAT peduli dengan keselamatan bayinya. Ini adalah gejala OCD postpartum atau PPD — bukan indikasi niat. Melaporkan ke profesional akan menghasilkan bantuan, bukan hukuman.'},
+  {q:'Faktor mana yang PALING melindungi ibu dari depresi postpartum?',opts:['Persalinan normal tanpa komplikasi','Menyusui eksklusif','Dukungan sosial yang kuat dari pasangan dan keluarga','Tidak memiliki riwayat masalah psikologis sebelumnya'],ans:2,exp:'Dukungan sosial yang kuat adalah faktor perlindungan terbesar terhadap PPD — terbukti konsisten di berbagai studi. Ini bisa berbentuk pasangan yang aktif membantu, keluarga yang hadir, atau komunitas sesama ibu baru.'},
+  {q:'Mana pernyataan yang BENAR tentang pengobatan PPD bagi ibu menyusui?',opts:['Semua antidepresan dilarang keras saat menyusui','Ada antidepresan yang terbukti aman untuk ibu menyusui','Menyusui harus dihentikan sebelum memulai terapi','PPD tidak bisa diobati selama menyusui'],ans:1,exp:'Ada beberapa antidepresan yang telah terbukti aman untuk ibu menyusui. Menghentikan menyusui secara tiba-tiba bahkan bisa memperburuk kondisi hormon. Selalu diskusikan opsi dengan dokter untuk menemukan pendekatan yang tepat untukmu.'}
+];
+let qCurr = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if(!container) return;
+  if(qCurr >= quizData.length) { showQuizResult(); return; }
+  const q = quizData[qCurr];
+  container.innerHTML =
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+q.opts.map((o,i)=>'<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+'</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+    (qCurr < quizData.length-1
+      ? '<button class="btn btn-purple" onclick="nextQuiz()">Soal Berikutnya →</button>'
+      : '<button class="btn btn-purple" onclick="showQuizResult()">Lihat Hasil →</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+function answerQuiz(chosen) {
+  if(qAnswered) return;
+  qAnswered = true;
+  const q = quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((btn, idx) => {
+    btn.disabled = true;
+    if(idx === q.ans) btn.classList.add('correct');
+    else if(idx === chosen) btn.classList.add('wrong');
+  });
+  if(chosen === q.ans) qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display = 'block';
+}
+function nextQuiz() { qCurr++; qAnswered = false; renderQuiz(); }
+function showQuizResult() {
+  const pct = Math.round((qScore / quizData.length) * 100);
+  let level, title, interp, strength, area;
+  if(pct < 50) {
+    level='low'; title='Terus Belajar, Ini Penting!';
+    interp='Topik ini memang tidak mudah. Bacalah ulang kartu belajar terutama tentang spektrum kondisi dan tanda bahaya, lalu coba kuis lagi.';
+    strength='Kamu mengambil langkah untuk belajar tentang topik yang sering diabaikan — itu berarti banyak.';
+    area='Fokus pada: perbedaan baby blues vs PPD, tanda bahaya yang perlu ditindaklanjuti, dan kapan mencari bantuan.';
+  } else if(pct < 80) {
+    level='mid'; title='Pemahaman yang Baik!';
+    interp='Kamu memiliki dasar yang cukup kuat. Beberapa nuansa masih bisa diperdalam untuk kesiapan yang lebih baik.';
+    strength='Kamu memahami konsep inti tentang kesehatan mental pasca lahir dan pentingnya dukungan.';
+    area='Perdalam pemahaman tentang kondisi spesifik (anxiety, PTSD, psikosis) dan opsi pengobatan yang aman untuk menyusui.';
+  } else {
+    level='high'; title='Luar Biasa! Kamu Siap Mendukung.';
+    interp='Pemahaman kesehatan mental pasca lahirmu sangat komprehensif. Pengetahuan ini bisa membuat perbedaan nyata.';
+    strength='Kamu memahami spektrum penuh kondisi, tanda bahaya, dan pendekatan penanganan yang tepat.';
+    area='Pertimbangkan untuk berbagi pengetahuan ini dengan pasangan, keluarga, atau komunitas parentingmu.';
+  }
+  const bars = quizData.map((_,i) => '<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>').join('');
+  document.getElementById('quizContainer').innerHTML =
+    '<div class="insight-score-display"><span class="insight-score-num">'+qScore+'</span><span class="insight-score-max"> / '+quizData.length+'</span><div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div></div>'+
+    '<div class="insight-meter">'+bars+'</div>'+
+    '<div class="insight-block" style="background:#F8F7FF;border:.5px solid rgba(91,43,224,.1)"><div class="insight-block-label" style="color:var(--p)">'+title+'</div><div class="insight-block-text" style="color:var(--muted)">'+interp+'</div></div>'+
+    '<div class="insight-block" style="background:var(--teal-light)"><div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div><div class="insight-block-text" style="color:#085041">'+strength+'</div></div>'+
+    '<div class="insight-block" style="background:var(--amber-light)"><div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div><div class="insight-block-text" style="color:#633806">'+area+'</div></div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+    '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+    '<button class="btn btn-purple" onclick="goTo(13)">Lanjutkan ke Refleksi →</button>'+
+    '</div>';
+}
+renderQuiz();
+
+/* ─── REFLECTION & ACTION ────────────────────────────────────── */
+function setRefl(btn) {
+  const pair = btn.closest('.refl-btns');
+  pair.querySelectorAll('.refl-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+function toggleAction(el) {
+  el.classList.toggle('checked');
+  const all = document.querySelectorAll('#s13 .action-item');
+  const done = document.querySelectorAll('#s13 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent = done + ' dari ' + all.length + ' selesai';
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>

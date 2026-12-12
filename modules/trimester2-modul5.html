@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aktivitas Fisik Trimester Kedua — Temanii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --p:#5B2BE0;--p2:#7B4CFF;--pink:#FF5EA8;--orange:#FFA24B;
+  --bg:#F8F7FF;--text:#1A1A2E;--muted:#6B7280;--card:#FFFFFF;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --rose:#D4537E;--rose-light:#FBEAF0;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --purple-light:#EEEDFE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.module-wrap{max-width:480px;margin:0 auto;padding-bottom:40px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav-bar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:.5px solid rgba(91,43,224,.12);padding:11px 16px;display:flex;align-items:center;gap:10px}
+.nav-logo{font-size:13px;font-weight:600;color:var(--p)}
+.nav-title{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.nav-step{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-bar{height:3px;background:#EDE6FF}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--teal),var(--p));transition:width .5s ease}
+
+/* CHIP */
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.chip-purple{background:var(--purple-light);color:#534AB7}
+.chip-teal{background:var(--teal-light);color:#0F6E56}
+.chip-pink{background:#FFE6F2;color:#72243E}
+.chip-orange{background:var(--amber-light);color:var(--amber)}
+.chip-rose{background:var(--rose-light);color:var(--rose)}
+.chip-green{background:#EAF3DE;color:#27500A}
+
+/* PAGE HEADER */
+.ph{padding:20px 16px 14px}
+.ph-title{font-size:20px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.35}
+.ph-sub{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6}
+.px{padding:0 16px}
+
+/* CARD */
+.card{background:var(--card);border:.5px solid rgba(91,43,224,.12);border-radius:16px;padding:18px;margin-bottom:12px}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none;transition:opacity .15s;font-family:'Inter',sans-serif;line-height:1.4}
+.btn:active{opacity:.8}
+.btn-purple{background:linear-gradient(135deg,var(--p),var(--p2));color:white}
+.btn-teal{background:linear-gradient(135deg,var(--teal),#27C990);color:white}
+.btn-outline{background:transparent;border:.5px solid rgba(91,43,224,.3);color:var(--text)}
+.btn-sm{display:inline-block;width:auto;padding:9px 18px;font-size:13px;border-radius:10px}
+.btn-row{display:flex;gap:10px;padding:0 16px 8px;margin-top:4px}
+.btn-row .btn{flex:1}
+
+/* HOOK */
+.hook-hero{background:linear-gradient(145deg,#1D9E75 0%,#27C990 50%,#5B2BE0 100%);border-radius:20px;padding:28px 20px 26px;margin:16px;text-align:center;color:white;position:relative;overflow:hidden}
+.hook-hero::before{content:'';position:absolute;right:-24px;top:-24px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hook-hero::after{content:'';position:absolute;left:-16px;bottom:-32px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hook-icon{width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.hook-title{font-size:22px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.hook-fact{font-size:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;margin:14px 0;line-height:1.65;text-align:left}
+.hook-fact strong{font-weight:600}
+.hook-q{font-size:14px;opacity:.85;font-style:italic;margin-bottom:20px;line-height:1.5}
+.hook-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.hook-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
+.hook-stat-num{font-size:20px;font-weight:600}
+.hook-stat-label{font-size:10px;opacity:.8;margin-top:2px}
+.hook-btn{background:white;color:var(--teal);border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+.hook-btn:active{opacity:.85}
+
+/* OBJECTIVES */
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.obj-item:last-child{border-bottom:none}
+.obj-num{min-width:28px;height:28px;border-radius:50%;background:var(--teal-light);color:var(--teal);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.obj-text{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CAROUSEL */
+.cards-carousel{overflow:hidden}
+.cards-track{display:flex;transition:transform .4s ease}
+.learn-card{min-width:100%;padding:0 16px}
+.learn-card-inner{background:var(--card);border:.5px solid rgba(91,43,224,.1);border-radius:16px;overflow:hidden}
+.learn-card-header{padding:20px 18px 14px}
+.learn-card-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.learn-card-title{font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.learn-card-body{font-size:14px;color:var(--muted);line-height:1.7}
+.learn-card-illus{background:#F8F7FF;padding:14px 18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;border-top:.5px solid rgba(91,43,224,.08)}
+.learn-card-illus i{font-size:18px;color:var(--teal);flex-shrink:0;margin-top:1px}
+.learn-card-takehome{padding:14px 18px;background:var(--teal-light);font-size:13px;font-weight:500;color:#0F6E56;line-height:1.5;border-top:.5px solid rgba(29,158,117,.15);display:flex;gap:8px;align-items:flex-start}
+.learn-card-takehome i{font-size:15px;flex-shrink:0;margin-top:1px;color:var(--teal)}
+.card-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.card-nav-btn{padding:8px 16px;border-radius:10px;border:.5px solid rgba(91,43,224,.2);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif}
+.card-nav-btn:disabled{opacity:.3;cursor:default}
+.card-dots{display:flex;gap:5px}
+.card-dot{width:6px;height:6px;border-radius:50%;background:rgba(29,158,117,.25);transition:all .2s}
+.card-dot.active{background:var(--teal);width:16px;border-radius:3px}
+
+/* EXERCISE INTENSITY SLIDER */
+.intensity-wrap{margin-bottom:12px}
+.intensity-track{display:flex;gap:3px;height:12px;border-radius:8px;overflow:hidden;margin-bottom:8px;cursor:pointer}
+.intensity-zone{flex:1;border-radius:4px;transition:opacity .2s}
+.intensity-zone.dim{opacity:.35}
+.intensity-labels{display:flex;gap:3px;margin-bottom:12px}
+.intensity-lbl{flex:1;text-align:center;font-size:9px;font-weight:600}
+.intensity-info{border-radius:14px;padding:14px;min-height:80px;transition:all .3s}
+
+/* EXERCISE CARDS - tap to expand */
+.excard-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.excard{border-radius:14px;padding:14px;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.excard.open{border-color:var(--teal);box-shadow:0 0 0 3px rgba(29,158,117,.08)}
+.excard-icon{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;background:rgba(255,255,255,.6)}
+.excard-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+.excard-badge{font-size:10px;font-weight:500;padding:2px 8px;border-radius:100px;display:inline-block}
+.excard-detail{font-size:11px;color:var(--muted);line-height:1.55;margin-top:8px;display:none}
+.excard.open .excard-detail{display:block}
+
+/* TIMELINE */
+.tl-item{display:flex;gap:14px;cursor:pointer}
+.tl-left{display:flex;flex-direction:column;align-items:center;min-width:36px}
+.tl-circle{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0;transition:all .3s;border:.5px solid rgba(29,158,117,.2);background:#F0FFF8;color:var(--muted)}
+.tl-circle.act{background:var(--teal);color:white;border-color:var(--teal)}
+.tl-line-v{flex:1;width:1.5px;background:rgba(29,158,117,.18);margin:4px 0;min-height:16px}
+.tl-content{padding-bottom:18px;flex:1}
+.tl-day{font-size:11px;color:var(--muted);margin-bottom:2px}
+.tl-event{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+.tl-desc{font-size:13px;color:var(--muted);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.tl-desc.open{max-height:200px}
+
+/* FLIP */
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.flip-wrap{perspective:1000px;height:138px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;border-radius:14px}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip-back{transform:rotateY(180deg)}
+.flip-front i{font-size:26px;margin-bottom:8px}
+.flip-front-title{font-size:12px;font-weight:600}
+.flip-hint{font-size:10px;margin-top:4px;opacity:.65}
+.flip-back-title{font-size:11px;font-weight:600;margin-bottom:5px}
+.flip-back-text{font-size:11px;line-height:1.5}
+
+/* DRAG DROP */
+.dd-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;min-height:44px}
+.dd-item{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;cursor:grab;border:.5px solid rgba(91,43,224,.2);background:var(--card);color:var(--text);user-select:none;transition:all .15s}
+.dd-item.placed{opacity:.3;pointer-events:none}
+.dd-zones{display:flex;flex-direction:column;gap:10px}
+.dd-zone{border:.5px dashed rgba(29,158,117,.3);border-radius:12px;padding:10px 14px;min-height:56px;display:flex;flex-direction:column;gap:6px;background:#F8F7FF;transition:background .2s}
+.dd-zone.drag-over{background:#E1F5EE;border-color:var(--teal)}
+.dd-zone-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.dd-placed{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:var(--card);border:.5px solid rgba(91,43,224,.2);display:inline-block;margin:2px}
+.dd-placed.correct{background:var(--teal-light);border-color:var(--teal);color:#085041}
+.dd-placed.wrong{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+
+/* MYTH */
+.myth-card{border-radius:14px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.myth-statement{padding:15px 16px;font-size:14px;font-weight:500;color:var(--text);line-height:1.5;border-bottom:.5px solid rgba(91,43,224,.08)}
+.myth-btns{display:flex}
+.myth-btn{flex:1;padding:13px;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F8F7FF;color:var(--muted);font-family:'Inter',sans-serif;transition:all .2s}
+.myth-btn:first-child{border-right:.5px solid rgba(91,43,224,.08)}
+.myth-btn:hover:not(:disabled){background:#E1F5EE;color:var(--teal)}
+.myth-btn.correct{background:var(--teal-light) !important;color:#085041 !important;font-weight:600}
+.myth-btn.wrong{background:#FCEBEB !important;color:#791F1F !important;font-weight:600}
+.myth-btn:disabled{cursor:default}
+.myth-exp{padding:0 16px;max-height:0;overflow:hidden;font-size:13px;line-height:1.7;color:var(--muted);transition:max-height .35s ease,padding .35s ease;border-top:0 solid rgba(91,43,224,.08)}
+.myth-exp.show{max-height:220px;padding:13px 16px;border-top-width:.5px}
+
+/* DECISION TREE */
+.dt-card{background:var(--card);border-radius:16px;padding:20px;border:.5px solid rgba(91,43,224,.1);margin-bottom:14px}
+.dt-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.45}
+.dt-opts{display:flex;flex-direction:column;gap:10px}
+.dt-opt{border:1.5px solid rgba(29,158,117,.2);border-radius:12px;padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);background:var(--card);text-align:left;transition:all .2s;font-family:'Inter',sans-serif;line-height:1.45;width:100%}
+.dt-opt:hover{border-color:var(--teal);background:#F0FFF8}
+.dt-opt:active{transform:scale(.98)}
+.dt-breadcrumb{font-size:11px;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dt-crumb{padding:2px 8px;background:var(--teal-light);border-radius:100px;font-size:10px;color:#0F6E56}
+.dt-result{border-radius:16px;padding:20px;margin-bottom:14px}
+.dt-result-icon{text-align:center;margin-bottom:10px}
+.dt-result-title{font-size:15px;font-weight:600;margin-bottom:7px}
+.dt-result-text{font-size:13px;line-height:1.65;color:var(--text)}
+
+/* QUIZ */
+.quiz-q-num{font-size:11px;color:var(--muted);margin-bottom:6px}
+.quiz-q-text{font-size:16px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{padding:13px 16px;border-radius:12px;border:1.5px solid rgba(91,43,224,.15);font-size:14px;color:var(--text);cursor:pointer;background:var(--card);transition:all .2s;line-height:1.5;font-family:'Inter',sans-serif;text-align:left;width:100%}
+.quiz-opt:hover:not(:disabled){background:#F0FFF8;border-color:var(--teal)}
+.quiz-opt.correct{background:var(--teal-light) !important;border-color:var(--teal) !important;color:#085041 !important;font-weight:500}
+.quiz-opt.wrong{background:#FCEBEB !important;border-color:#E24B4A !important;color:#791F1F !important;font-weight:500}
+.quiz-opt:disabled{cursor:default}
+.quiz-exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#E1F5EE;font-size:13px;color:#085041;line-height:1.7;display:none;border-left:3px solid var(--teal)}
+.quiz-exp.show{display:block}
+.quiz-prog-text{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* STORY */
+.story-card{border-radius:16px;overflow:hidden;margin-bottom:16px;border:.5px solid rgba(91,43,224,.1);background:var(--card)}
+.story-header{padding:16px 18px 12px;display:flex;gap:12px;align-items:center}
+.story-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-name{font-weight:600;font-size:15px;color:var(--text)}
+.story-age{font-size:12px;color:var(--muted)}
+.story-section{padding:10px 18px;border-top:.5px solid rgba(91,43,224,.08)}
+.story-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:4px}
+.story-text{font-size:14px;color:var(--muted);line-height:1.65}
+.story-lesson{margin:0 18px 18px;background:var(--teal-light);border-radius:10px;padding:12px;font-size:13px;color:#085041;line-height:1.6}
+
+/* REFLECTION */
+.refl-item{padding:14px 0;border-bottom:.5px solid rgba(91,43,224,.08);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.refl-item:last-child{border-bottom:none}
+.refl-q{font-size:14px;line-height:1.65;color:var(--text);flex:1}
+.refl-btns{display:flex;gap:6px;flex-shrink:0}
+.refl-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;border:.5px solid rgba(91,43,224,.2);cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
+.refl-btn:hover{background:#F0FFF8;border-color:var(--teal);color:var(--teal)}
+.refl-btn.ya.sel{background:var(--teal-light);border-color:var(--teal);color:#0F6E56}
+.refl-btn.belum.sel{background:var(--amber-light);border-color:#EF9F27;color:#633806}
+
+/* ACTION */
+.action-cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin:16px 0 8px;color:var(--muted)}
+.action-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08);cursor:pointer;transition:opacity .15s}
+.action-item:last-child{border-bottom:none}
+.action-item:active{opacity:.7}
+.action-check{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(29,158,117,.35);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;color:white;font-size:12px;margin-top:1px}
+.action-item.checked .action-check{background:var(--teal);border-color:var(--teal)}
+.action-text{font-size:14px;color:var(--text);line-height:1.6;transition:all .15s}
+.action-item.checked .action-text{text-decoration:line-through;color:var(--muted)}
+.action-counter{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* INSIGHT */
+.insight-meter{display:flex;gap:3px;margin:8px 0 16px}
+.insight-bar{flex:1;height:6px;border-radius:3px;background:rgba(91,43,224,.1)}
+.insight-bar.fill-low{background:#E24B4A}
+.insight-bar.fill-mid{background:var(--amber)}
+.insight-bar.fill-high{background:var(--teal)}
+.insight-score-display{text-align:center;margin-bottom:18px}
+.insight-score-num{font-size:48px;font-weight:600;color:var(--teal)}
+.insight-score-max{font-size:20px;color:var(--muted)}
+.insight-block{border-radius:12px;padding:14px;margin-bottom:10px}
+.insight-block-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.insight-block-text{font-size:14px;line-height:1.65}
+
+/* INFO NOTE */
+.info-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--amber-light);border-radius:12px;font-size:13px;color:#633806;line-height:1.6;margin-bottom:12px}
+.info-note i{font-size:16px;flex-shrink:0;margin-top:1px;color:var(--amber)}
+.info-ok{background:var(--teal-light);color:#085041}
+.info-ok i{color:var(--teal)}
+.info-red{background:#FCEBEB;color:#791F1F}
+.info-red i{color:#E24B4A}
+
+/* COMPLETION */
+.completion-hero{text-align:center;padding:28px 16px 20px}
+.completion-badge{font-size:64px;display:block;margin-bottom:12px}
+.completion-title{font-size:22px;font-weight:600;color:var(--teal);margin-bottom:6px}
+.completion-sub{font-size:14px;color:var(--muted);line-height:1.6}
+.summary-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid rgba(91,43,224,.08)}
+.summary-item:last-child{border-bottom:none}
+.summary-icon{font-size:20px;min-width:28px;text-align:center;margin-top:1px}
+.summary-text{font-size:14px;color:var(--muted);line-height:1.65}
+.summary-text strong{color:var(--text);font-weight:500}
+.next-card{background:var(--teal-light);border-radius:14px;padding:16px 18px;margin-top:8px}
+.next-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:#0F6E56;margin-bottom:6px}
+.next-title{font-size:16px;font-weight:500;color:#085041;margin-bottom:4px}
+.next-desc{font-size:13px;color:#0F6E56;line-height:1.5}
+
+/* WEEKLY PLAN TABLE */
+.week-plan{display:flex;flex-direction:column;gap:8px}
+.week-row{display:flex;gap:10px;align-items:flex-start;padding:12px;background:#F8F7FF;border-radius:12px;cursor:pointer;transition:background .15s}
+.week-row:hover{background:#E1F5EE}
+.week-row.active-day{background:var(--teal-light);border:1px solid rgba(29,158,117,.2)}
+.week-day{font-size:12px;font-weight:600;color:var(--teal);min-width:44px;margin-top:1px}
+.week-activity{flex:1}
+.week-act-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px}
+.week-act-detail{font-size:12px;color:var(--muted);line-height:1.5;max-height:0;overflow:hidden;transition:max-height .3s ease}
+.week-row.open .week-act-detail{max-height:100px}
+.week-duration{font-size:11px;font-weight:500;padding:2px 8px;border-radius:100px;background:var(--purple-light);color:#534AB7;flex-shrink:0}
+
+/* HR ZONE VISUAL */
+.hr-zone-bar{height:18px;border-radius:8px;overflow:hidden;display:flex;margin-bottom:8px}
+.hr-segment{display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;color:white;transition:flex .3s}
+.hr-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:14px}
+.safe-zone-marker{position:relative;margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="module-wrap">
+
+  <div class="nav-bar">
+    <span class="nav-logo">Temanii</span>
+    <span class="nav-title" id="navTitle">Aktivitas Fisik Trimester 2</span>
+    <span class="nav-step" id="navStep">1 / 14</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7%"></div></div>
+
+<!-- ═══ S1: HOOK ══════════════════════════════════════════════ -->
+<div class="screen active" id="s1">
+  <div style="padding:16px">
+    <div class="hook-hero">
+      <div class="hook-icon"><i class="ti ti-run" style="color:white;font-size:30px" aria-hidden="true"></i></div>
+      <h1 class="hook-title">Aktivitas Fisik &amp; Kebugaran di Trimester Kedua</h1>
+      <div class="hook-fact">Tahukah kamu? Ibu hamil yang aktif secara fisik di trimester dua terbukti memiliki risiko <strong>lebih rendah 30%</strong> mengalami nyeri punggung, preeklampsia, dan diabetes gestasional.</div>
+      <p class="hook-q">"Gerakan apa yang aman — dan mana yang harus dihindari — saat perut mulai membesar?"</p>
+      <div class="hook-stats">
+        <div class="hook-stat"><div class="hook-stat-num">14</div><div class="hook-stat-label">Slide</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">±20</div><div class="hook-stat-label">Menit</div></div>
+        <div class="hook-stat"><div class="hook-stat-num">6</div><div class="hook-stat-label">Interaktif</div></div>
+      </div>
+      <button class="hook-btn" onclick="goTo(2)">Mulai Belajar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S2: TUJUAN BELAJAR ══════════════════════════════════════ -->
+<div class="screen" id="s2">
+  <div class="ph">
+    <span class="chip chip-teal">Tujuan Belajar</span>
+    <h2 class="ph-title">Yang akan kamu pelajari</h2>
+    <p class="ph-sub">Selesaikan modul ini dan kamu bisa:</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div class="obj-item"><div class="obj-num">1</div><div class="obj-text">Memahami mengapa trimester kedua adalah waktu terbaik untuk mulai aktif bergerak</div></div>
+      <div class="obj-item"><div class="obj-num">2</div><div class="obj-text">Mengenali jenis olahraga yang aman, intensitas yang tepat, dan durasi yang dianjurkan</div></div>
+      <div class="obj-item"><div class="obj-num">3</div><div class="obj-text">Mengetahui gerakan dan aktivitas yang harus dihindari selama kehamilan trimester dua</div></div>
+      <div class="obj-item"><div class="obj-num">4</div><div class="obj-text">Menyusun rencana olahraga mingguan yang realistis dan aman untuk ibu hamil</div></div>
+      <div class="obj-item"><div class="obj-num">5</div><div class="obj-text">Mengenali tanda-tanda bahaya saat berolahraga yang memerlukan perhatian segera</div></div>
+    </div>
+    <div class="info-note info-ok">
+      <i class="ti ti-shield-check" aria-hidden="true"></i>
+      Selalu konsultasikan rencana olahraga dengan dokter atau bidan sebelum memulai, terutama jika ada kondisi kehamilan khusus.
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-teal" onclick="goTo(3)">Lanjutkan →</button></div>
+</div>
+
+<!-- ═══ S3: KARTU BELAJAR ════════════════════════════════════════ -->
+<div class="screen" id="s3">
+  <div class="ph">
+    <span class="chip chip-teal">Kartu Belajar</span>
+    <h2 class="ph-title">Konsep Utama</h2>
+    <p class="ph-sub">Ketuk panah untuk baca satu per satu.</p>
+  </div>
+  <div class="cards-carousel">
+    <div class="cards-track" id="cardsTrack">
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-sun" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Mengapa Trimester Kedua Spesial?</div>
+          <div class="learn-card-body">Trimester kedua (minggu 13–27) sering disebut "golden period" kehamilan. Mual dan kelelahan trimester pertama biasanya sudah mereda, perut belum terlalu besar, dan energi ibu umumnya meningkat. Ini waktu paling ideal untuk membangun kebiasaan aktif yang akan bermanfaat hingga persalinan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-calendar-check" aria-hidden="true"></i><span>Minggu 13–27 adalah jendela emas: tubuh lebih stabil, risiko keguguran menurun drastis, dan perubahan fisik belum membatasi gerak terlalu banyak.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Trimester kedua = momentum terbaik untuk mulai atau mempertahankan rutinitas aktif.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#EDE6FF"><i class="ti ti-heart-rate-monitor" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Manfaat Olahraga untuk Ibu &amp; Janin</div>
+          <div class="learn-card-body">Olahraga teratur selama kehamilan terbukti mengurangi nyeri punggung, mencegah diabetes gestasional dan preeklampsia, memperbaiki kualitas tidur, mengurangi stres dan kecemasan, memperkuat otot-otot yang dibutuhkan saat persalinan, serta membantu pemulihan lebih cepat pascapersalinan.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-trophy" aria-hidden="true"></i><span>Tidak hanya untuk ibu — janin juga mendapat manfaat! Aliran darah dan oksigen ke plasenta meningkat, mendukung tumbuh kembang yang optimal.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Bergerak aktif adalah hadiah terbaik untuk dirimu dan si kecil sekaligus.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--amber-light)"><i class="ti ti-activity" style="color:var(--amber);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Panduan Intensitas: Aturan "Bisa Bicara"</div>
+          <div class="learn-card-body">Intensitas olahraga yang aman saat hamil adalah intensitas sedang: kamu masih bisa berbicara dalam kalimat penuh tanpa tersengal, tapi merasa sedikit ngos-ngosan. Ini setara dengan detak jantung sekitar 60–80% dari maksimum. Hindari olahraga hingga kelelahan atau sampai tidak bisa berbicara sama sekali.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-microphone" aria-hidden="true"></i><span>Tes sederhana: ucapkan satu kalimat panjang saat berolahraga. Jika bisa dengan nyaman, intensitas aman. Jika tidak bisa, turunkan tempo segera.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>"Talk test" adalah cara termudah dan teraman mengukur intensitas olahraga saat hamil.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--teal-light)"><i class="ti ti-clock" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Durasi &amp; Frekuensi yang Dianjurkan</div>
+          <div class="learn-card-body">Rekomendasi global (WHO &amp; ACOG): minimal 150 menit olahraga intensitas sedang per minggu, dibagi dalam 3–5 sesi. Bila belum terbiasa, mulailah dengan 10–15 menit per hari dan tingkatkan secara bertahap. Yang terpenting adalah konsistensi — sedikit tapi rutin jauh lebih baik dari sekali banyak.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-calendar" aria-hidden="true"></i><span>Contoh ideal: Senin, Rabu, Jumat 30 menit jalan cepat + Selasa, Kamis 30 menit yoga kehamilan. Total 150 menit/minggu tercapai dengan santai.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>150 menit/minggu dibagi 5 hari = hanya 30 menit per hari. Sangat bisa dilakukan!</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#E1F5EE"><i class="ti ti-swim" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Olahraga Terbaik di Trimester Dua</div>
+          <div class="learn-card-body">Pilihan paling direkomendasikan: jalan kaki (low-impact, mudah dikontrol), renang &amp; aqua aerobik (ideal karena mengurangi beban sendi), yoga kehamilan (fleksibilitas + pernapasan), senam Kegel (kekuatan dasar panggul), bersepeda statis, dan latihan kekuatan ringan dengan bimbingan instruktur.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-star" aria-hidden="true"></i><span>Renang adalah "olahraga terbaik" untuk ibu hamil — menopang seluruh berat badan di air sehingga sendi aman, sekaligus melatih kardio dan otot seluruh tubuh.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Pilih aktivitas yang kamu nikmati — konsistensi lebih penting dari pilihan jenisnya.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FCEBEB"><i class="ti ti-ban" style="color:#E24B4A;font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Aktivitas yang Harus Dihindari</div>
+          <div class="learn-card-body">Hindari: olahraga kontak fisik (tinju, bela diri), aktivitas dengan risiko jatuh tinggi (ski, berkuda, bersepeda jalan), berbaring telentang lebih dari beberapa menit (menekan vena cava), olahraga ketinggian tinggi, menyelam scuba, dan gerakan perut intens seperti sit-up atau crunch penuh.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-alert-triangle" aria-hidden="true"></i><span>Setelah minggu ke-16, hindari posisi telentang penuh. Gunakan bantal pengganjal di sisi kiri untuk menjaga sirkulasi darah ke janin tetap optimal.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Aturan utama: hindari risiko benturan pada perut dan posisi yang menghambat aliran darah.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:#FFE6F2"><i class="ti ti-heartbeat" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Perubahan Tubuh yang Perlu Dipahami</div>
+          <div class="learn-card-body">Di trimester dua, hormon relaksin membuat ligamen lebih lentur — ini meningkatkan risiko cedera sendi bila olahraga terlalu keras. Pusat gravitasi bergeser seiring perut membesar, memengaruhi keseimbangan. Volume darah meningkat 40–50%, sehingga jantung bekerja lebih keras bahkan saat istirahat.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-body-scan" aria-hidden="true"></i><span>Hormon relaksin = tubuh lebih fleksibel, tapi juga lebih rentan cedera. Ini mengapa pemanasan dan pendinginan tidak boleh dilewati saat hamil.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Tubuhmu berubah cepat — dengarkan sinyal tubuh dan sesuaikan intensitas setiap sesi.</div>
+      </div></div>
+
+      <div class="learn-card"><div class="learn-card-inner">
+        <div class="learn-card-header">
+          <div class="learn-card-icon" style="background:var(--purple-light)"><i class="ti ti-yoga" style="color:var(--p);font-size:22px" aria-hidden="true"></i></div>
+          <div class="learn-card-title">Kegel &amp; Latihan Dasar Panggul</div>
+          <div class="learn-card-body">Latihan Kegel memperkuat otot dasar panggul yang menopang rahim, kandung kemih, dan usus. Otot yang kuat membantu proses persalinan dan mempercepat pemulihan pascapersalinan. Lakukan 3 set × 10 repetisi per hari: kencangkan otot 5 detik, lepaskan 5 detik. Bisa dilakukan kapan saja, di mana saja.</div>
+        </div>
+        <div class="learn-card-illus"><i class="ti ti-refresh" aria-hidden="true"></i><span>Cara mudah mengidentifikasi otot Kegel: bayangkan kamu menahan aliran urine. Otot yang berkontraksi itulah yang dilatih. Tapi jangan benar-benar menahan urine saat buang air sebagai latihan.</span></div>
+        <div class="learn-card-takehome"><i class="ti ti-bulb" aria-hidden="true"></i>Kegel adalah investasi terbaik untuk persalinan lancar dan pemulihan cepat.</div>
+      </div></div>
+
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="card-nav-btn" id="cardPrev" onclick="moveCard(-1)" disabled>← Kembali</button>
+    <div class="card-dots" id="cardDots"></div>
+    <button class="card-nav-btn" id="cardNext" onclick="moveCard(1)">Lanjut →</button>
+  </div>
+  <div class="btn-row" style="margin-top:4px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(2)">← Kembali</button>
+    <button class="btn btn-teal" onclick="goTo(4)">Selesai, Lanjut →</button>
+  </div>
+</div>
+
+<!-- ═══ S4: INTENSITAS & ZONA AMAN ══════════════════════════════ -->
+<div class="screen" id="s4">
+  <div class="ph">
+    <span class="chip chip-teal">Interaktif</span>
+    <h2 class="ph-title">Zona Intensitas Olahraga</h2>
+    <p class="ph-sub">Ketuk tiap zona untuk memahami batas aman saat hamil.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="card">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between"><span>Sangat Ringan</span><span>Sedang</span><span>Berat</span></div>
+      <div class="intensity-track" id="intensityTrack">
+        <div class="intensity-zone" style="flex:1.5;background:#85D4B8" onclick="showIntensity(0)"></div>
+        <div class="intensity-zone" style="flex:2;background:#1D9E75" onclick="showIntensity(1)"></div>
+        <div class="intensity-zone" style="flex:2;background:#FFA24B" onclick="showIntensity(2)"></div>
+        <div class="intensity-zone" style="flex:2;background:#E24B4A" onclick="showIntensity(3)"></div>
+      </div>
+      <div class="intensity-labels">
+        <div class="intensity-lbl" style="flex:1.5;color:#0F6E56">Ringan</div>
+        <div class="intensity-lbl" style="flex:2;color:#085041">Sedang ✓</div>
+        <div class="intensity-lbl" style="flex:2;color:#633806">Agak Berat</div>
+        <div class="intensity-lbl" style="flex:2;color:#791F1F">Berat ✗</div>
+      </div>
+      <div class="intensity-info" id="intensityInfo" style="background:#F8F7FF">
+        <div style="font-size:13px;color:var(--muted);text-align:center;padding:8px 0">Ketuk salah satu zona di atas</div>
+      </div>
+    </div>
+
+    <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:10px">Perkembangan minggu per minggu — ketuk tiap tahap</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="tl-item" onclick="toggleTL(0)">
+        <div class="tl-left"><div class="tl-circle" id="tlc0">W13</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Minggu 13–16</div><div class="tl-event">Awal trimester dua — energi mulai kembali</div><div class="tl-desc" id="tld0">Mual biasanya mereda. Ini saat tepat memulai olahraga ringan jika belum aktif, atau meningkatkan intensitas jika sudah terbiasa. Fokus pada jalan kaki 15–20 menit dan yoga ringan.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(1)">
+        <div class="tl-left"><div class="tl-circle" id="tlc1">W17</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Minggu 17–20</div><div class="tl-event">Mulai terasa gerakan bayi — perhatikan respons tubuh</div><div class="tl-desc" id="tld1">Perut mulai terlihat, pusat gravitasi bergeser. Sesuaikan latihan keseimbangan. Hindari posisi telentang terlalu lama. Renang dan aqua aerobik sangat ideal di fase ini.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(2)">
+        <div class="tl-left"><div class="tl-circle" id="tlc2">W21</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Minggu 21–24</div><div class="tl-event">Fase puncak — perut makin besar, adaptasi gerakan</div><div class="tl-desc" id="tld2">Ini adalah puncak "golden period". Olahraga masih relatif nyaman. Mulai perhatikan tanda-tanda kelelahan lebih cepat dari biasanya. Pertimbangkan sabuk atau support maternity.</div></div>
+      </div>
+      <div class="tl-item" onclick="toggleTL(3)">
+        <div class="tl-left"><div class="tl-circle" id="tlc3">W25</div><div class="tl-line-v"></div></div>
+        <div class="tl-content"><div class="tl-day">Minggu 25–27</div><div class="tl-event">Akhir trimester dua — persiapkan transisi</div><div class="tl-desc" id="tld3">Beberapa gerakan mulai terasa lebih berat. Kurangi durasi bila perlu, tapi jaga konsistensi. Latihan pernapasan dan Kegel semakin penting menjelang trimester tiga. Persiapkan diri untuk mengurangi intensitas di trimester berikutnya.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(3)">← Kembali</button>
+    <button class="btn btn-teal" onclick="goTo(5)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S5: JENIS OLAHRAGA ════════════════════════════════════════ -->
+<div class="screen" id="s5">
+  <div class="ph">
+    <span class="chip chip-green">Jenis Olahraga</span>
+    <h2 class="ph-title">Pilihan Olahraga yang Aman</h2>
+    <p class="ph-sub">Ketuk kartu untuk melihat panduan lengkap tiap jenis olahraga.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="excard-grid" id="excardGrid"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(4)">← Kembali</button>
+    <button class="btn btn-teal" onclick="goTo(6)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S6: TANDA BAHAYA ══════════════════════════════════════════ -->
+<div class="screen" id="s6">
+  <div class="ph">
+    <span class="chip chip-rose">Keselamatan</span>
+    <h2 class="ph-title">Tanda Bahaya Saat Olahraga</h2>
+    <p class="ph-sub">Ketuk tiap kartu — kenali kapan harus berhenti dan segera minta bantuan.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="flip-grid" id="flipGrid"></div>
+    <div class="info-note info-red">
+      <i class="ti ti-phone-call" aria-hidden="true"></i>
+      Jika mengalami salah satu tanda di atas, hentikan olahraga segera dan hubungi dokter atau bidan. Jangan tunda.
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(5)">← Kembali</button>
+    <button class="btn btn-teal" onclick="goTo(7)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S7: DRAG & DROP ══════════════════════════════════════════ -->
+<div class="screen" id="s7">
+  <div class="ph">
+    <span class="chip chip-purple">Latihan Interaktif</span>
+    <h2 class="ph-title">Drag &amp; Drop: Aman atau Tidak?</h2>
+    <p class="ph-sub">Seret tiap aktivitas ke kategori yang tepat untuk ibu hamil trimester dua.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Kategorikan setiap aktivitas:</div>
+    <div class="dd-items" id="ddItems"></div>
+    <div class="dd-zones">
+      <div class="dd-zone" id="zone-aman"
+        ondragover="ddAllowDrop(event,'aman')"
+        ondragleave="ddLeaveDrop('aman')"
+        ondrop="ddDrop(event,'aman')">
+        <div class="dd-zone-label"><i class="ti ti-circle-check" style="color:var(--teal)" aria-hidden="true"></i>Aman dilakukan</div>
+      </div>
+      <div class="dd-zone" id="zone-hindari"
+        ondragover="ddAllowDrop(event,'hindari')"
+        ondragleave="ddLeaveDrop('hindari')"
+        ondrop="ddDrop(event,'hindari')">
+        <div class="dd-zone-label"><i class="ti ti-circle-x" style="color:#E24B4A" aria-hidden="true"></i>Harus dihindari</div>
+      </div>
+    </div>
+    <div id="ddResult"></div>
+    <div style="margin-top:12px">
+      <button class="btn btn-outline btn-sm" onclick="resetDD()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(6)">← Kembali</button>
+    <button class="btn btn-teal" onclick="goTo(8)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S8: MITOS VS FAKTA ════════════════════════════════════════ -->
+<div class="screen" id="s8">
+  <div class="ph">
+    <span class="chip chip-pink">Mitos vs Fakta</span>
+    <h2 class="ph-title">Luruskan Miskonsepsi</h2>
+    <p class="ph-sub">Untuk setiap pernyataan, pilih: Mitos atau Fakta?</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="mythList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(7)">← Kembali</button>
+    <button class="btn btn-teal" onclick="goTo(9)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S9: RENCANA MINGGUAN ══════════════════════════════════════ -->
+<div class="screen" id="s9">
+  <div class="ph">
+    <span class="chip chip-teal">Rencana Latihan</span>
+    <h2 class="ph-title">Jadwal Olahraga Mingguan</h2>
+    <p class="ph-sub">Contoh jadwal 150 menit/minggu yang realistis. Ketuk hari untuk detail latihan.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="week-plan" id="weekPlan"></div>
+    <div style="margin-top:14px;padding:12px 14px;background:var(--purple-light);border-radius:12px">
+      <div style="font-size:12px;font-weight:600;color:#534AB7;margin-bottom:4px">Total minggu ini</div>
+      <div style="font-size:18px;font-weight:600;color:var(--p)">150 menit <span style="font-size:13px;color:var(--muted);font-weight:400">/ target 150 mnt</span></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px">5 hari aktif · 2 hari istirahat aktif</div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(8)">← Kembali</button>
+    <button class="btn btn-teal" onclick="goTo(10)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S10: STUDI KASUS ═════════════════════════════════════════ -->
+<div class="screen" id="s10">
+  <div class="ph">
+    <span class="chip chip-rose">Studi Kasus</span>
+    <h2 class="ph-title">Belajar dari Cerita Nyata</h2>
+    <p class="ph-sub">Dua kisah ibu hamil di trimester kedua dengan pendekatan berbeda.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#E1F5EE"><i class="ti ti-user-heart" style="color:var(--teal);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Dewi, 29 tahun</div><div class="story-age">Hamil 19 minggu · Pertama kali hamil</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Sebelum hamil, Dewi jarang olahraga. Di trimester pertama ia sangat mual dan tidak berolahraga sama sekali. Memasuki trimester dua, ia ingin mulai aktif tapi takut membahayakan janinnya.</div></div>
+      <div class="story-section"><div class="story-label">Yang dilakukan</div><div class="story-text">Dewi berkonsultasi dengan bidan dan mendapat lampu hijau. Ia mulai dengan 10 menit jalan kaki setelah makan malam, perlahan meningkat jadi 30 menit. Di minggu ke-20, ia bergabung kelas prenatal yoga seminggu sekali.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Tidak perlu langsung besar-besaran. Mulai kecil, konsisten, dan tingkatkan perlahan. Dewi berhasil mencapai 120 menit/minggu di akhir trimester dua.</div>
+    </div>
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar" style="background:#FFE6F2"><i class="ti ti-user" style="color:var(--rose);font-size:22px" aria-hidden="true"></i></div>
+        <div><div class="story-name">Risa, 32 tahun</div><div class="story-age">Hamil 22 minggu · Atlet lari amatir</div></div>
+      </div>
+      <div class="story-section"><div class="story-label">Situasi</div><div class="story-text">Risa biasa berlari 5 km setiap hari sebelum hamil. Ia memaksakan diri untuk terus berlari dengan pace yang sama di trimester dua karena merasa "tubuhnya sudah kuat."</div></div>
+      <div class="story-section"><div class="story-label">Yang terjadi</div><div class="story-text">Di minggu ke-22, Risa mengalami nyeri ligamen yang intens dan harus beristirahat total 2 minggu. Dokter menjelaskan bahwa hormon relaksin membuat ligamennya rentan meski ia merasa kuat.</div></div>
+      <div class="story-lesson"><strong>Pelajaran:</strong> Kehamilan bukan kondisi normal tubuh — bahkan atlet terlatih pun harus menurunkan intensitas dan menyesuaikan jenis latihan. Lebih lambat bukan berarti kalah.</div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(9)">← Kembali</button>
+    <button class="btn btn-teal" onclick="goTo(11)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S11: DECISION TREE ════════════════════════════════════════ -->
+<div class="screen" id="s11">
+  <div class="ph">
+    <span class="chip chip-orange">Panduan Personal</span>
+    <h2 class="ph-title">Olahraga Apa yang Tepat Untukku?</h2>
+    <p class="ph-sub">Jawab beberapa pertanyaan untuk mendapat rekomendasi yang sesuai kondisimu.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px" id="dtArea"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo(10)">← Kembali</button>
+    <button class="btn btn-teal" onclick="goTo(12)">Lanjutkan →</button>
+  </div>
+</div>
+
+<!-- ═══ S12: KUIS ═════════════════════════════════════════════════ -->
+<div class="screen" id="s12">
+  <div class="ph">
+    <span class="chip chip-purple">Uji Pemahaman</span>
+    <h2 class="ph-title">Kuis: 10 Soal</h2>
+    <p class="ph-sub">Jawab setiap soal, ada penjelasan setelah menjawab.</p>
+  </div>
+  <div class="px" style="margin-bottom:16px">
+    <div id="quizContainer"></div>
+  </div>
+</div>
+
+<!-- ═══ S13: REFLEKSI ═════════════════════════════════════════════ -->
+<div class="screen" id="s13">
+  <div class="ph">
+    <span class="chip chip-teal">Refleksi &amp; Rencana</span>
+    <h2 class="ph-title">Komitmen Aktifku</h2>
+    <p class="ph-sub">Jujurlah dengan dirimu — tidak ada jawaban yang salah.</p>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="refl-item">
+        <div class="refl-q">Saya sudah mendapat izin dari dokter/bidan untuk berolahraga selama kehamilan.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya sudah mengetahui tanda-tanda bahaya yang mengharuskan berhenti olahraga.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya tahu jenis olahraga mana yang aman dan mana yang harus dihindari.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Sudah</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+      <div class="refl-item">
+        <div class="refl-q">Saya siap memulai atau melanjutkan rutinitas olahraga 150 menit/minggu.</div>
+        <div class="refl-btns">
+          <button class="refl-btn ya" onclick="setRefl(this)">Siap</button>
+          <button class="refl-btn belum" onclick="setRefl(this)">Belum</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px">Komitmen minggu ini — centang yang akan kamu lakukan</div>
+    <div class="action-counter" id="actionCounter">0 dari 8 selesai</div>
+    <div class="card" style="padding:14px 16px">
+      <div class="action-cat">Persiapan</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Konsultasikan rencana olahraga dengan dokter atau bidan</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Siapkan perlengkapan: sepatu nyaman, pakaian longgar, botol air</div>
+      </div>
+      <div class="action-cat">Latihan fisik</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Jalan kaki 30 menit minimal 3x minggu ini</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Lakukan latihan Kegel 3 set setiap hari (pagi, siang, malam)</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Coba 1 sesi yoga kehamilan atau prenatal pilates</div>
+      </div>
+      <div class="action-cat">Kebiasaan sehat</div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Minum minimal 8–10 gelas air saat hari olahraga</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Selalu lakukan pemanasan 5 menit sebelum dan pendinginan 5 menit sesudah</div>
+      </div>
+      <div class="action-item" onclick="toggleAction(this)">
+        <div class="action-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+        <div class="action-text">Catat aktivitas fisik harian di aplikasi atau buku catatan kehamilan</div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:8px">
+    <button class="btn btn-outline btn-sm" onclick="goTo(12)">← Kembali</button>
+    <button class="btn btn-teal" onclick="goTo(14)">Selesai →</button>
+  </div>
+</div>
+
+<!-- ═══ S14: SELESAI ═════════════════════════════════════════════ -->
+<div class="screen" id="s14">
+  <div class="completion-hero">
+    <span class="completion-badge">🌿</span>
+    <div class="completion-title">Modul Selesai!</div>
+    <div class="completion-sub">Kamu telah menyelesaikan modul Aktivitas Fisik &amp; Kebugaran Trimester Kedua. Tubuh aktifmu adalah anugerah terbaik untuk dirimu dan si kecil.</div>
+  </div>
+  <div class="px">
+    <div class="card">
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-sun" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>Trimester kedua</strong> adalah golden period terbaik untuk membangun kebiasaan aktif.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-clock" style="color:var(--p)" aria-hidden="true"></i></div><div class="summary-text"><strong>150 menit/minggu</strong> intensitas sedang adalah target yang aman dan realistis.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-swim" style="color:var(--teal)" aria-hidden="true"></i></div><div class="summary-text"><strong>Jalan kaki, renang, dan yoga</strong> kehamilan adalah pilihan olahraga terbaik.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-alert-circle" style="color:var(--rose)" aria-hidden="true"></i></div><div class="summary-text"><strong>Kenali tanda bahaya</strong> — hentikan olahraga jika muncul nyeri, perdarahan, atau sesak napas berat.</div></div>
+      <div class="summary-item"><div class="summary-icon"><i class="ti ti-yoga" style="color:var(--p2)" aria-hidden="true"></i></div><div class="summary-text"><strong>Latihan Kegel</strong> setiap hari adalah investasi terbaik untuk persalinan yang lebih lancar.</div></div>
+    </div>
+    <div class="next-card">
+      <div class="next-label">Modul Berikutnya</div>
+      <div class="next-title">Nutrisi &amp; Gizi di Trimester Kedua</div>
+      <div class="next-desc">Pelajari kebutuhan kalori tambahan, suplemen penting, makanan yang harus dihindari, dan cara makan sehat saat nafsu makan kembali di trimester dua.</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn btn-teal" onclick="restartModule()">Ulangi dari Awal</button></div>
+  </div>
+</div>
+
+</div><!-- /module-wrap -->
+
+<script>
+/* ─── NAVIGATION ─────────────────────────────────────────────── */
+const TOTAL = 14;
+const TITLES = {1:'Aktivitas Fisik Trimester 2',2:'Tujuan Belajar',3:'Kartu Belajar',
+  4:'Zona Intensitas',5:'Jenis Olahraga',6:'Tanda Bahaya',
+  7:'Drag & Drop',8:'Mitos vs Fakta',9:'Rencana Mingguan',
+  10:'Studi Kasus',11:'Panduan Personal',12:'Kuis',13:'Refleksi & Komitmen',14:'Selesai'};
+
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.getElementById('navTitle').textContent = TITLES[n] || '';
+  document.getElementById('navStep').textContent = n + ' / ' + TOTAL;
+  document.getElementById('progressFill').style.width = Math.round((n/TOTAL)*100) + '%';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function restartModule() {
+  qCurr = 0; qScore = 0; qAnswered = false;
+  dtCurrent = dtRoot; dtPath = [];
+  renderQuiz();
+  goTo(1);
+}
+
+/* ─── CAROUSEL ────────────────────────────────────────────────── */
+let cardIdx = 0;
+const TOTAL_CARDS = 8;
+(function initDots(){
+  const wrap = document.getElementById('cardDots');
+  for(let i = 0; i < TOTAL_CARDS; i++){
+    const d = document.createElement('div');
+    d.className = 'card-dot' + (i===0?' active':'');
+    wrap.appendChild(d);
+  }
+})();
+function moveCard(dir) {
+  cardIdx = Math.max(0, Math.min(TOTAL_CARDS-1, cardIdx + dir));
+  document.getElementById('cardsTrack').style.transform = 'translateX(-'+(cardIdx*100)+'%)';
+  document.querySelectorAll('.card-dot').forEach((d,i) => d.classList.toggle('active', i===cardIdx));
+  document.getElementById('cardPrev').disabled = cardIdx === 0;
+  document.getElementById('cardNext').disabled = cardIdx === TOTAL_CARDS-1;
+}
+
+/* ─── INTENSITY ZONES ─────────────────────────────────────────── */
+const intensities = [
+  {title:'Zona Ringan — Intensitas <50% Maks',text:'Jalan santai, peregangan ringan. Detak jantung sedikit naik, masih bisa menyanyi. Baik untuk pemanasan, pendinginan, atau hari pemulihan aktif. Bisa dilakukan setiap hari.',bg:'#E1F5EE',color:'#0F6E56'},
+  {title:'Zona Sedang — Intensitas 50–70% Maks ✓ AMAN',text:'Jalan cepat, renang santai, yoga hamil, bersepeda statis ringan. Bisa bicara dalam kalimat penuh tapi sedikit ngos-ngosan. INI zona target untuk ibu hamil trimester dua. Pertahankan di sini!',bg:'#D4EEE2',color:'#085041'},
+  {title:'Zona Agak Berat — Intensitas 70–80% Maks ⚠️',text:'Lari ringan, aerobik sedang. Masih bisa bicara tapi dalam kalimat pendek. Boleh dilakukan hanya jika sebelum hamil sudah terbiasa di intensitas ini, dan atas izin dokter. Perhatikan respons tubuh.',bg:'#FFF1E0',color:'#633806'},
+  {title:'Zona Berat — Intensitas >80% Maks ✗ HINDARI',text:'Lari sprint, HIIT, latihan berat intens. Tidak bisa bicara sama sekali, sangat tersengal. HINDARI sepenuhnya selama kehamilan. Dapat mengurangi aliran darah ke plasenta dan meningkatkan risiko cedera.',bg:'#FCEBEB',color:'#791F1F'}
+];
+function showIntensity(i) {
+  document.querySelectorAll('.intensity-zone').forEach((z,idx) => z.classList.toggle('dim', idx!==i));
+  const d = intensities[i];
+  document.getElementById('intensityInfo').style.background = d.bg;
+  document.getElementById('intensityInfo').innerHTML =
+    '<div style="font-size:13px;font-weight:600;color:'+d.color+';margin-bottom:6px">'+d.title+'</div>'+
+    '<div style="font-size:13px;color:var(--muted);line-height:1.6">'+d.text+'</div>';
+}
+
+/* ─── TIMELINE ────────────────────────────────────────────────── */
+function toggleTL(idx) {
+  for(let i = 0; i < 4; i++) {
+    const open = i===idx && !document.getElementById('tld'+i).classList.contains('open');
+    document.getElementById('tlc'+i).classList.toggle('act', open);
+    document.getElementById('tld'+i).classList.toggle('open', open);
+  }
+}
+
+/* ─── EXERCISE CARDS ──────────────────────────────────────────── */
+const exercises = [
+  {icon:'ti-walk',bg:'#E1F5EE',ic:'#085041',name:'Jalan Kaki',badge:'Paling Dianjurkan',bc:'#085041',bb:'#D4EEE2',detail:'30 mnt/hari, 5x/minggu. Gunakan sepatu dengan bantalan baik. Pilih permukaan rata. Ideal setelah makan untuk kontrol gula darah.'},
+  {icon:'ti-swim',bg:'#EDE6FF',ic:'#5B2BE0',name:'Renang & Aqua',badge:'Terbaik untuk Sendi',bc:'#534AB7',bb:'#E0DBFF',detail:'30–45 mnt, 3x/minggu. Hindari gaya dada jika ada nyeri panggul. Air hangat (tidak panas). Aman hingga akhir kehamilan.'},
+  {icon:'ti-yoga',bg:'#FFF1E0',ic:'#C05000',name:'Yoga Kehamilan',badge:'Sangat Dianjurkan',bc:'#633806',bb:'#FFE8CC',detail:'Fokus pernapasan & relaksasi. Hindari twist dalam & pose terlentang. Pilih kelas prenatal yoga, bukan yoga reguler.'},
+  {icon:'ti-bike',bg:'#FFE6F2',ic:'#72243E',name:'Sepeda Statis',badge:'Aman di Trimester 2',bc:'#72243E',bb:'#FFCDE0',detail:'Lebih aman dari sepeda luar (tak ada risiko jatuh). Sesuaikan ketinggian sadel. Kurangi intensitas di trimester tiga.'},
+  {icon:'ti-barbell',bg:'#EAF3DE',ic:'#27500A',name:'Beban Ringan',badge:'Dengan Panduan',bc:'#27500A',bb:'#D3EBBB',detail:'Gunakan beban ringan (1–3 kg), repetisi tinggi. Hindari menahan napas (Valsalva). Bimbingan instruktur prenatal fitness sangat disarankan.'},
+  {icon:'ti-refresh',bg:'#E6F1FB',ic:'#0C447C',name:'Latihan Kegel',badge:'Setiap Hari',bc:'#0C447C',bb:'#C8DEFF',detail:'3 set × 10 rep, tahan 5 detik. Bisa dilakukan sambil duduk, berdiri, atau berbaring miring. Mulai sekarang, rasakan manfaatnya saat persalinan.'},
+  {icon:'ti-stretching',bg:'#FBEAF0',ic:'#72243E',name:'Peregangan',badge:'Wajib Tiap Sesi',bc:'#72243E',bb:'#FFCDE0',detail:'5 mnt sebelum & sesudah latihan. Fokus: betis, punggung bawah, pinggul, bahu. Jangan memantul saat peregangan — hormon relaksin buat ligamen rentan.'},
+  {icon:'ti-lungs',bg:'#EDE6FF',ic:'#3C3489',name:'Latihan Napas',badge:'Persiapan Persalinan',bc:'#3C3489',bb:'#D8D4FF',detail:'Teknik napas dalam (diafragma) & napas persalinan. 10 mnt/hari. Membantu mengurangi kecemasan dan mempersiapkan proses persalinan.'}
+];
+(function buildExcards(){
+  document.getElementById('excardGrid').innerHTML = exercises.map(f =>
+    '<div class="excard" style="background:'+f.bg+'" onclick="this.classList.toggle(\'open\')">'+
+    '<div class="excard-icon"><i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:18px" aria-hidden="true"></i></div>'+
+    '<div class="excard-name">'+f.name+'</div>'+
+    '<span class="excard-badge" style="background:'+f.bb+';color:'+f.bc+'">'+f.badge+'</span>'+
+    '<div class="excard-detail">'+f.detail+'</div>'+
+    '</div>').join('');
+})();
+
+/* ─── FLIP CARDS (TANDA BAHAYA) ──────────────────────────────── */
+const flips = [
+  {icon:'ti-droplet',fg:'#FFF0F5',bg:'#FCEBEB',ic:'#E24B4A',title:'Perdarahan',bTitle:'Tindakan',bText:'Hentikan olahraga segera. Berbaring, hubungi dokter atau bidan. Jangan tunggu perdarahan berhenti sendiri.'},
+  {icon:'ti-bolt',fg:'#FFF8EC',bg:'#FAEEDA',ic:'#C05000',title:'Kontraksi Teratur',bTitle:'Tindakan',bText:'Berhenti, istirahat. Jika kontraksi setiap 10 menit atau kurang, segera ke RS. Bisa jadi tanda persalinan prematur.'},
+  {icon:'ti-dizzy',fg:'#FFF0F5',bg:'#FFE6F2',ic:'#D4537E',title:'Pusing & Pingsan',bTitle:'Tindakan',bText:'Berhenti, duduk atau berbaring miring kiri. Minum air. Jika berulang, segera konsultasi dokter. Bisa jadi tanda tekanan darah rendah.'},
+  {icon:'ti-lungs',fg:'#FFF0EC',bg:'#FCEBEB',ic:'#E24B4A',title:'Sesak Napas Berat',bTitle:'Tindakan',bText:'Sedikit ngos-ngosan normal. Tapi jika tidak bisa berbicara sama sekali atau sesak tiba-tiba — hentikan dan hubungi dokter.'},
+  {icon:'ti-heart-off',fg:'#FFF8EC',bg:'#FAEEDA',ic:'#C05000',title:'Nyeri Dada',bTitle:'Tindakan',bText:'Hentikan aktivitas segera. Duduk tenang. Nyeri dada saat hamil bisa tanda komplikasi serius. Langsung minta evaluasi medis.'}
+];
+(function buildFlips(){
+  document.getElementById('flipGrid').innerHTML = flips.map(f =>
+    '<div class="flip-wrap" onclick="this.classList.toggle(\'flipped\')">'+
+    '<div class="flip-inner">'+
+    '<div class="flip-front" style="background:'+f.fg+'">'+
+    '<i class="ti '+f.icon+'" style="color:'+f.ic+';font-size:26px" aria-hidden="true"></i>'+
+    '<div class="flip-front-title" style="color:'+f.ic+'">'+f.title+'</div>'+
+    '<div class="flip-hint">Ketuk untuk tindakan</div>'+
+    '</div>'+
+    '<div class="flip-back" style="background:'+f.bg+'">'+
+    '<div class="flip-back-title" style="color:'+f.ic+'">'+f.bTitle+'</div>'+
+    '<div class="flip-back-text" style="color:var(--text)">'+f.bText+'</div>'+
+    '</div></div></div>').join('');
+})();
+
+/* ─── DRAG & DROP ─────────────────────────────────────────────── */
+const ddData = [
+  {label:'Jalan kaki 30 mnt',answer:'aman'},
+  {label:'Bela diri / tinju',answer:'hindari'},
+  {label:'Renang santai',answer:'aman'},
+  {label:'Sit-up penuh',answer:'hindari'},
+  {label:'Yoga kehamilan',answer:'aman'},
+  {label:'Menyelam scuba',answer:'hindari'},
+  {label:'Sepeda statis',answer:'aman'},
+  {label:'Olahraga kontak fisik',answer:'hindari'}
+];
+let ddDragSrc = null;
+function buildDD() {
+  ['aman','hindari'].forEach(z => {
+    const zone = document.getElementById('zone-'+z);
+    const label = zone.querySelector('.dd-zone-label');
+    zone.innerHTML = '';
+    zone.appendChild(label);
+    zone.classList.remove('drag-over');
+  });
+  document.getElementById('ddResult').innerHTML = '';
+  document.getElementById('ddItems').innerHTML = ddData.map((d,i) =>
+    '<div class="dd-item" draggable="true" id="ddi'+i+'" data-idx="'+i+'" data-answer="'+d.answer+'"'+
+    ' ondragstart="ddDragSrc=this" ondragend="ddDragSrc=null">'+d.label+'</div>'
+  ).join('');
+}
+function ddAllowDrop(e, zone) { e.preventDefault(); document.getElementById('zone-'+zone).classList.add('drag-over'); }
+function ddLeaveDrop(zone) { document.getElementById('zone-'+zone).classList.remove('drag-over'); }
+function ddDrop(e, zone) {
+  e.preventDefault();
+  document.getElementById('zone-'+zone).classList.remove('drag-over');
+  if(!ddDragSrc) return;
+  const correct = ddDragSrc.dataset.answer === zone;
+  const placed = document.createElement('div');
+  placed.className = 'dd-placed ' + (correct ? 'correct' : 'wrong');
+  placed.textContent = ddDragSrc.textContent;
+  placed.title = 'Klik untuk hapus dan coba lagi';
+  const srcEl = ddDragSrc;
+  placed.onclick = function() { placed.remove(); srcEl.classList.remove('placed'); document.getElementById('ddResult').innerHTML = ''; };
+  document.getElementById('zone-'+zone).appendChild(placed);
+  ddDragSrc.classList.add('placed');
+  ddDragSrc = null;
+  ddCheckAll();
+}
+function ddCheckAll() {
+  const all = document.querySelectorAll('#ddItems .dd-item');
+  if(!Array.from(all).every(el => el.classList.contains('placed'))) return;
+  const correct = document.querySelectorAll('.dd-placed.correct').length;
+  document.getElementById('ddResult').innerHTML =
+    '<div style="margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;text-align:center;font-weight:500;background:'+(correct===8?'var(--teal-light)':'var(--amber-light)')+';color:'+(correct===8?'#085041':'#633806')+'">'+
+    (correct===8 ? 'Sempurna! Semua '+correct+' benar!' : correct+' dari 8 benar. Klik item untuk coba lagi.')+
+    '</div>';
+}
+function resetDD() { buildDD(); }
+buildDD();
+
+/* ─── MYTH VS FACT ────────────────────────────────────────────── */
+const myths = [
+  {stmt:'Ibu hamil sebaiknya tidak berolahraga sama sekali agar janin aman.',correct:'mitos',exp:'Justru sebaliknya. Olahraga intensitas sedang sangat dianjurkan selama kehamilan normal. WHO dan ACOG merekomendasikan 150 menit/minggu untuk ibu hamil tanpa komplikasi.'},
+  {stmt:'Olahraga saat hamil dapat menyebabkan keguguran.',correct:'mitos',exp:'Tidak ada bukti ilmiah bahwa olahraga intensitas sedang menyebabkan keguguran pada kehamilan normal. Risiko keguguran justru lebih banyak terkait faktor genetik dan kondisi medis, bukan aktivitas fisik yang aman.'},
+  {stmt:'Detak jantung ibu hamil saat olahraga tidak boleh melebihi 140 bpm.',correct:'mitos',exp:'Panduan lama ini sudah tidak berlaku. Panduan terkini (ACOG 2020) menggunakan "talk test" — selama masih bisa berbicara dalam kalimat penuh, intensitas dianggap aman, tanpa batasan denyut jantung yang kaku.'},
+  {stmt:'Ibu hamil yang tidak pernah olahraga sebelumnya boleh memulai olahraga ringan di trimester dua.',correct:'fakta',exp:'Benar! Trimester dua justru saat ideal untuk memulai olahraga bagi yang sebelumnya tidak aktif. Mulai dari 10–15 menit jalan kaki sehari dan tingkatkan bertahap. Tentu setelah mendapat persetujuan dokter.'},
+  {stmt:'Renang dilarang karena air kolam bisa membahayakan janin.',correct:'mitos',exp:'Renang adalah salah satu olahraga paling direkomendasikan untuk ibu hamil. Air kolam yang terjaga kebersihannya aman. Yang perlu dihindari adalah hot tub atau jacuzzi, bukan kolam renang biasa.'}
+];
+(function buildMyths(){
+  document.getElementById('mythList').innerHTML = myths.map((m,i) =>
+    '<div class="myth-card" id="mc'+i+'">'+
+    '<div class="myth-statement">'+m.stmt+'</div>'+
+    '<div class="myth-btns">'+
+    '<button class="myth-btn" id="mb'+i+'_mitos" onclick="checkMyth('+i+',\'mitos\')">Mitos</button>'+
+    '<button class="myth-btn" id="mb'+i+'_fakta" onclick="checkMyth('+i+',\'fakta\')">Fakta</button>'+
+    '</div>'+
+    '<div class="myth-exp" id="mexp'+i+'">'+m.exp+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function checkMyth(i, chosen) {
+  const correct = myths[i].correct;
+  const bM = document.getElementById('mb'+i+'_mitos');
+  const bF = document.getElementById('mb'+i+'_fakta');
+  bM.disabled = true; bF.disabled = true;
+  if(chosen==='mitos') bM.classList.add(chosen===correct?'correct':'wrong');
+  else bF.classList.add(chosen===correct?'correct':'wrong');
+  if(correct==='mitos') bM.classList.add('correct');
+  else bF.classList.add('correct');
+  document.getElementById('mexp'+i).classList.add('show');
+}
+
+/* ─── WEEKLY PLAN ─────────────────────────────────────────────── */
+const weekPlan = [
+  {day:'Senin',name:'Jalan Cepat',dur:'30 mnt',detail:'Jalan di taman atau sekitar rumah. Jaga kecepatan agar masih bisa berbicara nyaman. Gunakan sepatu dengan bantalan. Minum air sebelum, selama, dan sesudah.'},
+  {day:'Selasa',name:'Yoga Kehamilan',dur:'30 mnt',detail:'Fokus pose berdiri, duduk, dan berbaring miring. Latih teknik pernapasan diafragma. Hindari twist dalam dan pose telentang lebih dari 3 menit.'},
+  {day:'Rabu',name:'Renang / Aqua Aerobik',dur:'30 mnt',detail:'Gaya bebas atau punggung. Jika ada kelas aqua aerobik prenatal, sangat dianjurkan. Gunakan pelindung telinga jika perlu. Hindari loncat ke kolam.'},
+  {day:'Kamis',name:'Istirahat Aktif',dur:'15 mnt',detail:'Peregangan ringan seluruh tubuh + latihan Kegel 3 set × 10 rep. Bisa dilakukan di rumah sambil mendengarkan musik relaksasi.'},
+  {day:'Jumat',name:'Jalan Cepat + Kegel',dur:'30 mnt',detail:'30 menit jalan cepat, lalu 5 menit pendinginan. Lanjut latihan Kegel 3 set. Catat bagaimana perasaanmu setelah sesi ini di jurnal kehamilan.'},
+  {day:'Sabtu',name:'Sepeda Statis / Pilates',dur:'30 mnt',detail:'Sepeda statis dengan resistansi rendah-sedang, atau pilates prenatal dengan instruktur. Pastikan gerakan tidak memberi tekanan berlebih pada perut.'},
+  {day:'Minggu',name:'Istirahat Penuh',dur:'Rest',detail:'Hari istirahat total. Tubuh perlu waktu pemulihan. Kamu boleh jalan santai 10–15 menit jika ingin, tapi tidak wajib. Nikmati waktu bersantai bersama pasangan.'}
+];
+(function buildWeekPlan(){
+  document.getElementById('weekPlan').innerHTML = weekPlan.map((w,i) =>
+    '<div class="week-row'+(w.dur==='Rest'?' ':'')+(i===0?' active-day':'')+'" onclick="toggleWeek(this)">'+
+    '<div class="week-day">'+w.day+'</div>'+
+    '<div class="week-activity">'+
+    '<div class="week-act-name">'+w.name+'</div>'+
+    '<div class="week-act-detail">'+w.detail+'</div>'+
+    '</div>'+
+    '<div class="week-duration" style="'+(w.dur==='Rest'?'background:#FCEBEB;color:#791F1F':'')+'">'+(w.dur==='Rest'?'Istirahat':w.dur)+'</div>'+
+    '</div>'
+  ).join('');
+})();
+function toggleWeek(el) {
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.week-row').forEach(r => r.classList.remove('open','active-day'));
+  if(!wasOpen) { el.classList.add('open','active-day'); }
+}
+
+/* ─── DECISION TREE ───────────────────────────────────────────── */
+const dtRoot = {
+  q:'Sebelum hamil, seberapa aktif kamu berolahraga?',
+  opts:[
+    {label:'Jarang atau tidak pernah olahraga', next:{
+      q:'Apakah ada kondisi kehamilan khusus (plasenta previa, serviks pendek, dll.)?',
+      opts:[
+        {label:'Ada kondisi khusus', next:{result:true,icon:'ti-stethoscope',bg:'#FCEBEB',tc:'#791F1F',title:'Konsultasi dokter dulu',text:'Dengan kondisi kehamilan khusus, rencana olahraga HARUS disetujui dokter terlebih dahulu. Beberapa kondisi memerlukan pembatasan aktivitas fisik. Jangan memulai olahraga apapun sebelum mendapat izin tertulis dari dokter kandungan.'}},
+        {label:'Tidak ada kondisi khusus', next:{result:true,icon:'ti-walk',bg:'#E1F5EE',tc:'#085041',title:'Mulai dengan jalan kaki ringan',text:'Sempurna untuk pemula! Mulai dengan 10–15 menit jalan santai setiap hari selama 1 minggu. Minggu berikutnya tingkatkan 5 menit. Target: 30 menit jalan cepat, 5x/minggu. Tambahkan latihan Kegel setiap hari — mudah dan sangat bermanfaat.'}}
+      ]
+    }},
+    {label:'Olahraga ringan 1–2x seminggu', next:{
+      q:'Jenis olahraga apa yang paling kamu sukai?',
+      opts:[
+        {label:'Latihan air (renang, aqua)', next:{result:true,icon:'ti-swim',bg:'#EDE6FF',tc:'#534AB7',title:'Tingkatkan ke renang prenatal',text:'Kamu sudah punya dasar! Tingkatkan frekuensi renang ke 3x/minggu, 30 menit per sesi. Pertimbangkan bergabung kelas aqua aerobik prenatal — sangat menyenangkan dan aman. Tambahkan yoga kehamilan 1x/minggu untuk fleksibilitas.'}},
+        {label:'Latihan darat (yoga, jalan, dll.)', next:{result:true,icon:'ti-yoga',bg:'#E1F5EE',tc:'#085041',title:'Bangun rutinitas 4–5x seminggu',text:'Pertahankan dan tingkatkan frekuensinya! Targetkan 4–5 sesi per minggu dengan variasi: 3x jalan cepat 30 menit + 2x yoga kehamilan 30 menit. Jangan lupa latihan Kegel setiap hari sebagai fondasi.'}}
+      ]
+    }},
+    {label:'Aktif 3–5x seminggu (terbiasa olahraga)', next:{
+      q:'Apakah olahraga yang biasa kamu lakukan memiliki risiko kontak/jatuh?',
+      opts:[
+        {label:'Ya (lari cepat, bersepeda jalan, gym berat)', next:{result:true,icon:'ti-activity',bg:'#FFF1E0',tc:'#633806',title:'Modifikasi, jangan berhenti',text:'Bagus bahwa kamu aktif! Tapi waktunya modifikasi: ganti lari dengan jalan cepat atau lari ringan di permukaan rata. Ganti sepeda luar dengan sepeda statis. Kurangi beban gym jadi 50–60% dari biasanya. Pertahankan frekuensi 5x/minggu dengan intensitas yang lebih rendah.'}},
+        {label:'Tidak (renang, yoga, pilates, jalan)', next:{result:true,icon:'ti-trophy',bg:'#E1F5EE',tc:'#085041',title:'Pertahankan dengan penyesuaian',text:'Kamu sudah di jalur yang tepat! Pertahankan rutinitas tapi perhatikan: turunkan intensitas 10–20% dari biasanya, perhatikan tanda-tanda kelelahan lebih cepat karena volume darah meningkat, dan sesuaikan pose/gerakan seiring perut membesar. Konsultasi dengan instruktur prenatal fitness.'}}
+      ]
+    }}
+  ]
+};
+let dtCurrent = dtRoot, dtPath = [];
+function renderDT() {
+  const a = document.getElementById('dtArea');
+  if(dtCurrent.result) {
+    a.innerHTML =
+      (dtPath.length?'<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>':'') +
+      '<div class="dt-result" style="background:'+dtCurrent.bg+'">'+
+      '<div class="dt-result-icon"><i class="ti '+dtCurrent.icon+'" style="color:'+dtCurrent.tc+';font-size:36px" aria-hidden="true"></i></div>'+
+      '<div class="dt-result-title" style="color:'+dtCurrent.tc+'">'+dtCurrent.title+'</div>'+
+      '<div class="dt-result-text">'+dtCurrent.text+'</div>'+
+      '</div>'+
+      '<div class="info-note info-ok" style="margin-top:12px"><i class="ti ti-shield-check" aria-hidden="true"></i>Selalu konfirmasi rencana olahraga ini dengan dokter atau bidan kandunganmu.</div>'+
+      '<button class="btn btn-outline" style="margin-top:10px" onclick="dtCurrent=dtRoot;dtPath=[];renderDT()">Mulai ulang panduan</button>';
+    return;
+  }
+  a.innerHTML =
+    (dtPath.length?'<div class="dt-breadcrumb">'+dtPath.map(p=>'<span class="dt-crumb">'+p+'</span>').join(' › ')+'</div>':'') +
+    '<div class="dt-card"><div class="dt-q">'+dtCurrent.q+'</div><div class="dt-opts">'+
+    dtCurrent.opts.map((o,i)=>'<button class="dt-opt" onclick="chooseDT('+i+')">'+o.label+'</button>').join('')+
+    '</div></div>';
+}
+function chooseDT(i) { dtPath.push(dtCurrent.opts[i].label); dtCurrent=dtCurrent.opts[i].next; renderDT(); }
+renderDT();
+
+/* ─── QUIZ ────────────────────────────────────────────────────── */
+const quizData = [
+  {q:'Trimester kedua kehamilan berlangsung pada minggu ke…',opts:['1–12','13–27','28–40','20–36'],ans:1,exp:'Trimester kedua berlangsung dari minggu ke-13 hingga minggu ke-27. Periode ini sering disebut "golden period" karena mual mereda dan energi ibu umumnya meningkat.'},
+  {q:'Berapa rekomendasi durasi olahraga minimal per minggu untuk ibu hamil tanpa komplikasi?',opts:['60 menit','100 menit','150 menit','200 menit'],ans:2,exp:'WHO dan ACOG merekomendasikan minimal 150 menit olahraga intensitas sedang per minggu, dibagi dalam 3–5 sesi. Ini setara dengan hanya 30 menit per hari, 5 hari seminggu.'},
+  {q:'Metode paling mudah untuk mengukur intensitas olahraga yang aman saat hamil adalah…',opts:['Mengukur detak jantung dengan smartwatch','Talk test — masih bisa bicara kalimat penuh','Mengukur suhu tubuh','Menghitung langkah kaki'],ans:1,exp:'"Talk test" adalah metode yang direkomendasikan panduan terkini. Jika masih bisa berbicara dalam kalimat penuh tanpa tersengal, intensitasnya aman. Batasan denyut jantung kaku (seperti 140 bpm) sudah tidak lagi digunakan.'},
+  {q:'Olahraga manakah yang paling direkomendasikan untuk ibu hamil trimester dua?',opts:['Lari sprint','Renang dan aqua aerobik','Bela diri','HIIT training'],ans:1,exp:'Renang dan aqua aerobik adalah pilihan terbaik karena air menopang berat badan sehingga tidak ada tekanan pada sendi, sekaligus melatih kardio dan otot seluruh tubuh. Risiko cedera sangat rendah.'},
+  {q:'Mengapa posisi telentang penuh harus dihindari setelah minggu ke-16?',opts:['Menyebabkan mual','Menekan vena cava dan mengurangi aliran darah ke janin','Menyebabkan kram kaki','Meningkatkan tekanan darah'],ans:1,exp:'Posisi telentang dapat menekan vena cava inferior (pembuluh darah besar yang membawa darah kembali ke jantung). Ini bisa mengurangi aliran darah ke janin. Gunakan bantal di sisi kiri untuk memiringkan tubuh sedikit.'},
+  {q:'Hormon apa yang membuat ligamen lebih lentur di trimester kedua, sekaligus meningkatkan risiko cedera?',opts:['Estrogen','Progesteron','Relaksin','Oksitosin'],ans:2,exp:'Hormon relaksin diproduksi selama kehamilan untuk melunakkan ligamen dan mempersiapkan panggul untuk persalinan. Efek sampingnya: semua ligamen tubuh jadi lebih rentan cedera jika dipaksakan.'},
+  {q:'Latihan Kegel menargetkan otot…',opts:['Perut (abs)','Dasar panggul','Punggung bawah','Paha dalam'],ans:1,exp:'Latihan Kegel memperkuat otot dasar panggul yang menopang rahim, kandung kemih, dan usus. Otot ini sangat penting untuk persalinan yang lebih lancar dan pemulihan pascapersalinan yang lebih cepat.'},
+  {q:'Tanda bahaya yang mengharuskan ibu SEGERA berhenti olahraga dan menghubungi dokter adalah…',opts:['Berkeringat ringan','Sedikit ngos-ngosan','Perdarahan dari kelamin','Denyut jantung sedikit meningkat'],ans:2,exp:'Perdarahan adalah tanda bahaya yang memerlukan evaluasi medis segera. Tanda bahaya lain termasuk kontraksi teratur, nyeri dada, pusing berat, dan sesak napas yang tiba-tiba parah.'},
+  {q:'Ibu hamil yang sebelumnya tidak pernah berolahraga sebaiknya memulai dengan…',opts:['Langsung 150 menit/minggu','Olahraga 10–15 menit/hari dan tingkatkan bertahap','Tidak perlu olahraga sama sekali','Olahraga 60 menit sekaligus 2x/minggu'],ans:1,exp:'Prinsip progresivitas berlaku: mulai kecil, konsisten, tingkatkan bertahap. 10–15 menit jalan santai sehari sudah sangat baik sebagai awal. Tambah 5 menit setiap minggu hingga mencapai 30 menit per sesi.'},
+  {q:'Aktivitas fisik mana yang harus DIHINDARI sepenuhnya selama kehamilan trimester dua?',opts:['Jalan kaki','Yoga kehamilan','Menyelam scuba','Renang gaya bebas'],ans:2,exp:'Menyelam scuba dilarang keras karena perubahan tekanan saat menyelam dapat menyebabkan emboli gas pada janin (yang tidak bisa melakukan dekompresi sendiri). Bahaya ini tidak terkait dengan kondisi fisik ibu, melainkan fisiologi janin.'}
+];
+let qCurr = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  const c = document.getElementById('quizContainer');
+  if(!c) return;
+  if(qCurr >= quizData.length) { showQuizResult(); return; }
+  const q = quizData[qCurr];
+  c.innerHTML =
+    '<div class="quiz-q-num">Soal '+(qCurr+1)+' dari '+quizData.length+'</div>'+
+    '<div class="quiz-q-text">'+q.q+'</div>'+
+    '<div class="quiz-options">'+
+    q.opts.map((o,i)=>'<button class="quiz-opt" onclick="answerQuiz('+i+')">'+o+'</button>').join('')+
+    '</div>'+
+    '<div class="quiz-exp" id="qexp">'+q.exp+'</div>'+
+    '<div id="qnext" style="display:none;margin-top:16px">'+
+    (qCurr<quizData.length-1
+      ?'<button class="btn btn-teal" onclick="nextQuiz()">Soal Berikutnya →</button>'
+      :'<button class="btn btn-teal" onclick="showQuizResult()">Lihat Hasil →</button>')+
+    '</div>'+
+    '<div class="quiz-prog-text">Skor saat ini: '+qScore+' / '+qCurr+'</div>';
+}
+function answerQuiz(chosen) {
+  if(qAnswered) return;
+  qAnswered = true;
+  const q = quizData[qCurr];
+  document.querySelectorAll('.quiz-opt').forEach((btn,idx) => {
+    btn.disabled = true;
+    if(idx===q.ans) btn.classList.add('correct');
+    else if(idx===chosen) btn.classList.add('wrong');
+  });
+  if(chosen===q.ans) qScore++;
+  document.getElementById('qexp').classList.add('show');
+  document.getElementById('qnext').style.display = 'block';
+}
+function nextQuiz() { qCurr++; qAnswered=false; renderQuiz(); }
+function showQuizResult() {
+  const pct = Math.round((qScore/quizData.length)*100);
+  let level, title, interp, strength, area;
+  if(pct<50){level='low';title='Terus Belajar, Kamu Bisa!';interp='Masih ada banyak informasi penting yang perlu didalami. Coba baca ulang kartu belajar, terutama bagian tanda bahaya dan jenis olahraga.';strength='Kamu sudah sadar bahwa olahraga penting saat hamil — itu langkah pertama yang luar biasa!';area='Fokus ulang pada: jenis olahraga yang aman, tanda bahaya, dan panduan intensitas.';}
+  else if(pct<80){level='mid';title='Sudah Cukup Paham!';interp='Pemahaman dasarmu baik. Beberapa detail penting seperti hormon relaksin dan aturan posisi mungkin masih perlu diperdalam.';strength='Kamu memahami prinsip utama olahraga aman saat hamil dan rekomendasi durasinya.';area='Perdalam: tanda-tanda bahaya yang spesifik, efek hormon relaksin, dan aktivitas yang dilarang.';}
+  else{level='high';title='Luar Biasa! Kamu Siap Aktif!';interp='Pemahamanmu tentang aktivitas fisik di trimester dua sangat baik dan komprehensif.';strength='Kamu memahami semua aspek penting — dari intensitas, jenis olahraga, tanda bahaya, hingga manfaat spesifik.';area='Lanjutkan ke modul Nutrisi Trimester Dua untuk melengkapi pengetahuanmu.';}
+  const bars = quizData.map((_,i)=>'<div class="insight-bar'+(i<qScore?' fill-'+level:'')+'"></div>').join('');
+  document.getElementById('quizContainer').innerHTML =
+    '<div class="insight-score-display">'+
+    '<span class="insight-score-num">'+qScore+'</span><span class="insight-score-max"> / '+quizData.length+'</span>'+
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">'+pct+'% benar</div></div>'+
+    '<div class="insight-meter">'+bars+'</div>'+
+    '<div class="insight-block" style="background:#F0FFF8;border:.5px solid rgba(29,158,117,.15)">'+
+    '<div class="insight-block-label" style="color:var(--teal)">'+title+'</div>'+
+    '<div class="insight-block-text" style="color:var(--muted)">'+interp+'</div></div>'+
+    '<div class="insight-block" style="background:var(--teal-light)">'+
+    '<div class="insight-block-label" style="color:#0F6E56">Kekuatanmu</div>'+
+    '<div class="insight-block-text" style="color:#085041">'+strength+'</div></div>'+
+    '<div class="insight-block" style="background:var(--amber-light)">'+
+    '<div class="insight-block-label" style="color:var(--amber)">Area peningkatan</div>'+
+    '<div class="insight-block-text" style="color:#633806">'+area+'</div></div>'+
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+    '<button class="btn btn-outline" onclick="qCurr=0;qScore=0;qAnswered=false;renderQuiz()">Ulangi Kuis</button>'+
+    '<button class="btn btn-teal" onclick="goTo(13)">Lanjutkan ke Refleksi →</button></div>';
+}
+renderQuiz();
+
+/* ─── REFLECTION ──────────────────────────────────────────────── */
+function setRefl(btn) {
+  const pair = btn.closest('.refl-btns');
+  pair.querySelectorAll('.refl-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+/* ─── ACTION PLAN ─────────────────────────────────────────────── */
+function toggleAction(el) {
+  el.classList.toggle('checked');
+  const all = document.querySelectorAll('#s13 .action-item');
+  const done = document.querySelectorAll('#s13 .action-item.checked').length;
+  document.getElementById('actionCounter').textContent = done + ' dari ' + all.length + ' selesai';
+}
+</script>
+<script>/* Temanii bridge: laporkan progres modul ke aplikasi induk */
+(function(){function send(){var el=document.getElementById('navStep');if(!el)return;var m=(el.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;try{parent.postMessage({type:'temanii-module-progress',step:+m[1],total:+m[2],path:location.pathname},'*')}catch(e){}}
+function init(){var el=document.getElementById('navStep');if(!el)return;new MutationObserver(send).observe(el,{childList:true,characterData:true,subtree:true});send();}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();</script>
+</body>
+</html>
