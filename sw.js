@@ -1,6 +1,48 @@
 // Service worker Temanii — offline-first
-const VERSION = 'temanii-v3.0.0';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'assets/css/app.css', 'assets/js/a11y.js', 'assets/js/admin.js', 'assets/js/ai.js', 'assets/js/api.js', 'assets/js/app.js', 'assets/js/config.js', 'assets/js/content.js', 'assets/js/core.js', 'assets/js/courses.js', 'assets/js/db.js', 'assets/js/gamify.js', 'assets/js/nakes.js', 'assets/js/player.js', 'assets/js/rules.js', 'assets/js/store.js', 'assets/js/tour.js', 'assets/js/ui.js', 'assets/js/util.js', 'assets/js/views-a11y.js', 'assets/js/views-health.js', 'assets/js/views-home.js', 'assets/js/views-learn.js', 'assets/fonts/plus-jakarta-sans-latin-400-normal.woff2', 'assets/fonts/plus-jakarta-sans-latin-500-normal.woff2', 'assets/fonts/plus-jakarta-sans-latin-600-normal.woff2', 'assets/fonts/plus-jakarta-sans-latin-700-normal.woff2', 'assets/fonts/plus-jakarta-sans-latin-800-normal.woff2', 'assets/icons/apple-touch-icon.png', 'assets/icons/favicon-32.png', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/maskable-512.png', 'assets/icons/sprite.svg'];
+const VERSION = 'temanii-v4.0.1';
+const SHELL = [
+  './',
+  'assets/css/app.css',
+  'assets/fonts/plus-jakarta-sans-latin-400-normal.woff2',
+  'assets/fonts/plus-jakarta-sans-latin-500-normal.woff2',
+  'assets/fonts/plus-jakarta-sans-latin-600-normal.woff2',
+  'assets/fonts/plus-jakarta-sans-latin-700-normal.woff2',
+  'assets/fonts/plus-jakarta-sans-latin-800-normal.woff2',
+  'assets/icons/apple-touch-icon.png',
+  'assets/icons/favicon-32.png',
+  'assets/icons/icon-192.png',
+  'assets/icons/icon-512.png',
+  'assets/icons/maskable-512.png',
+  'assets/icons/sprite.svg',
+  'assets/js/a11y.js',
+  'assets/js/admin.js',
+  'assets/js/ai.js',
+  'assets/js/api.js',
+  'assets/js/app.js',
+  'assets/js/auth.js',
+  'assets/js/config.js',
+  'assets/js/content.js',
+  'assets/js/core.js',
+  'assets/js/courses.js',
+  'assets/js/crypto.js',
+  'assets/js/db.js',
+  'assets/js/gamify.js',
+  'assets/js/nakes.js',
+  'assets/js/player.js',
+  'assets/js/popup.js',
+  'assets/js/privacy.js',
+  'assets/js/rules.js',
+  'assets/js/store.js',
+  'assets/js/tour.js',
+  'assets/js/ui.js',
+  'assets/js/util.js',
+  'assets/js/views-a11y.js',
+  'assets/js/views-health.js',
+  'assets/js/views-home.js',
+  'assets/js/views-learn.js',
+  'index.html',
+  'manifest.webmanifest'
+];
 const MODULES = 'temanii-content';
 const RUNTIME = 'temanii-runtime';
 

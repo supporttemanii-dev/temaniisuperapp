@@ -1,4 +1,4 @@
-# Temanii v3 — Pendamping kesehatan keluarga sepanjang hayat
+# Temanii v4 — Pendamping kesehatan keluarga sepanjang hayat
 
 PWA (Progressive Web App) mobile-first untuk keluarga Indonesia: **promil → hamil → nifas → bayi → balita → anak → remaja → dewasa → lansia**.
 Setiap anggota keluarga punya **catatan kesehatan pribadi (PHR)**, dan kader/bidan di wilayahnya bisa memantau keluarga yang mengizinkan.
@@ -19,8 +19,12 @@ Setiap anggota keluarga punya **catatan kesehatan pribadi (PHR)**, dan kader/bid
 | Kartu kesehatan siap cetak/PDF, unduh & pulihkan data | |
 | Offline-first: tetap jalan tanpa sinyal, sinkron otomatis | |
 | Beranda gaya mobile banking: kartu status per anggota (geser), menu utama, banner, kebiasaan harian | **Admin**: kelola banner, artikel & video YouTube, kelas & modul & kuis, verifikasi petugas |
-| Aksesibilitas: 3 ukuran teks, kontras tinggi, mode gelap, kurangi animasi, mode sederhana lansia, bacakan layar, penanda risiko berupa ikon + teks | Petunjuk (tour) di setiap halaman, otomatis sekali + tombol "?" |
-| Gamifikasi: poin, rangkaian hari aktif, 8 lencana | |
+| Aksesibilitas: 3 ukuran teks, kontras tinggi, mode gelap, kurangi animasi, mode sederhana lansia, penanda risiko berupa ikon + teks | Petunjuk (tour) di setiap halaman, otomatis sekali + tombol "?" |
+| Gamifikasi: poin, rangkaian hari aktif, 8 lencana | Pop-up pengumuman dari admin (sekali tampil, bisa ditarget) |
+| Akun gaya m-banking: daftar (HP, email, username, kata sandi) + kode email, masuk cepat dengan PIN 6 angka, kunci otomatis | |
+| PIN rekam kesehatan per anggota, data tersandi di HP dan server | |
+| Pendamping: akun lain (mis. anak untuk orang tua lansia) dengan izin lihat atau lihat & catat | |
+| Menu beranda sesuai fase hidup + halaman "Semua fitur"; 11 skrining (tambahan: TBC, perkembangan anak, kesiapan persalinan P4K) dan alat hitung gerakan janin | |
 
 ## Struktur
 
@@ -30,14 +34,17 @@ manifest.webmanifest    metadata PWA (ikon, warna, shortcut)
 sw.js                   service worker: cache offline
 assets/css/app.css      desain (Plus Jakarta Sans, token warna fase hidup)
 assets/js/
-  config.js             ← ISI SERVER_KEY (URL server tersandi) setelah backend di-deploy
+  config.js             ← ISI SERVER_URL (URL /exec Apps Script) setelah backend di-deploy
+  auth.js               daftar, masuk, PIN aplikasi, lupa kata sandi, layar kunci
+  crypto.js, privacy.js PIN rekam kesehatan per anggota (AES-GCM) & pendamping
+  popup.js              pop-up pengumuman
   rules.js              aturan klinis bersama (juga dipakai backend)
   content.js            jenis catatan, skrining, panduan singkat
   courses.js            katalog kelas bawaan
   store.js              konten bawaan + konten admin (banner, artikel, modul)
   player.js             pemutar modul belajar
   admin.js              panel admin konten
-  a11y.js, views-a11y.js  aksesibilitas & bacakan layar
+  a11y.js, views-a11y.js  aksesibilitas
   tour.js               petunjuk per halaman
   gamify.js             poin, lencana, kebiasaan harian
   db.js / api.js        penyimpanan lokal + sinkronisasi
@@ -52,7 +59,7 @@ docs/                   panduan backend & catatan untuk pilot
 
 ## Menjalankan
 
-**Mode lokal (tanpa backend)** — langsung jalan. Data hanya di perangkat; dashboard nakes memakai data contoh fiktif.
+**Mode uji (tanpa backend)**: jalan bila `SERVER_URL` kosong. Akun dan data hanya di perangkat, kode verifikasi tidak dikirim, dashboard nakes memakai data contoh fiktif.
 
 ```bash
 cd temanii && python3 -m http.server 8080   # buka http://localhost:8080
@@ -60,7 +67,7 @@ cd temanii && python3 -m http.server 8080   # buka http://localhost:8080
 
 **Deploy frontend**: unggah seluruh folder ke hosting statis HTTPS (GitHub Pages dengan file `CNAME` = temanii.com, Netlify, Cloudflare Pages, Firebase Hosting). Service worker butuh HTTPS.
 
-**Sambungkan backend**: ikuti `docs/PANDUAN-BACKEND.md`, sandikan URL Web App dengan `tools/encode-url.html` (buka di peramban) atau `node tools/encode-url.js "<URL>"`, lalu tempel hasilnya ke `SERVER_KEY` di `assets/js/config.js`. Alamat server tidak ditampilkan di mana pun dalam aplikasi.
+**Sambungkan backend**: ikuti `docs/PANDUAN-BACKEND.md`, lalu tempel URL Web App (berakhiran `/exec`) ke `SERVER_URL` di `assets/js/config.js`. Alamat server tidak ditampilkan di mana pun dalam aplikasi. Bila ingin URL tidak terbaca sebagai teks biasa di file, sandikan dengan `tools/encode-url.html` dan tempel ke `SERVER_KEY` (kosongkan `SERVER_URL`).
 
 > Penyandian hanya menyembunyikan alamat dari tampilan dan pencarian teks biasa. Orang yang membuka alat pengembang peramban tetap bisa melihat permintaan jaringan. Itu sebabnya keamanan data dijaga di server: token sesi, pembatasan wilayah, peran admin, dan log audit.
 

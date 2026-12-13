@@ -14,8 +14,9 @@ export function sheet(html, { onMount, onClose, label = 'Dialog' } = {}) {
   scrim.className = 'scrim';
   scrim.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(label)}"><div class="grab"></div>${html}</div>`;
   let closed = false;
-  const close = () => { if (closed) return; closed = true; scrim.remove(); document.removeEventListener('keydown', onKey); onClose?.(); };
+  const close = () => { if (closed) return; closed = true; scrim.remove(); document.removeEventListener('keydown', onKey); window.removeEventListener('hashchange', close); onClose?.(); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
+  window.addEventListener('hashchange', close);
   scrim.addEventListener('click', (e) => { if (e.target === scrim || e.target.closest('[data-close]')) close(); });
   document.addEventListener('keydown', onKey);
   document.body.appendChild(scrim);
@@ -133,4 +134,12 @@ export function riskIcon(level) {
   const ic = level === 'merah' ? 'octagon-alert' : level === 'kuning' ? 'triangle-alert' : 'circle-check';
   const lb = level === 'merah' ? 'Risiko tinggi' : level === 'kuning' ? 'Perlu dipantau' : 'Aman';
   return `<span class="risk ${level}" role="img" aria-label="${lb}" title="${lb}">${icon(ic)}</span>`;
+}
+
+// Tombol dengan status memuat: await withBusy(btn, async () => {...}, 'Memproses…')
+export async function withBusy(btn, fn, label = 'Memproses…') {
+  if (!btn) return fn();
+  const html = btn.innerHTML; btn.classList.add('loading'); btn.disabled = true;
+  btn.innerHTML = `<span class="spin" aria-hidden="true"></span>${esc(label)}`;
+  try { return await fn(); } finally { if (document.contains(btn)) { btn.innerHTML = html; btn.disabled = false; btn.classList.remove('loading'); } }
 }

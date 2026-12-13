@@ -6,6 +6,7 @@ import { route, page, go, recordSheet, recordTypePicker, recordRow, pickMemberTh
 import { RECORD_TYPES, SCREENINGS, summarize, chartValue } from './content.js';
 import { recordActions } from './views-home.js';
 import { award } from './gamify.js';
+import { requireUnlocked } from './privacy.js';
 const R = window.TemaniiRules;
 
 // =============== HUB CATATAN ===============
@@ -34,6 +35,7 @@ route('/catat', () => {
 const BANDS = { td: null, suhu: [36, 37.4], hb: null, gerakjanin: null };
 route('/catatan/:mid/:type', ({ mid, type }) => {
   const m = db.member(mid); const def = RECORD_TYPES[type]; if (!m || !def) return go('#/');
+  if (!db.canSee(m.id)) return go(`#/anggota/${m.id}`);
   const recs = db.records(m.id, type);
   const pts = recs.slice().reverse().map((r) => ({ x: r.date, ys: chartValue(type, r.values) }));
   const last = recs[0]; const c = last ? R.classify(type, last.values, m) : null;
@@ -66,62 +68,109 @@ route('/catatan/:mid/:type', ({ mid, type }) => {
 });
 
 // =============== SKRINING ===============
-route('/skrining', () => {
-  const m = db.activeMember();
+const SCR_GROUPS = [['tanda-bahaya', 'Tanda bahaya', 'Kenali kapan harus segera ke fasilitas kesehatan'], ['risiko', 'Risiko kesehatan', 'Penyakit tidak menular, TBC, anemia, risiko jatuh'], ['tumbuh-kembang', 'Tumbuh kembang', 'Perkembangan bayi dan balita'], ['kesiapan', 'Kesiapan', 'Program hamil dan persalinan'], ['jiwa', 'Kesehatan jiwa', 'Perasaan dan stres']];
+route('/skrining', (_, q) => {
+  const ms = db.members();
+  const m = (q.m && db.member(q.m)) || db.activeMember();
   const st = m ? R.stageOf(m) : 'dewasa';
-  const mine = Object.entries(SCREENINGS).filter(([, d]) => d.stages.includes(st));
-  const others = Object.entries(SCREENINGS).filter(([, d]) => !d.stages.includes(st));
-  const row = ([k, d]) => `<a class="li" href="#/skrining/${k}${m ? `?m=${m.id}` : ''}"><div class="badge-ic" style="${d.kind === 'tanda-bahaya' ? 'background:var(--danger-bg);color:var(--danger)' : ''}">${icon(d.icon)}</div><div class="grow"><div class="t">${esc(d.title)}</div><div class="s">${d.questions.length} pertanyaan</div></div>${icon('chevron-right', 'chev')}</a>`;
-  page(`
-    <p class="muted" style="margin-bottom:14px">Skrining membantu mengenali tanda bahaya dan risiko lebih awal. Hasilnya bukan diagnosis.</p>
-    ${m ? `<div class="sec-h" style="margin-top:0"><h2>Untuk ${esc(m.name.split(' ')[0])}</h2></div><div class="list">${mine.map(row).join('')}</div>` : ''}
-    <div class="sec-h"><h2>Skrining lainnya</h2></div><div class="list">${others.map(row).join('')}</div>
+  const all = q.all === '1';
+  const scrColor = (d) => (d.kind === 'tanda-bahaya' ? '#C62F42' : d.kind === 'jiwa' ? '#8A44E6' : d.kind === 'tumbuh-kembang' ? '#3557D6' : d.kind === 'kesiapan' ? '#C23FCC' : '#0B8494');
+  const tile = ([k, d]) => `<a class="scr-tile" href="#/skrining/${k}${m ? `?m=${m.id}` : ''}" style="--c:${scrColor(d)}"><span class="m-ic">${icon(d.icon)}</span><span class="t">${esc(d.title)}</span><span class="s">${d.questions.length} pertanyaan</span></a>`;
+  const list = Object.entries(SCREENINGS).filter(([, d]) => all || d.stages.includes(st));
+  const v = page(`
+    ${ms.length > 1 ? `<div class="chips" style="margin-bottom:10px">${ms.map((x) => `<button class="chip ${x.id === m?.id ? 'on' : ''}" data-m="${x.id}">${esc(x.name.split(' ')[0])}</button>`).join('')}</div>` : ''}
+    <div class="seg" style="margin-bottom:6px"><button class="${all ? '' : 'on'}" data-all="0">Sesuai ${esc(m ? m.name.split(' ')[0] : 'fase')}</button><button class="${all ? 'on' : ''}" data-all="1">Semua skrining (${Object.keys(SCREENINGS).length})</button></div>
+    <p class="small muted" style="margin:10px 0 4px">${all ? 'Semua alat skrining Temanii.' : `Disesuaikan untuk fase ${esc(R.stage(st).long.toLowerCase())}.`} Hasilnya bukan diagnosis.</p>
+    ${SCR_GROUPS.map(([kind, title, desc]) => { const g = list.filter(([, d]) => d.kind === kind); return g.length ? `<div class="sec-h"><h2>${title}</h2></div><p class="tiny muted" style="margin:-6px 0 10px">${desc}</p><div class="scr-grid">${g.map(tile).join('')}</div>` : ''; }).join('')}
   `, { title: 'Skrining', back: 'history', tour: 'skrining' });
+  v.querySelectorAll('[data-m]').forEach((b) => b.onclick = () => go(`#/skrining?m=${b.dataset.m}${all ? '&all=1' : ''}`));
+  v.querySelectorAll('[data-all]').forEach((b) => b.onclick = () => go(`#/skrining?${m ? `m=${m.id}&` : ''}all=${b.dataset.all}`));
 });
 
 route('/skrining/:id', ({ id }, q) => {
   const d = SCREENINGS[id]; if (!d) return go('#/skrining');
   const m = (q.m && db.member(q.m)) || db.activeMember();
-  const ans = new Array(d.questions.length).fill(null);
+  if (m && !db.canSee(m.id)) return requireUnlocked(m, () => go(location.hash)) || page(`<div class="empty">${icon('lock')}<p>Buka kunci rekam kesehatan ${esc(m.name)} untuk menyimpan skrining.</p></div>`, { title: 'Skrining', back: 'history' });
+  const canSave = m && !(m.shared && m.shared.perm !== 'catat');
+  const mo = m?.dob ? R.months(m.dob, new Date()) : 999;
+  const qs = d.questions.filter((x) => !x.when || x.when(mo));
+  const ans = new Array(qs.length).fill(null);
   const v = page(`
-    <h1 style="font-size:22px">${esc(d.title)}</h1>
-    ${m ? `<p class="small muted" style="margin:2px 0 10px">Untuk ${esc(m.name)}</p>` : ''}
+    <div class="row" style="margin-bottom:10px"><div class="badge-ic" style="${d.kind === 'tanda-bahaya' ? 'background:var(--danger-bg);color:var(--danger)' : ''}">${icon(d.icon)}</div><div class="grow"><h1 style="font-size:var(--t-xl)">${esc(d.title)}</h1>${m ? `<p class="small muted">Untuk ${esc(m.name)}</p>` : ''}</div></div>
     <p class="muted" style="margin-bottom:12px">${esc(d.intro)}</p>
-    <div class="list" id="qs">${d.questions.map((qq, i) => `<div class="q" data-i="${i}"><div class="qt">${i + 1}. ${esc(qq.q)}</div><div class="opts">${qq.options.map((o, j) => `<button type="button" data-j="${j}">${esc(o.label)}</button>`).join('')}</div></div>`).join('')}</div>
+    <div class="pbar" style="margin-bottom:12px"><i id="prog" style="width:0%"></i></div>
+    <div class="list" id="qs">${qs.map((qq, i) => `<div class="q" data-i="${i}"><div class="qt">${i + 1}. ${esc(qq.q)}</div><div class="opts" role="radiogroup">${qq.options.map((o, j) => `<button type="button" role="radio" aria-checked="false" data-j="${j}">${esc(o.label)}</button>`).join('')}</div></div>`).join('')}</div>
     <div id="err" class="notice danger" hidden style="margin-top:12px"></div>
     <button class="btn block" id="done" style="margin-top:14px">Lihat hasil</button>
-    <p class="tiny muted" style="margin-top:10px">Skrining ini disusun untuk edukasi dan deteksi dini. Selalu ikuti arahan tenaga kesehatan.</p>
+    ${m && !canSave ? `<p class="tiny muted" style="margin-top:8px">Izin Anda hanya melihat, sehingga hasil tidak disimpan ke rekam kesehatan.</p>` : ''}
+    <p class="tiny muted" style="margin-top:10px">Skrining ini untuk edukasi dan deteksi dini, bukan diagnosis. Selalu ikuti arahan tenaga kesehatan.</p>
   `, { title: 'Skrining', back: 'history' });
   v.querySelector('#qs').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-j]'); if (!b) return;
     const qEl = b.closest('.q'); const i = +qEl.dataset.i;
-    qEl.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
-    ans[i] = d.questions[i].options[+b.dataset.j].score;
+    qEl.querySelectorAll('button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); });
+    ans[i] = qs[i].options[+b.dataset.j].score;
+    v.querySelector('#prog').style.width = `${Math.round((ans.filter((a) => a !== null).length / qs.length) * 100)}%`;
+    const nx = v.querySelector(`.q[data-i="${i + 1}"]`); if (nx && ans[i + 1] === null) nx.scrollIntoView({ block: 'center', behavior: db.get().prefs.motion ? 'auto' : 'smooth' });
   });
   v.querySelector('#done').onclick = () => {
-    if (ans.some((a) => a === null)) { const e = v.querySelector('#err'); e.hidden = false; e.textContent = `Masih ada ${ans.filter((a) => a === null).length} pertanyaan yang belum dijawab.`; return; }
-    const res = d.evaluate(ans);
-    if (m) award('screening');
-    if (m) db.saveScreening({ member_id: m.id, type: id, title: d.title, answers: ans, level: res.level, label: res.label, score: ans.reduce((a, b) => a + b, 0) });
+    if (ans.some((a) => a === null)) { const e = v.querySelector('#err'); e.hidden = false; e.textContent = `Masih ada ${ans.filter((a) => a === null).length} pertanyaan yang belum dijawab.`; v.querySelector('.q:has(.opts:not(:has(.on)))')?.scrollIntoView({ block: 'center' }); return; }
+    const res = d.evaluate(ans, qs);
+    if (canSave) {
+      try { db.saveScreening({ member_id: m.id, type: id, title: d.title, answers: ans, level: res.level, label: res.label, score: ans.reduce((a, b) => a + b, 0) }); award('screening'); } catch (x) { toast(x.message); }
+    }
     const cls = res.level === 'merah' ? 'danger' : res.level === 'kuning' ? 'warn' : 'ok';
-    sheet(`<div class="result ${cls}"><div class="small b" style="opacity:.75">Hasil skrining</div><h2>${esc(res.label)}</h2><p>${esc(res.advice)}</p></div>
-      ${res.level === 'merah' ? `<a class="btn danger block" href="tel:119" style="margin-top:12px">${icon('phone')} Hubungi 119</a>` : ''}
-      ${m && db.get().settings.consentShare && res.level !== 'hijau' ? `<p class="small muted" style="margin-top:12px">${icon('share-2', 'sm')} Hasil ini akan terlihat oleh kader/bidan di wilayah Anda setelah tersinkron.</p>` : ''}
-      <div class="grid2" style="margin-top:12px"><a class="btn line" href="#/ai">${icon('sparkles')} Tanya AI</a><button class="btn" data-close id="ok">Selesai</button></div>`, {
-      label: 'Hasil skrining', onClose: () => go(m ? `#/anggota/${m.id}?tab=skrining` : '#/skrining'),
+    const ic = res.level === 'merah' ? 'octagon-alert' : res.level === 'kuning' ? 'triangle-alert' : 'circle-check';
+    sheet(`<div class="result ${cls}"><div class="small b" style="opacity:.75">Hasil skrining</div><h2>${icon(ic)} ${esc(res.label)}</h2><p>${esc(res.advice)}</p></div>
+      ${res.level === 'merah' ? `<a class="btn solid-danger block" href="tel:119" style="margin-top:12px">${icon('phone')} Hubungi 119</a>` : ''}
+      ${canSave && db.get().settings.consentShare && res.level !== 'hijau' && !db.isLocked(m.id) ? `<p class="small muted" style="margin-top:12px">${icon('share-2', 'sm')} Hasil ini akan terlihat oleh kader/bidan di wilayah Anda setelah tersinkron.</p>` : ''}
+      <div class="grid2" style="margin-top:12px"><a class="btn line" href="#/ai" data-close>${icon('sparkles')} Tanya AI</a><button class="btn" data-close id="ok">Selesai</button></div>`, {
+      label: 'Hasil skrining', onClose: () => { if (!location.hash.startsWith('#/ai')) go(m ? `#/anggota/${m.id}?tab=skrining` : '#/skrining'); },
     });
   };
 });
 
 // =============== ALAT HITUNG ===============
-const TOOLS = [['hpl', 'Hari perkiraan lahir (HPL)', 'baby'], ['subur', 'Kalender masa subur', 'calendar'], ['imt', 'Indeks massa tubuh (IMT)', 'scale'], ['usia', 'Usia anak hari ini', 'clock']];
+export const TOOLS = [['hpl', 'Hari perkiraan lahir (HPL)', 'baby', '#C23FCC'], ['janin', 'Hitung gerakan janin', 'footprints', '#8A44E6'], ['subur', 'Kalender masa subur', 'calendar', '#EC4F8C'], ['imt', 'Indeks massa tubuh (IMT)', 'gauge', '#2C8A47'], ['usia', 'Usia anak hari ini', 'clock', '#3557D6']];
 route('/alat', () => {
-  page(`<div class="list">${TOOLS.map(([k, l, i]) => `<a class="li" href="#/alat/${k}"><div class="badge-ic">${icon(i)}</div><div class="grow t">${l}</div>${icon('chevron-right', 'chev')}</a>`).join('')}</div>`, { title: 'Alat hitung', back: 'history' });
+  page(`<div class="list">${TOOLS.map(([k, l, i, c]) => `<a class="li" href="#/alat/${k}"><div class="badge-ic" style="background:${c}1F;color:${c}">${icon(i)}</div><div class="grow t">${l}</div>${icon('chevron-right', 'chev')}</a>`).join('')}</div>`, { title: 'Alat hitung', back: 'history' });
+});
+
+route('/alat/janin', (_, q) => {
+  const m = (q.m && db.member(q.m)) || db.members().find((x) => R.stageOf(x) === 'hamil') || db.activeMember();
+  let count = 0, start = null, timer;
+  const v = page(`
+    <div class="card" style="text-align:center">
+      <p class="muted small">Berbaring miring ke kiri, lalu ketuk tombol setiap kali merasakan gerakan janin (tendangan, putaran, atau dorongan).</p>
+      <div style="font-size:72px;font-weight:800;letter-spacing:-.04em;line-height:1;margin:16px 0 4px" id="cnt" aria-live="polite">0</div>
+      <div class="small muted">gerakan · <span id="tm">00:00</span></div>
+      <div class="pbar" style="margin:14px auto 18px;max-width:260px"><i id="pg" style="width:0%"></i></div>
+      <button class="btn block" id="tap" style="min-height:96px;font-size:var(--t-l);border-radius:24px">${icon('footprints', 'lg')} Ada gerakan</button>
+      <div class="grid2" style="margin-top:10px"><button class="btn line sm" id="undo">Batalkan satu</button><button class="btn line sm" id="reset">Mulai ulang</button></div>
+    </div>
+    <div id="res" style="margin-top:14px"></div>
+    <div class="notice info" style="margin-top:14px">${icon('info')}<div>Menurut Buku KIA, janin sehat bergerak <b>minimal 10 kali dalam 12 jam</b> (usia kehamilan 28 minggu ke atas). Bila kurang, segera periksa ke bidan atau puskesmas.</div></div>
+  `, { title: 'Hitung gerakan janin', back: 'history' });
+  const fmt = (ms) => { const s2 = Math.floor(ms / 1000); return `${String(Math.floor(s2 / 3600)).padStart(1, '0')}:${String(Math.floor((s2 % 3600) / 60)).padStart(2, '0')}:${String(s2 % 60).padStart(2, '0')}`; };
+  const draw = () => {
+    v.querySelector('#cnt').textContent = count; v.querySelector('#pg').style.width = `${Math.min(100, count * 10)}%`;
+    if (count >= 10) {
+      clearInterval(timer);
+      v.querySelector('#res').innerHTML = `<div class="result ok"><h2>${icon('circle-check')} 10 gerakan tercapai</h2><p>Dalam ${fmt(Date.now() - start)}. Janin aktif.</p></div>${m ? `<button class="btn block" id="save" style="margin-top:10px">${icon('check')} Simpan ke catatan ${esc(m.name.split(' ')[0])}</button>` : ''}`;
+      v.querySelector('#save')?.addEventListener('click', () => { if (!db.canSee(m.id)) return requireUnlocked(m, () => v.querySelector('#save').click()); try { db.saveRecord({ member_id: m.id, type: 'gerakjanin', date: todayStr(), values: { count: 10 } }); award('record'); toast('Tersimpan'); go(`#/catatan/${m.id}/gerakjanin`); } catch (x) { toast(x.message); } });
+    }
+  };
+  v.querySelector('#tap').onclick = () => {
+    if (!start) { start = Date.now(); timer = setInterval(() => { if (!document.contains(v)) return clearInterval(timer); v.querySelector('#tm').textContent = fmt(Date.now() - start); }, 1000); }
+    if (count < 10) { count++; if (navigator.vibrate && db.get().prefs.haptics) navigator.vibrate(15); draw(); }
+  };
+  v.querySelector('#undo').onclick = () => { if (count > 0 && count < 10) { count--; draw(); } };
+  v.querySelector('#reset').onclick = () => { clearInterval(timer); count = 0; start = null; v.querySelector('#tm').textContent = '00:00'; v.querySelector('#res').innerHTML = ''; draw(); };
 });
 
 route('/alat/:id', ({ id }, q) => {
   const m = (q.m && db.member(q.m)) || db.activeMember();
-  const T = TOOLS.find((t) => t[0] === id); if (!T) return go('#/alat');
+  const T = TOOLS.find((t) => t[0] === id); if (!T || id === 'janin') return go('#/alat');
   let form = '', calc;
   if (id === 'hpl') {
     form = `<div class="field"><label for="x1">Hari pertama haid terakhir (HPHT)</label><input class="input" type="date" id="x1" max="${todayStr()}" value="${esc(m?.hpht || '')}"></div>`;

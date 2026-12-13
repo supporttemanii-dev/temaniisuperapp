@@ -17,6 +17,15 @@
 - Semua tautan Mayar (temanii.myr.id) dihapus.
 - Alamat server disandikan di `config.js` dan menu pengaturan server dihapus dari aplikasi.
 
+## Perubahan v4
+
+- Login fungsional: daftar dengan nomor HP, email, username dan kata sandi, verifikasi kode lewat email, lalu PIN 6 angka untuk masuk cepat (seperti m-banking). HP baru wajib verifikasi kode email.
+- Pendamping dengan akun sendiri + kode undangan, izin "lihat" atau "lihat & catat", bisa dicabut.
+- PIN rekam kesehatan per anggota: data tersandi di HP dan server. Petugas tidak bisa melihat data yang dikunci, dan data tidak bisa dipulihkan bila PIN lupa.
+- Teman AI memakai Gemini lewat server dengan pemilihan model otomatis; ada tombol Tes AI untuk admin.
+- Fitur "bacakan" dihapus. Ditambah layar pembuka, indikator loading, dan pop-up pengumuman dari admin.
+- Skrining baru: TBC, perkembangan anak (sesuai usia), kesiapan persalinan (P4K). Alat baru: hitung gerakan janin.
+
 ## Daftar periksa sebelum uji coba dengan warga sungguhan
 
 1. **Tinjauan klinis**: minta bidan/dokter/Dinkes mitra memeriksa ambang batas di `assets/js/rules.js`, butir skrining di `content.js`, dan **isi 73 modul** lewat panel admin. Contoh yang perlu dicek: modul imunisasi bayi memakai jadwal lama (OPV-0 saat lahir) yang berbeda dengan KMK 1098/2024 yang dipakai fitur jadwal aplikasi, dan beberapa modul menyebut dosis obat (mis. parasetamol per kgBB) yang sebaiknya diserahkan ke petugas.
@@ -24,7 +33,8 @@
 3. **Kerja sama daerah**: MoU/PKS dengan Dinkes atau puskesmas yang mengatur siapa yang boleh melihat data warga dan untuk apa.
 4. **AI**: gunakan Gemini paid tier atau Vertex AI agar data tidak dipakai untuk pelatihan model. Tinjau sampel `AILog` secara berkala.
 5. **Registrasi**: cek kewajiban Penyelenggara Sistem Elektronik (PSE) Lingkup Privat di Komdigi, serta apakah fitur skrining termasuk kategori perangkat lunak kesehatan yang diatur Kemenkes.
-6. **Akun Google**: gunakan akun organisasi (Google Workspace) sebagai pemilik Spreadsheet dan Apps Script, aktifkan verifikasi 2 langkah, dan batasi siapa yang punya akses edit ke Spreadsheet.
+6. **PIN rekam kesehatan**: jelaskan ke warga saat sosialisasi bahwa data yang dikunci PIN tidak bisa dipulihkan bila PIN lupa, dan tidak terlihat oleh petugas.
+7. **Akun Google**: gunakan akun organisasi (Google Workspace) sebagai pemilik Spreadsheet dan Apps Script, aktifkan verifikasi 2 langkah, dan batasi siapa yang punya akses edit ke Spreadsheet.
 
 ## Metrik yang bisa ditampilkan ke investor/Dinkes
 
@@ -33,5 +43,5 @@ Semua bisa dihitung dari sheet: keluarga terdaftar, anggota per fase, catatan pe
 ## Peta jalan teknis yang disarankan
 
 1. **Pilot 1–3 desa** (sekarang): Sheets + Apps Script, mode offline, verifikasi manual petugas.
-2. **Skala kecamatan**: pindah database ke Firestore/Supabase, push notification (FCM), login OTP WhatsApp, grafik pertumbuhan anak dengan z-score WHO (butuh tabel LMS resmi).
+2. **Skala kecamatan**: pindah database ke Firestore/Supabase, push notification (FCM), kode verifikasi via WhatsApp/SMS (saat ini email), grafik pertumbuhan anak dengan z-score WHO (butuh tabel LMS resmi).
 3. **Skala kabupaten**: integrasi SATUSEHAT (FHIR), dashboard Dinkes, laporan otomatis PWS-KIA.

@@ -1,13 +1,15 @@
 // Titik masuk aplikasi Temanii
 import { db } from './db.js';
 import { CONFIG } from './config.js';
-import { dispatch } from './core.js';
+import { dispatch, appLock } from './core.js';
 import { sync } from './api.js';
 import { toast } from './ui.js';
 import { daysBetween, todayStr } from './util.js';
 import { applyPrefs } from './a11y.js';
 import { refreshContent, courses } from './store.js';
 import { setCoursesRef, checkBadges } from './gamify.js';
+import { hasDevicePin, ensurePin } from './auth.js';
+import { maybePopup } from './popup.js';
 import './views-home.js';
 import './views-a11y.js';
 import './views-health.js';
@@ -19,15 +21,22 @@ const R = window.TemaniiRules;
 
 applyPrefs();
 setCoursesRef(courses());
-window.addEventListener('hashchange', dispatch);
-window.addEventListener('online', () => { toast('Kembali online'); sync().then(dispatch).catch(() => {}); });
-window.addEventListener('offline', () => { toast('Anda offline. Catatan tetap tersimpan di perangkat.'); dispatch(); });
+window.addEventListener('hashchange', () => { dispatch(); maybePopup(); });
+window.addEventListener('online', () => { toast('Kembali online'); sync().then(() => { if (['', '#/'].includes(location.hash)) dispatch(); }).catch(() => {}); });
+window.addEventListener('offline', () => { toast('Anda offline. Catatan tetap tersimpan di perangkat.'); });
 
-dispatch();
-if (db.get().session) checkBadges();
+// ---------- mulai: layar pembuka → kunci PIN → aplikasi ----------
+const t0 = Date.now();
+const s0 = db.get();
+if (s0.session) {
+  if (hasDevicePin()) { appLock.locked = true; appLock.next = (location.hash || '#/').replace(/^#/, ''); }
+}
+if (s0.session && !hasDevicePin()) ensurePin(); else dispatch();
+if (s0.session) checkBadges();
+setTimeout(() => { const sp = document.getElementById('splash'); if (sp) { sp.classList.add('hide'); setTimeout(() => sp.remove(), 500); } maybePopup(); }, Math.max(0, 900 - (Date.now() - t0)));
 
 // sinkronisasi berkala + konten admin
-if (db.get().session?.mode === 'server') { sync().catch(() => {}); refreshContent().then(() => { if (location.hash === '#/' || location.hash === '') dispatch(); }); }
+if (db.get().session?.mode === 'server') { refreshContent().then(() => maybePopup()); }
 setInterval(() => { if (document.visibilityState === 'visible') sync().catch(() => {}); }, CONFIG.SYNC_INTERVAL_MS);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync().catch(() => {}); });
 

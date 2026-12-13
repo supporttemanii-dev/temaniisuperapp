@@ -17,7 +17,7 @@ const KUNJ = [
   ['POSYANDU', 'Posyandu'], ['POSBINDU', 'Posbindu / skrining PTM'], ['LANSIA', 'Posyandu lansia'], ['PUSKESMAS', 'Puskesmas / klinik'], ['RS', 'Rumah sakit'], ['RUMAH', 'Kunjungan rumah kader/bidan'], ['LAIN', 'Lainnya'],
 ];
 export const RECORD_TYPES = {
-  berat: { label: 'Berat badan', icon: 'weight', unit: 'kg', stages: ALL, chart: true, fields: [{ k: 'value', label: 'Berat', type: 'number', unit: 'kg', step: 0.01, min: 0.3, max: 300 }] },
+  berat: { label: 'Berat badan', icon: 'scale', unit: 'kg', stages: ALL, chart: true, fields: [{ k: 'value', label: 'Berat', type: 'number', unit: 'kg', step: 0.01, min: 0.3, max: 300 }] },
   tinggi: { label: 'Tinggi / panjang badan', icon: 'ruler', unit: 'cm', stages: ALL, chart: true, fields: [{ k: 'value', label: 'Tinggi', type: 'number', unit: 'cm', step: 0.1, min: 20, max: 230 }] },
   lk: { label: 'Lingkar kepala', icon: 'baby', unit: 'cm', stages: ['bayi', 'balita'], chart: true, fields: [{ k: 'value', label: 'Lingkar kepala', type: 'number', unit: 'cm', step: 0.1, min: 20, max: 60 }] },
   lila: { label: 'Lingkar lengan atas (LiLA)', icon: 'ruler', unit: 'cm', stages: ['promil', 'hamil', 'nifas', 'remaja', 'dewasa', 'balita'], chart: true, fields: [{ k: 'value', label: 'LiLA', type: 'number', unit: 'cm', step: 0.1, min: 8, max: 60 }] },
@@ -171,7 +171,67 @@ export const SCREENINGS = {
       return { level: 'hijau', label: 'Risiko rendah', advice: 'Terus makan bergizi seimbang dan minum TTD sesuai program sekolah.' };
     },
   },
+  'tbc': {
+    stages: ['anak', 'remaja', 'dewasa', 'lansia', 'hamil', 'nifas', 'promil', 'balita'], icon: 'activity', title: 'Gejala TBC', kind: 'risiko',
+    intro: 'Skrining gejala tuberkulosis (TBC). Pemeriksaan dan pengobatan TBC gratis di puskesmas.',
+    questions: [
+      { q: 'Batuk terus-menerus selama 2 minggu atau lebih?', options: YN, key: 'batuk' },
+      { q: 'Batuk berdahak bercampur darah?', options: YN, key: 'darah' },
+      { q: 'Demam tidak terlalu tinggi lebih dari 2 minggu?', options: YN },
+      { q: 'Berkeringat malam tanpa beraktivitas?', options: YN },
+      { q: 'Berat badan turun atau nafsu makan berkurang tanpa sebab jelas?', options: YN },
+      { q: 'Tinggal serumah atau sering kontak dengan penderita TBC?', options: YN, key: 'kontak' },
+    ],
+    evaluate: (a) => {
+      const n = a.reduce((x, y) => x + (y || 0), 0);
+      if (a[1] === 1) return { level: 'merah', label: 'Batuk darah', advice: 'Segera periksa ke puskesmas atau rumah sakit hari ini. Gunakan masker dan tutup mulut saat batuk.' };
+      if (a[0] === 1 || n >= 2 || a[5] === 1) return { level: 'kuning', label: 'Terduga TBC', advice: 'Periksakan dahak ke puskesmas (gratis). Gunakan masker, buka jendela rumah agar udara mengalir, dan ajak keluarga yang kontak untuk diperiksa juga.' };
+      return { level: 'hijau', label: 'Tidak ada gejala TBC', advice: 'Tetap jaga ventilasi rumah dan periksa bila muncul batuk lebih dari 2 minggu.' };
+    },
+  },
+  'perkembangan': {
+    stages: ['bayi', 'balita'], icon: 'footprints', title: 'Tanda waspada tumbuh kembang', kind: 'tumbuh-kembang',
+    intro: 'Pertanyaan menyesuaikan usia anak. Jawab sesuai kemampuan anak saat ini.',
+    questions: [
+      { q: 'Usia 2 bulan ke atas: belum tersenyum saat diajak bicara?', options: YN, when: (mo) => mo >= 2 },
+      { q: 'Usia 4 bulan ke atas: belum bisa mengangkat kepala saat tengkurap?', options: YN, when: (mo) => mo >= 4 },
+      { q: 'Usia 4 bulan ke atas: tidak menoleh ke arah suara?', options: YN, when: (mo) => mo >= 4 },
+      { q: 'Usia 6 bulan ke atas: belum bisa berguling atau meraih mainan?', options: YN, when: (mo) => mo >= 6 },
+      { q: 'Usia 9 bulan ke atas: belum bisa duduk sendiri atau belum mengoceh "ba-ba", "ma-ma"?', options: YN, when: (mo) => mo >= 9 },
+      { q: 'Usia 12 bulan ke atas: belum bisa berdiri berpegangan, tidak menunjuk, atau tidak menoleh saat dipanggil namanya?', options: YN, when: (mo) => mo >= 12 },
+      { q: 'Usia 18 bulan ke atas: belum bisa berjalan atau belum mengucapkan kata yang bermakna?', options: YN, when: (mo) => mo >= 18 },
+      { q: 'Usia 24 bulan ke atas: belum bisa merangkai 2 kata (mis. "mau minum")?', options: YN, when: (mo) => mo >= 24 },
+      { q: 'Usia 36 bulan ke atas: bicara sulit dipahami orang lain atau belum bisa bermain bersama anak lain?', options: YN, when: (mo) => mo >= 36 },
+      { q: 'Anak kehilangan kemampuan yang sebelumnya sudah bisa (bicara, berjalan, bermain)?', options: YN, red: true },
+    ],
+    evaluate: (a, qs) => {
+      const regress = qs && qs[qs.length - 1]?.red && a[a.length - 1] === 1;
+      if (regress) return { level: 'merah', label: 'Kemunduran kemampuan', advice: 'Kehilangan kemampuan yang sudah dimiliki perlu diperiksa segera oleh dokter atau puskesmas.' };
+      if (a.some((x) => x === 1)) return { level: 'kuning', label: 'Ada tanda waspada', advice: 'Bawa anak ke posyandu atau puskesmas untuk pemeriksaan perkembangan (KPSP/SDIDTK). Deteksi dan stimulasi sejak dini memberi hasil terbaik.' };
+      return { level: 'hijau', label: 'Sesuai usia', advice: 'Terus ajak bicara, bermain, dan membaca bersama setiap hari. Ulangi cek setiap 3 bulan.' };
+    },
+  },
+  'p4k': {
+    stages: ['hamil'], icon: 'list-checks', title: 'Kesiapan persalinan (P4K)', kind: 'kesiapan',
+    intro: 'Program Perencanaan Persalinan dan Pencegahan Komplikasi. Sebaiknya lengkap sebelum usia kehamilan 36 minggu.',
+    questions: [
+      { q: 'Sudah tahu perkiraan tanggal lahir (HPL)?', options: [{ label: 'Sudah', score: 0 }, { label: 'Belum', score: 1 }] },
+      { q: 'Sudah memilih fasilitas kesehatan tempat bersalin?', options: [{ label: 'Sudah', score: 0 }, { label: 'Belum', score: 1 }] },
+      { q: 'Sudah ada pendamping saat persalinan?', options: [{ label: 'Sudah', score: 0 }, { label: 'Belum', score: 1 }] },
+      { q: 'Kendaraan untuk ke tempat bersalin sudah disiapkan?', options: [{ label: 'Sudah', score: 0 }, { label: 'Belum', score: 1 }] },
+      { q: 'Sudah ada calon pendonor darah dari keluarga atau tetangga?', options: [{ label: 'Sudah', score: 0 }, { label: 'Belum', score: 1 }] },
+      { q: 'Biaya persalinan atau kartu JKN/BPJS sudah siap?', options: [{ label: 'Sudah', score: 0 }, { label: 'Belum', score: 1 }] },
+      { q: 'Tas persalinan (pakaian ibu & bayi, Buku KIA, KTP) sudah disiapkan?', options: [{ label: 'Sudah', score: 0 }, { label: 'Belum', score: 1 }] },
+      { q: 'Sudah tahu tanda-tanda persalinan dan tanda bahaya?', options: [{ label: 'Sudah', score: 0 }, { label: 'Belum', score: 1 }] },
+    ],
+    evaluate: (a) => {
+      const n = a.reduce((x, y) => x + (y || 0), 0);
+      if (n === 0) return { level: 'hijau', label: 'Persiapan lengkap', advice: 'Hebat! Tempel stiker P4K di depan rumah dan simpan nomor bidan desa.' };
+      return { level: 'kuning', label: `${n} hal belum siap`, advice: 'Diskusikan dengan suami, keluarga, dan bidan desa untuk melengkapinya sebelum usia kehamilan 36 minggu.' };
+    },
+  },
 };
+
 
 // ---------------- Panduan singkat (fase tanpa modul interaktif) ----------------
 export const GUIDES = [
@@ -226,13 +286,13 @@ export const GUIDES = [
 
 // Aksi cepat per fase untuk beranda
 export const QUICK = {
-  promil: [['haid', 'Catat haid', 'flower-2'], ['tool:subur', 'Masa subur', 'calendar'], ['scr:promil', 'Cek kesiapan', 'clipboard-check'], ['tool:imt', 'Cek IMT', 'scale']],
-  hamil: [['gerakjanin', 'Gerak janin', 'footprints'], ['td', 'Tensi', 'heart-pulse'], ['scr:bahaya-hamil', 'Tanda bahaya', 'triangle-alert'], ['berat', 'Berat', 'weight']],
+  promil: [['haid', 'Catat haid', 'flower-2'], ['tool:subur', 'Masa subur', 'calendar'], ['scr:promil', 'Cek kesiapan', 'clipboard-check'], ['tool:imt', 'Cek IMT', 'gauge']],
+  hamil: [['gerakjanin', 'Gerak janin', 'footprints'], ['td', 'Tensi', 'heart-pulse'], ['scr:bahaya-hamil', 'Tanda bahaya', 'triangle-alert'], ['berat', 'Berat', 'scale']],
   nifas: [['scr:bahaya-nifas', 'Tanda bahaya', 'triangle-alert'], ['td', 'Tensi', 'heart-pulse'], ['scr:jiwa', 'Cek perasaan', 'brain'], ['kunjungan', 'Kunjungan', 'hospital']],
-  bayi: [['berat', 'Timbang', 'weight'], ['imunisasi', 'Imunisasi', 'syringe'], ['menyusui', 'Menyusu', 'milk'], ['scr:bahaya-bayi', 'Tanda bahaya', 'triangle-alert']],
-  balita: [['berat', 'Timbang', 'weight'], ['tinggi', 'Tinggi', 'ruler'], ['imunisasi', 'Imunisasi', 'syringe'], ['scr:bahaya-balita', 'Anak sakit?', 'triangle-alert']],
-  anak: [['berat', 'Berat', 'weight'], ['tinggi', 'Tinggi', 'ruler'], ['imunisasi', 'Imunisasi', 'syringe'], ['scr:bahaya-balita', 'Anak sakit?', 'triangle-alert']],
-  remaja: [['haid', 'Catat haid', 'flower-2'], ['scr:anemia-remaja', 'Cek anemia', 'droplets'], ['scr:jiwa', 'Cek perasaan', 'brain'], ['tool:imt', 'Cek IMT', 'scale']],
-  dewasa: [['td', 'Tensi', 'heart-pulse'], ['gula', 'Gula darah', 'droplet'], ['scr:ptm', 'Risiko PTM', 'activity'], ['tool:imt', 'Cek IMT', 'scale']],
+  bayi: [['berat', 'Timbang', 'scale'], ['imunisasi', 'Imunisasi', 'syringe'], ['menyusui', 'Menyusu', 'milk'], ['scr:bahaya-bayi', 'Tanda bahaya', 'triangle-alert']],
+  balita: [['berat', 'Timbang', 'scale'], ['tinggi', 'Tinggi', 'ruler'], ['imunisasi', 'Imunisasi', 'syringe'], ['scr:bahaya-balita', 'Anak sakit?', 'triangle-alert']],
+  anak: [['berat', 'Berat', 'scale'], ['tinggi', 'Tinggi', 'ruler'], ['imunisasi', 'Imunisasi', 'syringe'], ['scr:bahaya-balita', 'Anak sakit?', 'triangle-alert']],
+  remaja: [['haid', 'Catat haid', 'flower-2'], ['scr:anemia-remaja', 'Cek anemia', 'droplets'], ['scr:jiwa', 'Cek perasaan', 'brain'], ['tool:imt', 'Cek IMT', 'gauge']],
+  dewasa: [['td', 'Tensi', 'heart-pulse'], ['gula', 'Gula darah', 'droplet'], ['scr:ptm', 'Risiko PTM', 'activity'], ['tool:imt', 'Cek IMT', 'gauge']],
   lansia: [['td', 'Tensi', 'heart-pulse'], ['gula', 'Gula darah', 'droplet'], ['scr:jatuh', 'Risiko jatuh', 'person-standing'], ['obat', 'Obat', 'pill']],
 };

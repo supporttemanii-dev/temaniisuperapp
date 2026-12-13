@@ -153,6 +153,7 @@ function merged(kind, defaults, { all = false } = {}) {
 }
 export const banners = (o) => merged('banner', DEFAULT_BANNERS, o).filter((b) => o?.all || inWindow(b));
 const inWindow = (b) => { const t = new Date().toISOString().slice(0, 10); return (!b.start || b.start <= t) && (!b.end || b.end >= t); };
+export const popups = (o) => merged('popup', [], o).filter((b) => o?.all || inWindow(b));
 export const articles = (o) => merged('article', DEFAULT_ARTICLES, o);
 export const article = (id) => articles({ all: true }).find((a) => a.id === id);
 export function courses(o) {

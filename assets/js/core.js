@@ -5,11 +5,14 @@ import { sheet, toast, recordForm, bindSeg, readRecordForm, avatar, levelTag, co
 import { RECORD_TYPES, summarize } from './content.js';
 import { hasServer, sync, isOnline } from './api.js';
 import { startTour } from './tour.js';
-import { bindListen, readableText, ttsSupported } from './a11y.js';
 import { award } from './gamify.js';
+import { requireUnlocked } from './privacy.js';
 const R = window.TemaniiRules;
 
 export const routes = [];
+export const OPEN_ROUTES = ['/mulai', '/daftar', '/masuk', '/lupa'];
+// status kunci aplikasi (PIN) — diatur oleh auth.js
+export const appLock = { locked: false, next: null };
 export function route(pattern, handler) { routes.push({ re: new RegExp('^' + pattern.replace(/:(\w+)/g, '(?<$1>[^/]+)') + '$'), handler }); }
 export const go = (h) => { if (location.hash === h) dispatch(); else location.hash = h; };
 
@@ -49,14 +52,13 @@ export function syncPill() {
 // Render halaman. opts: {title, back, right}
 export function page(html, { title, back, right = '', brand = false, tour = null, listen = true, before = '', topClass = '' } = {}) {
   const main = document.getElementById('main');
-  const tools = `${listen && ttsSupported() ? `<button class="iconbtn" data-listen aria-label="Dengarkan halaman ini" aria-pressed="false">${icon('volume-2')}</button>` : ''}${tour ? `<button class="iconbtn" data-help aria-label="Petunjuk halaman" data-tour="help">${icon('circle-help')}</button>` : ''}`;
+  const tools = `${tour ? `<button class="iconbtn" data-help aria-label="Petunjuk halaman" data-tour="help">${icon('circle-help')}</button>` : ''}`;
   const top = brand
     ? `<div class="brandmark"><img src="assets/icons/icon-192.png" alt="">Temanii</div>${right}${tools}`
     : `${back ? `<button class="iconbtn" data-back="${esc(back)}" aria-label="Kembali">${icon('arrow-left')}</button>` : ''}<h1 class="title">${esc(title || '')}</h1>${right}${tools}`;
   main.innerHTML = `<header class="topbar ${topClass}">${top}</header>${before}<div class="view">${html}</div>`;
   main.querySelector('[data-back]')?.addEventListener('click', (e) => { const b = e.currentTarget.dataset.back; if (history.length > 1 && b === 'history') history.back(); else go(b === 'history' ? '#/' : b); });
   main.querySelector('[data-sync]')?.addEventListener('click', doSync);
-  bindListen(main.querySelector('[data-listen]'), () => readableText(main.querySelector('.view')) || '');
   if (tour) {
     main.querySelector('[data-help]').onclick = () => startTour(tour, { force: true });
     setTimeout(() => { if (location.hash && document.body.contains(main)) startTour(tour); }, 650);
@@ -72,14 +74,16 @@ export async function doSync() {
 export function dispatch() {
   const s = db.get();
   const hash = location.hash.replace(/^#/, '') || '/';
-  if (!s.session && !hash.startsWith('/mulai')) { location.replace('#/mulai'); return; }
-  if (s.session && !document.querySelector('.shell')) shell();
   const path = hash.split('?')[0];
+  const open = OPEN_ROUTES.some((p) => path.startsWith(p));
+  if (!s.session && !open) { location.replace('#/mulai'); return; }
+  if (s.session && appLock.locked && !path.startsWith('/kunci')) { appLock.next = hash; location.replace('#/kunci'); return; }
+  if (s.session && !open && !path.startsWith('/kunci') && !document.querySelector('.shell')) shell();
   const q = Object.fromEntries(new URLSearchParams(hash.split('?')[1] || ''));
   for (const r of routes) {
     const m = path.match(r.re);
     if (m) {
-      if (!path.startsWith('/mulai') && !document.querySelector('.shell')) shell();
+      if (!open && !path.startsWith('/kunci') && !document.querySelector('.shell')) shell();
       document.querySelectorAll('[data-nav]').forEach((a) => {
         const h = a.dataset.nav.slice(1);
         a.classList.toggle('on', h === '/' ? path === '/' : path.startsWith(h));
@@ -94,6 +98,7 @@ export function dispatch() {
 // ---------------- Anggota keluarga ----------------
 const REL = [['diri', 'Saya sendiri'], ['pasangan', 'Pasangan'], ['anak', 'Anak'], ['ortu', 'Orang tua'], ['lain', 'Lainnya']];
 export function memberSheet(prefill, onSaved) {
+  if (prefill?.shared) return toast('Profil ini dikelola oleh pemilik data. Anda hanya pendamping.');
   const existing = prefill?.id ? prefill : null;
   const m = prefill || { relation: db.members().length ? 'anak' : 'diri', sex: 'P' };
   const status = m.hpht && !m.delivered_at ? 'hamil' : m.delivered_at && daysBetween(m.delivered_at, new Date()) <= 42 ? 'nifas' : m.promil ? 'promil' : 'none';
@@ -161,6 +166,8 @@ export function memberSheet(prefill, onSaved) {
 // ---------------- Catatan kesehatan ----------------
 export function recordSheet(member, type, existing, onSaved) {
   const def = RECORD_TYPES[type]; if (!def || !member) return;
+  if (member.shared && member.shared.perm !== 'catat') return toast('Izin Anda hanya melihat. Minta pemilik data memberi izin mencatat.', 4000);
+  if (!db.canSee(member.id)) return requireUnlocked(member, () => recordSheet(db.member(member.id), type, existing, onSaved));
   sheet(`<div class="row" style="margin-bottom:12px"><div class="badge-ic">${icon(def.icon)}</div><div class="grow"><h2>${esc(def.label)}</h2><div class="muted small">${esc(member.name)}</div></div></div>
     ${recordForm(type, def, existing)}`, {
     label: def.label,
@@ -171,7 +178,7 @@ export function recordSheet(member, type, existing, onSaved) {
         e.preventDefault();
         const { values, date, errs } = readRecordForm(f, def);
         if (errs.length) { const b = el.querySelector('#formErr'); b.hidden = false; b.textContent = errs.join(' '); return; }
-        const rec = db.saveRecord({ ...(existing || {}), member_id: member.id, type, date, values });
+        let rec; try { rec = db.saveRecord({ ...(existing || {}), member_id: member.id, type, date, values }); } catch (x) { const b = el.querySelector('#formErr'); b.hidden = false; b.textContent = x.message; return; }
         if (!existing?.id) award('record');
         // simpan IMT otomatis bila ada berat & tinggi dewasa
         close();
@@ -198,6 +205,8 @@ export function pickMemberThen(fn) {
 }
 
 export function recordTypePicker(member, onSaved) {
+  if (member.shared && member.shared.perm !== 'catat') return toast('Izin Anda hanya melihat. Minta pemilik data memberi izin mencatat.', 4000);
+  if (!db.canSee(member.id)) return requireUnlocked(member, () => recordTypePicker(db.member(member.id), onSaved));
   const st = R.stageOf(member);
   const types = Object.entries(RECORD_TYPES).filter(([, d]) => d.stages.includes(st));
   sheet(`<h2>Catat untuk ${esc(member.name.split(' ')[0])}</h2><p class="muted small">${esc(R.stage(st).long)}</p>

@@ -25,7 +25,6 @@ export const TOURS = {
   ],
   modul: [
     { sel: '.segbar', title: 'Kemajuan modul', text: 'Setiap garis adalah satu layar. Progres tersimpan otomatis.' },
-    { sel: '#pListen', title: 'Dengarkan', text: 'Ketuk untuk membacakan isi layar dengan suara.' },
     { sel: '.player footer', title: 'Pindah layar', text: 'Gunakan tombol ini, atau geser layar ke kiri dan kanan.' },
   ],
   ai: [
@@ -39,7 +38,7 @@ export const TOURS = {
     { sel: '.chips', title: 'Topik', text: 'Saring artikel dan video sesuai fase hidup.' },
   ],
   profil: [
-    { sel: '#a11yLink', title: 'Tampilan & aksesibilitas', text: 'Perbesar teks, aktifkan kontras tinggi, mode gelap, mode sederhana untuk lansia, atau suara.' },
+    { sel: '#a11yLink', title: 'Tampilan & aksesibilitas', text: 'Perbesar teks, aktifkan kontras tinggi, mode gelap, atau mode sederhana untuk lansia.' },
   ],
   nakes: [
     { sel: '.grid3', title: 'Ringkasan wilayah', text: 'Jumlah keluarga, warga berisiko tinggi, dan kelompok sasaran.' },

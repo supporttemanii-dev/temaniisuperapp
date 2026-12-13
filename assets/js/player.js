@@ -3,7 +3,7 @@ import { db } from './db.js';
 import { esc, icon } from './util.js';
 import { loadModule, courses } from './store.js';
 import { route, go } from './core.js';
-import { speak, stopSpeak, isSpeaking, readableText, ttsSupported, haptic } from './a11y.js';
+import { haptic } from './a11y.js';
 import { award, confetti, rewardToast, checkBadges } from './gamify.js';
 import { startTour } from './tour.js';
 const R = window.TemaniiRules;
@@ -36,7 +36,6 @@ route('/modul/:id', async ({ id }, q) => {
     <header>
       <button class="iconbtn" id="px" aria-label="Tutup modul">${icon('x')}</button>
       <div class="t"><b>${esc(mod.title)}</b><span id="pStep"></span></div>
-      ${ttsSupported() ? `<button class="iconbtn" id="pListen" aria-label="Dengarkan layar ini" aria-pressed="false">${icon('volume-2')}</button>` : ''}
       <button class="iconbtn" id="pHelp" aria-label="Petunjuk">${icon('circle-help')}</button>
     </header>
     <div class="segbar" aria-hidden="true">${screens.map(() => '<i></i>').join('')}</div>
@@ -45,18 +44,13 @@ route('/modul/:id', async ({ id }, q) => {
   const stage = el.querySelector('#stage');
   const segs = [...el.querySelectorAll('.segbar i')];
 
-  function close() { stopSpeak(); el.remove(); document.body.style.overflow = ''; window.removeEventListener('hashchange', onHash); document.removeEventListener('keydown', onKey); }
+  function close() { el.remove(); document.body.style.overflow = ''; window.removeEventListener('hashchange', onHash); document.removeEventListener('keydown', onKey); }
   const onHash = () => { if (!location.hash.startsWith('#/modul/')) close(); };
   window.addEventListener('hashchange', onHash);
   const onKey = (e) => { if (e.target.closest('input,textarea')) return; if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); if (e.key === 'Escape') el.querySelector('#px').click(); };
   document.addEventListener('keydown', onKey);
   el.querySelector('#px').onclick = () => { close(); go(course ? `#/kursus/${course.id}` : '#/belajar'); };
   el.querySelector('#pHelp').onclick = () => startTour('modul', { force: true });
-  const lb = el.querySelector('#pListen');
-  lb?.addEventListener('click', () => {
-    if (isSpeaking()) { stopSpeak(); lb.setAttribute('aria-pressed', 'false'); return; }
-    lb.setAttribute('aria-pressed', 'true'); speak(readableText(stage), { onEnd: () => lb.setAttribute('aria-pressed', 'false') });
-  });
   el.querySelector('#pPrev').onclick = () => move(-1);
   el.querySelector('#pNext').onclick = () => {
     if (i === screens.length - 1) { close(); go(next ? `#/modul/${next.id}?c=${course.id}` : course ? `#/kursus/${course.id}` : '#/belajar'); return; }
@@ -72,7 +66,6 @@ route('/modul/:id', async ({ id }, q) => {
 
   function move(d) { const n = i + d; if (n < 0 || n >= screens.length) return; i = n; render(d < 0); }
   function render(back = false) {
-    stopSpeak(); lb?.setAttribute('aria-pressed', 'false');
     const s = screens[i];
     segs.forEach((g, k) => g.classList.toggle('on', k <= i));
     el.querySelector('#pStep').textContent = `${TYPE_LABEL[s.t] || 'Layar'} · ${i + 1} dari ${screens.length}`;
@@ -85,7 +78,6 @@ route('/modul/:id', async ({ id }, q) => {
     const r = db.setModuleProgress(id, i + 1, screens.length);
     if (r.justDone) { award('module'); setTimeout(() => rewardToast('Modul selesai! +20 poin', 'party-popper'), 400); }
     if (s.t === 'summary') confetti(slide);
-    if (db.get().prefs.ttsAuto && ttsSupported()) setTimeout(() => lb?.click(), 300);
   }
   const ctx = { id, mod, color, course, next, screens };
   render();

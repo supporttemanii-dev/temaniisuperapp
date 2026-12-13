@@ -502,3 +502,72 @@ body:has(.player) .toast{bottom:calc(96px + var(--safe-b))}
   .banner{flex-basis:62%}
   .lcard{flex-basis:78%}
 }
+/* indikator memuat */
+#netbar{position:fixed;top:0;left:0;height:3px;width:0;z-index:200;background:linear-gradient(90deg,var(--pink),var(--brand));opacity:0;transition:width .3s,opacity .3s;pointer-events:none}
+#netbar.on{opacity:1;width:70%;transition:width 8s cubic-bezier(.1,.6,.2,1),opacity .2s}
+#netbar.done{opacity:0;width:100%;transition:width .25s,opacity .35s .15s}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn.loading{pointer-events:none;opacity:.85}
+.skel{background:linear-gradient(90deg,var(--line) 25%,var(--surface-2) 50%,var(--line) 75%);background-size:200% 100%;animation:shimmer 1.2s infinite;border-radius:12px}
+@keyframes shimmer{to{background-position:-200% 0}}
+/* ---------- akun & PIN ---------- */
+.pw{position:relative}.pw .input{padding-right:52px}.pw .iconbtn{position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.pw-meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:2px}
+.pw-meter i{height:4px;border-radius:9px;background:var(--line)}
+.pw-meter i.w{background:var(--danger)}.pw-meter i.m{background:#E59A00}.pw-meter i.s{background:var(--ok)}
+.otp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:360px}
+.otp input{height:calc(56px*var(--fz));border-radius:14px;border:1.5px solid var(--line-2);background:var(--surface);text-align:center;font-size:var(--t-xl);font-weight:800;color:var(--ink);outline:none}
+.otp input:focus{border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 16%,transparent)}
+.pinwrap{margin:auto 0;padding:8px 0 10px}
+.pin-dots{display:flex;justify-content:center;gap:14px;margin:22px 0 16px}
+.pin-dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line-2);transition:background .15s,border-color .15s,transform .15s}
+.pin-dots i.on{background:var(--brand);border-color:var(--brand);transform:scale(1.1)}
+.pin-dots.wait i.on{animation:blink 1s infinite}
+.pin-dots.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:320px;margin:0 auto}
+.keypad button{height:calc(64px*var(--fz));border-radius:20px;border:0;background:var(--surface);box-shadow:var(--shadow);font-size:var(--t-xl);font-weight:700;color:var(--ink);display:grid;place-items:center}
+.keypad button:active{transform:scale(.95);background:var(--tint)}
+.ob .art{display:grid;place-items:center;overflow:hidden}
+.ob .art img{width:100%;height:100%;object-fit:contain}
+/* splash */
+#splash{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:#2E1477;color:#fff;transition:opacity .45s,visibility .45s}
+#splash.hide{opacity:0;visibility:hidden}
+#splash .in{text-align:center}
+#splash img{width:84px;height:84px;border-radius:24px;margin:0 auto 18px;animation:breathe 1.6s ease-in-out infinite}
+#splash .nm{font-weight:800;font-size:28px;letter-spacing:-.02em}
+#splash .tg{opacity:.8;font-size:14px;margin-top:4px}
+#splash .dots{display:flex;gap:6px;justify-content:center;margin-top:22px}
+#splash .dots i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.3;animation:blink 1.2s infinite}
+#splash .dots i:nth-child(2){animation-delay:.2s}#splash .dots i:nth-child(3){animation-delay:.4s}
+@keyframes breathe{50%{transform:scale(1.06)}}
+/* pop-up pengumuman */
+.popup{position:fixed;inset:0;z-index:85;background:rgba(14,10,30,.55);display:grid;place-items:center;padding:20px;animation:fade .2s}
+.popup .box{width:100%;max-width:400px;background:var(--surface);border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);animation:popin .35s var(--ease)}
+@keyframes popin{from{transform:scale(.9);opacity:0}}
+.popup .media{aspect-ratio:16/10;background:var(--c,#5B2BE0);display:grid;place-items:center;color:#fff;position:relative}
+.popup .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.popup .media .ic{width:44px;height:44px}
+.popup .bd{padding:18px}
+.popup .x{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.35);color:#fff;border-radius:50%;width:38px;height:38px}
+.lockgate{text-align:center;padding:26px 18px}
+.lockgate .badge-ic{width:60px;height:60px;border-radius:20px;margin:0 auto 12px}
+.shared-tag{display:inline-flex;align-items:center;gap:4px;font-size:var(--t-xs);font-weight:700;color:var(--s-lansia);background:color-mix(in srgb,var(--s-lansia) 12%,var(--surface));padding:2px 8px;border-radius:99px}
+.scr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.scr-tile{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);min-height:126px}
+.scr-tile .m-ic{width:calc(44px*var(--fz));height:calc(44px*var(--fz));border-radius:14px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 13%,var(--surface));margin-bottom:4px}
+.scr-tile .t{font-weight:750;line-height:1.3}
+.scr-tile .s{font-size:var(--t-xs);color:var(--muted);margin-top:auto}
+:root[data-contrast="high"] .scr-tile{border:2px solid var(--line-2)}
+@media (min-width:720px){.scr-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.course .cv .ic{width:40px;height:40px}
+.course .cv{background:var(--c);background-image:radial-gradient(circle at 85% 15%,rgba(255,255,255,.22) 0 28px,transparent 29px),radial-gradient(circle at 10% 95%,rgba(255,255,255,.14) 0 34px,transparent 35px)}
+.course-hero .hero-ic{position:absolute;right:16px;bottom:12px;width:92px;height:92px;border-radius:28px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.course-hero .hero-ic .ic{width:48px;height:48px}
+.art-card .cv{background-image:radial-gradient(circle at 88% 12%,rgba(255,255,255,.2) 0 30px,transparent 31px),radial-gradient(circle at 8% 100%,rgba(255,255,255,.12) 0 40px,transparent 41px)}
+.msg{white-space:normal}
+.msg p{margin:0 0 8px}.msg p:last-child{margin-bottom:0}
+.msg ul{margin:4px 0 8px;padding-left:20px}.msg li{margin:2px 0}
+.msg.u p{margin:0}
+body:has(.scrim) .toast,body:has(.popup) .toast{top:calc(14px + var(--safe-t));bottom:auto}

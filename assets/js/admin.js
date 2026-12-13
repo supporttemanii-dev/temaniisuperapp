@@ -4,7 +4,8 @@ import { db } from './db.js';
 import { esc, icon, fmtDate, uid, nowISO, todayStr } from './util.js';
 import { toast, sheet, confirmSheet } from './ui.js';
 import { route, page, go } from './core.js';
-import { banners, articles, courses, adminItems, loadModule, md, youtubeId, refreshContent } from './store.js';
+import { banners, articles, courses, adminItems, loadModule, md, youtubeId, refreshContent, popups } from './store.js';
+import { withBusy } from './ui.js';
 import { call, hasServer } from './api.js';
 const R = window.TemaniiRules;
 
@@ -19,7 +20,7 @@ async function saveItem(item) {
 }
 async function removeItem(item) { return saveItem({ ...item, deleted: true }); }
 
-const TABS = [['banner', 'Banner'], ['artikel', 'Artikel & video'], ['modul', 'Modul & kuis'], ['petugas', 'Petugas']];
+const TABS = [['banner', 'Banner'], ['popup', 'Pop-up'], ['artikel', 'Artikel'], ['modul', 'Modul'], ['petugas', 'Petugas'], ['server', 'Server']];
 
 route('/admin', async (_, q) => {
   if (!isAdmin()) return go('#/');
@@ -40,11 +41,17 @@ route('/admin', async (_, q) => {
         <div class="list">${c.modules.map((m, k) => `<a class="adm-item li" href="#/admin/modul/${esc(m.id)}?c=${esc(c.id)}"><span class="badge-ic">${k + 1}</span><div class="grow"><div class="t">${esc(m.title)}</div><div class="s">${adminItems('module').some((x) => x.id === m.id && !x.deleted) ? 'Sudah diubah admin' : 'Konten bawaan'}</div></div>${icon('pencil', 'sm')}</a>`).join('')}
         <button class="li" data-newmod="${esc(c.id)}"><span class="badge-ic">${icon('plus')}</span><div class="grow t" style="color:var(--brand)">Tambah modul ke kelas ini</div></button></div>`).join('')}`;
   } else if (tab === 'petugas') {
-    body = `<div id="staff"><div class="empty"><div class="typing"><span></span><span></span><span></span></div></div></div>`;
+    body = `<div id="staff"><div class="skel" style="height:140px"></div></div>`;
+  } else if (tab === 'popup') {
+    const list = popups({ all: true });
+    body = `<p class="small muted" style="margin-bottom:10px">Pop-up tampil satu kali di beranda setiap pengguna saat aplikasi dibuka, selama masa tayang.</p><button class="btn block" id="add">${icon('plus')} Pop-up baru</button>
+      <div class="list" style="margin-top:12px">${list.map((b) => `<button class="adm-item li" data-id="${esc(b.id)}"><span class="badge-ic" style="background:${esc(b.color || '#5B2BE0')};color:#fff">${icon('megaphone')}</span><div class="grow"><div class="t">${esc(b.title)}</div><div class="s">${esc({ semua: 'Semua pengguna', keluarga: 'Keluarga', petugas: 'Kader & nakes' }[b.audience || 'semua'])}${b.end ? ` · sampai ${fmtDate(b.end)}` : ''}</div></div><span class="pill-status ${b.status === 'published' ? 'pub' : 'draft'}">${b.status === 'published' ? 'Tayang' : 'Draf'}</span></button>`).join('') || '<p class="empty">Belum ada pop-up.</p>'}</div>`;
+  } else if (tab === 'server') {
+    body = `<div id="srv"><div class="skel" style="height:160px"></div></div>`;
   }
   const v = page(`
     ${!online() ? `<div class="notice warn" style="margin-bottom:12px">${icon('info')}<div>Mode lokal: perubahan hanya tersimpan di perangkat ini. Hubungkan ke server agar konten tampil di semua pengguna.</div></div>` : ''}
-    <div class="seg" id="admTabs" role="tablist" style="margin-bottom:14px">${TABS.map(([k, l]) => `<button role="tab" aria-selected="${k === tab}" class="${k === tab ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div>
+    <div class="chips" id="admTabs" role="tablist" style="margin-bottom:14px">${TABS.map(([k, l]) => `<button role="tab" aria-selected="${k === tab}" class="chip ${k === tab ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div>
     ${body}`, { title: 'Kelola konten', back: '#/profil', tour: 'admin', listen: false });
   v.querySelectorAll('[data-tab]').forEach((b) => b.onclick = () => go(`#/admin?tab=${b.dataset.tab}`));
   if (tab === 'banner') {
@@ -61,6 +68,11 @@ route('/admin', async (_, q) => {
     v.querySelectorAll('[data-newmod]').forEach((b) => b.onclick = () => newModule(b.dataset.newmod));
   }
   if (tab === 'petugas') loadStaff(v.querySelector('#staff'));
+  if (tab === 'popup') {
+    v.querySelector('#add').onclick = () => popupForm({ id: uid('p'), kind: 'popup', status: 'draft', color: '#5B2BE0', audience: 'semua' });
+    v.querySelectorAll('[data-id]').forEach((b) => b.onclick = () => popupForm(popups({ all: true }).find((x) => x.id === b.dataset.id)));
+  }
+  if (tab === 'server') loadServer(v.querySelector('#srv'));
 });
 
 // ---------- form umum ----------
@@ -100,6 +112,41 @@ function bannerForm(b) {
     <div class="grid2">${field('order', 'Urutan', b.order ?? 10, 'number')}${statusSel(b.status)}</div>`,
   async (v) => { if (!v.title.trim()) throw new Error('Judul wajib diisi.'); await saveItem({ ...b, ...v, order: +v.order || 10 }); },
   isNew ? null : () => removeItem(b));
+}
+
+function popupForm(p) {
+  const isNew = !popups({ all: true }).some((x) => x.id === p.id);
+  formSheet(isNew ? 'Pop-up baru' : 'Ubah pop-up', `
+    ${field('title', 'Judul', p.title, 'text', 'required maxlength="70"')}
+    ${field('text', 'Isi pesan', p.text, 'textarea', 'rows="4" maxlength="400"')}
+    <div class="field"><span class="lbl">Warna</span><input type="hidden" name="color" value="${esc(p.color || '#5B2BE0')}"><div class="row wrap">${['#5B2BE0', '#C23FCC', '#EC4F8C', '#3557D6', '#0B8494', '#2C8A47', '#D9620F', '#C62F42'].map((c) => `<button type="button" data-swatch="${c}" aria-label="Warna ${c}" aria-pressed="${c === p.color}" style="width:36px;height:36px;border-radius:10px;border:0;background:${c}"></button>`).join('')}</div></div>
+    ${field('image', 'Gambar (URL, opsional)', p.image, 'url')}
+    <div class="grid2">${field('cta', 'Teks tombol', p.cta || 'Lihat', 'text', 'maxlength="24"')}<div class="field"><label for="linkSel">Tujuan tombol</label><select class="input" id="linkSel"><option value="">Pilih halaman…</option>${LINKS.map(([h, l]) => `<option value="${h}">${l}</option>`).join('')}</select></div></div>
+    ${field('link', 'Atau tautan (internal #/… atau https://…). Kosongkan bila tanpa tombol.', p.link)}
+    <div class="field"><label for="f_audience">Ditujukan untuk</label><select class="input" id="f_audience" name="audience">${[['semua', 'Semua pengguna'], ['keluarga', 'Keluarga'], ['petugas', 'Kader & tenaga kesehatan']].map(([v, l]) => `<option value="${v}" ${p.audience === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    <div class="grid2">${field('start', 'Mulai tayang', p.start, 'date')}${field('end', 'Selesai tayang', p.end, 'date')}</div>
+    ${statusSel(p.status)}`,
+  async (v) => { if (!v.title.trim()) throw new Error('Judul wajib diisi.'); await saveItem({ ...p, ...v }); },
+  isNew ? null : () => removeItem(p));
+}
+
+async function loadServer(box) {
+  if (!hasServer()) { box.innerHTML = `<div class="notice warn">${icon('info')}<div>Mode uji: <b>SERVER_URL</b> di <code>assets/js/config.js</code> masih kosong. Isi dengan URL Web App Apps Script (berakhiran /exec), lalu unggah ulang aplikasi.</div></div>`; return; }
+  try {
+    const r = await call('ping', {});
+    const row = (ok, t, d) => `<div class="li">${ok ? `<span class="risk hijau">${icon('circle-check')}</span>` : `<span class="risk merah">${icon('octagon-alert')}</span>`}<div class="grow"><div class="t">${t}</div><div class="s">${d}</div></div></div>`;
+    box.innerHTML = `<div class="list">
+      ${row(true, 'Server tersambung', `${esc(r.name)} versi ${esc(r.version)}`)}
+      ${row(r.ready, 'Struktur Spreadsheet', r.ready ? 'Semua sheet siap' : 'Jalankan menu Temanii → Siapkan / perbarui sheet di Spreadsheet')}
+      ${row(r.ai, 'Kunci AI Gemini', r.ai ? 'Sudah diatur' : 'Belum diatur: menu Temanii → Atur kunci AI Gemini')}
+      ${row(r.mail > 0, 'Email kode verifikasi', r.mail >= 0 ? `Sisa kuota hari ini: ${r.mail} email` : 'Izin email belum diberikan: jalankan setup() sekali dari editor')}
+    </div>
+    <button class="btn block" id="aitest" style="margin-top:14px">${icon('sparkles')} Tes Teman AI</button><div id="aiout" style="margin-top:10px"></div>`;
+    box.querySelector('#aitest').onclick = (e) => withBusy(e.currentTarget, async () => {
+      const t = await call('ai.test', {}, { timeout: 60000 });
+      box.querySelector('#aiout').innerHTML = `<div class="notice ok">${icon('circle-check')}<div><b>AI berjalan</b> (model ${esc(t.model)})<br>${esc(String(t.text).replace(/[*_#`]+/g, ""))}</div></div>`;
+    }, 'Menguji AI…').catch((x) => { box.querySelector('#aiout').innerHTML = `<div class="notice danger">${icon('circle-alert')}<div>${esc(x.message)}</div></div>`; });
+  } catch (e) { box.innerHTML = `<div class="notice danger">${icon('circle-alert')}<div><b>Server belum bisa dihubungi.</b><br>${esc(e.message)}</div></div>`; }
 }
 
 function articleForm(a) {

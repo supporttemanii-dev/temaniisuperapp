@@ -54,9 +54,15 @@ export function memberContext(m) {
 export async function ask(member, question) {
   const red = detectRedFlag(question);
   const s = db.get();
-  if (hasServer() && isOnline() && s.session?.mode === 'server' && s.settings.consentAI) {
-    const history = db.chat(member?.id).slice(-8).map((m) => ({ role: m.role, text: m.text }));
-    const res = await call('ai.chat', { question, history, context: memberContext(member), memberId: member?.id, redFlag: red }, { timeout: 45000 });
+  if (hasServer() && s.session?.mode === 'server') {
+    if (!isOnline()) {
+      if (red) return { text: urgentReply(red), urgent: true, source: 'lokal' };
+      return { text: localAnswer(member, question, '\n\n(Anda sedang offline. Jawaban lengkap Teman AI tersedia saat tersambung internet.)'), urgent: false, source: 'lokal' };
+    }
+    const history = db.chat(member?.id).filter((m) => m.source !== 'error').slice(-8).map((m) => ({ role: m.role, text: m.text }));
+    // ringkasan catatan hanya dikirim bila diizinkan dan anggota tidak sedang terkunci
+    const ctx = s.settings.consentAI && member && db.canSee(member.id) ? memberContext(member) : (member ? { fase: R.stage(R.stageOf(member)).long } : null);
+    const res = await call('ai.chat', { question, history, context: ctx, memberId: member?.id, redFlag: red }, { timeout: 60000, quiet: true });
     return { text: res.text, urgent: !!(res.urgent || red), source: 'ai' };
   }
   if (red) return { text: urgentReply(red), urgent: true, source: 'lokal' };
@@ -77,10 +83,10 @@ const KB = [
   [/stunting|pendek|tinggi badan/i, 'Stunting dicegah sejak 1000 hari pertama kehidupan: gizi ibu hamil, ASI eksklusif 6 bulan, MPASI kaya protein hewani, imunisasi lengkap, dan sanitasi bersih.\n\nTimbang dan ukur anak setiap bulan di posyandu, lalu catat di Temanii agar petugas bisa memantau.'],
   [/jatuh|lansia|lupa|pikun/i, 'Untuk lansia: tetap aktif bergerak, latihan keseimbangan, pastikan rumah terang dan lantai tidak licin, serta periksa tekanan darah setiap bulan di posyandu lansia.\n\nCoba skrining "Risiko jatuh lansia" di menu Skrining.'],
 ];
-function localAnswer(m, q) {
-  for (const [re, a] of KB) if (re.test(q)) return a + '\n\n— Jawaban dasar Temanii. Jawaban AI yang lebih personal tersedia saat aplikasi tersambung.';
+function localAnswer(m, q, suffix = '\n\n— Jawaban dasar Temanii (mode uji tanpa server).') {
+  for (const [re, a] of KB) if (re.test(q)) return a + suffix;
   const st = m ? R.stage(R.stageOf(m)).long.toLowerCase() : 'keluarga';
-  return `Saya belum bisa menjawab pertanyaan itu dalam mode lokal. Untuk fase ${st}, Anda bisa mencoba:\n• Menu Belajar untuk modul sesuai fase\n• Menu Skrining untuk cek tanda bahaya\n• Konsultasi langsung ke bidan atau puskesmas terdekat\n\n— Jawaban dasar Temanii. Jawaban AI yang lebih personal tersedia saat aplikasi tersambung.`;
+  return `Saya belum bisa menjawab pertanyaan itu dalam mode lokal. Untuk fase ${st}, Anda bisa mencoba:\n• Menu Belajar untuk modul sesuai fase\n• Menu Skrining untuk cek tanda bahaya\n• Konsultasi langsung ke bidan atau puskesmas terdekat${suffix}`;
 }
 
 export function suggestions(m) {

@@ -1,74 +1,89 @@
-# Panduan backend: Google Spreadsheet + Apps Script
+# Panduan backend v4: Google Spreadsheet + Apps Script
 
-Waktu pemasangan ±20 menit. Tidak perlu server sendiri.
+Backend Temanii berjalan di Google Apps Script yang menempel pada satu Google Spreadsheet. Spreadsheet adalah database, Apps Script adalah API, Gmail (MailApp) mengirim kode verifikasi, dan Gemini menjalankan Teman AI.
 
-## 1. Buat database
+> **Penting saat upgrade dari v3:** ganti ketiga file (`Code.gs`, `Rules.gs`, `appsscript.json`), jalankan menu **Siapkan / perbarui sheet**, lalu **Deploy → Kelola deployment → Edit → Versi: Versi baru → Deploy**. Tanpa "Versi baru", server tetap menjalankan kode lama walaupun file sudah diganti.
 
-1. Buka sheets.new, beri nama **Temanii DB**. Gunakan akun Google organisasi (bukan akun pribadi) agar kepemilikan data jelas.
-2. Menu **Ekstensi → Apps Script**.
-3. Hapus isi `Code.gs`, tempel isi `backend/Code.gs`.
-4. Klik **+ → Skrip**, beri nama `Rules`, tempel isi `backend/Rules.gs`.
-5. **Setelan proyek (ikon gir) → centang "Tampilkan file manifes appsscript.json"**, lalu tempel isi `backend/appsscript.json`.
-6. Pilih fungsi `setup` di toolbar → **Jalankan** → izinkan akses. Sheet `Users, Sessions, Members, Records, Screenings, AILog, Audit, Content` akan terbentuk. (Pengguna v2: jalankan `setup` sekali lagi untuk menambah sheet `Content`.)
+## 1. Pasang kode
 
-## 2. Aktifkan AI
+1. Buat Google Spreadsheet baru (mis. "Temanii DB"). Buka **Ekstensi → Apps Script**.
+2. Hapus isi `Code.gs`, tempel isi `backend/Code.gs`.
+3. Tambah file skrip bernama `Rules` dan tempel isi `backend/Rules.gs`.
+4. **Setelan proyek (ikon roda gigi) → centang "Tampilkan file manifes appsscript.json"**, lalu ganti isi `appsscript.json` dengan `backend/appsscript.json`. File ini meminta izin Spreadsheet, akses internet (untuk Gemini) dan kirim email.
+5. Simpan, kembali ke spreadsheet, muat ulang halaman. Menu **Temanii** muncul di bilah atas.
+6. **Temanii → Siapkan / perbarui sheet.** Setujui izin Google (pilih akun → Lanjutan → Buka proyek → Izinkan). Sheet yang dibuat: Users, Devices, Members, Records, Screenings, Shares, Content, AILog, Audit. Menjalankan ulang aman: kolom baru ditambahkan di ujung, data tidak dihapus.
 
-1. Buat kunci di aistudio.google.com → *Get API key*.
-2. Kembali ke Spreadsheet, muat ulang, menu **Temanii → 2. Atur kunci AI Gemini**, tempel kunci.
-3. (Opsional) **Setelan proyek → Properti skrip**, tambahkan `GEMINI_MODEL` (bawaan `gemini-2.5-flash`). Cek nama model terbaru di dokumentasi Google bila model lama dihentikan.
+## 2. Aktifkan Teman AI (Gemini)
 
-> **Penting untuk data kesehatan:** pada tier gratis Gemini API, Google dapat memakai konten untuk meningkatkan layanannya. Untuk uji coba dengan data warga sungguhan, aktifkan **penagihan (paid tier)** atau gunakan **Vertex AI** agar data tidak dipakai untuk pelatihan. Aplikasi sudah tidak mengirim nama lengkap dan nomor HP ke AI.
+1. **Temanii → Atur kunci AI (Gemini)**, tempel kunci dari Google AI Studio.
+2. **Temanii → Tes AI.** Jika berhasil, muncul nama model dan contoh jawaban. Server mencoba berurutan `gemini-flash-latest`, `gemini-3.5-flash`, `gemini-2.5-flash`, `gemini-flash-lite-latest`, lalu mencari model yang tersedia untuk kunci Anda dan mengingat model yang berhasil. Jadi Anda tidak perlu mengganti nama model saat Google memperbaruinya.
+3. Pesan galat yang mungkin muncul: *kunci AI tidak valid* (salin ulang kunci), *kuota AI habis* (tunggu atau naikkan paket di AI Studio).
 
-## 3. Deploy sebagai Web App
+## 3. Aktifkan email kode verifikasi
 
-1. **Terapkan → Deployment baru → jenis: Aplikasi web**.
-2. *Jalankan sebagai*: **Saya**. *Siapa yang memiliki akses*: **Siapa saja**.
-3. Salin URL yang berakhiran `/exec`.
-4. Buka `tools/encode-url.html` di peramban komputer Anda, tempel URL, salin hasilnya ke `SERVER_KEY` di `assets/js/config.js`, lalu unggah ulang aplikasi. Alamat server tidak muncul di layar aplikasi.
-5. Setiap mengubah kode: **Terapkan → Kelola deployment → Edit → Versi baru** (URL tetap sama).
+**Temanii → Tes kirim email** mengirim contoh kode ke akun Google Anda. Email dikirim atas nama akun pemilik skrip. Kuota harian akun Gmail biasa sekitar 100 email/hari, Google Workspace sekitar 1.500. Untuk pilot besar, pakai akun Workspace.
 
-## 4. Akun admin & verifikasi petugas
+## 4. Deploy sebagai Web App
 
-1. Daftar dari aplikasi sebagai Tenaga kesehatan.
-2. Di sheet `Users`, pilih baris akun Anda → menu **Temanii → Jadikan admin**.
-3. Kader/bidan baru berstatus `menunggu`. Setujui dari aplikasi (Profil → Kelola konten → Petugas), atau di Spreadsheet: pilih barisnya → **Temanii → Verifikasi akun**.
-4. Admin mengelola banner, artikel & video, kelas, modul, dan kuis dari menu **Kelola konten**. Konten tersimpan di sheet `Content` (kolom `data_json`) dan tayang untuk semua pengguna setelah berstatus *Tayang*.
+1. **Deploy → Deployment baru → Jenis: Aplikasi web.**
+2. Jalankan sebagai: **Saya**. Yang memiliki akses: **Siapa saja** (bukan "Siapa saja yang memiliki akun Google").
+3. Salin URL yang berakhiran **`/exec`** (bukan `/dev`).
+4. Tempel di `assets/js/config.js`:
+   ```js
+   SERVER_URL: 'https://script.google.com/macros/s/AKfy.../exec',
+   ```
+5. Unggah ulang aplikasi. Layar masuk tidak lagi menampilkan "Mode uji".
 
-Wilayah kerja ditentukan dari kolom akun:
-- **kader**: keluarga di desa + kecamatan + kabupaten yang sama
-- **nakes**: keluarga dengan puskesmas yang sama, atau kecamatan yang sama
-- **admin**: seluruh kabupaten (kosongkan kabupaten = semua)
+Cek cepat: buka URL `/exec` di peramban. Hasilnya JSON `{"ok":true,...,"ready":true}`. Jika yang muncul halaman login Google, akses deployment belum "Siapa saja".
 
-Hanya keluarga yang mengaktifkan "Bagikan ke petugas kesehatan" yang terlihat.
+**Penyebab "mode uji" di v3:** v3 hanya membaca `SERVER_KEY` (URL tersandi). URL biasa yang ditempel di `SERVER_KEY` dianggap tidak valid sehingga aplikasi jatuh ke mode uji. v4 membaca `SERVER_URL` apa adanya; `SERVER_KEY` tetap didukung untuk yang ingin menyamarkan URL (`tools/encode-url.html`).
 
-## Skema data
+URL server tidak ditampilkan di layar mana pun, termasuk untuk admin. Orang yang membuka *developer tools* peramban tetap bisa melihat alamat permintaan jaringan. Itu sifat semua aplikasi web, jadi keamanan data dijaga di server (token sesi, PIN, hak akses), bukan dengan menyembunyikan URL.
 
-| Sheet | Isi |
+## 5. Akun, masuk, dan PIN
+
+| Langkah | Cara kerja |
 |---|---|
-| Users | akun keluarga/kader/nakes/admin, wilayah, persetujuan, hash PIN (kolom disembunyikan) |
-| Sessions | token login (berlaku 60 hari) |
-| Members | anggota keluarga: tgl lahir, jenis kelamin, HPHT, tgl melahirkan, kondisi, alergi |
-| Records | catatan PHR: `type`, `date`, `values_json`, `source` (mandiri/nakes) |
-| Screenings | hasil skrining: level merah/kuning/hijau, jawaban |
-| AILog | pertanyaan & jawaban AI (untuk audit keamanan klinis) |
-| Audit | siapa membuka/menambah data warga atau mengubah konten, kapan |
-| Content | banner, artikel/video, kelas, modul & kuis dari panel admin (JSON per baris, maks ±45.000 karakter per item) |
+| Daftar | Nama, nomor HP, email, username, kata sandi (min. 8, huruf + angka) → kode 6 angka dikirim ke email → buat PIN 6 angka untuk HP ini |
+| Masuk pertama di HP baru | HP / email / username + kata sandi → kode verifikasi ke email → buat PIN |
+| Masuk berikutnya | PIN 6 angka (aplikasi terkunci otomatis setelah 5 menit di latar belakang) |
+| Lupa kata sandi | Kode ke email → kata sandi baru |
+| Lupa PIN | Masuk ulang dengan kata sandi, lalu buat PIN baru |
+| Pengamanan | 5× salah kata sandi → akun dikunci 15 menit. 5× salah PIN → PIN di HP itu dicabut, wajib masuk dengan kata sandi |
 
-Semua kolom diformat teks agar tanggal dan nomor HP tidak berubah otomatis.
+Kata sandi, PIN dan token disimpan sebagai hash SHA-256 bergaram 2.000 putaran. Setiap HP tercatat di sheet Devices dan bisa dicabut dengan mengisi `revoked`.
+
+Akun lama (v2/v3) yang belum punya kata sandi bisa masuk memakai PIN lamanya sebagai kata sandi, lalu diminta membuat PIN baru.
+
+## 6. Pendamping (companion)
+
+Pemilik membuka rekam kesehatan anggota → **Privasi & pendamping → Undang pendamping** → pilih izin **Hanya melihat** atau **Melihat & mencatat** → kode 6 karakter (berlaku 48 jam) dikirim lewat WhatsApp. Pendamping memakai akun sendiri dan memasukkan kode di **Profil → Pendamping**. Pemilik bisa mencabut kapan saja, dan pendamping bisa berhenti sendiri. Semua tercatat di sheet Shares dan Audit.
+
+## 7. PIN rekam kesehatan per anggota
+
+Setiap anggota bisa diberi PIN tersendiri. Catatan dan skrining anggota itu disandikan di HP (AES-GCM 256, kunci diturunkan dari PIN dengan PBKDF2 150.000 putaran) sebelum dikirim. Server dan spreadsheet hanya menyimpan teks tersandi (`{"_enc":...}`).
+
+Akibatnya:
+- Anggota keluarga lain di akun yang sama tidak bisa melihatnya tanpa PIN.
+- Dashboard petugas tidak menampilkan data yang dikunci.
+- **Jika PIN lupa, data itu tidak bisa dipulihkan** oleh siapa pun, termasuk admin. Sampaikan ini saat sosialisasi.
+
+## 8. Admin & petugas
+
+1. Daftar lewat aplikasi sebagai petugas.
+2. Di spreadsheet: **Temanii → Jadikan admin (nomor HP)**.
+3. Admin membuka **Profil → Kelola konten**: banner, pop-up pengumuman (sekali tampil per pengguna, bisa ditarget keluarga/petugas dan diberi tanggal), artikel/video, modul/kuis, verifikasi petugas, dan tab **Server** (status sheet, kunci AI, sisa kuota email, tombol **Tes Teman AI**).
+4. Petugas yang belum diverifikasi bisa memakai aplikasi tetapi belum bisa membuka dashboard wilayah.
 
 ## API (POST JSON, `Content-Type: text/plain`)
 
-`{ action, token, data }` → `{ ok, data | error, code }`
+Body: `{ "action": "...", "token": "...", "device": "...", "data": {...} }`. Jawaban: `{ "ok": true, ... }` atau `{ "ok": false, "error": "...", "code": "..." }`.
 
-`ping`, `auth.register`, `auth.login`, `user.consent`, `sync`, `content.list`, `nakes.dashboard`, `nakes.addRecord`, `nakes.audit`, `ai.chat`, `ai.summary`, `admin.content.save`, `admin.users.list`, `admin.users.set`
+Publik: `ping`, `auth.check`, `auth.otp.send`, `auth.register`, `auth.login`, `auth.pin.login`, `auth.reset.send`, `auth.reset`.
+Dengan token: `auth.pin.set`, `auth.password`, `auth.logout`, `user.consent`, `user.update`, `sync`, `share.create|accept|list|revoke`, `content.list`, `nakes.dashboard|addRecord|audit`, `ai.chat`, `ai.summary`, `ai.test`, `admin.content.save`, `admin.users.list|set`.
 
 ## Batasan yang perlu diketahui
 
-| Hal | Batas praktis | Kapan pindah |
-|---|---|---|
-| Ukuran Sheets | 10 juta sel per file. Kinerja mulai turun di puluhan ribu baris karena setiap request membaca sheet | > ±2.000 keluarga aktif atau > 50.000 catatan |
-| Kuota Apps Script | waktu eksekusi 6 menit/request; ±30 eksekusi bersamaan; kuota UrlFetch harian | Banyak pengguna serentak |
-| Notifikasi | Pengingat lokal muncul saat aplikasi dibuka. Push terjadwal butuh layanan push (mis. Firebase Cloud Messaging) | Saat butuh pengingat walau app tertutup |
-| Integrasi resmi | Belum terhubung SATUSEHAT/ASIK | Fase skala daerah |
-
-Pola data (`id`, `updated_at`, `deleted`, sinkron "last write wins") sengaja dibuat agar migrasi ke Firestore/Supabase/PostgreSQL cukup mengganti `api.js` dan backend, tanpa mengubah tampilan.
+- Apps Script cocok untuk pilot (ratusan hingga beberapa ribu pengguna). Untuk skala kabupaten penuh, pindahkan API ke Cloud Run/Firebase dengan skema data yang sama.
+- Setiap permintaan butuh 0,5–2 detik (waktu mulai Apps Script). Aplikasi tetap terasa cepat karena data disimpan lokal dan disinkronkan di latar belakang.
+- Kuota email harian membatasi jumlah pendaftaran/masuk HP baru per hari.

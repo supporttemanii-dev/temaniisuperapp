@@ -2,6 +2,6 @@
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sandikan URL server Temanii</title>
 <style>body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;line-height:1.5}input,textarea{width:100%;font:inherit;padding:10px;border:1.5px solid #ccc;border-radius:10px;box-sizing:border-box}button{margin:10px 0;padding:10px 16px;border:0;border-radius:10px;background:#5B2BE0;color:#fff;font-weight:700}</style></head>
 <body><h1>Sandikan URL server</h1><p>Buka file ini langsung di komputer Anda (tidak perlu diunggah). Tempel URL Web App Apps Script, lalu salin hasilnya ke <code>SERVER_KEY</code> di <code>assets/js/config.js</code>.</p>
-<input id="u" placeholder="https://script.google.com/macros/s/AKfycbypCBOkqRuJgmQI11Pl8x6eN2b3yL1MqempkUlAa44FQy2zsfROl5HSo9vCLL0jnwDo/exec"><button id="go">Sandikan</button><textarea id="o" rows="3" readonly></textarea>
+<input id="u" placeholder="https://script.google.com/macros/s/.../exec"><button id="go">Sandikan</button><textarea id="o" rows="3" readonly></textarea>
 <script>document.getElementById('go').onclick=()=>{const u=document.getElementById('u').value.trim();if(!/^https:\/\/script\.google\.com\//.test(u)){alert('URL harus dari script.google.com');return}const S='temanii';let x='';for(let i=0;i<u.length;i++)x+=String.fromCharCode(u.charCodeAt(i)^S.charCodeAt(i%S.length));document.getElementById('o').value=btoa(x).split('').reverse().join('')}</script>
 </body></html>
