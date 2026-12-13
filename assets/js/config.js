@@ -15,7 +15,7 @@
 export const CONFIG = {
   APP_NAME: 'Temanii',
   VERSION: '4.0.0',
-  SERVER_URL: '',
+  SERVER_URL: 'https://script.google.com/macros/s/AKfycbypCBOkqRuJgmQI11Pl8x6eN2b3yL1MqempkUlAa44FQy2zsfROl5HSo9vCLL0jnwDo/exec',
   SERVER_KEY: '',
   LOCK_AFTER_MIN: 5, // kunci aplikasi (minta PIN) setelah tidak aktif sekian menit
   MEMBER_UNLOCK_MIN: 10, // rekam kesehatan anggota yang dikunci tetap terbuka sekian menit
