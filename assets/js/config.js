@@ -12,7 +12,7 @@
 export const CONFIG = {
   APP_NAME: 'Temanii',
   VERSION: '3.0.0',
-  SERVER_KEY: '',
+  SERVER_KEY: 'https://script.google.com/macros/s/AKfycbypCBOkqRuJgmQI11Pl8x6eN2b3yL1MqempkUlAa44FQy2zsfROl5HSo9vCLL0jnwDo/exec',
   HERO_IMG: 'https://res.cloudinary.com/dy88aqfgy/image/upload/v1778733157/ChatGPT_Image_May_14_2026_12_31_47_PM_1_zcfzmf.png',
   SYNC_INTERVAL_MS: 5 * 60 * 1000,
   EMERGENCY: [
