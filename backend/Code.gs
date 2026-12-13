@@ -9,7 +9,7 @@
  * =========================================================
  */
 
-var APP = { name: 'Temanii API', version: '2.0.0' };
+var APP = { name: 'Temanii API', version: '3.0.0' };
 
 var SHEETS = {
   Users: ['id', 'phone', 'name', 'role', 'job', 'unit', 'status', 'provinsi', 'kabupaten', 'kecamatan', 'desa', 'faskes', 'pin_hash', 'salt', 'consent_share', 'consent_ai', 'consent_at', 'created_at', 'last_login'],
@@ -19,6 +19,8 @@ var SHEETS = {
   Screenings: ['id', 'user_id', 'member_id', 'type', 'title', 'level', 'label', 'score', 'answers_json', 'deleted', 'created_at', 'updated_at'],
   AILog: ['ts', 'user_id', 'member_id', 'kind', 'question', 'answer', 'urgent', 'model'],
   Audit: ['ts', 'actor_id', 'actor_role', 'action', 'target_member', 'detail'],
+  // Konten yang dikelola admin dari aplikasi: banner, article, course, module
+  Content: ['id', 'kind', 'stage', 'title', 'status', 'order', 'data_json', 'deleted', 'updated_at', 'updated_by'],
 };
 var SESSION_DAYS = 60;
 var STAFF = ['kader', 'nakes', 'admin'];
@@ -49,6 +51,10 @@ function doPost(e) {
       case 'nakes.audit': audit(user, data.action || 'view', data.memberId, ''); out = { ok: true }; break;
       case 'ai.chat': out = aiChat(user, data); break;
       case 'ai.summary': out = aiSummary(user, data); break;
+      case 'content.list': out = contentList(user); break;
+      case 'admin.content.save': out = contentSave(user, data); break;
+      case 'admin.users.list': out = adminUsers(user); break;
+      case 'admin.users.set': out = adminUserSet(user, data); break;
       default: throw err('Aksi tidak dikenal: ' + action);
     }
     return json({ ok: true, data: out });
@@ -363,6 +369,52 @@ function aiSummary(user, d) {
   audit(user, 'ai_summary', m.id, '');
   try { sheet('AILog').appendRow([now(), user.id, m.id, 'summary', '', r.text.slice(0, 2000), false, r.model]); } catch (e) {}
   return { text: r.text };
+}
+
+// ---------------------------------------------------------
+// Konten (CMS sederhana) & administrasi petugas
+// ---------------------------------------------------------
+function requireAdmin(user) {
+  if (user.role !== 'admin' || user.status !== 'aktif') throw err('Fitur ini khusus admin.', 'FORBIDDEN');
+}
+function contentList(user) {
+  var admin = user.role === 'admin';
+  var items = readAll('Content').filter(function (r) { return admin || (r.status === 'published' && !bool(r.deleted)); }).map(function (r) {
+    var o = safeJSON(r.data_json, {});
+    o.id = r.id; o.kind = r.kind; o.status = r.status; o.deleted = bool(r.deleted); o.updated_at = r.updated_at;
+    return o;
+  });
+  return { items: items, serverTime: now() };
+}
+function contentSave(user, d) {
+  requireAdmin(user);
+  var it = d.item || {};
+  if (!it.id || ['banner', 'article', 'course', 'module'].indexOf(it.kind) < 0) throw err('Konten tidak valid.');
+  var json = JSON.stringify(it);
+  if (json.length > 45000) throw err('Konten terlalu besar untuk satu sel (maks ±45.000 karakter). Pecah modul menjadi beberapa modul.');
+  return withLock(function () {
+    var ex = readAll('Content').filter(function (r) { return r.id === it.id; })[0];
+    writeRow('Content', { id: it.id, kind: it.kind, stage: it.stage || '', title: it.title || '', status: it.status || 'draft', order: it.order || '', data_json: json, deleted: !!it.deleted, updated_at: now(), updated_by: user.id }, ex ? ex._row : null);
+    audit(user, it.deleted ? 'content_delete' : 'content_save', '', it.kind + ':' + it.id);
+    return { ok: true };
+  });
+}
+function adminUsers(user) {
+  requireAdmin(user);
+  var list = readAll('Users').filter(function (u) { return STAFF.indexOf(u.role) >= 0 && u.id !== user.id && (!user.kabupaten || sameText(user.kabupaten, u.kabupaten)); });
+  return { users: list.map(function (u) { var p = publicUser(u); p.created_at = u.created_at; return p; }) };
+}
+function adminUserSet(user, d) {
+  requireAdmin(user);
+  if (['aktif', 'nonaktif', 'menunggu'].indexOf(d.status) < 0) throw err('Status tidak valid.');
+  return withLock(function () {
+    var u = readAll('Users').filter(function (x) { return x.id === d.id; })[0];
+    if (!u || STAFF.indexOf(u.role) < 0) throw err('Akun petugas tidak ditemukan.');
+    if (user.kabupaten && !sameText(user.kabupaten, u.kabupaten)) throw err('Akun di luar wilayah Anda.', 'FORBIDDEN');
+    u.status = d.status; writeRow('Users', u, u._row);
+    audit(user, 'user_status', '', u.id + '=' + d.status);
+    return { ok: true };
+  });
 }
 
 function rateLimit(key, max, sec) {

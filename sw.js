@@ -1,7 +1,7 @@
 // Service worker Temanii — offline-first
-const VERSION = 'temanii-v2.0.0';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'assets/css/app.css', 'assets/js/ai.js', 'assets/js/api.js', 'assets/js/app.js', 'assets/js/config.js', 'assets/js/content.js', 'assets/js/core.js', 'assets/js/courses.js', 'assets/js/db.js', 'assets/js/nakes.js', 'assets/js/rules.js', 'assets/js/ui.js', 'assets/js/util.js', 'assets/js/views-health.js', 'assets/js/views-home.js', 'assets/js/views-learn.js', 'assets/fonts/plus-jakarta-sans-latin-400-normal.woff2', 'assets/fonts/plus-jakarta-sans-latin-500-normal.woff2', 'assets/fonts/plus-jakarta-sans-latin-600-normal.woff2', 'assets/fonts/plus-jakarta-sans-latin-700-normal.woff2', 'assets/fonts/plus-jakarta-sans-latin-800-normal.woff2', 'assets/icons/apple-touch-icon.png', 'assets/icons/favicon-32.png', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/maskable-512.png', 'assets/icons/sprite.svg'];
-const MODULES = 'temanii-modules';
+const VERSION = 'temanii-v3.0.0';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'assets/css/app.css', 'assets/js/a11y.js', 'assets/js/admin.js', 'assets/js/ai.js', 'assets/js/api.js', 'assets/js/app.js', 'assets/js/config.js', 'assets/js/content.js', 'assets/js/core.js', 'assets/js/courses.js', 'assets/js/db.js', 'assets/js/gamify.js', 'assets/js/nakes.js', 'assets/js/player.js', 'assets/js/rules.js', 'assets/js/store.js', 'assets/js/tour.js', 'assets/js/ui.js', 'assets/js/util.js', 'assets/js/views-a11y.js', 'assets/js/views-health.js', 'assets/js/views-home.js', 'assets/js/views-learn.js', 'assets/fonts/plus-jakarta-sans-latin-400-normal.woff2', 'assets/fonts/plus-jakarta-sans-latin-500-normal.woff2', 'assets/fonts/plus-jakarta-sans-latin-600-normal.woff2', 'assets/fonts/plus-jakarta-sans-latin-700-normal.woff2', 'assets/fonts/plus-jakarta-sans-latin-800-normal.woff2', 'assets/icons/apple-touch-icon.png', 'assets/icons/favicon-32.png', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/maskable-512.png', 'assets/icons/sprite.svg'];
+const MODULES = 'temanii-content';
 const RUNTIME = 'temanii-runtime';
 
 self.addEventListener('install', (e) => {
@@ -18,8 +18,8 @@ self.addEventListener('fetch', (e) => {
   // API Apps Script tidak pernah di-cache
   if (url.hostname.endsWith('script.google.com') || url.hostname.endsWith('googleusercontent.com')) return;
 
-  // Modul belajar: cache-first, simpan saat pertama dibuka
-  if (url.origin === location.origin && url.pathname.includes('/modules/')) {
+  // Konten modul belajar (JSON): cache-first, simpan saat pertama dibuka
+  if (url.origin === location.origin && url.pathname.includes('/content/')) {
     e.respondWith(caches.open(MODULES).then(async (c) => {
       const hit = await c.match(req, { ignoreSearch: true });
       if (hit) return hit;

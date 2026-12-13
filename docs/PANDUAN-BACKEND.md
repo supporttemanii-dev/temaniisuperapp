@@ -9,7 +9,7 @@ Waktu pemasangan ±20 menit. Tidak perlu server sendiri.
 3. Hapus isi `Code.gs`, tempel isi `backend/Code.gs`.
 4. Klik **+ → Skrip**, beri nama `Rules`, tempel isi `backend/Rules.gs`.
 5. **Setelan proyek (ikon gir) → centang "Tampilkan file manifes appsscript.json"**, lalu tempel isi `backend/appsscript.json`.
-6. Pilih fungsi `setup` di toolbar → **Jalankan** → izinkan akses. Sheet `Users, Sessions, Members, Records, Screenings, AILog, Audit` akan terbentuk.
+6. Pilih fungsi `setup` di toolbar → **Jalankan** → izinkan akses. Sheet `Users, Sessions, Members, Records, Screenings, AILog, Audit, Content` akan terbentuk. (Pengguna v2: jalankan `setup` sekali lagi untuk menambah sheet `Content`.)
 
 ## 2. Aktifkan AI
 
@@ -24,14 +24,15 @@ Waktu pemasangan ±20 menit. Tidak perlu server sendiri.
 1. **Terapkan → Deployment baru → jenis: Aplikasi web**.
 2. *Jalankan sebagai*: **Saya**. *Siapa yang memiliki akses*: **Siapa saja**.
 3. Salin URL yang berakhiran `/exec`.
-4. Isi `API_URL` di `assets/js/config.js`, atau buka aplikasi → Profil → Server → tempel → Uji koneksi.
+4. Buka `tools/encode-url.html` di peramban komputer Anda, tempel URL, salin hasilnya ke `SERVER_KEY` di `assets/js/config.js`, lalu unggah ulang aplikasi. Alamat server tidak muncul di layar aplikasi.
 5. Setiap mengubah kode: **Terapkan → Kelola deployment → Edit → Versi baru** (URL tetap sama).
 
 ## 4. Akun admin & verifikasi petugas
 
 1. Daftar dari aplikasi sebagai Tenaga kesehatan.
 2. Di sheet `Users`, pilih baris akun Anda → menu **Temanii → Jadikan admin**.
-3. Kader/bidan baru berstatus `menunggu`. Pilih barisnya → **Temanii → Verifikasi akun**.
+3. Kader/bidan baru berstatus `menunggu`. Setujui dari aplikasi (Profil → Kelola konten → Petugas), atau di Spreadsheet: pilih barisnya → **Temanii → Verifikasi akun**.
+4. Admin mengelola banner, artikel & video, kelas, modul, dan kuis dari menu **Kelola konten**. Konten tersimpan di sheet `Content` (kolom `data_json`) dan tayang untuk semua pengguna setelah berstatus *Tayang*.
 
 Wilayah kerja ditentukan dari kolom akun:
 - **kader**: keluarga di desa + kecamatan + kabupaten yang sama
@@ -50,7 +51,8 @@ Hanya keluarga yang mengaktifkan "Bagikan ke petugas kesehatan" yang terlihat.
 | Records | catatan PHR: `type`, `date`, `values_json`, `source` (mandiri/nakes) |
 | Screenings | hasil skrining: level merah/kuning/hijau, jawaban |
 | AILog | pertanyaan & jawaban AI (untuk audit keamanan klinis) |
-| Audit | siapa membuka/menambah data warga, kapan |
+| Audit | siapa membuka/menambah data warga atau mengubah konten, kapan |
+| Content | banner, artikel/video, kelas, modul & kuis dari panel admin (JSON per baris, maks ±45.000 karakter per item) |
 
 Semua kolom diformat teks agar tanggal dan nomor HP tidak berubah otomatis.
 
@@ -58,7 +60,7 @@ Semua kolom diformat teks agar tanggal dan nomor HP tidak berubah otomatis.
 
 `{ action, token, data }` → `{ ok, data | error, code }`
 
-`ping`, `auth.register`, `auth.login`, `user.consent`, `sync`, `nakes.dashboard`, `nakes.addRecord`, `nakes.audit`, `ai.chat`, `ai.summary`
+`ping`, `auth.register`, `auth.login`, `user.consent`, `sync`, `content.list`, `nakes.dashboard`, `nakes.addRecord`, `nakes.audit`, `ai.chat`, `ai.summary`, `admin.content.save`, `admin.users.list`, `admin.users.set`
 
 ## Batasan yang perlu diketahui
 

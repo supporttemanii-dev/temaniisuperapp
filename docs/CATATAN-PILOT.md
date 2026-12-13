@@ -10,9 +10,16 @@
 - File yang bukan bagian Temanii tidak dibawa: `rca-tb-hiv-site.html`, `paparan-keberlanjutan-cbc-spiritia.html`, `swelter.html`, `metimpal.html`, `emtct.html`.
 - Google Analytics dilepas dari modul. Untuk aplikasi kesehatan, pasang analitik hanya setelah ada persetujuan pengguna.
 
+## Perubahan v3
+
+- 73 modul HTML lama dikonversi otomatis menjadi data (`content/modules/*.json`) dan diputar dengan komponen Temanii. Teks modul tidak diubah, kecuali emoji dihapus dan petunjuk "seret" diganti "ketuk". Sekitar 2–3 layar per modul yang dulunya kalkulator/animasi khusus kini tampil sebagai bacaan atau daftar yang bisa diketuk.
+- Folder `modules/` (HTML lama) tidak lagi dipakai.
+- Semua tautan Mayar (temanii.myr.id) dihapus.
+- Alamat server disandikan di `config.js` dan menu pengaturan server dihapus dari aplikasi.
+
 ## Daftar periksa sebelum uji coba dengan warga sungguhan
 
-1. **Tinjauan klinis**: minta bidan/dokter/Dinkes mitra memeriksa ambang batas di `assets/js/rules.js` dan butir skrining di `content.js`. Ambang saat ini mengikuti acuan umum Kemenkes, tetapi belum divalidasi untuk aplikasi ini.
+1. **Tinjauan klinis**: minta bidan/dokter/Dinkes mitra memeriksa ambang batas di `assets/js/rules.js`, butir skrining di `content.js`, dan **isi 73 modul** lewat panel admin. Contoh yang perlu dicek: modul imunisasi bayi memakai jadwal lama (OPV-0 saat lahir) yang berbeda dengan KMK 1098/2024 yang dipakai fitur jadwal aplikasi, dan beberapa modul menyebut dosis obat (mis. parasetamol per kgBB) yang sebaiknya diserahkan ke petugas.
 2. **Pelindungan data pribadi (UU 27/2022)**: siapkan kebijakan privasi tertulis, penilaian dampak (DPIA) karena memproses data kesehatan dalam skala besar, dan tunjuk penanggung jawab data. Teks persetujuan di aplikasi perlu diselaraskan dengan dokumen ini.
 3. **Kerja sama daerah**: MoU/PKS dengan Dinkes atau puskesmas yang mengatur siapa yang boleh melihat data warga dan untuk apa.
 4. **AI**: gunakan Gemini paid tier atau Vertex AI agar data tidak dipakai untuk pelatihan model. Tinjau sampel `AILog` secara berkala.
