@@ -1,7 +1,7 @@
 // Mode Kader / Tenaga Kesehatan: dashboard wilayah, daftar risiko, kunjungan.
 import { db } from './db.js';
 import { esc, icon, fmtDate, ageLabel, toDateStr, addDays, toCSV, download, uid, nowISO, daysBetween } from './util.js';
-import { toast, sheet, avatar, levelTag, bindSeg, recordForm, readRecordForm } from './ui.js';
+import { toast, sheet, avatar, levelTag, bindSeg, recordForm, readRecordForm, riskIcon } from './ui.js';
 import { route, page, go } from './core.js';
 import { RECORD_TYPES, summarize } from './content.js';
 import { dueRow } from './views-home.js';
@@ -67,10 +67,10 @@ route('/nakes', async (_, q) => {
       ${bar('Ibu hamil periksa ≤ 35 hari terakhir', ancOk, hamil.length, pct(ancOk, hamil.length))}
     </div>
     <div class="field" style="margin-top:14px"><label class="sr-only" for="sq">Cari</label><input class="input" id="sq" placeholder="Cari nama warga atau desa…" value="${esc(q.q || '')}"></div>
-    <div class="chips" style="margin-top:10px">${FILTERS.map(([k, l]) => `<button class="chip ${k === f ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
-    <div class="list" style="margin-top:8px">${rows.length ? rows.map((r) => `<a class="li" href="#/nakes/m/${r.member.id}"><span class="risk-dot ${r.level}" aria-label="${r.level}"></span><div class="grow"><div class="t">${esc(r.member.name)} <span class="tiny muted">· ${esc(R.stage(r.stage).label)}${r.member.dob ? `, ${ageLabel(r.member.dob)}` : ''}</span></div><div class="s">${esc(r.flags[0]?.reason || (r.due[0] ? `${r.due[0].title} · ${fmtDate(r.due[0].date)}` : 'Tidak ada catatan risiko'))}</div><div class="tiny muted">${esc(r.family.name ? `KK ${r.family.name}` : '')}${r.family.desa ? ` · ${esc(r.family.desa)}` : ''}</div></div>${icon('chevron-right', 'chev')}</a>`).join('') : `<div class="empty">${icon('search')}<p>Tidak ada warga yang cocok.</p></div>`}</div>
+    <div class="chips" id="fchips" style="margin-top:10px">${FILTERS.map(([k, l]) => `<button class="chip ${k === f ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
+    <div class="list" style="margin-top:8px">${rows.length ? rows.map((r) => `<a class="li" href="#/nakes/m/${r.member.id}">${riskIcon(r.level)}<div class="grow"><div class="t">${esc(r.member.name)} <span class="tiny muted">· ${esc(R.stage(r.stage).label)}${r.member.dob ? `, ${ageLabel(r.member.dob)}` : ''}</span></div><div class="s">${esc(r.flags[0]?.reason || (r.due[0] ? `${r.due[0].title} · ${fmtDate(r.due[0].date)}` : 'Tidak ada catatan risiko'))}</div><div class="tiny muted">${esc(r.family.name ? `KK ${r.family.name}` : '')}${r.family.desa ? ` · ${esc(r.family.desa)}` : ''}</div></div>${icon('chevron-right', 'chev')}</a>`).join('') : `<div class="empty">${icon('search')}<p>Tidak ada warga yang cocok.</p></div>`}</div>
     <p class="tiny muted" style="margin-top:10px">Setiap pembukaan data warga dicatat dalam log audit sesuai prinsip pelindungan data pribadi.</p>
-  `, { title: 'Dashboard wilayah', right: `<button class="iconbtn" id="rf" aria-label="Muat ulang">${icon('refresh-cw')}</button>` });
+  `, { title: 'Dashboard wilayah', tour: 'nakes', right: `<button class="iconbtn" id="rf" aria-label="Muat ulang">${icon('refresh-cw')}</button>` });
   const nav = (p) => go(`#/nakes?${new URLSearchParams({ f, q: q.q || '', ...p })}`);
   v.querySelectorAll('[data-f]').forEach((b) => b.onclick = () => nav({ f: b.dataset.f }));
   let t; v.querySelector('#sq').oninput = (e) => { clearTimeout(t); t = setTimeout(() => { nav({ q: e.target.value }); setTimeout(() => { const i = document.querySelector('#sq'); i?.focus(); i?.setSelectionRange(i.value.length, i.value.length); }); }, 350); };

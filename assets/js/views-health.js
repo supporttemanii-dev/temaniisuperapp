@@ -5,6 +5,7 @@ import { toast, avatar, lineChart, levelTag, sheet } from './ui.js';
 import { route, page, go, recordSheet, recordTypePicker, recordRow, pickMemberThen, memberSheet } from './core.js';
 import { RECORD_TYPES, SCREENINGS, summarize, chartValue } from './content.js';
 import { recordActions } from './views-home.js';
+import { award } from './gamify.js';
 const R = window.TemaniiRules;
 
 // =============== HUB CATATAN ===============
@@ -13,20 +14,19 @@ route('/catat', () => {
   const all = db.records().slice(0, 40);
   const byId = Object.fromEntries(ms.map((m) => [m.id, m]));
   const v = page(`
-    <h1 style="margin:4px 0 4px">Catatan kesehatan</h1>
-    <p class="muted" style="margin-bottom:16px">Rekam kesehatan pribadi setiap anggota keluarga, tersimpan rapi dan bisa dibagikan ke petugas.</p>
-    <div class="list">${ms.map((m) => { const st = R.stage(R.stageOf(m)); const n = db.records(m.id).length; return `<a class="li" href="#/anggota/${m.id}"><span class="mchip" style="border:0;padding:0;background:none">${avatar(m, 40)}</span><div class="grow"><div class="t">${esc(m.name)}</div><div class="s"><span style="color:${st.color};font-weight:700">${esc(st.label)}</span> · ${n} catatan</div></div>${icon('chevron-right', 'chev')}</a>`; }).join('')}
+        <p class="muted" style="margin-bottom:16px">Rekam kesehatan pribadi setiap anggota keluarga, tersimpan rapi dan bisa dibagikan ke petugas.</p>
+    <div class="list" id="famList">${ms.map((m) => { const st = R.stage(R.stageOf(m)); const n = db.records(m.id).length; return `<a class="li" href="#/anggota/${m.id}"><span class="mchip" style="border:0;padding:0;background:none">${avatar(m, 40)}</span><div class="grow"><div class="t">${esc(m.name)}</div><div class="s"><span style="color:${st.color};font-weight:700">${esc(st.label)}</span> · ${n} catatan</div></div>${icon('chevron-right', 'chev')}</a>`; }).join('')}
       <button class="li" id="addM"><div class="badge-ic">${icon('user-plus')}</div><div class="grow"><div class="t" style="color:var(--brand)">Tambah anggota keluarga</div></div></button></div>
     <div class="grid2" style="margin-top:14px">
-      <button class="btn" id="new">${icon('plus')} Catat baru</button>
+      <button class="btn" id="newRec">${icon('plus')} Catat baru</button>
       <a class="btn ghost" href="#/skrining">${icon('clipboard-check')} Skrining</a>
     </div>
     <a class="card row" href="#/alat" style="margin-top:12px;text-decoration:none;color:inherit"><div class="badge-ic">${icon('calculator')}</div><div class="grow"><div class="b">Alat hitung</div><div class="small muted">HPL, masa subur, IMT, usia kehamilan</div></div>${icon('chevron-right', 'chev')}</a>
     <div class="sec-h"><h2>Terbaru</h2></div>
     ${all.length ? `<div class="list">${all.map((r) => byId[r.member_id] ? recordRow(r, byId[r.member_id]).replace('<div class="s">', `<div class="s">${esc(byId[r.member_id].name.split(' ')[0])} · `) : '').join('')}</div>` : `<div class="empty">${icon('notebook-pen')}<p>Belum ada catatan.</p></div>`}
-  `, { title: 'Catatan' });
+  `, { title: 'Catatan kesehatan', tour: 'catat' });
   v.querySelector('#addM').onclick = () => memberSheet(null, () => go('#/catat'));
-  v.querySelector('#new').onclick = () => pickMemberThen((m) => recordTypePicker(m, () => go('#/catat')));
+  v.querySelector('#newRec').onclick = () => pickMemberThen((m) => recordTypePicker(m, () => go('#/catat')));
   v.querySelectorAll('[data-rec]').forEach((row) => row.onclick = () => { const r = db.records().find((x) => x.id === row.dataset.rec); if (r) recordActions(byId[r.member_id], r, () => go('#/catat')); });
 });
 
@@ -76,7 +76,7 @@ route('/skrining', () => {
     <p class="muted" style="margin-bottom:14px">Skrining membantu mengenali tanda bahaya dan risiko lebih awal. Hasilnya bukan diagnosis.</p>
     ${m ? `<div class="sec-h" style="margin-top:0"><h2>Untuk ${esc(m.name.split(' ')[0])}</h2></div><div class="list">${mine.map(row).join('')}</div>` : ''}
     <div class="sec-h"><h2>Skrining lainnya</h2></div><div class="list">${others.map(row).join('')}</div>
-  `, { title: 'Skrining', back: 'history' });
+  `, { title: 'Skrining', back: 'history', tour: 'skrining' });
 });
 
 route('/skrining/:id', ({ id }, q) => {
@@ -101,6 +101,7 @@ route('/skrining/:id', ({ id }, q) => {
   v.querySelector('#done').onclick = () => {
     if (ans.some((a) => a === null)) { const e = v.querySelector('#err'); e.hidden = false; e.textContent = `Masih ada ${ans.filter((a) => a === null).length} pertanyaan yang belum dijawab.`; return; }
     const res = d.evaluate(ans);
+    if (m) award('screening');
     if (m) db.saveScreening({ member_id: m.id, type: id, title: d.title, answers: ans, level: res.level, label: res.label, score: ans.reduce((a, b) => a + b, 0) });
     const cls = res.level === 'merah' ? 'danger' : res.level === 'kuning' ? 'warn' : 'ok';
     sheet(`<div class="result ${cls}"><div class="small b" style="opacity:.75">Hasil skrining</div><h2>${esc(res.label)}</h2><p>${esc(res.advice)}</p></div>

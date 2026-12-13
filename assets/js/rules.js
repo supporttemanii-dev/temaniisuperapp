@@ -232,8 +232,9 @@ var TemaniiRules = (function () {
       var s = screenings[i]; if (s.deleted || diffDays(s.created_at, today) > 30) continue;
       if (s.level === 'merah' || s.level === 'kuning') push(s.level, 'Skrining ' + (s.title || s.type) + ': ' + (s.label || s.level), String(s.created_at).slice(0, 10), 'skrining');
     }
-    var due = dueItems(m, records, today);
-    for (var j = 0; j < due.length; j++) if (due[j].late) push('kuning', 'Terlambat: ' + due[j].title, due[j].date, 'jadwal');
+    var late = dueItems(m, records, today).filter(function (d) { return d.late; });
+    if (late.length === 1) push('kuning', 'Terlambat: ' + late[0].title, late[0].date, 'jadwal');
+    else if (late.length > 1) push('kuning', late.length + ' jadwal terlambat, mis. ' + late[0].title, late[0].date, 'jadwal');
     out.sort(function (x, y) { return x.level === y.level ? 0 : x.level === 'merah' ? -1 : 1; });
     return out;
   }

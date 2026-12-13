@@ -2,11 +2,13 @@
 import { db } from './db.js';
 import { CONFIG } from './config.js';
 import { esc, icon, fmtDate, fmtShort, relDay, ageLabel, uid, nowISO, todayStr, parseDate, daysBetween } from './util.js';
-import { toast, avatar, stageColor, lineChart, levelTag, sheet } from './ui.js';
+import { toast, avatar, stageColor, lineChart, levelTag, sheet, riskIcon } from './ui.js';
 import { route, page, go, memberSheet, recordSheet, recordTypePicker, recordRow, shell } from './core.js';
-import { RECORD_TYPES, SCREENINGS, QUICK, summarize, STAGE_IMG } from './content.js';
-import { COURSES } from './courses.js';
+import { RECORD_TYPES, SCREENINGS, QUICK, summarize } from './content.js';
 import { call, hasServer, sync } from './api.js';
+import { banners, articles, courses, STAGE_ART, refreshContent } from './store.js';
+import { habitsFor, isChecked, toggleHabit, streak, BADGES } from './gamify.js';
+import { a11ySheet } from './views-a11y.js';
 const R = window.TemaniiRules;
 
 // =============== ONBOARDING ===============
@@ -23,8 +25,8 @@ function renderOb() {
   if (ob.mode === 'masuk') return renderLogin();
   if (ob.step === 0) {
     const el = obFrame(`
-      <div class="brandmark" style="flex:none"><img src="assets/icons/icon-192.png" alt="">Temanii</div>
-      <div class="art"><img src="${CONFIG.HERO_IMG}" alt="Ilustrasi keluarga" onerror="this.style.display='none'"></div>
+      <div class="row between"><div class="brandmark" style="flex:none"><img src="assets/icons/icon-192.png" alt="">Temanii</div><button class="btn sm line" id="a11y" aria-label="Atur tampilan: teks besar, kontras, suara">${icon('accessibility', 'sm')} Tampilan</button></div>
+      <div class="art" style="position:relative">${lifelineArt()}<img src="${CONFIG.HERO_IMG}" alt="Ilustrasi keluarga" style="position:relative" onerror="this.remove()"></div>
       <h1>Satu catatan kesehatan untuk seluruh keluarga.</h1>
       <p class="lead">Dari program hamil, kehamilan, tumbuh kembang anak, hingga lansia. Temanii menemani setiap fase dan terhubung dengan kader serta bidan di wilayah Anda.</p>
       <div class="foot">
@@ -33,6 +35,7 @@ function renderOb() {
       </div>`, { dots: false });
     el.querySelector('#start').onclick = () => { ob.step = 1; renderOb(); };
     el.querySelector('#login').onclick = () => { ob.mode = 'masuk'; renderOb(); };
+    el.querySelector('#a11y').onclick = () => a11ySheet();
     return;
   }
   if (ob.step === 1) {
@@ -40,6 +43,8 @@ function renderOb() {
       ['keluarga', 'users', 'Keluarga', 'Catat kesehatan diri, pasangan, anak, dan orang tua.'],
       ['kader', 'hand-heart', 'Kader kesehatan', 'Pantau keluarga binaan di posyandu desa.'],
       ['nakes', 'stethoscope', 'Tenaga kesehatan', 'Bidan, perawat, dokter, atau petugas puskesmas.'],
+      // Mode lokal (tanpa server): peran admin bisa dicoba langsung. Dengan server, admin ditetapkan di Spreadsheet.
+      ...(hasServer() ? [] : [['admin', 'layout-grid', 'Admin konten (uji coba)', 'Kelola banner, artikel, video, dan modul. Hanya di mode uji coba.']]),
     ];
     const el = obFrame(`<h1>Siapa Anda?</h1><p class="lead" style="margin-bottom:18px">Pilih peran agar tampilan sesuai kebutuhan.</p>
       <div class="stack">${roles.map(([v, i, t, d]) => `<button class="role-card ${ob.role === v ? 'on' : ''}" data-r="${v}"><div class="badge-ic">${icon(i)}</div><div><div class="b">${t}</div><div class="small muted">${d}</div></div></button>`).join('')}</div>
@@ -126,7 +131,7 @@ async function register(consent) {
     setTimeout(() => memberSheet({ name: session.user.name, relation: 'diri', sex: 'P' }, () => go('#/')), 300);
   } else {
     if (session.user.status === 'menunggu') toast('Pendaftaran terkirim. Admin Dinkes/puskesmas akan memverifikasi akun Anda.', 5000);
-    go('#/nakes');
+    go(session.user.role === 'admin' ? '#/admin' : '#/nakes');
   }
 }
 
@@ -138,12 +143,9 @@ function renderLogin() {
       <div class="field"><label for="l_pin">PIN</label><input class="input" id="l_pin" name="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required></div>
       <div id="lErr" class="notice danger" hidden></div>
       <button class="btn block" type="submit">Masuk</button></form>`
-    : `<div class="notice warn">${icon('cloud-off')}<div>Server belum diatur, jadi akun belum bisa dipulihkan. Atur alamat server di bawah, atau mulai baru dalam mode lokal.</div></div>
-      <div class="field" style="margin-top:14px"><label for="srv">Alamat server (URL Web App Apps Script)</label><input class="input" id="srv" placeholder="https://script.google.com/macros/s/…/exec"></div>
-      <button class="btn ghost block" id="saveSrv" style="margin-top:10px">Simpan alamat server</button>`}
+    : `<div class="notice info">${icon('info')}<div>Aplikasi ini sedang berjalan dalam mode uji coba lokal, sehingga akun belum bisa dipulihkan dari perangkat lain. Silakan mulai baru.</div></div>`}
     <div class="foot"><button class="btn line block" id="back">Kembali</button></div>`, { dots: false });
   el.querySelector('#back').onclick = () => { ob.mode = 'daftar'; ob.step = 0; renderOb(); };
-  el.querySelector('#saveSrv')?.addEventListener('click', () => { const u = el.querySelector('#srv').value.trim(); if (!/^https:\/\/script\.google\.com\//.test(u)) return toast('URL harus diawali https://script.google.com/'); db.setting('apiUrl', u); toast('Server disimpan'); renderLogin(); });
   el.querySelector('#lf')?.addEventListener('submit', async (e) => {
     e.preventDefault(); const v = Object.fromEntries(new FormData(e.target)); const er = el.querySelector('#lErr');
     v.phone = (v.phone || '').replace(/[^\d+]/g, '').replace(/^\+?62/, '0');
@@ -154,152 +156,244 @@ function renderLogin() {
       db.set({ session: { user: res.user, token: res.token, mode: 'server' }, lastSync: null, lastUserId: res.user.id });
       db.setting('consentShare', !!res.user.consent_share); db.setting('consentAI', !!res.user.consent_ai);
       ob = { step: 0, role: 'keluarga', mode: 'daftar' };
-      await sync().catch(() => {});
+      await sync().catch(() => {}); refreshContent();
       shell(); go(['nakes', 'kader'].includes(res.user.role) ? '#/nakes' : '#/');
     } catch (x) { er.hidden = false; er.textContent = x.message; }
   });
 }
 
-// =============== BERANDA ===============
+// Ilustrasi "jalur hidup": sembilan fase pada satu lengkung
+function lifelineArt() {
+  const pts = R.STAGES.map((st, k) => { const t = k / 8; const x = 30 + t * 300; const y = 200 - Math.sin(t * Math.PI) * 130; return { ...st, x, y }; });
+  return `<svg viewBox="0 0 360 260" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+    <path d="M30 200 Q180 -60 330 200" fill="none" stroke="#5B2BE0" stroke-opacity=".18" stroke-width="16" stroke-linecap="round"/>
+    ${pts.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="${p.id === 'hamil' || p.id === 'lansia' ? 15 : 11}" fill="${p.color}"/><text x="${p.x}" y="${p.y + 32}" text-anchor="middle" font-size="11" font-weight="700" fill="#433C5E" font-family="Jakarta,sans-serif">${p.label}</text>`).join('')}
+  </svg>`;
+}
+
+// =============== BERANDA (gaya mobile banking) ===============
+const MENU = [
+  ['#/catat', 'Catatan kesehatan', 'notebook-pen', '#5B2BE0'],
+  ['#/skrining', 'Skrining', 'clipboard-check', '#C62F42'],
+  ['#/belajar', 'Modul belajar', 'book-open', '#3557D6'],
+  ['#/info', 'Info kesehatan', 'newspaper', '#0B8494'],
+  ['#/notif', 'Jadwal', 'calendar-check', '#D9620F'],
+  ['#/ai', 'Teman AI', 'sparkles', '#C23FCC'],
+  ['#/darurat', 'Darurat', 'siren', '#C62F42'],
+  ['more', 'Lainnya', 'layout-grid', '#6B6585'],
+];
+
 route('/', () => {
   const s = db.get(); const u = s.session.user;
+  if (s.prefs.simple) return simpleHome();
   const ms = db.members();
   const m = db.activeMember();
-  const isStaff = ['nakes', 'kader'].includes(u.role);
+  const isStaff = ['nakes', 'kader', 'admin'].includes(u.role);
   const hour = new Date().getHours();
   const greet = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
   const allDue = ms.flatMap((x) => R.dueItems(x, db.records(x.id)).map((d) => ({ ...d, m: x })));
   const notifCount = allDue.filter((d) => d.late || daysBetween(new Date(), d.date) <= 3).length;
+  const stageCol = m ? stageColor(R.stageOf(m)) : '#5B2BE0';
+  const first = u.name.split(' ').find((w) => !w.endsWith('.')) || u.name;
+  const bn = banners();
+  const arts = articles();
+  const st = m ? R.stageOf(m) : null;
+  const artSorted = [...arts.filter((a) => a.stage === st), ...arts.filter((a) => a.stage !== st)].slice(0, 6);
+  const lastMod = Object.entries(s.modules).filter(([, p]) => !p.done).sort((a, b) => (b[1].at || '').localeCompare(a[1].at || ''))[0];
+  const cs = courses();
+  const lastCourse = lastMod && cs.find((c) => c.modules.some((x) => x.id === lastMod[0]));
+  const lastTitle = lastCourse?.modules.find((x) => x.id === lastMod[0])?.title;
 
+  const hero = `<section class="hero" style="--stage:${stageCol}">
+      <p class="hi">${greet},</p><h1>${esc(first)}</h1>
+      ${u.desa || u.kecamatan ? `<span class="wilayah">${icon('map-pin', 'sm')}${esc([u.desa, u.kecamatan].filter(Boolean).join(', '))}</span>` : ''}
+    </section>`;
   const v = page(`
-    <div class="hello"><p class="muted small">${greet},</p><h1>${esc(u.name.split(' ').find((w) => !w.endsWith('.')) || u.name)}</h1></div>
-    ${isStaff ? `<a class="card row" href="#/nakes" style="text-decoration:none;color:inherit;margin-bottom:14px;background:var(--ink);color:#fff"><div class="badge-ic" style="background:rgba(255,255,255,.15);color:#fff">${icon('map-pin')}</div><div class="grow"><div class="b">Dashboard wilayah</div><div class="small" style="opacity:.8">${esc(u.faskes || u.kecamatan || '')}${u.status === 'menunggu' ? ' · menunggu verifikasi' : ''}</div></div>${icon('chevron-right')}</a>` : ''}
-    ${ms.length ? `
-      <div class="chips" role="tablist" aria-label="Anggota keluarga">${ms.map((x) => `<button class="mchip ${x.id === m?.id ? 'on' : ''}" data-mid="${x.id}" role="tab" aria-selected="${x.id === m?.id}">${avatar(x)}${esc(x.name.split(' ')[0])}</button>`).join('')}<button class="mchip add" id="addM">${icon('user-plus', 'sm')} Tambah</button></div>
-      ${lifeline(ms, m)}
-      <div style="margin-top:14px">${todayCard(m)}</div>
-      <div class="sec-h"><h2>Catat cepat</h2></div>
-      ${quick(m)}
-      ${flagsBlock(m)}
-      ${dueBlock(m)}
-      ${metricsBlock(m)}
-      ${learnBlock(m)}
-    ` : `
-      <div class="card" style="text-align:center;padding:26px 18px">
-        <img src="${STAGE_IMG.balita}" alt="" style="width:150px;margin:0 auto 10px" onerror="this.remove()">
-        <h2>Tambahkan anggota keluarga</h2><p class="muted" style="margin:6px 0 16px">Mulai dari diri sendiri, lalu pasangan, anak, atau orang tua yang Anda dampingi.</p>
-        <button class="btn" id="addM">${icon('user-plus')} Tambah anggota</button>
-      </div>`}
-  `, { brand: true, right: `<a class="iconbtn" href="#/notif" aria-label="Pengingat">${icon('bell')}${notifCount ? '<span class="dot"></span>' : ''}</a>` });
+    <div class="status-wrap">
+      <div class="status-track" id="statusTrack" aria-label="Kartu kesehatan anggota keluarga">${ms.map(statusCard).join('')}<div class="status add"><div><div class="badge-ic" style="margin:0 auto 10px">${icon('user-plus')}</div><div class="b">Tambah anggota keluarga</div><p class="small muted" style="margin:4px 0 12px">Pasangan, anak, atau orang tua yang Anda dampingi.</p><button class="btn sm" data-add>Tambah</button></div></div></div>
+      <div class="dots" id="sDots">${[...ms, 0].map((_, k) => `<i class="${k === Math.max(0, ms.indexOf(m)) ? 'on' : ''}"></i>`).join('')}</div>
+    </div>
+    ${isStaff ? `<a class="card row" href="#/nakes" style="text-decoration:none;color:inherit;margin-top:14px"><div class="badge-ic">${icon('map-pin')}</div><div class="grow"><div class="b">Dashboard wilayah</div><div class="small muted">${esc(u.faskes || u.kecamatan || '')}${u.status === 'menunggu' ? ' · menunggu verifikasi' : ''}</div></div>${icon('chevron-right', 'chev')}</a>` : ''}
+    <nav class="menu" aria-label="Menu utama" style="margin-top:14px">${MENU.map(([h, l, i, c]) => h === 'more' ? `<button data-more style="--c:${c}"><span class="m-ic">${icon(i)}</span>${l}</button>` : `<a href="${h}" style="--c:${c}"><span class="m-ic">${icon(i)}</span>${l}</a>`).join('')}</nav>
+    ${bn.length ? `<div class="sec-h"><h2>Untuk Anda</h2></div><div class="banner-track" id="bTrack">${bn.map(bannerCard).join('')}</div><div class="dots" id="bDots">${bn.map((_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</div>` : ''}
+    ${m ? dailyBlock(m) : ''}
+    ${m ? flagsBlock(m) : ''}
+    ${lastMod && lastTitle ? `<div class="sec-h"><h2>Lanjutkan belajar</h2></div><a class="card row" href="#/modul/${lastMod[0]}?c=${lastCourse.id}" style="text-decoration:none;color:inherit"><div class="badge-ic" style="background:${R.stage(lastCourse.stage).color};color:#fff">${icon('play')}</div><div class="grow"><div class="b">${esc(lastTitle)}</div><div class="row small muted" style="margin-top:6px"><div class="pbar"><i style="width:${Math.round((lastMod[1].step / lastMod[1].total) * 100)}%"></i></div>${Math.round((lastMod[1].step / lastMod[1].total) * 100)}%</div></div></a>` : ''}
+    <div class="sec-h"><h2>Info kesehatan</h2><a href="#/info">Lihat semua</a></div>
+    <div class="hscroll">${artSorted.map(articleCard).join('')}</div>
+    ${badgesBlock()}
+  `, { brand: true, topClass: 'on-brand', before: hero, tour: 'home', right: `<a class="iconbtn" href="#/notif" aria-label="Pengingat${notifCount ? `, ${notifCount} baru` : ''}">${icon('bell')}${notifCount ? '<span class="dot"></span>' : ''}</a>` });
+  document.querySelector('.topbar .brandmark').style.color = '#fff';
 
-  v.querySelectorAll('[data-mid]').forEach((b) => b.onclick = () => { db.setting('activeMemberId', b.dataset.mid); go('#/'); });
-  v.querySelectorAll('#addM').forEach((b) => b.onclick = () => memberSheet(null, (x) => { db.setting('activeMemberId', x.id); go('#/'); }));
-  v.querySelectorAll('[data-q]').forEach((b) => b.onclick = () => {
-    const q = b.dataset.q;
-    if (q.startsWith('scr:')) return go(`#/skrining/${q.slice(4)}?m=${m.id}`);
-    if (q.startsWith('tool:')) return go(`#/alat/${q.slice(5)}?m=${m.id}`);
-    if (q === 'more') return recordTypePicker(m, () => go('#/'));
-    recordSheet(m, q, null, () => go('#/'));
-  });
-  v.querySelector('[data-today-edit]')?.addEventListener('click', () => memberSheet(m, () => go('#/')));
+  // geser kartu status = ganti anggota aktif
+  const tr = v.querySelector('#statusTrack'); const dots = [...v.querySelectorAll('#sDots i')];
+  const ai = Math.max(0, ms.indexOf(m));
+  requestAnimationFrame(() => { tr.scrollLeft = ai * (tr.clientWidth + 12); });
+  let t;
+  tr.addEventListener('scroll', () => {
+    const k = Math.round(tr.scrollLeft / (tr.clientWidth + 12)); dots.forEach((d, j) => d.classList.toggle('on', j === k));
+    clearTimeout(t); t = setTimeout(() => { const x = ms[k]; if (x && x.id !== db.activeMember()?.id) { db.setting('activeMemberId', x.id); go('#/'); } }, 380);
+  }, { passive: true });
+  v.querySelectorAll('[data-add]').forEach((b) => b.onclick = () => memberSheet(null, (x) => { db.setting('activeMemberId', x.id); go('#/'); }));
+  v.querySelectorAll('[data-edit]').forEach((b) => b.onclick = () => memberSheet(db.member(b.dataset.edit), () => go('#/')));
+  v.querySelector('[data-more]').onclick = moreSheet;
+  bindDaily(v, m);
+  // banner: titik penanda + putar otomatis pelan
+  const bt = v.querySelector('#bTrack');
+  if (bt) {
+    const bd = [...v.querySelectorAll('#bDots i')];
+    const idx = () => Math.round(bt.scrollLeft / (bt.firstElementChild.getBoundingClientRect().width + 12));
+    bt.addEventListener('scroll', () => bd.forEach((d, j) => d.classList.toggle('on', j === idx())), { passive: true });
+    if (!db.get().prefs.motion && !matchMedia('(prefers-reduced-motion: reduce)').matches && bn.length > 1) {
+      let paused = false; bt.addEventListener('pointerdown', () => { paused = true; });
+      const timer = setInterval(() => { if (!document.body.contains(bt)) return clearInterval(timer); if (paused || document.hidden) return; const n = (idx() + 1) % bn.length; bt.children[n].scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }, 6000);
+    }
+  }
 });
 
-function lifeline(ms, active) {
-  const idx = (st) => R.STAGES.findIndex((s) => s.id === st);
-  const n = R.STAGES.length - 1;
-  // anggota pada fase yang sama digeser sedikit agar tak bertumpuk
-  const seen = {};
-  const who = ms.map((x) => {
-    const st = R.stageOf(x); const i = idx(st); seen[i] = (seen[i] || 0) + 1;
-    const off = (seen[i] - 1) * 3.2;
-    const left = 3 + (i / n) * 94 + off;
-    return `<div class="who ${x.id === active?.id ? 'active' : ''}" style="left:${Math.min(97, left)}%">${avatar(x, x.id === active?.id ? 36 : 30)}</div>`;
-  }).join('');
-  const st = active ? R.stage(R.stageOf(active)) : null;
-  return `<section class="lifeline" aria-label="Jalur hidup keluarga">
-    <div class="row between"><div><div class="small muted b">Jalur hidup keluarga</div>${st ? `<div class="stage-name" style="color:${st.color}">${esc(active.name.split(' ')[0])} · ${esc(st.long)}</div>` : ''}</div></div>
-    <div class="track">${R.STAGES.map((_, i) => `<span class="stop" style="left:${3 + (i / n) * 94}%"></span>`).join('')}${who}</div>
-    <div class="labels">${R.STAGES.map((s) => `<span>${s.label}</span>`).join('')}</div>
-  </section>`;
-}
-
-function todayCard(m) {
-  if (!m) return '';
-  const st = R.stageOf(m); const color = stageColor(st);
-  let k = '', big = '', sub = '', prog = null;
-  if (st === 'hamil') {
-    const p = R.pregnancy(m.hpht);
-    k = `Kehamilan · trimester ${p.trimester}`; big = `${p.week}<small>minggu ${p.day} hari</small>`;
-    sub = p.daysLeft >= 0 ? `Perkiraan lahir ${fmtDate(p.edd, true)} · ${p.daysLeft} hari lagi` : `HPL ${fmtDate(p.edd)} sudah lewat ${-p.daysLeft} hari. Segera periksa ke bidan.`; prog = p.pct;
-  } else if (st === 'nifas') {
-    const d = daysBetween(m.delivered_at, new Date());
-    k = 'Masa nifas'; big = `Hari ke-${d}<small>dari 42</small>`; sub = 'Istirahat cukup, makan bergizi, dan kenali tanda bahaya nifas.'; prog = Math.round((d / 42) * 100);
-  } else if (st === 'promil') {
+function statusCard(m) {
+  const stId = R.stageOf(m); const S = R.stage(stId); const recs = db.records(m.id);
+  let big = '', unit = '', meta = '', prog = null;
+  if (stId === 'hamil') { const p = R.pregnancy(m.hpht); big = p.week; unit = `minggu ${p.day} hari`; meta = p.daysLeft >= 0 ? `Trimester ${p.trimester} · perkiraan lahir ${fmtDate(p.edd)}` : `Sudah lewat HPL ${-p.daysLeft} hari. Segera periksa.`; prog = p.pct; }
+  else if (stId === 'nifas') { const d = daysBetween(m.delivered_at, new Date()); big = `Hari ${d}`; unit = 'dari 42 hari nifas'; meta = 'Istirahat cukup dan kenali tanda bahaya nifas.'; prog = Math.round((d / 42) * 100); }
+  else if (stId === 'promil') {
     const h = db.records(m.id, 'haid')[0];
-    k = 'Program hamil';
-    if (h) { const f = R.fertile(h.date, +(m.cycle || 28)); const inWin = todayStr() >= f.start && todayStr() <= f.end; big = inWin ? 'Masa subur' : fmtShort(f.start); sub = inWin ? `Perkiraan ovulasi ${fmtDate(f.ovulation)}` : `Perkiraan masa subur mulai · haid berikutnya ${fmtShort(f.nextPeriod)}`; }
-    else { big = 'Catat haid'; sub = 'Catat hari pertama haid terakhir untuk memperkirakan masa subur.'; }
+    if (h) { const f = R.fertile(h.date, +(m.cycle || 28)); const inWin = todayStr() >= f.start && todayStr() <= f.end; big = inWin ? 'Subur' : fmtShort(f.start); unit = inWin ? 'masa subur sekarang' : 'perkiraan masa subur'; meta = `Ovulasi sekitar ${fmtDate(f.ovulation)}`; }
+    else { big = '—'; unit = 'catat haid terakhir'; meta = 'Untuk memperkirakan masa subur.'; }
   } else if (m.dob) {
-    k = R.stage(st).long; big = ageLabel(m.dob).replace(/^(\d+)\s/, '$1<small>') + '</small>';
-    const w = R.latest(db.records(m.id), 'berat');
-    sub = w ? `Berat terakhir ${w.values.value} kg (${relDay(w.date)})` : 'Belum ada catatan berat badan.';
+    const a = ageLabel(m.dob).split(' '); big = a[0]; unit = a.slice(1).join(' ');
+    const w = R.latest(recs, 'berat'); const td = R.latest(recs, 'td');
+    meta = stId === 'lansia' || stId === 'dewasa' ? (td ? `Tensi terakhir ${td.values.sys}/${td.values.dia} · ${relDay(td.date)}` : 'Belum ada catatan tensi.') : (w ? `Berat ${w.values.value} kg · ${relDay(w.date)}` : 'Belum ada catatan berat badan.');
   }
-  return `<section class="today" style="--stage:linear-gradient(135deg,${color},${shade(color)})">
-    <div class="k">${esc(k)}</div><div class="big">${big}</div><div class="sub">${esc(sub).replace(/&lt;small&gt;/g, '')}</div>
-    ${prog != null ? `<div class="prog" aria-hidden="true"><i style="width:${prog}%"></i></div>` : ''}
-    <div class="actions"><a class="btn" href="#/anggota/${m.id}">${icon('file-text', 'sm')} Rekam kesehatan</a><button class="btn" data-today-edit>${icon('pencil', 'sm')} Ubah data</button></div>
+  const due = R.dueItems(m, recs)[0];
+  const flags = R.flagsFor(m, recs, db.screenings(m.id));
+  const last = recs[0];
+  return `<article class="status" style="--stage:${S.color}" aria-label="${esc(m.name)}, ${esc(S.long)}">
+    <div class="who">${avatar(m, 40)}<div class="grow"><div class="nm">${esc(m.name)}</div><div class="ph">${esc(S.long)}</div></div><button class="iconbtn" data-edit="${m.id}" aria-label="Ubah data ${esc(m.name)}">${icon('pencil', 'sm')}</button></div>
+    <div class="big"><b>${esc(big)}</b><span>${esc(unit)}</span></div>
+    <div class="meta">${esc(meta)}</div>
+    ${prog != null ? `<div class="bar"><i style="width:${prog}%"></i></div>` : ''}
+    <div class="foot">
+      <a href="#/anggota/${m.id}?tab=jadwal"><span class="k">Jadwal berikutnya</span><span class="v">${due ? `${esc(due.title.replace(/^Imunisasi /, ''))}` : 'Tidak ada'}</span><span class="k">${due ? (due.late ? 'terlambat' : relDay(due.date)) : ''}</span></a>
+      <a href="#/anggota/${m.id}"><span class="k">Peringatan</span><span class="v ${flags.length ? 'alert' : ''}">${flags.length ? `${icon('triangle-alert', 'sm')} ${flags.length} perlu dicek` : `${icon('circle-check', 'sm')} Aman`}</span></a>
+      <a href="#/anggota/${m.id}?tab=catatan"><span class="k">Catatan terakhir</span><span class="v">${last ? relDay(last.date) : 'Belum ada'}</span></a>
+    </div>
+  </article>`;
+}
+
+function bannerCard(b) {
+  const inner = `<span class="deco"></span><span class="deco2"></span>${b.image ? `<img class="art" src="${esc(b.image)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<div class="bt">${b.kicker ? `<div class="k">${esc(b.kicker)}</div>` : ''}<h3>${esc(b.title)}</h3>${b.text ? `<p>${esc(b.text)}</p>` : ''}</div>`;
+  const ext = /^https?:/.test(b.link || '');
+  return `<a class="banner" style="--bc:${esc(b.color || '#5B2BE0')}" href="${esc(b.link || '#/info')}" ${ext ? 'target="_blank" rel="noopener"' : ''}>${inner}</a>`;
+}
+export function articleCard(a) {
+  const col = R.stage(a.stage || 'dewasa').color;
+  const vid = !!a.video;
+  const cover = a.cover || STAGE_ART[a.stage];
+  return `<a class="art-card" href="#/info/${encodeURIComponent(a.id)}" style="--c:${col}"><div class="cv">${icon(vid ? 'play' : 'file-text')}${cover ? `<img src="${esc(cover)}" alt="" loading="lazy" style="object-fit:${a.cover ? 'cover' : 'contain'};padding:${a.cover ? 0 : '8px'}" onerror="this.remove()">` : ''}${vid ? `<span class="play">${icon('play', 'sm')} Video</span>` : ''}</div><div class="bd"><div class="tiny b" style="color:${col}">${esc(a.category || R.stage(a.stage || 'dewasa').label)}</div><div class="t">${esc(a.title)}</div><div class="m">${a.minutes ? `${a.minutes} menit baca` : ''}</div></div></a>`;
+}
+
+function dailyBlock(m) {
+  const hs = habitsFor(m); if (!hs.length) return '';
+  const done = hs.filter((h) => isChecked(m.id, h.id)).length; const sk = streak();
+  return `<div class="sec-h"><h2>Kebiasaan hari ini</h2>${sk ? `<span class="streak">${icon('flame', 'sm')} ${sk} hari berturut-turut</span>` : ''}</div>
+  <section class="daily" id="daily" data-m="${m.id}">
+    <div class="head"><div class="ring" id="dRing" style="--p:${Math.round((done / hs.length) * 100)}"><b>${done}/${hs.length}</b></div><div><div class="b">${esc(m.name.split(' ')[0])}</div><div class="small muted" id="dMsg">${dailyMsg(done, hs.length)}</div></div></div>
+    ${hs.map((h) => `<div class="todo ${isChecked(m.id, h.id) ? 'done' : ''}" data-h="${h.id}" role="checkbox" tabindex="0" aria-checked="${isChecked(m.id, h.id)}"><span class="bx">${icon('check', 'sm')}</span><span class="tx">${esc(h.label)}</span></div>`).join('')}
   </section>`;
 }
-function shade(hex) { const n = parseInt(hex.slice(1), 16); const f = (c) => Math.max(0, Math.round(c * 0.72)); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; }
+const dailyMsg = (d, n) => (d === n ? 'Semua sudah dilakukan hari ini. Hebat!' : d ? `${n - d} lagi untuk hari ini` : 'Centang yang sudah dilakukan');
+function bindDaily(v, m) {
+  const box = v.querySelector('#daily'); if (!box) return;
+  const hs = habitsFor(m);
+  box.querySelectorAll('.todo').forEach((t) => {
+    const tog = () => {
+      const on = toggleHabit(m.id, t.dataset.h); t.classList.toggle('done', on); t.setAttribute('aria-checked', on);
+      const d = hs.filter((h) => isChecked(m.id, h.id)).length;
+      const ring = box.querySelector('#dRing'); ring.style.setProperty('--p', Math.round((d / hs.length) * 100)); ring.querySelector('b').textContent = `${d}/${hs.length}`;
+      box.querySelector('#dMsg').textContent = dailyMsg(d, hs.length);
+    };
+    t.onclick = tog; t.onkeydown = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); tog(); } };
+  });
+}
 
-function quick(m) {
-  const st = R.stageOf(m);
-  const items = QUICK[st] || QUICK.dewasa;
-  const col = stageColor(st);
-  return `<div class="quick">${items.map(([q, l, i]) => `<button data-q="${q}"><span class="q-ic" style="background:${col}1A;color:${col}">${icon(i)}</span>${esc(l)}</button>`).join('')}</div>
-    <button class="btn ghost block sm" data-q="more" style="margin-top:10px">${icon('plus', 'sm')} Catatan lainnya</button>`;
+function badgesBlock() {
+  const got = db.get().activity.badges || {}; const pts = db.get().activity.points || 0;
+  return `<div class="sec-h"><h2>Lencana</h2><a href="#/lencana">${pts} poin</a></div>
+    <div class="hscroll badges">${BADGES.map((b) => `<div class="bdg ${got[b.id] ? '' : 'locked'}" style="--c:${b.c}"><div class="md">${icon(got[b.id] ? b.icon : 'lock')}</div>${esc(b.name)}</div>`).join('')}</div>`;
 }
 
 function flagsBlock(m) {
   const f = R.flagsFor(m, db.records(m.id), db.screenings(m.id));
   if (!f.length) return '';
-  return `<div class="sec-h"><h2>Perlu perhatian</h2></div><div class="stack">${f.slice(0, 3).map((x) => `<div class="notice ${x.level === 'merah' ? 'danger' : 'warn'}">${icon(x.level === 'merah' ? 'circle-alert' : 'triangle-alert')}<div><b>${esc(x.reason)}</b><div class="tiny" style="opacity:.8">${fmtDate(x.date)}</div></div></div>`).join('')}</div>`;
+  return `<div class="sec-h"><h2>Perlu perhatian</h2><a href="#/anggota/${m.id}">Detail</a></div><div class="stack">${f.slice(0, 2).map((x) => `<div class="notice ${x.level === 'merah' ? 'danger' : 'warn'}">${icon(x.level === 'merah' ? 'octagon-alert' : 'triangle-alert')}<div><b>${x.level === 'merah' ? 'Risiko tinggi: ' : 'Pantau: '}${esc(x.reason)}</b><div class="tiny" style="opacity:.8">${fmtDate(x.date)}</div></div></div>`).join('')}</div>`;
 }
 
-function dueBlock(m) {
-  const due = R.dueItems(m, db.records(m.id)).slice(0, 4);
-  if (!due.length) return '';
-  return `<div class="sec-h"><h2>Jadwal</h2><a href="#/anggota/${m.id}?tab=jadwal">Semua</a></div>
-    <div class="list">${due.map(dueRow).join('')}</div>`;
-}
 export function dueRow(d) {
   const dt = parseDate(d.date);
-  return `<div class="due li ${d.late ? 'late' : ''}"><div class="when"><b>${dt.getDate()}</b>${fmtShort(d.date).split(' ')[1]}</div><div class="grow"><div class="t">${esc(d.title)}</div><div class="s">${d.late ? 'Terlambat · ' : ''}${relDay(d.date)}${d.m ? ` · ${esc(d.m.name.split(' ')[0])}` : ''}</div></div></div>`;
+  return `<div class="due li ${d.late ? 'late' : ''}"><div class="when"><b>${dt.getDate()}</b>${fmtShort(d.date).split(' ')[1]}</div><div class="grow"><div class="t">${esc(d.title)}</div><div class="s">${d.late ? `${icon('triangle-alert', 'sm')} Terlambat · ` : ''}${relDay(d.date)}${d.m ? ` · ${esc(d.m.name.split(' ')[0])}` : ''}</div></div></div>`;
 }
 
-function metricsBlock(m) {
-  const st = R.stageOf(m);
-  const pick = { hamil: ['berat', 'td', 'hb', 'gerakjanin'], nifas: ['td', 'berat', 'hb', 'mood'], bayi: ['berat', 'tinggi', 'lk', 'suhu'], balita: ['berat', 'tinggi', 'lk', 'suhu'], anak: ['berat', 'tinggi', 'suhu', 'hb'], remaja: ['berat', 'tinggi', 'hb', 'mood'], promil: ['berat', 'td', 'hb', 'lila'], dewasa: ['td', 'gula', 'berat', 'mood'], lansia: ['td', 'gula', 'berat', 'mood'] }[st];
-  const recs = db.records(m.id);
-  return `<div class="sec-h"><h2>Ringkasan</h2><a href="#/anggota/${m.id}">Rekam kesehatan</a></div>
-  <div class="grid2">${pick.map((t) => {
-    const r = R.latest(recs, t); const d = RECORD_TYPES[t];
-    const c = r ? R.classify(t, r.values, m) : null;
-    const val = r ? (t === 'td' ? `${r.values.sys}/${r.values.dia}` : t === 'gerakjanin' ? r.values.count : t === 'mood' ? `${r.values.score}` : r.values.value) : '—';
-    return `<a class="metric" href="#/catatan/${m.id}/${t}"><div class="lbl">${icon(d.icon, 'sm')}${esc(d.label)}</div><div class="val">${esc(val)}<small>${r ? esc(d.unit) : ''}</small></div><div class="when">${r ? relDay(r.date) : 'Belum dicatat'} ${c && c.level !== 'hijau' ? levelTag(c) : ''}</div></a>`;
-  }).join('')}</div>`;
+function moreSheet() {
+  const role = db.get().session.user.role;
+  const items = [
+    ['#/alat', 'Alat hitung', 'calculator', 'HPL, masa subur, IMT, usia anak'],
+    ['#/catat', 'Keluarga & rekam kesehatan', 'users', 'Data dan catatan setiap anggota'],
+    ['#/lencana', 'Lencana & poin', 'award', 'Pencapaian keluarga Anda'],
+    ['#/tampilan', 'Tampilan & aksesibilitas', 'accessibility', 'Teks besar, kontras, suara, mode sederhana'],
+    ...(['nakes', 'kader', 'admin'].includes(role) ? [['#/nakes', 'Dashboard wilayah', 'map-pin', 'Pantau warga binaan']] : []),
+    ...(role === 'admin' ? [['#/admin', 'Kelola konten', 'layout-grid', 'Banner, artikel, modul, petugas']] : []),
+    ['#/tentang', 'Tentang Temanii', 'info', 'Ketentuan dan privasi'],
+  ];
+  sheet(`<h2>Semua menu</h2><div class="list" style="margin-top:12px">${items.map(([h, l, i, d]) => `<a class="li" href="${h}" data-close><div class="badge-ic">${icon(i)}</div><div class="grow"><div class="t">${l}</div><div class="s">${d}</div></div>${icon('chevron-right', 'chev')}</a>`).join('')}</div>`, { label: 'Semua menu' });
 }
 
-function learnBlock(m) {
-  const st = R.stageOf(m);
-  const cs = COURSES.filter((c) => c.stage === st || (st === 'bayi' && c.id === 'menyusui'));
-  if (!cs.length) return `<div class="sec-h"><h2>Bacaan untuk fase ini</h2><a href="#/belajar?s=${st}">Semua</a></div><a class="card row" href="#/belajar?s=${st}" style="text-decoration:none;color:inherit"><div class="badge-ic">${icon('book-open')}</div><div class="grow"><div class="b">Panduan ${esc(R.stage(st).label.toLowerCase())}</div><div class="small muted">Bacaan singkat dan praktis.</div></div>${icon('chevron-right', 'chev')}</a>`;
-  return `<div class="sec-h"><h2>Belajar sesuai fase</h2><a href="#/belajar?s=${st}">Semua</a></div>
-    <div class="chips" style="gap:12px">${cs.map((c) => {
-      const done = c.modules.filter((x) => db.moduleProgress(x.file)?.done).length;
-      return `<a href="#/kursus/${c.id}" class="card" style="min-width:220px;max-width:240px;padding:0;overflow:hidden;text-decoration:none;color:inherit;flex:none"><img src="${c.img}" alt="" loading="lazy" style="height:110px;width:100%;object-fit:cover;background:var(--tint)" onerror="this.style.visibility='hidden'"><div style="padding:12px 14px"><div class="b">${esc(c.title)}</div><div class="small muted">${done}/${c.modules.length} modul selesai</div></div></a>`;
-    }).join('')}</div>`;
+// ---------- Beranda mode sederhana (lansia) ----------
+function simpleHome() {
+  const u = db.get().session.user; const m = db.activeMember();
+  const hs = m ? habitsFor(m) : [];
+  const obat = hs.find((h) => h.id === 'obat');
+  const v = page(`
+    <h1 style="margin:6px 0 4px">Halo, ${esc(u.name.split(' ').find((w) => !w.endsWith('.')) || u.name)}</h1>
+    <p class="muted" style="margin-bottom:16px">Ketuk salah satu tombol besar di bawah.</p>
+    ${m ? `<a class="card row" href="#/anggota/${m.id}" style="text-decoration:none;color:inherit;margin-bottom:14px">${avatar(m, 48)}<div class="grow"><div class="b">${esc(m.name)}</div><div class="small muted">${esc(R.stage(R.stageOf(m)).long)}</div></div>${icon('chevron-right', 'chev')}</a>` : ''}
+    <div class="big-tiles">
+      <button class="big-tile" data-rec="td" style="--c:#C62F42">${icon('heart-pulse')}Catat tensi</button>
+      <button class="big-tile" data-rec="gula" style="--c:#D9620F">${icon('droplet')}Catat gula darah</button>
+      ${obat ? `<button class="big-tile" id="obat" style="--c:#2C8A47" aria-pressed="${isChecked(m.id, 'obat')}">${icon(isChecked(m.id, 'obat') ? 'circle-check' : 'pill')}${isChecked(m.id, 'obat') ? 'Obat sudah diminum' : 'Sudah minum obat?'}</button>` : `<a class="big-tile" href="#/skrining" style="--c:#2C8A47">${icon('clipboard-check')}Skrining</a>`}
+      <a class="big-tile" href="#/ai" style="--c:#C23FCC">${icon('sparkles')}Tanya Teman AI</a>
+      <a class="big-tile" href="#/info" style="--c:#0B8494">${icon('newspaper')}Info kesehatan</a>
+      <a class="big-tile sos" href="tel:119">${icon('phone')}Darurat 119</a>
+    </div>
+    <button class="btn line block" style="margin-top:16px" id="full">${icon('layout-grid')} Tampilkan semua menu</button>
+  `, { brand: true });
+  v.querySelectorAll('[data-rec]').forEach((b) => b.onclick = () => m ? recordSheet(m, b.dataset.rec, null, () => go('#/')) : memberSheet(null, () => go('#/')));
+  v.querySelector('#obat')?.addEventListener('click', () => { toggleHabit(m.id, 'obat'); go('#/'); });
+  v.querySelector('#full').onclick = () => { db.pref('simple', false); document.documentElement.removeAttribute('data-simple'); go('#/'); };
 }
+
+// ---------- Darurat ----------
+route('/darurat', () => {
+  page(`
+    <div class="notice danger" style="margin-bottom:14px">${icon('siren')}<div><b>Keadaan darurat?</b> Telepon 119 atau langsung ke IGD/puskesmas terdekat. Jangan menunggu.</div></div>
+    <div class="stack">${CONFIG.EMERGENCY.map((e, k) => `<a class="btn ${k ? 'line' : 'solid-danger'} block" href="tel:${e.number}" style="justify-content:flex-start;min-height:64px">${icon('phone', 'lg')}<span style="text-align:left"><b>${esc(e.label)}</b><br><span class="small" style="opacity:.85">${esc(e.number)}${e.note ? ` · ${esc(e.note)}` : ''}</span></span></a>`).join('')}</div>
+    <div class="sec-h"><h2>Cek tanda bahaya</h2></div>
+    <div class="list">${['bahaya-hamil', 'bahaya-nifas', 'bahaya-bayi', 'bahaya-balita'].map((k) => `<a class="li" href="#/skrining/${k}"><div class="badge-ic" style="background:var(--danger-bg);color:var(--danger)">${icon('triangle-alert')}</div><div class="grow t">${esc(SCREENINGS[k].title)}</div>${icon('chevron-right', 'chev')}</a>`).join('')}</div>
+    <div class="card flat" style="margin-top:14px"><div class="b">Siapkan sebelum berangkat</div><ul class="small" style="margin:6px 0 0;padding-left:18px;color:var(--ink-2)"><li>Buku KIA atau kartu kesehatan Temanii</li><li>Kartu JKN/BPJS dan KTP</li><li>Obat yang sedang diminum</li><li>Pendamping keluarga</li></ul></div>
+  `, { title: 'Darurat', back: '#/' });
+});
+
+// ---------- Lencana ----------
+route('/lencana', () => {
+  const a = db.get().activity; const got = a.badges || {};
+  page(`
+    <div class="grid3"><div class="kpi"><div class="v">${a.points || 0}</div><div class="l">Poin</div></div><div class="kpi"><div class="v">${streak()}</div><div class="l">Hari berturut-turut</div></div><div class="kpi"><div class="v">${Object.keys(got).length}/${BADGES.length}</div><div class="l">Lencana</div></div></div>
+    <div class="sec-h"><h2>Lencana</h2></div>
+    <div class="list">${BADGES.map((b) => `<div class="li"><div class="bdg ${got[b.id] ? '' : 'locked'}" style="--c:${b.c};width:auto"><div class="md" style="margin:0;width:44px;height:44px">${icon(got[b.id] ? b.icon : 'lock')}</div></div><div class="grow"><div class="t">${esc(b.name)}</div><div class="s">${got[b.id] ? `Didapat ${fmtDate(got[b.id])}` : 'Belum didapat'}</div></div></div>`).join('')}</div>
+    <div class="sec-h"><h2>Cara mendapat poin</h2></div>
+    <div class="card flat small"><div class="row between"><span>Mencatat kesehatan</span><b>+5</b></div><div class="row between"><span>Mencentang kebiasaan harian</span><b>+2</b></div><div class="row between"><span>Menyelesaikan skrining</span><b>+5</b></div><div class="row between"><span>Menyelesaikan modul</span><b>+20</b></div><div class="row between"><span>Nilai kuis sempurna</span><b>+10</b></div></div>
+  `, { title: 'Lencana & poin', back: 'history' });
+});
 
 // =============== DETAIL ANGGOTA (Rekam kesehatan pribadi) ===============
 route('/anggota/:id', ({ id }, q) => {
@@ -337,7 +431,7 @@ route('/anggota/:id', ({ id }, q) => {
     const list = Object.entries(SCREENINGS).filter(([, d]) => d.stages.includes(st));
     body = `<div class="list">${list.map(([k, d]) => `<a class="li" href="#/skrining/${k}?m=${m.id}"><div class="badge-ic">${icon(d.icon)}</div><div class="grow"><div class="t">${esc(d.title)}</div><div class="s">${esc(d.intro.slice(0, 60))}…</div></div>${icon('chevron-right', 'chev')}</a>`).join('')}</div>
       <div class="sec-h"><h2>Riwayat skrining</h2></div>
-      ${scr.length ? `<div class="list">${scr.map((s) => `<div class="li"><span class="risk-dot ${s.level}"></span><div class="grow"><div class="t">${esc(s.title)}</div><div class="s">${esc(s.label)} · ${fmtDate(s.created_at)}</div></div></div>`).join('')}</div>` : '<p class="muted small">Belum ada skrining.</p>'}`;
+      ${scr.length ? `<div class="list">${scr.map((s) => `<div class="li">${riskIcon(s.level)}<div class="grow"><div class="t">${esc(s.title)}</div><div class="s">${esc(s.label)} · ${fmtDate(s.created_at)}</div></div></div>`).join('')}</div>` : '<p class="muted small">Belum ada skrining.</p>'}`;
   }
   const v = page(`
     <div class="row" style="margin-bottom:14px"><span class="mchip" style="border:0;padding:0;background:none">${avatar(m, 52)}</span>
@@ -347,7 +441,7 @@ route('/anggota/:id', ({ id }, q) => {
     <div class="print-only small" style="margin-top:20px">Dicetak dari Temanii pada ${fmtDate(new Date(), true)}. Catatan mandiri — bukan pengganti rekam medis resmi.</div>
     <div style="height:70px"></div>
     <div class="composer no-print" style="background:none"><button class="btn block" id="add" style="box-shadow:0 10px 24px -10px rgba(91,43,224,.7)">${icon('plus')} Tambah catatan</button></div>
-  `, { title: 'Rekam kesehatan', back: 'history', right: `<button class="iconbtn" id="edit" aria-label="Ubah data">${icon('pencil')}</button>` });
+  `, { title: 'Rekam kesehatan', back: 'history', tour: 'anggota', right: `<button class="iconbtn" id="edit" aria-label="Ubah data">${icon('pencil')}</button>` });
   v.querySelectorAll('[data-tab]').forEach((b) => b.onclick = () => go(`#/anggota/${id}?tab=${b.dataset.tab}`));
   v.querySelector('#add').onclick = () => recordTypePicker(m, () => go(`#/anggota/${id}?tab=catatan`));
   document.querySelector('#edit').onclick = () => memberSheet(m, () => go(`#/anggota/${id}`));

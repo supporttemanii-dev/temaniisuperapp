@@ -4,6 +4,9 @@ import { $, esc, icon, fmtDate, todayStr, ageLabel, daysBetween } from './util.j
 import { sheet, toast, recordForm, bindSeg, readRecordForm, avatar, levelTag, confirmSheet } from './ui.js';
 import { RECORD_TYPES, summarize } from './content.js';
 import { hasServer, sync, isOnline } from './api.js';
+import { startTour } from './tour.js';
+import { bindListen, readableText, ttsSupported } from './a11y.js';
+import { award } from './gamify.js';
 const R = window.TemaniiRules;
 
 export const routes = [];
@@ -15,19 +18,22 @@ const NAV = [
 ];
 
 export function shell() {
-  const s = db.get();
-  const isNakes = ['nakes', 'kader'].includes(s.session?.user?.role);
-  const nav = isNakes ? [NAV[0], ['#/nakes', 'Wilayah', 'map-pin'], NAV[2], NAV[3], NAV[4]] : NAV;
+  const s = db.get(); const role = s.session?.user?.role;
+  const isStaff = ['nakes', 'kader', 'admin'].includes(role);
+  const nav = isStaff ? [NAV[0], ['#/nakes', 'Wilayah', 'map-pin'], NAV[2], NAV[3], NAV[4]] : NAV;
+  const side = [...NAV.slice(0, 2), ['#/skrining', 'Skrining', 'clipboard-check'], ['#/info', 'Info kesehatan', 'newspaper'], ...NAV.slice(2),
+    ...(isStaff ? [['#/nakes', 'Dashboard wilayah', 'map-pin']] : []), ...(role === 'admin' ? [['#/admin', 'Kelola konten', 'layout-grid']] : []), ['#/tampilan', 'Tampilan & aksesibilitas', 'accessibility']];
   document.getElementById('app').innerHTML = `
+  <a class="sr-only" href="#main">Lewati ke konten</a>
   <div class="shell">
     <nav class="side" aria-label="Navigasi utama">
       <div class="brandmark"><img src="assets/icons/icon-192.png" alt="">Temanii</div>
-      ${(isNakes ? [...NAV.slice(0, 2), ['#/nakes', 'Dashboard wilayah', 'map-pin'], ...NAV.slice(2)] : NAV).map(([h, l, i]) => `<a href="${h}" data-nav="${h}">${icon(i)}<span>${l}</span></a>`).join('')}
-      <div class="foot">Temanii v2 · pendamping keluarga sepanjang hayat</div>
+      ${side.map(([h, l, i]) => `<a href="${h}" data-nav="${h}">${icon(i)}<span>${l}</span></a>`).join('')}
+      <div class="foot">Temanii · pendamping kesehatan keluarga sepanjang hayat</div>
     </nav>
     <main class="main" id="main" tabindex="-1"></main>
     <nav class="bnav" aria-label="Navigasi bawah">
-      ${nav.map(([h, l, i, ai]) => ai ? `<a href="${h}" data-nav="${h}" class="ai-tab"><span class="bubble">${icon(i)}</span><span>${l}</span></a>` : `<a href="${h}" data-nav="${h}">${icon(i)}<span>${l}</span></a>`).join('')}
+      ${nav.map(([h, l, i, ai]) => ai ? `<a href="${h}" data-nav="${h}" class="ai-tab" data-tour="ai"><span class="bubble">${icon(i)}</span><span>${l}</span></a>` : `<a href="${h}" data-nav="${h}">${icon(i)}<span>${l}</span></a>`).join('')}
     </nav>
   </div>`;
 }
@@ -41,14 +47,20 @@ export function syncPill() {
 }
 
 // Render halaman. opts: {title, back, right}
-export function page(html, { title, back, right = '', brand = false } = {}) {
+export function page(html, { title, back, right = '', brand = false, tour = null, listen = true, before = '', topClass = '' } = {}) {
   const main = document.getElementById('main');
+  const tools = `${listen && ttsSupported() ? `<button class="iconbtn" data-listen aria-label="Dengarkan halaman ini" aria-pressed="false">${icon('volume-2')}</button>` : ''}${tour ? `<button class="iconbtn" data-help aria-label="Petunjuk halaman" data-tour="help">${icon('circle-help')}</button>` : ''}`;
   const top = brand
-    ? `<div class="brandmark"><img src="assets/icons/icon-192.png" alt="">Temanii</div>${syncPill()}${right}`
-    : `${back ? `<button class="iconbtn" data-back="${esc(back)}" aria-label="Kembali">${icon('arrow-left')}</button>` : ''}<div class="title">${esc(title || '')}</div>${right}`;
-  main.innerHTML = `<header class="topbar">${top}</header><div class="view">${html}</div>`;
+    ? `<div class="brandmark"><img src="assets/icons/icon-192.png" alt="">Temanii</div>${right}${tools}`
+    : `${back ? `<button class="iconbtn" data-back="${esc(back)}" aria-label="Kembali">${icon('arrow-left')}</button>` : ''}<h1 class="title">${esc(title || '')}</h1>${right}${tools}`;
+  main.innerHTML = `<header class="topbar ${topClass}">${top}</header>${before}<div class="view">${html}</div>`;
   main.querySelector('[data-back]')?.addEventListener('click', (e) => { const b = e.currentTarget.dataset.back; if (history.length > 1 && b === 'history') history.back(); else go(b === 'history' ? '#/' : b); });
   main.querySelector('[data-sync]')?.addEventListener('click', doSync);
+  bindListen(main.querySelector('[data-listen]'), () => readableText(main.querySelector('.view')) || '');
+  if (tour) {
+    main.querySelector('[data-help]').onclick = () => startTour(tour, { force: true });
+    setTimeout(() => { if (location.hash && document.body.contains(main)) startTour(tour); }, 650);
+  }
   window.scrollTo(0, 0);
   return main.querySelector('.view');
 }
@@ -160,6 +172,7 @@ export function recordSheet(member, type, existing, onSaved) {
         const { values, date, errs } = readRecordForm(f, def);
         if (errs.length) { const b = el.querySelector('#formErr'); b.hidden = false; b.textContent = errs.join(' '); return; }
         const rec = db.saveRecord({ ...(existing || {}), member_id: member.id, type, date, values });
+        if (!existing?.id) award('record');
         // simpan IMT otomatis bila ada berat & tinggi dewasa
         close();
         const c = R.classify(type, values, member);

@@ -125,5 +125,12 @@ export function readRecordForm(form, def) {
 export function levelTag(c) {
   if (!c) return '';
   const cls = c.level === 'merah' ? 'danger' : c.level === 'kuning' ? 'warn' : 'ok';
-  return `<span class="tag ${cls}">${esc(c.label)}</span>`;
+  const ic = c.level === 'merah' ? 'octagon-alert' : c.level === 'kuning' ? 'triangle-alert' : 'circle-check';
+  return `<span class="tag ${cls}">${icon(ic)}${esc(c.label)}</span>`;
+}
+
+export function riskIcon(level) {
+  const ic = level === 'merah' ? 'octagon-alert' : level === 'kuning' ? 'triangle-alert' : 'circle-check';
+  const lb = level === 'merah' ? 'Risiko tinggi' : level === 'kuning' ? 'Perlu dipantau' : 'Aman';
+  return `<span class="risk ${level}" role="img" aria-label="${lb}" title="${lb}">${icon(ic)}</span>`;
 }

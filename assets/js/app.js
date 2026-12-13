@@ -5,20 +5,29 @@ import { dispatch } from './core.js';
 import { sync } from './api.js';
 import { toast } from './ui.js';
 import { daysBetween, todayStr } from './util.js';
+import { applyPrefs } from './a11y.js';
+import { refreshContent, courses } from './store.js';
+import { setCoursesRef, checkBadges } from './gamify.js';
 import './views-home.js';
+import './views-a11y.js';
 import './views-health.js';
 import './views-learn.js';
+import './player.js';
+import './admin.js';
 import './nakes.js';
 const R = window.TemaniiRules;
 
+applyPrefs();
+setCoursesRef(courses());
 window.addEventListener('hashchange', dispatch);
 window.addEventListener('online', () => { toast('Kembali online'); sync().then(dispatch).catch(() => {}); });
 window.addEventListener('offline', () => { toast('Anda offline. Catatan tetap tersimpan di perangkat.'); dispatch(); });
 
 dispatch();
+if (db.get().session) checkBadges();
 
-// sinkronisasi berkala
-if (db.get().session?.mode === 'server') sync().catch(() => {});
+// sinkronisasi berkala + konten admin
+if (db.get().session?.mode === 'server') { sync().catch(() => {}); refreshContent().then(() => { if (location.hash === '#/' || location.hash === '') dispatch(); }); }
 setInterval(() => { if (document.visibilityState === 'visible') sync().catch(() => {}); }, CONFIG.SYNC_INTERVAL_MS);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync().catch(() => {}); });
 

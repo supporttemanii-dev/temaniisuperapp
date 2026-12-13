@@ -78,9 +78,9 @@ const KB = [
   [/jatuh|lansia|lupa|pikun/i, 'Untuk lansia: tetap aktif bergerak, latihan keseimbangan, pastikan rumah terang dan lantai tidak licin, serta periksa tekanan darah setiap bulan di posyandu lansia.\n\nCoba skrining "Risiko jatuh lansia" di menu Skrining.'],
 ];
 function localAnswer(m, q) {
-  for (const [re, a] of KB) if (re.test(q)) return a + '\n\n— Mode lokal. Sambungkan server untuk jawaban AI yang lebih personal.';
+  for (const [re, a] of KB) if (re.test(q)) return a + '\n\n— Jawaban dasar Temanii. Jawaban AI yang lebih personal tersedia saat aplikasi tersambung.';
   const st = m ? R.stage(R.stageOf(m)).long.toLowerCase() : 'keluarga';
-  return `Saya belum bisa menjawab pertanyaan itu dalam mode lokal. Untuk fase ${st}, Anda bisa mencoba:\n• Menu Belajar untuk modul sesuai fase\n• Menu Skrining untuk cek tanda bahaya\n• Konsultasi langsung ke bidan atau puskesmas terdekat\n\n— Mode lokal. Teman AI penuh aktif setelah aplikasi tersambung ke server.`;
+  return `Saya belum bisa menjawab pertanyaan itu dalam mode lokal. Untuk fase ${st}, Anda bisa mencoba:\n• Menu Belajar untuk modul sesuai fase\n• Menu Skrining untuk cek tanda bahaya\n• Konsultasi langsung ke bidan atau puskesmas terdekat\n\n— Jawaban dasar Temanii. Jawaban AI yang lebih personal tersedia saat aplikasi tersambung.`;
 }
 
 export function suggestions(m) {

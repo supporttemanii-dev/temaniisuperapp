@@ -8,16 +8,22 @@ const listeners = new Set();
 const blank = () => ({
   v: 2,
   session: null, // { user:{...}, token, mode:'local'|'server' }
-  settings: { apiUrl: '', activeMemberId: null, consentShare: false, consentAI: false, consentAt: null, remindersOn: false },
+  settings: { activeMemberId: null, consentShare: false, consentAI: false, consentAt: null, remindersOn: false },
+  prefs: { fz: 1, theme: 'auto', contrast: false, motion: false, simple: false, haptics: true, ttsRate: 1, ttsAuto: false },
   members: [], records: [], screenings: [],
-  modules: {}, // { file: { step, total, done, at } }
+  modules: {}, // { moduleId: { step, total, done, at, quiz } }
+  activity: { days: {}, points: 0, badges: {}, log: [] },
+  checklist: {}, // { 'YYYY-MM-DD': { memberId: { itemId: true } } }
+  reflections: {}, // { moduleId: { answers:[], actions:{} } }
+  content: { items: [], at: null }, // konten dari admin (banner, artikel, modul)
+  tourSeen: {},
   chat: {}, // { memberId: [ {role, text, at, urgent} ] }
   outbox: [], lastSync: null, seenNotif: [],
 });
 
 let state = load();
 function load() {
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 2) return { ...blank(), ...s, settings: { ...blank().settings, ...s.settings } }; } catch (e) { /* abaikan */ }
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 2) { const b = blank(); return { ...b, ...s, settings: { ...b.settings, ...s.settings }, prefs: { ...b.prefs, ...(s.prefs || {}) }, activity: { ...b.activity, ...(s.activity || {}) } }; } } catch (e) { /* abaikan */ }
   return blank();
 }
 let saveTimer;
@@ -34,7 +40,9 @@ export const db = {
   on: (fn) => (listeners.add(fn), () => listeners.delete(fn)),
   set(patch) { state = { ...state, ...patch }; persist(); },
   setting(k, v) { state.settings = { ...state.settings, [k]: v }; persist(); },
-  reset() { state = blank(); localStorage.removeItem(KEY); persist(); },
+  pref(k, v) { state.prefs = { ...state.prefs, [k]: v }; persist(); },
+  patch(key, fn) { state[key] = fn(state[key]); persist(); },
+  reset() { const prefs = state.prefs; state = { ...blank(), prefs }; persist(); },
 
   // ---------- anggota keluarga ----------
   members: () => state.members.filter((m) => !m.deleted),
@@ -84,12 +92,14 @@ export const db = {
   },
 
   // ---------- modul belajar ----------
-  moduleProgress: (file) => state.modules[file] || null,
-  setModuleProgress(file, step, total) {
-    const cur = state.modules[file] || {};
+  moduleProgress: (id) => state.modules[id] || null,
+  setModuleProgress(id, step, total, extra = {}) {
+    const cur = state.modules[id] || {};
     const best = Math.max(cur.step || 0, step);
-    state.modules = { ...state.modules, [file]: { step: best, total, done: cur.done || best >= total, at: nowISO() } };
+    const done = cur.done || best >= total;
+    state.modules = { ...state.modules, [id]: { ...cur, ...extra, step: best, last: step, total, done, at: nowISO() } };
     persist();
+    return { justDone: done && !cur.done };
   },
 
   // ---------- chat AI ----------

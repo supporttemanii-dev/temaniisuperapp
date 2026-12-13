@@ -1,16 +1,16 @@
 // Penghubung ke backend Google Apps Script.
 // Request dikirim sebagai POST text/plain (JSON di body) agar tidak memicu
 // CORS preflight — pola yang didukung Web App Apps Script.
-import { CONFIG } from './config.js';
+import { CONFIG, serverUrl } from './config.js';
 import { db } from './db.js';
 
-export const apiUrl = () => (db.get().settings.apiUrl || CONFIG.API_URL || '').trim();
+const apiUrl = () => serverUrl();
 export const hasServer = () => !!apiUrl();
 export const isOnline = () => navigator.onLine !== false;
 
 export async function call(action, data = {}, { timeout = 30000 } = {}) {
   const url = apiUrl();
-  if (!url) throw new Error('Server belum diatur. Aplikasi berjalan dalam mode lokal.');
+  if (!url) throw new Error('Aplikasi sedang berjalan dalam mode lokal.');
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeout);
   try {
